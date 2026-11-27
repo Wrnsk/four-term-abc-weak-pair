@@ -1,0 +1,48 @@
+# Computations
+
+This directory contains numerical experiments supporting the notes in `../notes/`.
+
+## `search_A1.py`
+
+Explores the `A1` case of `notes/06_n_term_conditional.md`:
+`H` attained on the triple side `I = {1,2,3}`, `z = x_1 + x_2 + x_3` small,
+and checks which of the relaxations `A1'` / `A1''` / `A1'''` tend to hold.
+
+### Running
+
+    python3 search_A1.py
+
+Edit the constants `B`, `max_z`, `tau` at the bottom of the script:
+
+- `B`: bound on `|x_i|`. `B = 30` gives a quick scan; `B = 100` takes minutes.
+- `max_z`: bound on `|z|`. `5` is a reasonable default.
+- `tau`: parameter in condition (c). **Important:** for `tau = 1` the condition
+  is essentially unsatisfiable for `H > 15`; use `tau = 0.5` (or smaller)
+  to find actual examples.
+
+### What it computes
+
+For each quintuple `(x_1, ..., x_5)` with:
+- pairwise coprime, non-zero, `sum = 0`,
+- `H = max|x_i|` attained on `I = {1,2,3}`,
+- `|z| ≤ max_z`,
+
+the script checks:
+
+- **A1'** (`a1_prime`): is `gcd(z, x_i) = 1` for all `i ∈ I`?
+- **A1''** (`a1_double_prime`): is there a pair inside `I` that is small
+  in the sense of Theorem 1.6 of Pasten–Sepúlveda-Manso?
+- **A1'''** (`a1_triple_prime`): is `rad(z) | R`?
+
+If `require_c = True`, only quintuples satisfying condition (c) of note 06
+are kept; if `False`, all quintuples with `|z| ≤ max_z` are kept (this is
+the "near-miss" analysis).
+
+### Caveats
+
+- **Not exhaustive.** The search is bounded by `B` and `max_z`.
+  It is meant to reveal **typical behaviour**, not to prove anything.
+- **`tau = 1` finds almost nothing.** See the discussion in the notes:
+  condition (c) is exponentially restrictive. Use `tau ≤ 0.5` for useful data.
+- **No guarantee of coverage of the interesting regime.** The most
+  interesting quintuples (large `H`, very small `z`) may be beyond `B`.
