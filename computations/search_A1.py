@@ -98,8 +98,12 @@ def analyze(q):
     min_pair_I = min(abs(I[0] + I[1]), abs(I[0] + I[2]), abs(I[1] + I[2]))
     a1_double_prime = min_pair_I <= threshold(H, 1)  # τ = 1 for the original
     # A1''': rad(z) | R
+    # Additional stronger conditions
     rz = rad(z)
     a1_triple_prime = (R % rz == 0) if rz > 0 else False
+    a1_rad_z_in_pair = (rad(x4 * x5) % rz == 0) if rz > 0 else False
+    a1_z_divides_pair = (x4 * x5 % z == 0) if z != 0 else False
+    a1_rad_z_in_triple = (rad(x1 * x2 * x3) % rz == 0) if rz > 0 else False
     return {
         "a1_prime": a1_prime,
         "a1_double_prime": a1_double_prime,
@@ -107,6 +111,9 @@ def analyze(q):
         "min_pair_I": min_pair_I,
         "R": R,
         "rad_z": rz,
+        "a1_rad_z_in_pair": a1_rad_z_in_pair,
+        "a1_z_divides_pair": a1_z_divides_pair,
+        "a1_rad_z_in_triple": a1_rad_z_in_triple,
     }
 
 
@@ -132,6 +139,12 @@ if __name__ == "__main__":
                 stats["a1_double_prime"] += 1
             if a["a1_triple_prime"]:
                 stats["a1_triple_prime"] += 1
+            if a["a1_rad_z_in_pair"]:
+                stats["a1_rad_z_in_pair"] += 1
+            if a["a1_z_divides_pair"]:
+                stats["a1_z_divides_pair"] += 1
+            if a["a1_rad_z_in_triple"]:
+                stats["a1_rad_z_in_triple"] += 1
         print("\n=== Statistics (condition (c) satisfied) ===")
         for k, v in sorted(stats.items()):
             print(f"  {k}: {v}")
@@ -154,5 +167,11 @@ if __name__ == "__main__":
             stats_near["a1_double_prime"] += 1
         if a["a1_triple_prime"]:
             stats_near["a1_triple_prime"] += 1
+        if a["a1_rad_z_in_pair"]:
+            stats_near["a1_rad_z_in_pair"] += 1
+        if a["a1_z_divides_pair"]:
+            stats_near["a1_z_divides_pair"] += 1
+        if a["a1_rad_z_in_triple"]:
+            stats_near["a1_rad_z_in_triple"] += 1
     for k, v in sorted(stats_near.items()):
         print(f"  {k}: {v}")
