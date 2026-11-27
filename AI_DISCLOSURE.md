@@ -1,0 +1,1 @@
+This repository contains research notes on a weakened-pair variant of the four-term abc conjecture. AI (DeepSeek) was used as an auxiliary tool for structuring, checking algebraic manipulations, and drafting routine lemmas. All key mathematical steps and conclusions are reviewed by the human author. The repository does not claim to be an autonomous AI result.
