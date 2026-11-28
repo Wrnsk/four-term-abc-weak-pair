@@ -1,0 +1,86 @@
+# four-term-abc-weak-pair
+
+Research notes on **weakened conditions** for the `n`-term abc conjecture,
+for `n = 4` and `n ≥ 5`.
+
+## What is this?
+
+Pasten and Sepúlveda-Manso (arXiv:2406.05083) proved the first unconditional
+subexponential bound towards the abcd conjecture, under the hypothesis that the
+minimal pair sum among `x_1, ..., x_4` is small:
+
+    min_{i<j} |x_i + x_j|  ≤  H / exp( (log H)^τ · log_2^* H ).    (original)
+
+This repository records:
+
+1. A **weakening** of that hypothesis for `n = 4`: the factor `log_2^* H` in
+   the denominator can be replaced by `√(log_2^* H)`, at the cost of a larger
+   constant in the final bound (`notes/04_four_term_weakened.md`).
+2. A **conditional** subexponential bound for `n = 5`
+   (`notes/05_five_term_weak_triple.md`).
+3. A **conditional** subexponential bound for all `n ≥ 5`
+   (`notes/06_n_term_conditional.md`), which recovers the `n = 5` case and
+   generalises it.
+4. Numerical experiments probing the remaining case `H` attained on the
+   triple side (`computations/`).
+
+## Status
+
+- **Notes only.** No peer-reviewed publication, no Lean formalization yet.
+- **Main results:**
+  - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
+  - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
+  - `notes/06_n_term_conditional.md` — conditional bound for `n ≥ 5`.
+- **Review:** each note has been independently reviewed by AI agents and
+  found sound. The only recurring remark — continuity of `F` at truncation
+  points — is resolved in §1 of note 04 via `log_k^* = max(log_k, 1)`.
+
+## Repository structure
+
+    notes/
+      01_setup.md                    -- definitions and conventions
+      04_four_term_weakened.md       -- main lemma for n = 4 (α = 1/2)
+      05_five_term_weak_triple.md    -- conditional bound for n = 5
+      06_n_term_conditional.md       -- conditional bound for n >= 5
+    computations/
+      README.md                      -- description of numerical experiments
+      search_A1.py                   -- search for the remaining case H on I
+    README.md
+    AI_DISCLOSURE.md
+    LICENSE                           (MIT, for code)
+    LICENSE-CC-BY-4.0                 (for text)
+
+## Roadmap
+
+- [x] Weakened pair condition for `n = 4` (note 04).
+- [x] Conditional bound for `n = 5` (note 05).
+- [x] Conditional bound for `n ≥ 5` with `|J| = 2` and `H` attained on `J` (note 06).
+- [ ] Remaining case for `n = 5`: `H` attained on `I` (the triple side).
+      Numerical experiments in `computations/` probe which additional
+      hypotheses (`A1'`, `A1'''`, etc.) are typical.
+- [ ] Recursion for `|J| ≥ 3` in note 06.
+- [ ] Lean formalization of `01_setup.md`.
+- [ ] Unconditional bound for `n = 5` (open).
+
+## AI disclosure
+
+See `AI_DISCLOSURE.md`. In short: AI (DeepSeek) was used as an auxiliary tool
+for structuring, checking algebraic manipulations, and drafting routine
+lemmas. All key mathematical steps and conclusions are reviewed by the human
+author, who takes responsibility for the content.
+
+## License
+
+- Textual content (notes, proofs, documentation): **CC BY 4.0**
+  (see `LICENSE-CC-BY-4.0`).
+- Code (including `computations/` and future Lean): **MIT** (see `LICENSE`).
+
+## Reference
+
+    H. Pasten, R. Sepúlveda-Manso,
+    "On the abc and the abcd conjectures", arXiv:2406.05083.
+
+## Contributing
+
+Comments, corrections, and counterexamples are welcome via GitHub issues.
+Please do not submit AI-generated "proofs" without independent verification.
