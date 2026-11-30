@@ -67,10 +67,10 @@ The saved output is in `results_W_vs_Thm16.txt`.
 
 ### What it finds
 
-- The smallest admissible quadruple in the gap
-  `H/exp(log_2^* H) < m < H/exp(sqrt(log_2^* H))` is
-  `(1, 7, 17, -25)`, `H = 25`, `m = 8`. It satisfies `(W)` for
-  `tau = 0.02` and fails Theorem 1.6 for *every* `tau > 0`.
+- The smallest `H` for an admissible quadruple in the gap
+  `H/exp(log_2^* H) < m < H/exp(sqrt(log_2^* H))` is `H = 25`, e.g.
+  `(1, 7, 17, -25)`, `m = 8`. It satisfies `(W)` for `tau = 0.02` and
+  fails Theorem 1.6 for *every* `tau > 0`.
 - A fixed-`tau = 1/2` separator is `(1, 3, 31, -35)`, `H = 35`, `m = 4`.
 - A large fixed-`tau = 1/2` example is
   `(1, 999999, 4005000001, -4006000001)`, `H ~ 4*10^9`, `m = 10^6`; the
@@ -81,8 +81,8 @@ The saved output is in `results_W_vs_Thm16.txt`.
 
 ### Caveats
 
-- The examples are small; they show that the hypothesis is non-vacuous and
-  strictly weaker, not that the resulting bound is numerically strong for
-  those particular quadruples. (For small `H`, `(★)` is trivially true.)
+- The examples show that the hypothesis is non-vacuous and strictly weaker;
+  they do not show that the resulting bound `(★)` is numerically strong for
+  those quadruples. (For small `H`, `(★)` is trivially true.)
 - The script checks the hypothesis-side comparison only; it does not
   numerically evaluate the bound `(★)` itself.
