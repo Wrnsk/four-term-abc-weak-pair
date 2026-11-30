@@ -16,7 +16,7 @@ import Mathlib.Tactic
 namespace FourTermABC
 
 /-- The squarefree kernel of an integer, as a natural number. -/
-public noncomputable def rad (n : ℤ) : ℕ :=
+@[expose] public noncomputable def rad (n : ℤ) : ℕ :=
   (UniqueFactorizationMonoid.radical n).natAbs
 
 /-- Radical is monotone under divisibility (for non-zero targets). -/
