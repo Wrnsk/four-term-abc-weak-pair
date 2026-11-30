@@ -185,7 +185,7 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
 - **Эффективность.** Нигде не используется эффективность; `C_δ` не
   вычислена, но это вопрос явных констант, а не корректности. Формулировка
   в §5.2 заметки 04 уточнена.
-- **Lean.** `lake build` проходит: 6649 jobs, Lean 4.37.0-rc1. Step 1
+- **Lean.** `lake build` проходит: 6651 jobs, Lean 4.37.0-rc1. Step 1
   формализован в `lean/FourTermABC/Reduction.lean`
   (`FourTermABC.exists_triple`, без `sorry`). В
   `lean/FourTermABC/Radical.lean` определён `rad` и доказана
@@ -204,8 +204,8 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
   `C1 = exp(exp 1)/log 2` (вместо компактности/min-max). В
   `lean/FourTermABC/Assembly.lean` добавлены вспомогательные леммы для
   сборки (`0 < rad z`, `2 ≤ rad`, `log(log_2^* c) = log_3^* c` при
-  `c ≥ C0`). Осталась сама теорема `(★)` (включая малые `c`) и затем
-  Corollary 2.
+  `c ≥ C0`). В `lean/FourTermABC/Main.lean` доказана сама `(★)`
+  (`main_bound`). Осталась только Corollary 2.
 - **Git.** Папка инициализирована из GitHub-клона
   (`Wrnsk/four-term-abc-weak-pair`, коммит `48d6be6`); сверху добавлены
   локальные коммиты. `lean/.lake` в `.gitignore`.

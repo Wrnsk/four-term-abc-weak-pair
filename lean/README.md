@@ -57,18 +57,20 @@ builds are fast.
 - `FourTermABC/Assembly.lean` — helper lemmas for the final assembly:
   `0 < rad z`, `2 ≤ rad (m : ℤ)` when `2 ≤ m`, and
   `log (log_2^* c) = log_3^* c` on `c ≥ C0`.
+- `FourTermABC/Main.lean` — the final theorem `main_bound`, which is
+  exactly `(★)`: for a quadruple satisfying `(W)`, there is `C > 0` with
+  `log H ≤ exp(C F(rad(x₁x₂x₃x₄)))`.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6649 jobs) with Lean
+The project compiles: `lake build` succeeds (6651 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
 Steps 3–4 (logarithmic form), the absorption step, the monotonicity of
-`F`, the comparison `F(R') ≤ C1 F(R)`, and the auxiliary assembly lemmas
-are formalized. What remains is the **final theorem `(★)`** itself
-(combining these pieces, including the small-`c` case) and then Corollary
-2 (`log H ≪_ε rad^ε`).
+`F`, the comparison `F(R') ≤ C1 F(R)`, the auxiliary assembly lemmas, and
+the final theorem `(★)` are formalized. What remains is Corollary 2
+(`log H ≪_ε rad^ε`).
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
@@ -93,5 +95,6 @@ downstream files can use the lemmas.
 - [x] Comparison `F(R') ≤ C1 F(R)` with explicit constants:
       `FourTermABC/Comparison.lean`.
 - [x] Auxiliary assembly lemmas: `FourTermABC/Assembly.lean`.
-- [ ] Final theorem `(★)` and then Corollary 2 (`log H ≪_ε rad^ε`);
-      plan in `../notes/11_lean_analytic_plan.md`.
+- [x] Final theorem `(★)`: `FourTermABC/Main.lean` (`main_bound`).
+- [ ] Corollary 2 (`log H ≪_ε rad^ε`); plan in
+      `../notes/11_lean_analytic_plan.md`.
