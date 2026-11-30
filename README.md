@@ -32,8 +32,8 @@ This repository records:
 ## Status
 
 - **Notes only.** No peer-reviewed publication; the Lean project contains
-  the coprimality lemma, the Step-1 reduction of note 04, and the `R' | R`
-  radical interface.
+  the coprimality lemma, the Step-1 reduction of note 04, the `R' | R`
+  radical interface, and the definition of `log_k^*`.
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -83,7 +83,10 @@ This repository records:
       (`lean/FourTermABC/Reduction.lean`, no `sorry`).
 - [x] Lean formalization of `rad` and the `R' | R` interface
       (`lean/FourTermABC/Radical.lean`).
-- [ ] Lean formalization of `01_setup.md`.
+- [x] Lean formalization of `log_k^*` and its basic truncation lemmas
+      (`lean/FourTermABC/LogStar.lean`).
+- [ ] Lean formalization of the analytic chain (Steps 3–5) with Theorem 2.2
+      as a clearly marked axiom.
 - [ ] Unconditional bound for `n = 5` (open).
 
 ## AI disclosure
