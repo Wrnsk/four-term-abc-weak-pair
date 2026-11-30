@@ -14,10 +14,13 @@ axiom, and Steps 3–4 in logarithmic form are done; the hard analytic part
   axiom.
 - `lean/FourTermABC/Analytic.lean`: Steps 3–4 in logarithmic form
   (`step3_combined`, `step4_log`).
+- `lean/FourTermABC/Absorption.lean`: absorption
+  (`logStar 3 c / log log c → 0`, and `logStar 3 c ≤ τ log log c`
+  eventually).
 
 So the combinatorial reduction, the radical interface, `log_k^*`, the
-Theorem 2.2 axiom, and the first half of the analytic chain are done.
-What remains is the absorption/monotonicity/Corollary 2 part.
+Theorem 2.2 axiom, Steps 3–4, and the absorption step are done.
+What remains is the monotonicity of `F` (Step 5) and Corollary 2.
 
 ## `log_k^*` (implemented)
 
@@ -74,7 +77,8 @@ theorem.
    (`step3_div`, `step3_combined`).
 3. Take logs:
    `τ log log c - (1/2) log (logStar 2 c) ≤ ...` — done (`step4_log`).
-4. Absorb `logStar 3 c = o (log log c)` and get `C_δ` — **not done**.
+4. Absorb `logStar 3 c = o (log log c)` and get `C_δ` — done
+   (`Absorption.lean`).
 5. Monotonicity of
    `F u = (logStar 3 u / logStar 2 u) * Real.log u` and the comparison
    `F R' ≤ C_1 F R` (for `2 ≤ R' ≤ R`) give `(★)` — **not done**.
@@ -92,10 +96,10 @@ theorem.
 ## Effort
 
 This is much larger than the reduction: likely a multi-session project.
-The reduction, `rad` interface, `logStar`, the Theorem 2.2 axiom, and
-Steps 3–4 are done. The remaining absorption/monotonicity/Corollary 2 part
-is mostly real analysis and can be deferred without affecting the
-correctness of the notes.
+The reduction, `rad` interface, `logStar`, the Theorem 2.2 axiom,
+Steps 3–4, and the absorption are done. The remaining monotonicity of `F`
+and Corollary 2 are mostly real analysis and can be deferred without
+affecting the correctness of the notes.
 
 ## References
 
