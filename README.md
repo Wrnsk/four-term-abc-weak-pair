@@ -61,11 +61,15 @@ This repository records:
       10_lean_reduction_plan.md      -- plan for the Lean Step-1 reduction
       11_lean_analytic_plan.md       -- plan for the Lean analytic chain
       12_alpha_tradeoff.md           -- negative alpha: compact-uniformity/trade-off
+      13_lean_formalization_summary.md -- module map, exact Lean statements
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
+    lean/
+      README.md                      -- Lean project overview and module map
+      FourTermABC/                   -- Lean modules
     README.md
     AI_DISCLOSURE.md
     LICENSE                           (MIT, for code)
@@ -107,6 +111,28 @@ This repository records:
 - [x] Lemma 1 + Corollary 2 formalized modulo the axiom
       `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); no `sorry`.
 - [ ] Unconditional bound for `n = 5` (open).
+
+## Lean formalization
+
+The Lean 4 project in `lean/` formalizes the analytic chain of note 04,
+conditional on Theorem 2.2 of Pasten–Sepúlveda-Manso (the only axiom).
+
+```
+cd lean
+lake build
+```
+
+Main public theorems:
+
+- `FourTermABC.main_bound_uniform` — `(★)` with a constant uniform in the
+  quadruple;
+- `FourTermABC.corollary2_uniform` — `log H ≪_ε rad(x₁x₂x₃x₄)^ε`, also
+  uniform.
+
+`#print axioms FourTermABC.corollary2_uniform` reports only `propext`,
+`Classical.choice`, `theorem_2_2`, `Quot.sound`; there is no `sorry`.  See
+`lean/README.md` and `notes/13_lean_formalization_summary.md` for the
+module map and exact statements.
 
 ## AI disclosure
 
