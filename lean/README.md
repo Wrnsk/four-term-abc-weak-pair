@@ -32,7 +32,9 @@ builds are fast.
   `logStar k t = max (log_k t, 1)` (with the paper's truncation convention),
   plus basic lemmas: `1 ≤ logStar`, positivity, unfolding for
   `k = 0,1,2,3`, and `logStar (k+1) t = Real.log (logStar k t)` when the
-  relevant iterates are `≥ 1`.
+  relevant iterates are `≥ 1`.  Caveat: Mathlib's `Real.log` is `log |x|`,
+  not a junk value; the definition matches the paper for `t ≥ 2` and
+  `k ≤ 3` (all uses in this project).
 - `FourTermABC/Theorem22.lean` — **Theorem 2.2 of Pasten–Sepúlveda-Manso,
   taken as an axiom** (`FourTermABC.theorem_2_2`), with the exact statement
   `log(c/a)/log_2^*(c) ≤ exp(κ · (log_3^* rad(bc)/log_2^* rad(bc)) ·
