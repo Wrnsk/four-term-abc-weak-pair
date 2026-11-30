@@ -22,12 +22,13 @@ increasing as tau -> 0+)
     (W)(some tau)    <=>   m <  H / exp(sqrt(L)).
 
 Thus a quadruple is outside Theorem 1.6 for *every* tau iff
-m > H/exp(L); it satisfies (W) for *some* tau iff m < H/exp(sqrt(L)).
-The interval
+m >= H/exp(L) (equality already fails for every tau > 0); it satisfies
+(W) for *some* tau iff m < H/exp(sqrt(L)).  The interval
 
-    H/exp(L)  <  m  <  H/exp(sqrt(L))                       (GAP)
+    H/exp(L)  <=  m  <  H/exp(sqrt(L))                      (GAP)
 
-is non-empty exactly when L > 1, i.e. H > e^e.
+is non-empty exactly when L > 1, i.e. H > e^e.  (In the explicit examples
+below the inequality on the left is strict.)
 
 This script
   * verifies two explicit examples (one for fixed tau = 1/2, one in the GAP
@@ -203,13 +204,15 @@ def report(q, tau, name=""):
     print(f"  tau                = {tau}")
     print(f"  (W) threshold      = {tw}")
     print(f"  T1.6 threshold     = {tt}")
-    print(f"  sup_tau T1.6       = {tt_sup}   (m < this  <=>  T1.6 for some tau)")
+    print(f"  sup_tau T1.6       = {tt_sup}")
+    print(f"    (m < this <=> T1.6 for some tau;  m >= this <=> fails for every tau)")
     print(f"  sup_tau (W)        = {tw_sup}   (m < this  <=>  (W) for some tau)")
     print(f"  (W) at this tau    : {'YES' if m <= tw else 'no'}   "
           f"(m/threshold = {Decimal(m)/tw:.6f})")
     print(f"  T1.6 at this tau   : {'YES' if m <= tt else 'no'}   "
           f"(m/threshold = {Decimal(m)/tt:.6f})")
     print(f"  T1.6 for some tau  : {'YES' if m < tt_sup else 'NO'}")
+    print(f"  T1.6 fails for every tau : {'YES' if m >= tt_sup else 'no'}")
     print(f"  (W) for some tau   : {'YES' if m < tw_sup else 'no'}")
     print(f"  Step-1 triple      = {a} + {b} = {c} = H,  R' = rad(bc) = {Rp}, R' | R")
     print()
@@ -246,7 +249,7 @@ def search_family(Hmax, tau=None, limit=12):
         if L <= 1:
             continue
         if tau is None:
-            lo = threshold_sup(H, D1)       # m must be > lo
+            lo = threshold_sup(H, D1)       # m must be >= lo
             hi = threshold_sup(H, D05)      # m must be < hi
             strict_hi = True
         else:
@@ -254,7 +257,7 @@ def search_family(Hmax, tau=None, limit=12):
             hi = threshold(H, tau, D05)     # m must be <= hi
             strict_hi = False
         # min pair sum is m+1 when m <= (H-1)/2
-        m_lo = int(lo)              # m > lo
+        m_lo = int(lo)              # m >= lo (or > lo for fixed tau)
         m_hi = int(hi) + 1          # generous; filtered below
         m_hi = min(m_hi, (H - 1) // 2)
         for m in range(max(1, m_lo - 1), m_hi + 1):
@@ -264,8 +267,12 @@ def search_family(Hmax, tau=None, limit=12):
             if min_pair_sum(q) != m + 1:
                 continue
             mm = m + 1
-            if not (lo < mm):
-                continue
+            if tau is None:
+                if not (lo <= mm):
+                    continue
+            else:
+                if not (lo < mm):
+                    continue
             if strict_hi:
                 if not (mm < hi):
                     continue
@@ -314,8 +321,12 @@ def exhaustive_min_gap(B, tau=None):
                     hi = threshold(H, tau, D05)
                     strict_hi = False
                 m = min_pair_sum(q)
-                if not (lo < m):
-                    continue
+                if tau is None:
+                    if not (lo <= m):
+                        continue
+                else:
+                    if not (lo < m):
+                        continue
                 if strict_hi:
                     if not (m < hi):
                         continue

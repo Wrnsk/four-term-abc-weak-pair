@@ -29,9 +29,11 @@ by truncating the final value `log_k(t)`, not by truncating at every
 iteration. The identities `log_2^* = log^* ∘ log` and
 `log_3^* = log^* ∘ log_2^*` above could suggest the latter reading. The two
 readings define the same function: if
-`T_k(t) := max(log_k(t), 1)` (with `log_k(t) = −∞` when undefined) and
-`U_0(t) := t`, `U_k(t) := log^*(U_{k-1}(t))`, then `U_k = T_k` for every
-`k ≥ 0`, because `max(max(x, 1), 1) = max(x, 1)`. Hence the constant `κ` of
+`T_k(t) := max(log_k(t), 1)` for `k ≥ 1` (with `log_k(t) = −∞` when
+undefined) and `U_0(t) := t`, `U_k(t) := log^*(U_{k-1}(t))`, then
+`U_k = T_k` for every `k ≥ 1` (the base case is
+`U_1 = max(log t, 1) = T_1`; `U_0 = t` is not truncated), because
+`max(max(x, 1), 1) = max(x, 1)`. Hence the constant `κ` of
 Theorem 2.2 is the same under either convention; there is no constant
 mismatch in Step 2. (The elementary induction is written out in
 `notes/09_referee_log.md`, §1.)
@@ -333,15 +335,17 @@ log H  ≤  exp(C M_ε)  ≤  exp(C M_ε) · R^ε
    the class `(W)_τ` strictly contains the class `T_τ` of Theorem 1.6; an
    explicit fixed-`τ` separator is `(1, 3, 31, −35)`, `H = 35`, `m = 4`,
    with `τ = 1/2`. For the union over all `τ > 0`, the separation is
-   narrower but still non-empty. Since the right-hand sides are decreasing
-   in `τ` (for `H > e`) and tend, as `τ → 0+`, to `H/exp(log_2^* H)` and
-   `H/exp(√(log_2^* H))` respectively, a quadruple is outside Theorem 1.6
+   narrower but still non-empty. For `H > e` (in particular in the gap,
+   where `H > e^e`), the right-hand sides are decreasing in `τ` and tend,
+   as `τ → 0+`, to `H/exp(log_2^* H)` and `H/exp(√(log_2^* H))`
+   respectively. Hence, in this range, a quadruple is outside Theorem 1.6
    for every `τ > 0` iff `m ≥ H/exp(log_2^* H)` (equality already fails for
    every `τ > 0`), and it satisfies `(W)` for some `τ > 0` iff
    `m < H/exp(√(log_2^* H))`, where `m := min_{i<j} |x_i + x_j|`. The
    interval between the two thresholds is non-empty exactly when
-   `log_2^* H > 1` (i.e. `H > e^e`). The smallest `H` for which an
-   admissible example exists is `H = 25`; e.g. `(1, 7, 17, −25)` has
+   `log_2^* H > 1` (i.e. `H > e^e`). The smallest `H > e^e` for which an
+   admissible example in the gap exists is `H = 25`; e.g.
+   `(1, 7, 17, −25)` has
    `m = 8` and
    `H/exp(log_2^* H) = 7.766… < 8 < 8.479… = H/exp(√(log_2^* H))`.
    It satisfies `(W)` for `τ = 0.02` and fails Theorem 1.6 for every
