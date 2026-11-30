@@ -1,0 +1,227 @@
+# A subpolynomial weakening of the pair condition
+
+This note extends the weakening of note 08 (and the negative-`α` discussion
+of note 12).  The factor `log_2^* H` in the pair condition can be replaced
+by an essentially arbitrary factor `D(H)` that is subpolynomial in
+`log H`, i.e. `log D(H) = o(log log H)`.  The conclusion
+`log H ≪_ε rad(x₁x₂x₃x₄)^ε` is unchanged.
+
+## 1. Statement
+
+Let `x₁, x₂, x₃, x₄` be nonzero integers with
+
+```
+x₁ + x₂ + x₃ + x₄ = 0,
+```
+
+pairwise coprime, and put
+
+```
+H = max_i |x_i|,        R = rad(x₁ x₂ x₃ x₄).
+```
+
+Let `τ > 0`, `α ∈ [0,1]`, and let `D : [2,∞) → [1,∞)` satisfy
+
+```
+log D(u) = o(log log u)     (u → ∞).                     (14.1)
+```
+
+Assume the weakened pair condition
+
+```
+|x_i + x_j|  ≤  H / exp( (log H)^τ · (log_2^* H)^α / D(H) )   (W_D)
+```
+
+for some pair `i < j`.  Then
+
+```
+log H  ≪_ε  R^ε        for every ε > 0.                   (14.2)
+```
+
+The constant depends on `ε, τ, α, κ` and on the function `D` (through the
+threshold where (14.1) starts to dominate), but not on the quadruple.
+
+## 2. Proof
+
+The proof is the chain of note 04 with one extra term in Step 3.
+
+Let `a = |x_i + x_j|`, `c = H`, and `R' = rad(bc)` as in the reduction of
+note 04 (after relabelling, `a + b = c`).  Assumption `(W_D)` gives
+
+```
+a  ≤  c / exp( E / D(c) ),      E := (log c)^τ (log_2^* c)^α.
+```
+
+Hence
+
+```
+E / D(c)  ≤  log(c/a).                                   (14.3)
+```
+
+Dividing (14.3) by `log_2^* c` and applying Theorem 2.2 (the abc input,
+used as in note 04) gives
+
+```
+(log c)^τ (log_2^* c)^{α-1} / D(c)
+    ≤  log(c/a) / log_2^* c
+    ≤  exp( κ F(R') ),                                   (14.4)
+```
+
+where
+
+```
+F(u) = (log_3^* u / log_2^* u) · log u.
+```
+
+Taking logarithms of (14.4):
+
+```
+τ log log c + (α - 1) log_3^* c - log D(c)  ≤  κ F(R').  (14.5)
+```
+
+Rewriting `(α - 1) log_3^* c = -(1 - α) log_3^* c`, (14.5) becomes
+
+```
+τ log log c - (1 - α) log_3^* c - log D(c)  ≤  κ F(R').  (14.6)
+```
+
+By (14.1) and the absorption `log_3^* c = o(log log c)` (note 04, Step 4),
+
+```
+(1 - α) log_3^* c + log D(c)  =  o(log log c).            (14.7)
+```
+
+Choose `C_δ` so that for `c ≥ C_δ`
+
+```
+(1 - α) log_3^* c + log D(c)  ≤  (τ/2) log log c.        (14.8)
+```
+
+Then (14.6) and (14.8) give
+
+```
+(τ/2) log log c  ≤  κ F(R')     (c ≥ C_δ).               (14.9)
+```
+
+The comparison `F(R') ≤ C₁ F(R)` of note 04 (Step 5) yields
+
+```
+log log c  ≤  (2κC₁/τ) F(R)     (c ≥ C_δ).               (14.10)
+```
+
+Exponentiating,
+
+```
+log c  ≤  exp( C F(R) ),      C = 2κC₁/τ.                (14.11)
+```
+
+For `2 ≤ c < C_δ`, `F(R) ≥ log 2` (note 04, Step 5), so increasing `C` if
+necessary absorbs the finitely many small values.  Thus
+
+```
+log H  ≤  exp( C F(R) )
+```
+
+for a constant `C = C(τ, α, D, κ)`.  Corollary 2 of note 04 now gives
+(14.2).  ∎
+
+## 3. Examples
+
+### 3.1 Iterated logarithms
+
+For fixed `m ≥ 3` and `β_k ≥ 0`,
+
+```
+D(u) = ∏_{k=3}^m (log_k^* u)^{β_k}
+```
+
+satisfies (14.1), because
+
+```
+log D(u) = ∑_{k=3}^m β_k log log_k^* u = o(log log u).
+```
+
+So the pair condition can be weakened by dividing the exponent by any fixed
+product of powers of iterated logarithms.
+
+### 3.2 A much larger factor
+
+For `0 ≤ γ < 1`,
+
+```
+D(u) = exp( (log log u)^γ )
+```
+
+satisfies (14.1).  The resulting condition is
+
+```
+|x_i + x_j|  ≤  H / exp( (log H)^τ (log_2^* H)^α / exp((log log H)^γ) ).
+```
+
+This is far weaker than the paper's hypothesis: `exp((log log H)^γ)` is
+larger than any fixed power of `log_2^* H` for large `H`, so the exponent
+is much smaller.  It is still non-vacuous, since
+
+```
+exp((log log H)^γ) = (log H)^{o(1)},
+```
+
+so `(log H)^τ / exp((log log H)^γ) → ∞`.
+
+### 3.3 The general slogan
+
+The proof only uses `log D(u) = o(log log u)`.  Equivalently, `D` can be
+any factor that is **subpolynomial in `log H`**:
+
+```
+D(H) = (log H)^{o(1)}.
+```
+
+In this sense the factor `log_2^* H` of the paper is not essential at all;
+any subpolynomial factor can stand in its place.
+
+## 4. The polynomial boundary
+
+If `D(u) = (log u)^δ` with `δ > 0`, then
+
+```
+log D(u) = δ log log u,
+```
+
+which is not `o(log log u)`.  The loss in (14.6) becomes
+
+```
+(1 - α) log_3^* c + δ log log c,
+```
+
+and the absorption (14.8) requires `δ < τ/2` for the given `τ`.  Thus:
+
+- `D(u) = (log u)^δ` with `δ < τ/2` works;
+- `δ ≥ τ/2` is not covered by this argument.
+
+This is the same kind of trade-off as in note 12: the larger the factor
+`D`, the more of the budget `τ log log c` it consumes.
+
+## 5. Relation to the previous notes
+
+- Note 08 is the case `D ≡ 1`, `α ∈ [0,1]`.
+- Note 12's negative `α` is the case `D(u) = (log_2^* u)^{-α}`, a fixed
+  power of `log_2^* u`.
+- The present note allows any `D` with `log D = o(log log)`, which includes
+  factors far larger than any fixed power of `log_2^* u` (e.g.
+  `exp((log log u)^γ)`), and also products of iterated-log powers.
+- The barrier of note 12 (uniformity in `α` would give an unconditional
+  abcd bound) is not affected: the constant here depends on `D` (through
+  the threshold `C_δ`), and the argument does not give a uniform-in-`D`
+  version.
+
+## 6. Lean formalization
+
+The existing Lean chain can be adapted:
+
+- add an absorption lemma
+  `log D(c) = o(log log c) → (1-α) log_3^* c + log D(c) = o(log log c)`;
+- replace `step3_combined` by a version with the extra `D(c)` factor;
+- the rest of `Main.lean` / `Uniform.lean` is unchanged.
+
+This is not yet formalized.  The pen-and-paper proof above is complete.
