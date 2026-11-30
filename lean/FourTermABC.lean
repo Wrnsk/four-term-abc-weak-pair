@@ -9,3 +9,4 @@ public import FourTermABC.Analytic
 public import FourTermABC.Absorption
 public import FourTermABC.Step5
 public import FourTermABC.Comparison
+public import FourTermABC.Assembly
