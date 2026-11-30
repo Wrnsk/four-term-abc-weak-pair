@@ -1,7 +1,8 @@
 # 08. The weakened pair condition for general α ∈ (0, 1]
 
 **Status:** draft / informal note. Extends note 04 from α = 1/2 to all
-α ∈ (0, 1].
+α ∈ (0, 1]. §2 refereed in session 2 (see `notes/09_referee_log.md`); no
+gap found.
 
 **Depends on:** `04_four_term_weakened.md` (proof technique), and
 Pasten–Sepúlveda-Manso, arXiv:2406.05083 (Theorem 2.2, Theorem 1.6).
@@ -27,8 +28,9 @@ Then
 
 **No uniformity in τ is claimed.** The constant C = C(τ, α, κ) depends on α,
 but is bounded on α ∈ (0, 1] (see Remark 2 below). The case α = 1/2
-recovers Lemma 1 of note 04; the case α = 1 recovers Theorem 1.6 of
-Pasten–Sepúlveda-Manso.
+recovers Lemma 1 of note 04; the case α = 1 recovers the shape of
+Theorem 1.6 of Pasten–Sepúlveda-Manso, with constant `κ C_1 / τ` instead
+of `κ / τ`.
 
 ---
 
@@ -117,9 +119,10 @@ note 04, Step 5(v). This gives (★_α) with
        |x_i + x_j|  ≤  H / exp( (log H)^τ ),
 
    which is **not** the trivial condition `|x_i + x_j| ≤ H`: it still
-   requires the pair sum to be exponentially small relative to H.
-   In particular, the lemma does not become vacuous at α = 0, and the
-   condition remains strictly stronger than the trivial inequality
+   requires the pair sum to be smaller than `H` by the factor
+   `exp(−(log H)^τ)`, a nontrivial subexponential saving (not exponential
+   in `H`). In particular, the lemma does not become vacuous at α = 0, and
+   the condition remains strictly stronger than the trivial inequality
    |x_i + x_j| ≤ H for H ≥ 2. If (W_α) were trivial as α → 0, Lemma 1_α
    would give an unconditional subexponential bound for the four-term abc
    conjecture, which is not known.
