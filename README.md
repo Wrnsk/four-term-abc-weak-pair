@@ -26,7 +26,8 @@ This repository records:
 
 ## Status
 
-- **Notes only.** No peer-reviewed publication, no Lean formalization yet.
+- **Notes only.** No peer-reviewed publication; the Lean project contains
+  only the first coprimality lemma.
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -34,6 +35,9 @@ This repository records:
 - **Review:** each note has been independently reviewed by AI agents and
   found sound. The only recurring remark — continuity of `F` at truncation
   points — is resolved in §1 of note 04 via `log_k^* = max(log_k, 1)`.
+- **Referee log (session 2):** `notes/09_referee_log.md` records the checks
+  of §1, the end of §3, and the numerical verification that `(W)` is
+  strictly weaker than Theorem 1.6 (`computations/check_W_vs_Thm16.py`).
 
 ## Repository structure
 
@@ -42,9 +46,14 @@ This repository records:
       04_four_term_weakened.md       -- main lemma for n = 4 (α = 1/2)
       05_five_term_weak_triple.md    -- conditional bound for n = 5
       06_n_term_conditional.md       -- conditional bound for n >= 5
+      07_attempt_recursion.md        -- documented failed attempt
+      08_general_alpha.md            -- general α ∈ (0, 1]
+      09_referee_log.md              -- referee log (session 2)
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
+      check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
+      results_W_vs_Thm16.txt         -- saved output of the above
     README.md
     AI_DISCLOSURE.md
     LICENSE                           (MIT, for code)
@@ -53,6 +62,8 @@ This repository records:
 ## Roadmap
 
 - [x] Weakened pair condition for `n = 4` (note 04).
+- [x] Numerical verification that `(W)` is strictly weaker than Theorem 1.6
+      (note 04, §5.4; `computations/check_W_vs_Thm16.py`).
 - [x] Conditional bound for `n = 5` (note 05).
 - [x] Conditional bound for `n ≥ 5` with `|J| = 2` and `H` attained on `J` (note 06).
 - [ ] Remaining case for `n = 5`: `H` attained on `I` (the triple side).

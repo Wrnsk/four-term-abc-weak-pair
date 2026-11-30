@@ -1,6 +1,8 @@
 # 04. A weakened pair condition for the four-term abc conjecture
 
-**Status:** draft / informal note. Not yet formalized in Lean.
+**Status:** draft / informal note. §1 and §3 refereed (see `notes/09_referee_log.md`);
+numerical check of `(W)` vs Theorem 1.6 in `computations/check_W_vs_Thm16.py`.
+Not yet formalized in Lean.
 **Depends on:** Pasten–Sepúlveda-Manso, *On the abc and the abcd conjectures*, arXiv:2406.05083 (Lemma 2.1, Theorem 2.2, Theorem 1.6).
 
 ---
@@ -21,6 +23,18 @@ and `≥ 1` on `(0, ∞)`: it agrees with the continuous increasing function
 `log_k` on the region `log_k ≥ 1`, with the constant `1` on the region
 `log_k ≤ 1` (or undefined), and the two pieces match continuously at the
 unique threshold where `log_k = 1`.
+
+**Consistency of the two truncation readings.** The paper defines `log_k^*`
+by truncating the final value `log_k(t)`, not by truncating at every
+iteration. The identities `log_2^* = log^* ∘ log` and
+`log_3^* = log^* ∘ log_2^*` above could suggest the latter reading. The two
+readings define the same function: if
+`T_k(t) := max(log_k(t), 1)` (with `log_k(t) = −∞` when undefined) and
+`U_0(t) := t`, `U_k(t) := log^*(U_{k-1}(t))`, then `U_k = T_k` for every
+`k ≥ 0`, because `max(max(x, 1), 1) = max(x, 1)`. Hence the constant `κ` of
+Theorem 2.2 is the same under either convention; there is no constant
+mismatch in Step 2. (The elementary induction is written out in
+`notes/09_referee_log.md`, §1.)
 
 For a quadruple of non-zero pairwise coprime integers `x_1, x_2, x_3, x_4`
 with `x_1 + x_2 + x_3 + x_4 = 0`, we set
@@ -274,6 +288,35 @@ log c  ≤  log C_δ  =  exp(log log C_δ)  ≤  exp(C · c_0)  ≤  exp(C · F(
 and for `c ≥ C_δ` the same holds with `C ≥ 2κ C_1 / τ` (using `F(R) > 0`).
 This gives `(★)`.  ∎
 
+**Corollary 2 (subexponential form).** Under the hypotheses of Lemma 1, for
+every `ε > 0` there is `K_ε = K(ε, τ, κ) > 0` such that
+
+```
+log H  ≤  K_ε · rad(x_1 x_2 x_3 x_4)^ε .                        (8)
+```
+
+*Proof.* Let `C` be the constant in `(★)` and put
+`Φ(u) := (log_3^* u / log_2^* u) · log u`, so that `(★)` reads
+`log H ≤ exp(C Φ(R))`. As `u → ∞`, `log_3^* u / log_2^* u → 0`: for large
+`u` both truncations are inactive, and
+`log_3 u / log_2 u = log log log u / log log u → 0`; for bounded `u` the
+ratio is bounded. Choose `R_ε ≥ 2` such that
+`C · log_3^* u / log_2^* u ≤ ε` for all `u ≥ R_ε`. Then for `R ≥ R_ε`,
+
+```
+exp(C Φ(R))  =  R^{C · log_3^* R / log_2^* R}  ≤  R^ε .
+```
+
+On the compact interval `[2, R_ε]` the function `Φ` is continuous (Step
+5(i)), hence bounded by some `M_ε`. Thus for `2 ≤ R ≤ R_ε`,
+
+```
+log H  ≤  exp(C M_ε)  ≤  exp(C M_ε) · R^ε
+```
+
+(the last inequality because `R ≥ 1`). Taking
+`K_ε := exp(C M_ε)` gives `(8)`.  ∎
+
 ---
 
 ## 4. Remarks and comparison with Theorem 1.6
@@ -284,6 +327,24 @@ This gives `(★)`.  ∎
    (since `√(log_2^* H) ≪ log_2^* H` as `H → ∞`). The class of quadruples
    satisfying `(W)` strictly contains the class satisfying the hypothesis of
    Theorem 1.6.
+
+   *A precision on the quantifier “for some `τ`”.* Both Lemma 1 and Theorem
+   1.6 are stated with the hypothesis “for some `τ > 0`”. For a fixed `τ`,
+   the class `(W)_τ` strictly contains the class `T_τ` of Theorem 1.6; an
+   explicit fixed-`τ` separator is `(1, 3, 31, −35)`, `H = 35`, `m = 4`,
+   with `τ = 1/2`. For the union over all `τ > 0`, the separation is
+   narrower but still non-empty. Since the right-hand sides are decreasing
+   in `τ` (for `H > e`) and tend, as `τ → 0+`, to `H/exp(log_2^* H)` and
+   `H/exp(√(log_2^* H))` respectively, a quadruple is outside Theorem 1.6
+   for every `τ > 0` iff `m ≥ H/exp(log_2^* H)` (equality already fails for
+   every `τ > 0`), and it satisfies `(W)` for some `τ > 0` iff
+   `m < H/exp(√(log_2^* H))`, where `m := min_{i<j} |x_i + x_j|`. The
+   interval between the two thresholds is non-empty exactly when
+   `log_2^* H > 1` (i.e. `H > e^e`). The smallest admissible example (by
+   `H`) is `(1, 7, 17, −25)`, `H = 25`, `m = 8`, for
+   which `H/exp(log_2^* H) = 7.766… < 8 < 8.479… = H/exp(√(log_2^* H))`;
+   it satisfies `(W)` for `τ = 0.02` and fails Theorem 1.6 for every
+   `τ > 0`. See `computations/check_W_vs_Thm16.py` and §5.4.
 
 2. **The price.** The constant in the exponent degrades from `κ/τ`
    (Theorem 1.6) to roughly `2κ C_1/τ`. The conclusion `(★)` remains
@@ -321,19 +382,29 @@ This gives `(★)`.  ∎
    argument: the factor `√(log_2^* c)` genuinely enters at `(4)`, and the
    absorption step `(1/2) log_3^* c ≤ (τ/2) log log c` loses a factor `2`.
 
-2. **Explicit threshold `C_δ`.** The proof is **not effective**: `C_δ` is not
-   computed. For a quantitative version one would need an explicit bound in
-   `log_3^* c = o(log log c)`, which is routine but tedious. No effectivity
-   is claimed.
+2. **Explicit threshold `C_δ`.** No explicit value of `C_δ` is computed, so
+   the write-up does not give effective constants. The argument is effective
+   *in principle*: every ingredient (Theorem 2.2, the limit
+   `log_3^* c = o(log log c)`, the compact-interval constants) can be made
+   explicit. No effectivity is claimed.
 
-3. **Lean formalization.** Not started. The proof uses only elementary
-   inequalities plus Theorem 2.2 as a black box; a Lean formalization of
-   Lemma 1 would require formalizing Theorem 2.2 first (or axiomatizing it
-   in the Lean project and proving the reduction).
+3. **Lean formalization.** Only the coprimality lemma from Step 1 is
+   formalized (`lean/FourTermABC/Basic.lean`; the project compiles). The
+   proof uses only elementary inequalities plus Theorem 2.2 as a black box;
+   a Lean formalization of Lemma 1 would require axiomatizing Theorem 2.2
+   and proving the reduction.
 
-4. **Numerical verification.** Not done. Interesting to search for quadruples
-   satisfying `(W)` but *not* the hypothesis of Theorem 1.6, to confirm the
-   class is larger. Computational task.
+4. **Numerical verification (done).** `computations/check_W_vs_Thm16.py`
+   (80-digit `Decimal` arithmetic) verifies explicit separators. The
+   smallest admissible example in the gap
+   `H/exp(log_2^* H) < m < H/exp(√(log_2^* H))` is `(1, 7, 17, −25)`,
+   `H = 25`, `m = 8`: it satisfies `(W)` for `τ = 0.02`, while Theorem 1.6
+   fails for *every* `τ > 0`. A fixed-`τ` separator is
+   `(1, 3, 31, −35)`, `H = 35`, `m = 4`, which satisfies `(W)_{1/2}` but not
+   `T_{1/2}`. An exhaustive search over `|x_i| ≤ 25` shows that `H = 25` is
+   minimal for the gap. Conclusion: the weakening is genuine, not
+   fictitious. The script also checks the Step-1 reduction on each example
+   (it produces `(a,b,c)` with `a+b=c=H` and `R' = rad(bc) | R`).
 
 5. **Generalization to `n ≥ 5`.** Same strategy: assume some sub-sum is
    small, reduce to `n−1`, absorb the iterated-logarithmic loss. `n = 5` is

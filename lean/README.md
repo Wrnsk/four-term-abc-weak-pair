@@ -21,16 +21,19 @@ builds are fast.
 
 ## Status
 
-The lemma `isCoprime_add_add_of_sum_zero` is the first formalization
-step. It is expected to compile with recent Mathlib (v4.13.0 or later);
-if it does not, the `linear_combination` step may need adjustment
-(e.g., replacing it with `ring_nf` or `nlinarith`). If you encounter
-errors, report them in the repository issues.
+The project compiles: `lake build` succeeds (6625 jobs) with Lean
+4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
+The lemma `isCoprime_add_add_of_sum_zero` is the first formalization step.
+
+If we formalize the reduction of note 04, Theorem 2.2 of
+Pasten–Sepúlveda-Manso will be taken as an **axiom** (or a named
+hypothesis), clearly marked as such, since formalizing its proof is out of
+scope. The reduction itself (Step 1 of note 04) is elementary.
 
 ## Roadmap
 
 - [x] Coprimality lemma from note 04, Step 1.
 - [ ] Definitions of `rad`, `log_k^*` (from note 01).
 - [ ] The full weakened pair lemma (note 04, Lemma 1) — depends on
-      Theorem 2.2 of Pasten–Sepúlveda-Manso, which would need to be
-      axiomatized or formalized separately.
+      Theorem 2.2 of Pasten–Sepúlveda-Manso, which will be axiomatized
+      (and clearly marked as an axiom) rather than formalized.
