@@ -96,7 +96,8 @@ value:
 
 1. Define `log_k^*` and formalize the analytic chain (Steps 3–5) with
    Theorem 2.2 as a clearly marked axiom.  This is a real analysis project,
-   much larger than the reduction.
+   much larger than the reduction; plan in
+   `notes/11_lean_analytic_plan.md`.
 2. Stop here: the combinatorial reduction and `R' | R` are the part where
    formalization adds the most value (signs, cases, coprimality,
    divisibility); the analytic part remains in the note.
