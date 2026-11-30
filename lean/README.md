@@ -43,6 +43,9 @@ builds are fast.
   from the weakened-pair hypothesis `(W)` plus Theorem 2.2, derive
   `(log c)^τ · sqrt(log_2^* c) / log_2^* c ≤ exp(κ F(R'))` and its
   logarithmic form `τ log log c − (1/2) log log_2^* c ≤ κ F(R')`.
+  It also contains the `κ`-parameterized variants
+  `step3_combined_with_kappa`, `step4_log_of_step3`, and
+  `step4_log_with_kappa`, used to keep `κ` fixed across quadruples.
 - `FourTermABC/Absorption.lean` — the absorption step:
   `logStar 3 c / log log c → 0`, and consequently for every `τ > 0`
   there is `C` with `log_3^*(c) ≤ τ · log log c` for all `c ≥ C`.

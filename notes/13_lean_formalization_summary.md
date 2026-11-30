@@ -93,11 +93,11 @@ in `Theorem22.lean`.  It is the only unproved mathematical input.
 
 ## Suggested next steps
 
-1. **Uniform Corollary 2.**  Add
-   `step3_combined_with_kappa` / `step4_log_with_kappa` (taking `κ` and the
-   Theorem 2.2 inequality as parameters), then restate `main_bound` and
-   `corollary2` with the quantifier order
-   `∃ C, ∀ quadruples, ...` and `∃ K, ∀ quadruples, ...`.
+1. **Uniform Corollary 2.**  The `κ`-parameterized variants
+   `step3_combined_with_kappa` and `step4_log_with_kappa` are already in
+   `Analytic.lean`.  Remaining: restate `main_bound` and `corollary2` with
+   the quantifier order `∃ C, ∀ quadruples, ...` and
+   `∃ K, ∀ quadruples, ...`.
 
 2. **Theorem 2.2.**  The only remaining mathematical gap; research-level.
 

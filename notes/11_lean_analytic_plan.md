@@ -13,7 +13,9 @@ axiom, and Steps 3–4 in logarithmic form are done; the hard analytic part
 - `lean/FourTermABC/Theorem22.lean`: Theorem 2.2 as a clearly marked
   axiom.
 - `lean/FourTermABC/Analytic.lean`: Steps 3–4 in logarithmic form
-  (`step3_combined`, `step4_log`).
+  (`step3_combined`, `step4_log`), plus the `κ`-parameterized variants
+  `step3_combined_with_kappa`, `step4_log_of_step3`,
+  `step4_log_with_kappa`.
 - `lean/FourTermABC/Absorption.lean`: absorption
   (`logStar 3 c / log log c → 0`, and `logStar 3 c ≤ τ log log c`
   eventually).
