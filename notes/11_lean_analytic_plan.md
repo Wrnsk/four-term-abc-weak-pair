@@ -24,11 +24,13 @@ axiom, and Steps 3–4 in logarithmic form are done; the hard analytic part
 - `lean/FourTermABC/Assembly.lean`: auxiliary lemmas for the final
   theorem (`0 < rad z`, `2 ≤ rad (m : ℤ)` for `2 ≤ m`,
   `log (log_2^* c) = log_3^* c` on `c ≥ C0`).
+- `lean/FourTermABC/Main.lean`: the final theorem `main_bound`, i.e.
+  `(★)`.
 
 So the combinatorial reduction, the radical interface, `log_k^*`, the
 Theorem 2.2 axiom, Steps 3–4, the absorption step, the monotonicity of
-`F`, the comparison, and the auxiliary assembly lemmas are done. What
-remains is the final theorem `(★)` itself and then Corollary 2.
+`F`, the comparison, the auxiliary assembly lemmas, and `(★)` are done.
+What remains is Corollary 2.
 
 ## `log_k^*` (implemented)
 
@@ -106,9 +108,9 @@ theorem.
 
 This is much larger than the reduction: likely a multi-session project.
 The reduction, `rad` interface, `logStar`, the Theorem 2.2 axiom,
-Steps 3–4, the absorption, the monotonicity of `F`, the comparison, and
-the auxiliary assembly lemmas are done. The final theorem `(★)` and
-Corollary 2 remain.
+Steps 3–4, the absorption, the monotonicity of `F`, the comparison, the
+auxiliary assembly lemmas, and the final theorem `(★)` are done. Only
+Corollary 2 remains.
 
 ## References
 

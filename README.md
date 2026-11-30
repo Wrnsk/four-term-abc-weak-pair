@@ -34,8 +34,8 @@ This repository records:
 - **Notes only.** No peer-reviewed publication; the Lean project contains
   the coprimality lemma, the Step-1 reduction, the `R' | R` interface,
   `log_k^*`, the Theorem 2.2 axiom, Steps 3–4, the absorption step, the
-  monotonicity of `F`, the comparison `F(R') ≤ C1 F(R)`, and the auxiliary
-  assembly lemmas.
+  monotonicity of `F`, the comparison `F(R') ≤ C1 F(R)`, the auxiliary
+  assembly lemmas, and the final theorem `(★)`.
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -98,7 +98,8 @@ This repository records:
 - [x] Comparison `F(R') ≤ C1 F(R)` with explicit constants
       (`lean/FourTermABC/Comparison.lean`).
 - [x] Auxiliary assembly lemmas (`lean/FourTermABC/Assembly.lean`).
-- [ ] Final theorem `(★)` and then Corollary 2 (`log H ≪_ε rad^ε`).
+- [x] Final theorem `(★)` (`lean/FourTermABC/Main.lean`, `main_bound`).
+- [ ] Corollary 2 (`log H ≪_ε rad^ε`).
 - [ ] Unconditional bound for `n = 5` (open).
 
 ## AI disclosure
