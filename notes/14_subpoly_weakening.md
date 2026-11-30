@@ -226,6 +226,29 @@ This is the same kind of trade-off as in note 12: the larger the factor
 polynomial is `D(u) = (log u)^{τ - η}`; at `δ = τ` the budget is exhausted
 and the argument gives no bound on `log log c`.
 
+### 4.1 The boundary `δ = τ`
+
+At `δ = τ`, `D(u) = (log u)^τ` and the condition becomes
+
+```
+|x_i + x_j|  ≤  H / exp( (log_2^* H)^α ).
+```
+
+The budget inequality is `τ log log c - log D(c) = 0`, so (14.5) reduces to
+
+```
+(α - 1) log_3^* c  ≤  κ F(R').
+```
+
+For `α < 1` the left-hand side is negative, so this gives **no lower bound**
+on `F(R')`; for `α > 1` it gives an upper bound on `F`, which is useless
+for bounding `log log c` from above.  Thus the method gives no bound at
+`δ = τ`.
+
+This is a **methodological** boundary, not a counterexample to the
+conclusion: the condition at `δ = τ` may still imply the subexponential
+bound, but the present argument does not see it.
+
 ## 5. Relation to the previous notes
 
 - Note 08 is the case `D ≡ 1`, `α ∈ [0,1]`.
