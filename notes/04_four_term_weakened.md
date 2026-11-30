@@ -403,10 +403,13 @@ log H  ≤  exp(C M_ε)  ≤  exp(C M_ε) · R^ε
    `τ = 0.02`, while Theorem 1.6 fails for *every* `τ > 0`. A fixed-`τ`
    separator is
    `(1, 3, 31, −35)`, `H = 35`, `m = 4`, which satisfies `(W)_{1/2}` but not
-   `T_{1/2}`. An exhaustive search over `|x_i| ≤ 25` shows that `H = 25` is
-   minimal for the gap. Conclusion: the weakening is genuine, not
-   fictitious. The script also checks the Step-1 reduction on each example
-   (it produces `(a,b,c)` with `a+b=c=H` and `R' = rad(bc) | R`).
+   `T_{1/2}`. The script also checks a large fixed-`τ = 1/2` example
+   `(1, 999999, 4005000001, −4006000001)`, `H ≈ 4·10^9`, `m = 10^6`, so
+   the gap is not a small-`H` artifact. An exhaustive search over
+   `|x_i| ≤ 25` shows that `H = 25` is minimal for the gap. Conclusion: the
+   weakening is genuine, not fictitious. The script also checks the Step-1
+   reduction on each example (it produces `(a,b,c)` with `a+b=c=H` and
+   `R' = rad(bc) | R`).
 
 5. **Generalization to `n ≥ 5`.** Same strategy: assume some sub-sum is
    small, reduce to `n−1`, absorb the iterated-logarithmic loss. `n = 5` is

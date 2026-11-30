@@ -72,6 +72,9 @@ The saved output is in `results_W_vs_Thm16.txt`.
   `(1, 7, 17, -25)`, `H = 25`, `m = 8`. It satisfies `(W)` for
   `tau = 0.02` and fails Theorem 1.6 for *every* `tau > 0`.
 - A fixed-`tau = 1/2` separator is `(1, 3, 31, -35)`, `H = 35`, `m = 4`.
+- A large fixed-`tau = 1/2` example is
+  `(1, 999999, 4005000001, -4006000001)`, `H ~ 4*10^9`, `m = 10^6`; the
+  gap is not a small-`H` artifact.
 - The script also re-checks the Step-1 reduction (triple `a+b=c=H`,
   `R' = rad(bc) | R`), searches all quadruples with `|x_i| <= 25`, and
   searches the family `(1, m, H-m-1, -H)` up to `H = 5000`.

@@ -349,6 +349,12 @@ def main():
     report((1, 1501, 8497, -9999), Decimal("0.1"),
            "C: GAP, wider margin (tau = 0.1 witness)")
 
+    # Example D: a *large* fixed-tau = 1/2 separator, showing that the gap
+    # is not a small-H artifact.  Family: q = (1, m-1, w, -(m+w)) with
+    # m = 10^6 and w = 4005*m + 1.
+    report((1, 999999, 4005000001, -4006000001), D05,
+           "D: large fixed tau = 1/2 example (H ~ 4*10^9)")
+
     # Exhaustive search for the minimal H.
     print("=" * 78)
     print("Exhaustive search over |x_i| <= 25 (covers every H <= 25)")
