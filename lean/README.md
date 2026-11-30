@@ -66,18 +66,23 @@ builds are fast.
 - `FourTermABC/Corollary2.lean` — Corollary 2:
   `(∀ ε > 0, ∃ K > 0, log H ≤ K · rad(x₁x₂x₃x₄)^ε)`, derived from
   `(★)` using `log_3^* R / log_2^* R → 0`.
+- `FourTermABC/Uniform.lean` — the uniform forms
+  `main_bound_uniform` (`∃ C, ∀ quadruples, ...`) and
+  `corollary2_uniform` (`∀ ε > 0, ∃ K, ∀ quadruples, ...`), matching the
+  quantifier order of note 04.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6653 jobs) with Lean
+The project compiles: `lake build` succeeds (6655 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
 Steps 3–4 (logarithmic form), the absorption step, the monotonicity of
 `F`, the comparison `F(R') ≤ C1 F(R)`, the auxiliary assembly lemmas, the
-final theorem `(★)`, and Corollary 2 (`log H ≪_ε rad^ε`) are formalized.
-The only unproved mathematical input is the axiom `theorem_2_2`
-(Theorem 2.2 of Pasten–Sepúlveda-Manso); there is no `sorry`.
+final theorem `(★)`, Corollary 2 (`log H ≪_ε rad^ε`), and the **uniform**
+forms of both are formalized.  The only unproved mathematical input is
+the axiom `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); there is
+no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
@@ -109,3 +114,5 @@ is currently stated per quadruple rather than with a uniform `K`.
 - [x] Final theorem `(★)`: `FourTermABC/Main.lean` (`main_bound`).
 - [x] Corollary 2 (`log H ≪_ε rad^ε`):
       `FourTermABC/Corollary2.lean` (`corollary2`).
+- [x] Uniform forms: `FourTermABC/Uniform.lean`
+      (`main_bound_uniform`, `corollary2_uniform`).

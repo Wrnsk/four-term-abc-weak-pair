@@ -35,8 +35,8 @@ This repository records:
   the coprimality lemma, the Step-1 reduction, the `R' | R` interface,
   `log_k^*`, the Theorem 2.2 axiom, Steps 3–4, the absorption step, the
   monotonicity of `F`, the comparison `F(R') ≤ C1 F(R)`, the auxiliary
-  assembly lemmas, the final theorem `(★)`, and Corollary 2
-  (`log H ≪_ε rad^ε`).
+  assembly lemmas, the final theorem `(★)`, Corollary 2
+  (`log H ≪_ε rad^ε`), and the uniform forms of both.
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -102,6 +102,8 @@ This repository records:
 - [x] Final theorem `(★)` (`lean/FourTermABC/Main.lean`, `main_bound`).
 - [x] Corollary 2 (`log H ≪_ε rad^ε`):
       `lean/FourTermABC/Corollary2.lean` (`corollary2`).
+- [x] Uniform forms `main_bound_uniform`, `corollary2_uniform`
+      (`lean/FourTermABC/Uniform.lean`).
 - [x] Lemma 1 + Corollary 2 formalized modulo the axiom
       `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); no `sorry`.
 - [ ] Unconditional bound for `n = 5` (open).

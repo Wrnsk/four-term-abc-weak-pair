@@ -12,3 +12,4 @@ public import FourTermABC.Comparison
 public import FourTermABC.Assembly
 public import FourTermABC.Main
 public import FourTermABC.Corollary2
+public import FourTermABC.Uniform
