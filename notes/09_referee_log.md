@@ -185,17 +185,19 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
 - **Эффективность.** Нигде не используется эффективность; `C_δ` не
   вычислена, но это вопрос явных констант, а не корректности. Формулировка
   в §5.2 заметки 04 уточнена.
-- **Lean.** `lake build` проходит: 6633 jobs, Lean 4.37.0-rc1. Step 1
+- **Lean.** `lake build` проходит: 6637 jobs, Lean 4.37.0-rc1. Step 1
   формализован в `lean/FourTermABC/Reduction.lean`
   (`FourTermABC.exists_triple`, без `sorry`). В
   `lean/FourTermABC/Radical.lean` определён `rad` и доказана
   `FourTermABC.exists_triple_rad` (`R' | R`). В
   `lean/FourTermABC/LogStar.lean` определён `logStar` и доказаны базовые
-  леммы (`1 ≤ logStar`, разворачивание для `k=0,1,2,3`,
-  `logStar (k+1) = log ∘ logStar` при нужных условиях). Попутно исправлен
+  леммы. В `lean/FourTermABC/Theorem22.lean` Theorem 2.2 принята
+  **аксиомой** (единственный недоказанный вход). В
+  `lean/FourTermABC/Analytic.lean` доказаны Шаги 3–4 в логарифмической
+  форме (`step3_combined`, `step4_log`). Попутно исправлен
   `module`-режим: декларации в `Basic.lean` были private, теперь
-  `public`/`public import`. Theorem 2.2 ещё не аксиоматизирована — это
-  следующий шаг.
+  `public`/`public import`. Осталась тяжёлая аналитика: поглощение
+  `log_3^* c = o(log log c)`, монотонность `F`, Corollary 2.
 - **Git.** Папка инициализирована из GitHub-клона
   (`Wrnsk/four-term-abc-weak-pair`, коммит `48d6be6`); сверху добавлены
   локальные коммиты. `lean/.lake` в `.gitignore`.
