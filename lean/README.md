@@ -44,16 +44,20 @@ builds are fast.
 - `FourTermABC/Absorption.lean` — the absorption step:
   `logStar 3 c / log log c → 0`, and consequently for every `τ > 0`
   there is `C` with `log_3^*(c) ≤ τ · log log c` for all `c ≥ C`.
+- `FourTermABC/Step5.lean` — the monotonicity part of Step 5:
+  `C0 = exp(exp(exp 1))`, `F u = (log_3^* u / log_2^* u) · log u`,
+  `F u = g(log u)` on `[C0, ∞)`, and `F` is strictly increasing on
+  `[C0, ∞)` (via `g'(t) = (log log t · (log t − 1) + 1)/(log t)^2 > 0`).
 
 ## Status
 
-The project compiles: `lake build` succeeds (6639 jobs) with Lean
+The project compiles: `lake build` succeeds (6643 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
-Steps 3–4 (logarithmic form), and the absorption step are formalized.
-What remains is the monotonicity of `F` (Step 5) and Corollary 2
-(`log H ≪_ε rad^ε`).
+Steps 3–4 (logarithmic form), the absorption step, and the monotonicity of
+`F` are formalized. What remains is the comparison `F(R') ≤ C_1 F(R)`
+(compactness on `[2, C0]`) and Corollary 2 (`log H ≪_ε rad^ε`).
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
@@ -74,5 +78,6 @@ downstream files can use the lemmas.
       `FourTermABC/Analytic.lean` (`step3_combined`, `step4_log`).
 - [x] Absorption of `log_3^* c = o(log log c)`:
       `FourTermABC/Absorption.lean`.
-- [ ] Monotonicity of `F` (Step 5) and Corollary 2; plan in
+- [x] Monotonicity of `F` (Step 5): `FourTermABC/Step5.lean`.
+- [ ] Comparison `F(R') ≤ C_1 F(R)` and Corollary 2; plan in
       `../notes/11_lean_analytic_plan.md`.
