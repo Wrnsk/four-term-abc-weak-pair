@@ -28,6 +28,10 @@ This repository records:
    generalises it.
 4. Numerical experiments probing the remaining case `H` attained on the
    triple side (`computations/`).
+5. A **further weakening**: the factor `log_2^* H` can be replaced by any
+   factor `D(H)` that is subpolynomial in `log H`
+   (`log D(H) = o(log log H)`), e.g. `D(H) = exp((log log H)^γ)` with
+   `γ < 1` (`notes/14_subpoly_weakening.md`).
 
 ## Status
 
@@ -62,6 +66,7 @@ This repository records:
       11_lean_analytic_plan.md       -- plan for the Lean analytic chain
       12_alpha_tradeoff.md           -- negative alpha: compact-uniformity/trade-off
       13_lean_formalization_summary.md -- module map, exact Lean statements
+      14_subpoly_weakening.md        -- subpolynomial factor D(H)
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -108,6 +113,8 @@ This repository records:
       `lean/FourTermABC/Corollary2.lean` (`corollary2`).
 - [x] Uniform forms `main_bound_uniform`, `corollary2_uniform`
       (`lean/FourTermABC/Uniform.lean`).
+- [x] Subpolynomial weakening of the pair condition
+      (`notes/14_subpoly_weakening.md`).
 - [x] Lemma 1 + Corollary 2 formalized modulo the axiom
       `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); no `sorry`.
 - [ ] Unconditional bound for `n = 5` (open).
