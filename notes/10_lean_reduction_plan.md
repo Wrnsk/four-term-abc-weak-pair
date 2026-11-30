@@ -26,17 +26,23 @@ Done in `lean/FourTermABC/Reduction.lean`:
 - private case lemmas `case_A1`, `case_A2`, `case_B1`, `case_B2`;
 - public theorem `FourTermABC.exists_triple`, no `sorry`.
 
-`lake build` passes (6627 jobs).  The statement includes `hne` (all four
-entries nonzero) and concludes `b * c ∣ product` (the `rad` version is not
-stated because `rad` is not defined yet).  The file uses Lean's `module`
-system; `Basic.lean` and `Reduction.lean` export their public API with
+Done in `lean/FourTermABC/Radical.lean`:
+
+- `rad : ℤ → ℕ` via Mathlib's `UniqueFactorizationMonoid.radical`;
+- `rad_dvd_rad_of_dvd`, `rad_nat_dvd_rad_nat`, `rad_natAbs`;
+- public theorem `FourTermABC.exists_triple_rad`, which additionally gives
+  `rad (b * c) ∣ rad (x₁ x₂ x₃ x₄)` — the note's `R' | R`.
+
+`lake build` passes (6631 jobs).  The statement includes `hne` (all four
+entries nonzero).  The files use Lean's `module` system; `Basic.lean`,
+`Reduction.lean` and `Radical.lean` export their public API with
 `public`/`public import`.
 
 ## Why not the full Lemma 1
 
-The full lemma needs `rad`, `log_k^*`, and the analytic absorption. Those
-are separate projects. The reduction is the part where a formal proof can
-catch sign/case errors.
+The full lemma needs `log_k^*` and the analytic absorption. Those are
+separate projects. The reduction and the radical interface are done; that
+is the part where a formal proof can catch sign/case errors.
 
 ## Statement sketch
 
@@ -85,17 +91,15 @@ theorem exists_triple
 
 ## Next concrete step
 
-The reduction is done.  Options, in order of value:
+The reduction and the `rad` interface are done.  Options, in order of
+value:
 
-1. Define `rad` (or an abstract monotone `rad` with
-   `b * c ∣ product ⇒ rad (b*c) ∣ rad product`) and restate the theorem in
-   terms of `rad`; this closes the interface with the note's `R' | R`.
-2. Define `log_k^*` and formalize the analytic chain (Steps 3–5) with
+1. Define `log_k^*` and formalize the analytic chain (Steps 3–5) with
    Theorem 2.2 as a clearly marked axiom.  This is a real analysis project,
    much larger than the reduction.
-3. Stop here: the combinatorial reduction is the part where formalization
-   adds the most value (signs, cases, coprimality); the analytic part
-   remains in the note.
+2. Stop here: the combinatorial reduction and `R' | R` are the part where
+   formalization adds the most value (signs, cases, coprimality,
+   divisibility); the analytic part remains in the note.
 
 Do **not** leave a `sorry` in a final commit without marking it in
 `lean/README.md`.

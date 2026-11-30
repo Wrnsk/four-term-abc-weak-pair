@@ -24,16 +24,19 @@ builds are fast.
   `a = |x₁ + x₂|`, pairwise coprime, and `b * c ∣ product`.  The case split
   `H = |x₁|, |x₂|, |x₃|, |x₄|`, the sign analysis (`y ≠ 0`, opposite signs),
   and the divisibility are all proved; no `sorry`.
+- `FourTermABC/Radical.lean` — the squarefree kernel `rad` (via Mathlib's
+  `UniqueFactorizationMonoid.radical`) and the strengthened Step-1 theorem
+  `FourTermABC.exists_triple_rad`, which additionally gives
+  `rad (b * c) ∣ rad (x₁ x₂ x₃ x₄)` — the note's `R' | R`.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6627 jobs) with Lean
+The project compiles: `lake build` succeeds (6631 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
-The conclusion of `exists_triple` uses `b * c ∣ product`, which is the
-divisibility input for `rad(bc) | rad(product)`; `rad` itself is not
-defined yet.  The analytic chain (Steps 3–5 of note 04) and Theorem 2.2 are
-not formalized.
+The reduction and the `R' | R` interface are formalized.  The analytic
+chain (Steps 3–5 of note 04) and Theorem 2.2 are not formalized; `log_k^*`
+is not defined yet.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
@@ -44,7 +47,9 @@ downstream files can use the lemmas.
 - [x] Coprimality lemma from note 04, Step 1.
 - [x] Step-1 reduction (combinatorial): `FourTermABC/Reduction.lean`;
       plan in `../notes/10_lean_reduction_plan.md`.
-- [ ] Definitions of `rad`, `log_k^*` (from note 01).
+- [x] Definition of `rad` and the `R' | R` interface:
+      `FourTermABC/Radical.lean`.
+- [ ] Definition of `log_k^*` (from note 01).
 - [ ] Analytic chain (Steps 3–5 of note 04): absorption of iterated logs.
 - [ ] Theorem 2.2 of Pasten–Sepúlveda-Manso as a clearly marked axiom,
       followed by the full Lemma 1.

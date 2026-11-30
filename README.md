@@ -27,7 +27,8 @@ This repository records:
 ## Status
 
 - **Notes only.** No peer-reviewed publication; the Lean project contains
-  the coprimality lemma and the Step-1 reduction of note 04.
+  the coprimality lemma, the Step-1 reduction of note 04, and the `R' | R`
+  radical interface.
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -73,6 +74,8 @@ This repository records:
 - [ ] Recursion for `|J| ≥ 3` in note 06.
 - [x] Lean formalization of the Step-1 reduction of note 04
       (`lean/FourTermABC/Reduction.lean`, no `sorry`).
+- [x] Lean formalization of `rad` and the `R' | R` interface
+      (`lean/FourTermABC/Radical.lean`).
 - [ ] Lean formalization of `01_setup.md`.
 - [ ] Unconditional bound for `n = 5` (open).
 
