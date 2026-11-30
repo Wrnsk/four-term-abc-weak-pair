@@ -1,0 +1,14 @@
+# Lean / Mathlib build artifacts (several GB)
+lean/.lake/
+
+# Python caches
+computations/__pycache__/
+*.pyc
+
+# Source PDFs and the derived text extraction: kept locally, not tracked
+*.pdf
+psm.txt
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
