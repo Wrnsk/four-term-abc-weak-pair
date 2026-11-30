@@ -1,6 +1,7 @@
 # 10. Lean plan: formalizing the Step-1 reduction
 
-**Status:** plan, session 2. Not a mathematical note.
+**Status:** implemented in session 3 (`lean/FourTermABC/Reduction.lean`);
+this file is kept as the plan/reference. Not a mathematical note.
 
 ## Goal
 
@@ -14,6 +15,22 @@ Given `x₁ x₂ x₃ x₄ : ℤ`, pairwise coprime, sum zero,
 
 This is exactly the part that produces the triple for Theorem 2.2; the
 analytic chain (Steps 3–5 of note 04) remains in the note.
+
+## Implementation (session 3)
+
+Done in `lean/FourTermABC/Reduction.lean`:
+
+- `FourTermABC.PairwiseCoprime4`, `FourTermABC.maxAbs4`;
+- sign lemma `natAbs_eq_add_of_natAbs_add_lt`;
+- `maxAbs4_eq` (the four-way case split), `y_ne_zero`;
+- private case lemmas `case_A1`, `case_A2`, `case_B1`, `case_B2`;
+- public theorem `FourTermABC.exists_triple`, no `sorry`.
+
+`lake build` passes (6627 jobs).  The statement includes `hne` (all four
+entries nonzero) and concludes `b * c ∣ product` (the `rad` version is not
+stated because `rad` is not defined yet).  The file uses Lean's `module`
+system; `Basic.lean` and `Reduction.lean` export their public API with
+`public`/`public import`.
 
 ## Why not the full Lemma 1
 
@@ -68,9 +85,20 @@ theorem exists_triple
 
 ## Next concrete step
 
-Create `lean/FourTermABC/Reduction.lean`, state the theorem with `sorry`
-first, get it to compile, then fill the proof. Do **not** leave a `sorry`
-in a final commit without marking it in `lean/README.md`.
+The reduction is done.  Options, in order of value:
+
+1. Define `rad` (or an abstract monotone `rad` with
+   `b * c ∣ product ⇒ rad (b*c) ∣ rad product`) and restate the theorem in
+   terms of `rad`; this closes the interface with the note's `R' | R`.
+2. Define `log_k^*` and formalize the analytic chain (Steps 3–5) with
+   Theorem 2.2 as a clearly marked axiom.  This is a real analysis project,
+   much larger than the reduction.
+3. Stop here: the combinatorial reduction is the part where formalization
+   adds the most value (signs, cases, coprimality); the analytic part
+   remains in the note.
+
+Do **not** leave a `sorry` in a final commit without marking it in
+`lean/README.md`.
 
 ## References
 
