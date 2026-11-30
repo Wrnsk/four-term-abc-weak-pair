@@ -20,7 +20,7 @@ pairwise coprime, and put
 H = max_i |x_i|,        R = rad(x₁ x₂ x₃ x₄).
 ```
 
-Let `τ > 0`, `α ∈ [0,1]`, and let `D : [2,∞) → [1,∞)` satisfy
+Let `τ > 0`, `α ∈ ℝ` (fixed), and let `D : [2,∞) → [1,∞)` satisfy
 
 ```
 log D(u) = o(log log u)     (u → ∞).                     (14.1)
@@ -79,40 +79,35 @@ Taking logarithms of (14.4):
 τ log log c + (α - 1) log_3^* c - log D(c)  ≤  κ F(R').  (14.5)
 ```
 
-Rewriting `(α - 1) log_3^* c = -(1 - α) log_3^* c`, (14.5) becomes
+For fixed `α`, `(α - 1) log_3^* c = o(log log c)` (note 04, Step 4).
+Together with (14.1),
 
 ```
-τ log log c - (1 - α) log_3^* c - log D(c)  ≤  κ F(R').  (14.6)
-```
-
-By (14.1) and the absorption `log_3^* c = o(log log c)` (note 04, Step 4),
-
-```
-(1 - α) log_3^* c + log D(c)  =  o(log log c).            (14.7)
+(α - 1) log_3^* c + log D(c)  =  o(log log c).           (14.6)
 ```
 
 Choose `C_δ` so that for `c ≥ C_δ`
 
 ```
-(1 - α) log_3^* c + log D(c)  ≤  (τ/2) log log c.        (14.8)
+(α - 1) log_3^* c + log D(c)  ≤  (τ/2) log log c.        (14.7)
 ```
 
-Then (14.6) and (14.8) give
+Then (14.5) gives
 
 ```
-(τ/2) log log c  ≤  κ F(R')     (c ≥ C_δ).               (14.9)
+(τ/2) log log c  ≤  κ F(R')     (c ≥ C_δ).               (14.8)
 ```
 
 The comparison `F(R') ≤ C₁ F(R)` of note 04 (Step 5) yields
 
 ```
-log log c  ≤  (2κC₁/τ) F(R)     (c ≥ C_δ).               (14.10)
+log log c  ≤  (2κC₁/τ) F(R)     (c ≥ C_δ).               (14.9)
 ```
 
 Exponentiating,
 
 ```
-log c  ≤  exp( C F(R) ),      C = 2κC₁/τ.                (14.11)
+log c  ≤  exp( C F(R) ),      C = 2κC₁/τ.                (14.10)
 ```
 
 For `2 ≤ c < C_δ`, `F(R) ≥ log 2` (note 04, Step 5), so increasing `C` if
@@ -191,10 +186,10 @@ log D(u) = δ log log u,
 which is not `o(log log u)`.  The loss in (14.6) becomes
 
 ```
-(1 - α) log_3^* c + δ log log c,
+(α - 1) log_3^* c + δ log log c,
 ```
 
-and the absorption (14.8) requires `δ < τ/2` for the given `τ`.  Thus:
+and the absorption (14.7) requires `δ < τ/2` for the given `τ`.  Thus:
 
 - `D(u) = (log u)^δ` with `δ < τ/2` works;
 - `δ ≥ τ/2` is not covered by this argument.
@@ -210,6 +205,9 @@ This is the same kind of trade-off as in note 12: the larger the factor
 - The present note allows any `D` with `log D = o(log log)`, which includes
   factors far larger than any fixed power of `log_2^* u` (e.g.
   `exp((log log u)^γ)`), and also products of iterated-log powers.
+- The statement is formulated for any fixed `α`.  For `α > 1` the
+  hypothesis is stronger than the paper's, so the interesting range is
+  `α ≤ 1`; for `α < 0` this composes with note 12.
 - The barrier of note 12 (uniformity in `α` would give an unconditional
   abcd bound) is not affected: the constant here depends on `D` (through
   the threshold `C_δ`), and the argument does not give a uniform-in-`D`
@@ -220,7 +218,7 @@ This is the same kind of trade-off as in note 12: the larger the factor
 The existing Lean chain can be adapted:
 
 - add an absorption lemma
-  `log D(c) = o(log log c) → (1-α) log_3^* c + log D(c) = o(log log c)`;
+  `log D(c) = o(log log c) → (α-1) log_3^* c + log D(c) = o(log log c)`;
 - replace `step3_combined` by a version with the extra `D(c)` factor;
 - the rest of `Main.lean` / `Uniform.lean` is unchanged.
 
