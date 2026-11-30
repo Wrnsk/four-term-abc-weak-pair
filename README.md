@@ -18,6 +18,9 @@ This repository records:
    larger constant in the final bound. In particular `α = 0` removes the
    factor entirely: `|x_i+x_j| ≤ H / exp((log H)^τ)` suffices
    (`notes/04_four_term_weakened.md`, `notes/08_general_alpha.md`).
+   For `α < 0` the lemma still holds for each fixed `α`, but the constant
+   depends on `α`; a uniform-in-α version would imply an unconditional
+   abcd bound (`notes/12_alpha_tradeoff.md`).
 2. A **conditional** subexponential bound for `n = 5`
    (`notes/05_five_term_weak_triple.md`).
 3. A **conditional** subexponential bound for all `n ≥ 5`
@@ -54,6 +57,7 @@ This repository records:
       09_referee_log.md              -- referee log (session 2)
       10_lean_reduction_plan.md      -- plan for the Lean Step-1 reduction
       11_lean_analytic_plan.md       -- plan for the Lean analytic chain
+      12_alpha_tradeoff.md           -- negative alpha: compact-uniformity/trade-off
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I

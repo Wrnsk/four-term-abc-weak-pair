@@ -138,7 +138,10 @@ note 04, Step 5(v). This gives (★_α) with
 
    For α < 0 the same proof still works for each fixed α, but the
    coefficient 1−α grows and C_δ(τ,α) is not bounded as α → −∞; we do not
-   claim a uniform version there.
+   claim a uniform version there. The trade-off is quantified in
+   `notes/12_alpha_tradeoff.md`: uniformity on a compact interval
+   `[−A,1]` holds, but a uniform-in-α version would imply an unconditional
+   subexponential bound for abcd.
 
 3. **Consistency with note 04.** Setting α = 1/2 recovers the proof
    structure of note 04 exactly: (4_α) becomes (4) with exponent 1/2,
