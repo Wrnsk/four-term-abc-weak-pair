@@ -24,7 +24,9 @@ axiom, and Steps 3–4 in logarithmic form are done; the hard analytic part
 
 So the combinatorial reduction, the radical interface, `log_k^*`, the
 Theorem 2.2 axiom, Steps 3–4, the absorption step, the monotonicity of
-`F`, and the comparison are done. What remains is Corollary 2.
+`F`, and the comparison are done. What remains is the final assembly of
+`(★)` from these pieces (including the small-`c` case) and then
+Corollary 2.
 
 ## `log_k^*` (implemented)
 
