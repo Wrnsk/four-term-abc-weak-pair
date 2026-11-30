@@ -63,7 +63,8 @@ The project compiles: `lake build` succeeds (6647 jobs) with Lean
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
 Steps 3–4 (logarithmic form), the absorption step, the monotonicity of
 `F`, and the comparison `F(R') ≤ C1 F(R)` are formalized. What remains is
-Corollary 2 (`log H ≪_ε rad^ε`).
+the **final assembly of `(★)`** from these pieces (including the small-`c`
+case) and then Corollary 2 (`log H ≪_ε rad^ε`).
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so

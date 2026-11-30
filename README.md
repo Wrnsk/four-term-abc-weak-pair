@@ -96,7 +96,8 @@ This repository records:
       `lean/FourTermABC/Step5.lean`).
 - [x] Comparison `F(R') ≤ C1 F(R)` with explicit constants
       (`lean/FourTermABC/Comparison.lean`).
-- [ ] Corollary 2 (`log H ≪_ε rad^ε`).
+- [ ] Final assembly of `(★)` from the pieces, then Corollary 2
+      (`log H ≪_ε rad^ε`).
 - [ ] Unconditional bound for `n = 5` (open).
 
 ## AI disclosure
