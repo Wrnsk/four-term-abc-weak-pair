@@ -32,6 +32,8 @@ axiom, and Steps 3–4 in logarithmic form are done; the hard analytic part
   `(★) ⇒ log H ≪_ε rad^ε`.
 - `lean/FourTermABC/Uniform.lean`: `main_bound_uniform`,
   `corollary2_uniform` — the same constants for all quadruples.
+- `lean/FourTermABC/Budget.lean`: `step4_log_budget` — the analytic
+  budget step of note 14.
 
 So the combinatorial reduction, the radical interface, `log_k^*`, the
 Theorem 2.2 axiom, Steps 3–4, the absorption step, the monotonicity of

@@ -185,7 +185,7 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
 - **Эффективность.** Нигде не используется эффективность; `C_δ` не
   вычислена, но это вопрос явных констант, а не корректности. Формулировка
   в §5.2 заметки 04 уточнена.
-- **Lean.** `lake build` проходит: 6655 jobs, Lean 4.37.0-rc1. Step 1
+- **Lean.** `lake build` проходит: 6657 jobs, Lean 4.37.0-rc1. Step 1
   формализован в `lean/FourTermABC/Reduction.lean`
   (`FourTermABC.exists_triple`, без `sorry`). В
   `lean/FourTermABC/Radical.lean` определён `rad` и доказана
@@ -207,8 +207,10 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
   `c ≥ C0`). В `lean/FourTermABC/Main.lean` доказана сама `(★)`
   (`main_bound`), в `lean/FourTermABC/Corollary2.lean` — Corollary 2
   (`corollary2`), в `lean/FourTermABC/Uniform.lean` — их uniform-версии
-  (`main_bound_uniform`, `corollary2_uniform`). Вся цепочка Lemma 1 +
-  Corollary 2 формализована; единственный недоказанный вход — аксиома
+  (`main_bound_uniform`, `corollary2_uniform`). В
+  `lean/FourTermABC/Budget.lean` — аналитическое ядро note 14
+  (`step4_log_budget`). Вся цепочка Lemma 1 + Corollary 2
+  формализована; единственный недоказанный вход — аксиома
   `theorem_2_2`.
 - **Git.** Папка инициализирована из GitHub-клона
   (`Wrnsk/four-term-abc-weak-pair`, коммит `48d6be6`); сверху добавлены
