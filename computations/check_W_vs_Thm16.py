@@ -12,6 +12,7 @@ sum = 0) put
 The two hypotheses are:
 
     (W)      m <= H / exp( (log H)^tau * sqrt(L) )          [note 04]
+    (W_0)    m <= H / exp( (log H)^tau )                    [note 08, alpha=0]
     (T1.6)   m <= H / exp( (log H)^tau * L )                [Theorem 1.6]
 
 For a *fixed* tau, (W) is weaker.  Theorem 1.6 itself says "for some tau > 0",
@@ -190,6 +191,7 @@ def report(q, tau, name=""):
     H, m, R = check_quad(q, name)
     L = log2_star(H)
     tw = threshold(H, tau, D05)
+    tw0 = threshold(H, tau, Decimal(0))
     tt = threshold(H, tau, D1)
     tw_sup = threshold_sup(H, D05)
     tt_sup = threshold_sup(H, D1)
@@ -203,6 +205,7 @@ def report(q, tau, name=""):
     print(f"  R = rad(product)   = {R}")
     print(f"  tau                = {tau}")
     print(f"  (W) threshold      = {tw}")
+    print(f"  (W_0) threshold    = {tw0}   (alpha=0; {'YES' if m <= tw0 else 'no'})")
     print(f"  T1.6 threshold     = {tt}")
     print(f"  sup_tau T1.6       = {tt_sup}")
     print(f"    (m < this <=> T1.6 for some tau;  m >= this <=> fails for every tau)")

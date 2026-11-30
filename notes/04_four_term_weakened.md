@@ -349,7 +349,10 @@ log H  ≤  exp(C M_ε)  ≤  exp(C M_ε) · R^ε
    `m = 8` and
    `H/exp(log_2^* H) = 7.766… < 8 < 8.479… = H/exp(√(log_2^* H))`.
    It satisfies `(W)` for `τ = 0.02` and fails Theorem 1.6 for every
-   `τ > 0`. See `computations/check_W_vs_Thm16.py` and §5.4.
+   `τ > 0`. See `computations/check_W_vs_Thm16.py` and §5.4. (Note 08
+   extends the same argument to `α ∈ [0,1]`; the endpoint `α = 0` removes
+   the `log_2^*` factor entirely, with a finite constant. Note 04 is the
+   `α = 1/2` case.)
 
 2. **The price.** The constant in the exponent degrades from `κ/τ`
    (Theorem 1.6) to roughly `2κ C_1/τ`. The conclusion `(★)` remains
