@@ -31,6 +31,7 @@ writing: **6653 jobs**, no `sorry`, no `admit`.
 | `FourTermABC/Main.lean` | `main_bound`, i.e. `(★)` |
 | `FourTermABC/Corollary2.lean` | `corollary2`, i.e. `log H ≪_ε rad^ε` |
 | `FourTermABC/Uniform.lean` | `main_bound_uniform`, `corollary2_uniform` |
+| `FourTermABC/Budget.lean` | `step4_log_budget` (note 14) |
 
 ## Main theorems
 

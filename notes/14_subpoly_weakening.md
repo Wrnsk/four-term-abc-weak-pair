@@ -269,11 +269,15 @@ bound, but the present argument does not see it.
 
 ## 6. Lean formalization
 
-The existing Lean chain can be adapted:
+The analytic `D`-chain is now formalized in Lean:
 
-- add an absorption lemma
-  `log D(c) = o(log log c) → (α-1) log_3^* c + log D(c) = o(log log c)`;
-- replace `step3_combined` by a version with the extra `D(c)` factor;
-- the rest of `Main.lean` / `Uniform.lean` is unchanged.
+- `step3_div_D` and `step4_log_of_step3_D` in `Analytic.lean`
+  (note 14, equations (14.3)–(14.5));
+- `step4_log_budget` in `Budget.lean` (the budget step
+  `τ log log c − log D(c) ≥ η log log c` plus the absorption of
+  `(1/2) log_3^* c`).
 
-This is not yet formalized.  The pen-and-paper proof above is complete.
+Remaining: the `D`-general versions of `main_bound` and `corollary2`,
+i.e. copying `Uniform.lean` with the new hypothesis `(W_D)` and the
+budget hypothesis.  The pen-and-paper proof above is complete; the
+analytic core is already checked by Lean.

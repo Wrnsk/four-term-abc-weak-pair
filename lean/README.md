@@ -45,7 +45,8 @@ builds are fast.
   logarithmic form `τ log log c − (1/2) log log_2^* c ≤ κ F(R')`.
   It also contains the `κ`-parameterized variants
   `step3_combined_with_kappa`, `step4_log_of_step3`, and
-  `step4_log_with_kappa`, used to keep `κ` fixed across quadruples.
+  `step4_log_with_kappa`, used to keep `κ` fixed across quadruples, and
+  the `D`-versions `step3_div_D`, `step4_log_of_step3_D` for note 14.
 - `FourTermABC/Absorption.lean` — the absorption step:
   `logStar 3 c / log log c → 0`, and consequently for every `τ > 0`
   there is `C` with `log_3^*(c) ≤ τ · log log c` for all `c ≥ C`.
@@ -70,19 +71,24 @@ builds are fast.
   `main_bound_uniform` (`∃ C, ∀ quadruples, ...`) and
   `corollary2_uniform` (`∀ ε > 0, ∃ K, ∀ quadruples, ...`), matching the
   quantifier order of note 04.
+- `FourTermABC/Budget.lean` — the budget step of note 14:
+  `step4_log_budget`, which turns a `D` factor consuming at most `τ - η`
+  of the `τ log log c` budget into `(η/2) log log c ≤ κ F(R')`.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6655 jobs) with Lean
+The project compiles: `lake build` succeeds (6657 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
 Steps 3–4 (logarithmic form), the absorption step, the monotonicity of
 `F`, the comparison `F(R') ≤ C1 F(R)`, the auxiliary assembly lemmas, the
 final theorem `(★)`, Corollary 2 (`log H ≪_ε rad^ε`), and the **uniform**
-forms of both are formalized.  The only unproved mathematical input is
-the axiom `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); there is
-no `sorry`.
+forms of both are formalized.  The analytic `D`-chain of note 14
+(`step3_div_D`, `step4_log_of_step3_D`, `step4_log_budget`) is also
+formalized; the full `D`-general `main_bound` / `corollary2` is not yet.
+The only unproved mathematical input is the axiom `theorem_2_2`
+(Theorem 2.2 of Pasten–Sepúlveda-Manso); there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so

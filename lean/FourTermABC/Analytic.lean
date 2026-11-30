@@ -47,6 +47,37 @@ public lemma step3_div {a c τ : ℝ} (ha : 0 < a)
   have hL : 0 < logStar 2 c := logStar_pos 2 c
   gcongr
 
+/-- `E/D ≤ log(c/a)` from `a ≤ c / exp(E/D)`. -/
+public lemma log_ge_of_le_div_exp_div {a c E D : ℝ} (ha : 0 < a)
+    (hW : a ≤ c / Real.exp (E / D)) : E / D ≤ Real.log (c / a) := by
+  have h_exp_pos : 0 < Real.exp (E / D) := Real.exp_pos _
+  have hmul : a * Real.exp (E / D) ≤ c := by
+    have h := mul_le_mul_of_nonneg_right hW (le_of_lt h_exp_pos)
+    rwa [div_mul_cancel₀ _ (ne_of_gt h_exp_pos)] at h
+  have hdiv : Real.exp (E / D) ≤ c / a := by
+    rw [le_div_iff₀ ha]
+    rwa [mul_comm] at hmul
+  calc
+    E / D = Real.log (Real.exp (E / D)) := (Real.log_exp _).symm
+    _ ≤ Real.log (c / a) := Real.log_le_log h_exp_pos hdiv
+
+/-- Step 3 with a `D` factor in the exponent denominator. -/
+public lemma step3_div_D {a c τ D : ℝ} (ha : 0 < a) (hD : 0 < D)
+    (hW : a ≤ c / Real.exp (((Real.log c) ^ τ * Real.sqrt (logStar 2 c)) / D)) :
+    (Real.log c) ^ τ * Real.sqrt (logStar 2 c) / (D * logStar 2 c) ≤
+      Real.log (c / a) / logStar 2 c := by
+  have h := log_ge_of_le_div_exp_div (a := a) (c := c)
+    (E := (Real.log c) ^ τ * Real.sqrt (logStar 2 c)) (D := D) ha hW
+  have hL : 0 < logStar 2 c := logStar_pos 2 c
+  have hDne : D ≠ 0 := ne_of_gt hD
+  have hLne : logStar 2 c ≠ 0 := ne_of_gt hL
+  calc
+    (Real.log c) ^ τ * Real.sqrt (logStar 2 c) / (D * logStar 2 c) =
+        ((Real.log c) ^ τ * Real.sqrt (logStar 2 c) / D) / logStar 2 c := by
+      field_simp [hDne, hLne]
+    _ ≤ Real.log (c / a) / logStar 2 c :=
+      div_le_div_of_nonneg_right h (le_of_lt hL)
+
 /-- Step 3 combined with Theorem 2.2: the weakened-pair hypothesis and
 the abc inequality give the bound `(log c)^τ / sqrt(log_2^* c) ≤
 exp(κ · F(R'))`, in the multiplied form
@@ -116,6 +147,50 @@ public lemma step4_log_of_step3 {b c : ℕ} {τ κ : ℝ} (hc1 : 1 < c)
           (1 / 2) * Real.log (logStar 2 (c : ℝ)) := by
     rw [Real.log_div (mul_ne_zero (ne_of_gt hpow) (ne_of_gt hsqrt))
           (ne_of_gt hL)]
+    rw [Real.log_mul (ne_of_gt hpow) (ne_of_gt hsqrt)]
+    rw [Real.log_rpow hlc τ]
+    rw [Real.log_sqrt (le_of_lt hL)]
+    ring
+  rw [hlogLHS, Real.log_exp] at hlog
+  exact hlog
+
+/-- Step 4 with a `D` factor in the denominator: the extra term is `−log D`. -/
+public lemma step4_log_of_step3_D {b c : ℕ} {τ κ : ℝ} (hc1 : 1 < c) {D : ℝ}
+    (hD : 0 < D)
+    (hstep3 : (Real.log (c : ℝ)) ^ τ * Real.sqrt (logStar 2 (c : ℝ)) /
+        (D * logStar 2 (c : ℝ)) ≤
+      Real.exp
+        (κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+              logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+          Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ)))) :
+    τ * Real.log (Real.log (c : ℝ)) -
+        (1 / 2) * Real.log (logStar 2 (c : ℝ)) - Real.log D ≤
+      κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+            logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+        Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ)) := by
+  have hlc : 0 < Real.log (c : ℝ) := Real.log_pos (by exact_mod_cast hc1)
+  have hL : 0 < logStar 2 (c : ℝ) := logStar_pos 2 (c : ℝ)
+  have hpow : 0 < (Real.log (c : ℝ)) ^ τ := Real.rpow_pos_of_pos hlc τ
+  have hsqrt : 0 < Real.sqrt (logStar 2 (c : ℝ)) := Real.sqrt_pos_of_pos hL
+  have hLHS_pos : 0 < (Real.log (c : ℝ)) ^ τ * Real.sqrt (logStar 2 (c : ℝ)) /
+      (D * logStar 2 (c : ℝ)) :=
+    div_pos (mul_pos hpow hsqrt) (mul_pos hD hL)
+  have hlog := Real.log_le_log hLHS_pos hstep3
+  have hlogLHS :
+      Real.log ((Real.log (c : ℝ)) ^ τ * Real.sqrt (logStar 2 (c : ℝ)) /
+          (D * logStar 2 (c : ℝ))) =
+        τ * Real.log (Real.log (c : ℝ)) -
+          (1 / 2) * Real.log (logStar 2 (c : ℝ)) - Real.log D := by
+    have hEq : (Real.log (c : ℝ)) ^ τ * Real.sqrt (logStar 2 (c : ℝ)) /
+        (D * logStar 2 (c : ℝ)) =
+        ((Real.log (c : ℝ)) ^ τ * Real.sqrt (logStar 2 (c : ℝ)) / D) /
+          logStar 2 (c : ℝ) := by
+      field_simp [ne_of_gt hD, ne_of_gt hL]
+    rw [hEq]
+    rw [Real.log_div
+      (div_ne_zero (mul_ne_zero (ne_of_gt hpow) (ne_of_gt hsqrt)) (ne_of_gt hD))
+      (ne_of_gt hL)]
+    rw [Real.log_div (mul_ne_zero (ne_of_gt hpow) (ne_of_gt hsqrt)) (ne_of_gt hD)]
     rw [Real.log_mul (ne_of_gt hpow) (ne_of_gt hsqrt)]
     rw [Real.log_rpow hlc τ]
     rw [Real.log_sqrt (le_of_lt hL)]

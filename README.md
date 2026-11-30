@@ -40,7 +40,9 @@ This repository records:
   `log_k^*`, the Theorem 2.2 axiom, Steps 3–4, the absorption step, the
   monotonicity of `F`, the comparison `F(R') ≤ C1 F(R)`, the auxiliary
   assembly lemmas, the final theorem `(★)`, Corollary 2
-  (`log H ≪_ε rad^ε`), and the uniform forms of both.
+  (`log H ≪_ε rad^ε`), the uniform forms of both, and the analytic
+  `D`-chain of note 14 (`step3_div_D`, `step4_log_of_step3_D`,
+  `step4_log_budget`).
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -115,6 +117,9 @@ This repository records:
       (`lean/FourTermABC/Uniform.lean`).
 - [x] Subpolynomial weakening of the pair condition
       (`notes/14_subpoly_weakening.md`).
+- [x] Analytic `D`-chain of note 14 in Lean
+      (`step3_div_D`, `step4_log_of_step3_D`, `step4_log_budget`).
+- [ ] Full `D`-general `main_bound` / `corollary2` (note 14).
 - [x] Lemma 1 + Corollary 2 formalized modulo the axiom
       `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); no `sorry`.
 - [ ] Unconditional bound for `n = 5` (open).
