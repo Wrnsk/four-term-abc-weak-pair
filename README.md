@@ -13,9 +13,11 @@ minimal pair sum among `x_1, ..., x_4` is small:
 
 This repository records:
 
-1. A **weakening** of that hypothesis for `n = 4`: the factor `log_2^* H` in
-   the denominator can be replaced by `√(log_2^* H)`, at the cost of a larger
-   constant in the final bound (`notes/04_four_term_weakened.md`).
+1. A **weakening** of that hypothesis for `n = 4`: the factor `log_2^* H`
+   can be replaced by `(log_2^* H)^α` for any `α ∈ [0,1]`, at the cost of a
+   larger constant in the final bound. In particular `α = 0` removes the
+   factor entirely: `|x_i+x_j| ≤ H / exp((log H)^τ)` suffices
+   (`notes/04_four_term_weakened.md`, `notes/08_general_alpha.md`).
 2. A **conditional** subexponential bound for `n = 5`
    (`notes/05_five_term_weak_triple.md`).
 3. A **conditional** subexponential bound for all `n ≥ 5`

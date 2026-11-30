@@ -1,8 +1,8 @@
-# 08. The weakened pair condition for general α ∈ (0, 1]
+# 08. The weakened pair condition for general α ∈ [0, 1]
 
 **Status:** draft / informal note. Extends note 04 from α = 1/2 to all
-α ∈ (0, 1]. §2 refereed in session 2 (see `notes/09_referee_log.md`); no
-gap found.
+α ∈ [0, 1]. §2 refereed in session 2 (see `notes/09_referee_log.md`); no
+gap found. The α = 0 endpoint (no `log_2^*` factor) was added in session 3.
 
 **Depends on:** `04_four_term_weakened.md` (proof technique), and
 Pasten–Sepúlveda-Manso, arXiv:2406.05083 (Theorem 2.2, Theorem 1.6).
@@ -11,13 +11,13 @@ Pasten–Sepúlveda-Manso, arXiv:2406.05083 (Theorem 2.2, Theorem 1.6).
 
 ## 1. Statement
 
-For α ∈ (0, 1], replace the hypothesis (W) of note 04 by
+For α ∈ [0, 1], replace the hypothesis (W) of note 04 by
 
     |x_i + x_j|  ≤  H / exp( (log H)^τ · (log_2^* H)^α ).       (W_α)
 
 **Lemma 1_α (weakened pair condition, general α).**
 There exist absolute constants κ > 0 (as in Theorem 2.2 of
-Pasten–Sepúlveda-Manso) and, for each fixed τ > 0 and α ∈ (0, 1], a
+Pasten–Sepúlveda-Manso) and, for each fixed τ > 0 and α ∈ [0, 1], a
 constant C = C(τ, α, κ) > 0 such that the following holds.
 
 Let x_1, x_2, x_3, x_4 be pairwise coprime non-zero integers with
@@ -27,10 +27,11 @@ Then
     log H  ≤  exp( C · (log_3^* R / log_2^* R) · log R ).       (★_α)
 
 **No uniformity in τ is claimed.** The constant C = C(τ, α, κ) depends on α,
-but is bounded on α ∈ (0, 1] (see Remark 2 below). The case α = 1/2
+but is bounded on α ∈ [0, 1] (see Remark 2 below). The case α = 1/2
 recovers Lemma 1 of note 04; the case α = 1 recovers the shape of
 Theorem 1.6 of Pasten–Sepúlveda-Manso, with constant `κ C_1 / τ` instead
-of `κ / τ`.
+of `κ / τ`. The endpoint α = 0 is the weakest hypothesis in this family:
+the `log_2^*` factor disappears entirely.
 
 ---
 
@@ -70,7 +71,8 @@ Using log log_2^* c = log_3^* c for c ≥ C_0:
 If α = 1, the first term on the right vanishes, and we immediately get
 `log log c ≤ (κ/τ) · (log_3^* R' / log_2^* R') · log R'` for all c ≥ C_0.
 
-If α < 1, fix δ := τ/2. Since log_3^* c = o(log log c), there exists
+If α < 1 (including α = 0, where the coefficient is 1), fix δ := τ/2.
+Since log_3^* c = o(log log c), there exists
 C_δ = C_δ(τ, α) ≥ C_0 such that for all c ≥ C_δ,
 
     (1−α) · log_3^* c  ≤  δ · log log c  =  (τ/2) · log log c .
@@ -103,8 +105,8 @@ note 04, Step 5(v). This gives (★_α) with
 1. **Where α enters.** The only modification is the exponent of
    log_2^* c on the left of (4_α): it is 1−α instead of 1/2. The
    absorption step (5_α) pays (1−α) · log_3^* c instead of
-   (1/2) · log_3^* c. After absorption, the constant is 2κ C_1 / τ for α ∈ (0, 1) and
-   κ C_1 / τ for α = 1 (no absorption needed), up to the small-c
+   (1/2) · log_3^* c. After absorption, the constant is 2κ C_1 / τ for
+   α ∈ [0, 1) and κ C_1 / τ for α = 1 (no absorption needed), up to the small-c
    absorption term (log log C_δ) / c_0 which may enlarge it. The
    exact final constant is the maximum of the two as stated in the proof.
    So the constant does **not** grow with 1/(1−α); it is either `2κ/τ`
@@ -114,7 +116,7 @@ note 04, Step 5(v). This gives (★_α) with
    from 1 (for α close to 1, the factor 1−α is small, and C_δ can be
    taken closer to C_0).
 
-2. **Behaviour as α → 0.** As α → 0, the hypothesis (W_α) approaches
+2. **The endpoint α = 0.** At α = 0 the hypothesis (W_0) is
 
        |x_i + x_j|  ≤  H / exp( (log H)^τ ),
 
@@ -123,15 +125,20 @@ note 04, Step 5(v). This gives (★_α) with
    `exp(−(log H)^τ)`, a nontrivial subexponential saving (not exponential
    in `H`). In particular, the lemma does not become vacuous at α = 0, and
    the condition remains strictly stronger than the trivial inequality
-   |x_i + x_j| ≤ H for H ≥ 2. If (W_α) were trivial as α → 0, Lemma 1_α
-   would give an unconditional subexponential bound for the four-term abc
-   conjecture, which is not known.
+   |x_i + x_j| ≤ H for H ≥ 2. If (W_0) were trivial, Lemma 1_0 would give
+   an unconditional subexponential bound for the four-term abc conjecture,
+   which is not known.
 
-   The threshold C_δ(τ, α) stays bounded as α → 0: at α = 0 the absorption
-   inequality becomes `log_3^* c ≤ (τ/2) log log c`, which holds for all
-   c ≥ some finite C_δ(τ) depending only on τ. Hence C_δ(τ, α) ≤ C_δ(τ)
-   uniformly in α, and C(τ, α, κ) is bounded on α ∈ (0, 1]. In particular,
-   no divergence of C(τ, α, κ) occurs as α → 0.
+   The proof covers α = 0: the absorption inequality becomes
+   `log_3^* c ≤ (τ/2) log log c`, which holds for all c ≥ some finite
+   C_δ(τ,0) depending only on τ. For α > 0 the coefficient 1−α is smaller,
+   so the same C_δ(τ,0) works; hence C_δ(τ,α) ≤ C_δ(τ,0) on α ∈ [0,1], and
+   C(τ,α,κ) is bounded on [0,1]. In particular, no divergence occurs as
+   α → 0+.
+
+   For α < 0 the same proof still works for each fixed α, but the
+   coefficient 1−α grows and C_δ(τ,α) is not bounded as α → −∞; we do not
+   claim a uniform version there.
 
 3. **Consistency with note 04.** Setting α = 1/2 recovers the proof
    structure of note 04 exactly: (4_α) becomes (4) with exponent 1/2,
@@ -159,7 +166,7 @@ note 04, Step 5(v). This gives (★_α) with
 ## 4. Open questions
 
 1. **Effectivity of C_δ(τ, α).** As in note 04, C_δ is not computed.
-   For fixed α ∈ (0, 1], an explicit bound on C_δ(τ, α) can be extracted
+   For fixed α ∈ [0, 1], an explicit bound on C_δ(τ, α) can be extracted
    from an explicit bound on log_3^* c / log log c, which is routine but
    not carried out here.
 
@@ -168,7 +175,7 @@ note 04, Step 5(v). This gives (★_α) with
    not addressed. The current method gives 1−α directly from the
    absorption step and does not seem improvable within this framework.
 
-3. **Uniformity in α.** The constant C(τ, α, κ) is bounded on α ∈ (0, 1]
+3. **Uniformity in α.** The constant C(τ, α, κ) is bounded on α ∈ [0, 1]
    (Remark 2), so a uniform-in-α version of Lemma 1_α could in principle
    be stated. We do not do so, because the α-dependence through C_δ and
    through the factor 2 (α < 1 vs α = 1) would need to be tracked
