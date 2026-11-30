@@ -340,10 +340,11 @@ log H  ≤  exp(C M_ε)  ≤  exp(C M_ε) · R^ε
    every `τ > 0`), and it satisfies `(W)` for some `τ > 0` iff
    `m < H/exp(√(log_2^* H))`, where `m := min_{i<j} |x_i + x_j|`. The
    interval between the two thresholds is non-empty exactly when
-   `log_2^* H > 1` (i.e. `H > e^e`). The smallest admissible example (by
-   `H`) is `(1, 7, 17, −25)`, `H = 25`, `m = 8`, for
-   which `H/exp(log_2^* H) = 7.766… < 8 < 8.479… = H/exp(√(log_2^* H))`;
-   it satisfies `(W)` for `τ = 0.02` and fails Theorem 1.6 for every
+   `log_2^* H > 1` (i.e. `H > e^e`). The smallest `H` for which an
+   admissible example exists is `H = 25`; e.g. `(1, 7, 17, −25)` has
+   `m = 8` and
+   `H/exp(log_2^* H) = 7.766… < 8 < 8.479… = H/exp(√(log_2^* H))`.
+   It satisfies `(W)` for `τ = 0.02` and fails Theorem 1.6 for every
    `τ > 0`. See `computations/check_W_vs_Thm16.py` and §5.4.
 
 2. **The price.** The constant in the exponent degrades from `κ/τ`
@@ -396,10 +397,11 @@ log H  ≤  exp(C M_ε)  ≤  exp(C M_ε) · R^ε
 
 4. **Numerical verification (done).** `computations/check_W_vs_Thm16.py`
    (80-digit `Decimal` arithmetic) verifies explicit separators. The
-   smallest admissible example in the gap
-   `H/exp(log_2^* H) < m < H/exp(√(log_2^* H))` is `(1, 7, 17, −25)`,
-   `H = 25`, `m = 8`: it satisfies `(W)` for `τ = 0.02`, while Theorem 1.6
-   fails for *every* `τ > 0`. A fixed-`τ` separator is
+   smallest `H` for an admissible example in the gap
+   `H/exp(log_2^* H) < m < H/exp(√(log_2^* H))` is `H = 25`, attained,
+   e.g., by `(1, 7, 17, −25)`, `m = 8`: it satisfies `(W)` for
+   `τ = 0.02`, while Theorem 1.6 fails for *every* `τ > 0`. A fixed-`τ`
+   separator is
    `(1, 3, 31, −35)`, `H = 35`, `m = 4`, which satisfies `(W)_{1/2}` but not
    `T_{1/2}`. An exhaustive search over `|x_i| ≤ 25` shows that `H = 25` is
    minimal for the gap. Conclusion: the weakening is genuine, not
