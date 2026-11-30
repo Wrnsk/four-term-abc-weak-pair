@@ -30,12 +30,14 @@ axiom, and Steps 3–4 in logarithmic form are done; the hard analytic part
   `(★)`.
 - `lean/FourTermABC/Corollary2.lean`: `corollary2`,
   `(★) ⇒ log H ≪_ε rad^ε`.
+- `lean/FourTermABC/Uniform.lean`: `main_bound_uniform`,
+  `corollary2_uniform` — the same constants for all quadruples.
 
 So the combinatorial reduction, the radical interface, `log_k^*`, the
 Theorem 2.2 axiom, Steps 3–4, the absorption step, the monotonicity of
-`F`, the comparison, the auxiliary assembly lemmas, `(★)`, and Corollary
-2 are done. The only unproved mathematical input is the axiom
-`theorem_2_2`.
+`F`, the comparison, the auxiliary assembly lemmas, `(★)`, Corollary 2,
+and the uniform forms of both are done. The only unproved mathematical
+input is the axiom `theorem_2_2`.
 
 ## `log_k^*` (implemented)
 
@@ -114,8 +116,9 @@ theorem.
 This is much larger than the reduction: likely a multi-session project.
 The reduction, `rad` interface, `logStar`, the Theorem 2.2 axiom,
 Steps 3–4, the absorption, the monotonicity of `F`, the comparison, the
-auxiliary assembly lemmas, the final theorem `(★)`, and Corollary 2 are
-done. The only unproved mathematical input is `theorem_2_2`.
+auxiliary assembly lemmas, the final theorem `(★)`, Corollary 2, and the
+uniform forms are done. The only unproved mathematical input is
+`theorem_2_2`.
 
 See `notes/13_lean_formalization_summary.md` for the module map, exact
 statements, and the uniformity caveat on `corollary2`.

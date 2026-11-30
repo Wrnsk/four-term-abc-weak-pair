@@ -30,6 +30,7 @@ writing: **6653 jobs**, no `sorry`, no `admit`.
 | `FourTermABC/Assembly.lean` | `rad_pos`, `two_le_rad_of_two_le`, `logStar_three_eq_log_of_C0_le` |
 | `FourTermABC/Main.lean` | `main_bound`, i.e. `(★)` |
 | `FourTermABC/Corollary2.lean` | `corollary2`, i.e. `log H ≪_ε rad^ε` |
+| `FourTermABC/Uniform.lean` | `main_bound_uniform`, `corollary2_uniform` |
 
 ## Main theorems
 
@@ -72,19 +73,17 @@ in `Theorem22.lean`.  It is the only unproved mathematical input.
 
 1. **Theorem 2.2 is an axiom.**  Everything else is proved.
 
-2. **Uniformity of Corollary 2.**  Note 04 states Corollary 2 with
-   `K = K(ε, τ, κ)` uniform over all quadruples.  The Lean theorem
-   `corollary2` is stated per quadruple:
+2. **Uniformity.**  Note 04 states `(★)` and Corollary 2 with constants
+   uniform over all quadruples.  `FourTermABC/Uniform.lean` now provides
+   exactly this:
 
    ```
-   ∀ x₁ x₂ x₃ x₄, hypotheses → ∀ ε > 0, ∃ K > 0, log H ≤ K · R^ε.
+   main_bound_uniform  : ∃ C > 0, ∀ quadruples, log H ≤ exp(C F(R));
+   corollary2_uniform  : ∀ ε > 0, ∃ K > 0, ∀ quadruples, log H ≤ K R^ε.
    ```
 
-   So the Lean `K` may depend on the quadruple.  The proof's constant is in
-   fact uniform (it is built from `κ`, `τ`, `C1`, `Cδ`, `C0`, none of which
-   depend on the quadruple), but the current statement does not expose
-   this.  A uniform version would need a variant of `step4_log` that takes
-   `κ` as a parameter instead of calling the axiom internally.
+   The older per-quadruple `main_bound` / `corollary2` remain, but the
+   uniform versions are the ones matching note 04.
 
 3. **`logStar` caveat.**  Mathlib's `Real.log` is `log |x|`, and the
    definition `logStar k t = max (iterate log k t) 1` matches the paper's
@@ -93,13 +92,7 @@ in `Theorem22.lean`.  It is the only unproved mathematical input.
 
 ## Suggested next steps
 
-1. **Uniform Corollary 2.**  The `κ`-parameterized variants
-   `step3_combined_with_kappa` and `step4_log_with_kappa` are already in
-   `Analytic.lean`.  Remaining: restate `main_bound` and `corollary2` with
-   the quantifier order `∃ C, ∀ quadruples, ...` and
-   `∃ K, ∀ quadruples, ...`.
+1. **Theorem 2.2.**  The only remaining mathematical gap; research-level.
 
-2. **Theorem 2.2.**  The only remaining mathematical gap; research-level.
-
-3. Optional: a final `abc`-type corollary beyond `log H ≪_ε R^ε`, if
+2. Optional: a final `abc`-type corollary beyond `log H ≪_ε R^ε`, if
    desired.
