@@ -33,7 +33,7 @@ This repository records:
 
 - **Notes only.** No peer-reviewed publication; the Lean project contains
   the coprimality lemma, the Step-1 reduction, the `R' | R` interface,
-  `log_k^*`, the Theorem 2.2 axiom, and Steps 3–4 in logarithmic form.
+  `log_k^*`, the Theorem 2.2 axiom, Steps 3–4, and the absorption step.
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -89,8 +89,10 @@ This repository records:
       (`lean/FourTermABC/Theorem22.lean`).
 - [x] Steps 3–4 in logarithmic form
       (`lean/FourTermABC/Analytic.lean`).
-- [ ] Remaining analytic chain: absorption, monotonicity of `F`,
-      and Corollary 2.
+- [x] Absorption of `log_3^* c = o(log log c)`
+      (`lean/FourTermABC/Absorption.lean`).
+- [ ] Remaining analytic chain: monotonicity of `F` (Step 5) and
+      Corollary 2.
 - [ ] Unconditional bound for `n = 5` (open).
 
 ## AI disclosure

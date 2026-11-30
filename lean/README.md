@@ -41,16 +41,19 @@ builds are fast.
   from the weakened-pair hypothesis `(W)` plus Theorem 2.2, derive
   `(log c)^τ · sqrt(log_2^* c) / log_2^* c ≤ exp(κ F(R'))` and its
   logarithmic form `τ log log c − (1/2) log log_2^* c ≤ κ F(R')`.
+- `FourTermABC/Absorption.lean` — the absorption step:
+  `logStar 3 c / log log c → 0`, and consequently for every `τ > 0`
+  there is `C` with `log_3^*(c) ≤ τ · log log c` for all `c ≥ C`.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6637 jobs) with Lean
+The project compiles: `lake build` succeeds (6639 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
-and Steps 3–4 (logarithmic form) are formalized.  The hard analytic part —
-absorption of `log_3^* c = o(log log c)`, monotonicity of `F`, and
-Corollary 2 — is not formalized.
+Steps 3–4 (logarithmic form), and the absorption step are formalized.
+What remains is the monotonicity of `F` (Step 5) and Corollary 2
+(`log H ≪_ε rad^ε`).
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
@@ -69,6 +72,7 @@ downstream files can use the lemmas.
       `FourTermABC/Theorem22.lean`.
 - [x] Steps 3–4 (logarithmic form):
       `FourTermABC/Analytic.lean` (`step3_combined`, `step4_log`).
-- [ ] Hard analytic part: absorption of `log_3^* c = o(log log c)`,
-      monotonicity of `F`, and Corollary 2; plan in
+- [x] Absorption of `log_3^* c = o(log log c)`:
+      `FourTermABC/Absorption.lean`.
+- [ ] Monotonicity of `F` (Step 5) and Corollary 2; plan in
       `../notes/11_lean_analytic_plan.md`.
