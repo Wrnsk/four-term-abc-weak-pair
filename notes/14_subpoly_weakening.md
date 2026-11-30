@@ -120,6 +120,32 @@ log H  ≤  exp( C F(R) )
 for a constant `C = C(τ, α, D, κ)`.  Corollary 2 of note 04 now gives
 (14.2).  ∎
 
+### 2.1 A stronger budget form
+
+The proof only uses that `τ log log c - log D(c)` grows like `η log log c`
+for some `η > 0`.  Indeed, if
+
+```
+∃ η > 0,   log D(u) ≤ (τ - η) log log u     (u → ∞),      (14.11)
+```
+
+then (14.5) gives
+
+```
+η log log c + (α - 1) log_3^* c  ≤  κ F(R'),
+```
+
+and since `(α - 1) log_3^* c = o(log log c)`, we get
+`(η/2) log log c ≤ κ F(R')` for large `c`.  The rest is unchanged.  Thus:
+
+- (14.11) implies (14.2);
+- (14.1) is the special case where one may take any `η < τ`;
+- `D(u) = (log u)^δ` with `δ < τ` satisfies (14.11) with `η = τ - δ`.
+
+This is the clean "budget" interpretation: the term `τ log log c` is the
+total budget, `D` may consume up to `τ - η`, and `η` is what remains for
+the absorption of `log_3^* c` and for the bound on `F`.
+
 ## 3. Examples
 
 ### 3.1 Iterated logarithms
@@ -165,15 +191,16 @@ so `(log H)^τ / exp((log log H)^γ) → ∞`.
 
 ### 3.3 The general slogan
 
-The proof only uses `log D(u) = o(log log u)`.  Equivalently, `D` can be
-any factor that is **subpolynomial in `log H`**:
+The proof only uses the budget condition (14.11).  A clean special case is
+`log D(u) = o(log log u)`, i.e. `D` is **subpolynomial in `log H`**:
 
 ```
 D(H) = (log H)^{o(1)}.
 ```
 
 In this sense the factor `log_2^* H` of the paper is not essential at all;
-any subpolynomial factor can stand in its place.
+any subpolynomial factor can stand in its place.  The budget form (14.11)
+is weaker still: it also allows `D(H) = (log H)^{τ - η}` for any `η > 0`.
 
 ## 4. The polynomial boundary
 
@@ -189,22 +216,26 @@ which is not `o(log log u)`.  The loss in (14.6) becomes
 (α - 1) log_3^* c + δ log log c,
 ```
 
-and the absorption (14.7) requires `δ < τ/2` for the given `τ`.  Thus:
+so the coefficient of `log log c` in (14.5) is `τ - δ`.  Thus:
 
-- `D(u) = (log u)^δ` with `δ < τ/2` works;
-- `δ ≥ τ/2` is not covered by this argument.
+- `D(u) = (log u)^δ` with `δ < τ` works (take `η = τ - δ` in (14.11));
+- `δ ≥ τ` is not covered by this argument.
 
 This is the same kind of trade-off as in note 12: the larger the factor
-`D`, the more of the budget `τ log log c` it consumes.
+`D`, the more of the budget `τ log log c` it consumes.  The extremal
+polynomial is `D(u) = (log u)^{τ - η}`; at `δ = τ` the budget is exhausted
+and the argument gives no bound on `log log c`.
 
 ## 5. Relation to the previous notes
 
 - Note 08 is the case `D ≡ 1`, `α ∈ [0,1]`.
 - Note 12's negative `α` is the case `D(u) = (log_2^* u)^{-α}`, a fixed
   power of `log_2^* u`.
-- The present note allows any `D` with `log D = o(log log)`, which includes
-  factors far larger than any fixed power of `log_2^* u` (e.g.
-  `exp((log log u)^γ)`), and also products of iterated-log powers.
+- The present note allows any `D` satisfying the budget condition (14.11),
+  in particular any `D` with `log D = o(log log)`.  This includes factors
+  far larger than any fixed power of `log_2^* u` (e.g.
+  `exp((log log u)^γ)`), products of iterated-log powers, and the
+  polynomial `D(u) = (log u)^δ` with `δ < τ`.
 - The statement is formulated for any fixed `α`.  For `α > 1` the
   hypothesis is stronger than the paper's, so the interesting range is
   `α ≤ 1`; for `α < 0` this composes with note 12.
