@@ -12,3 +12,7 @@ psm.txt
 # OS / editor noise
 .DS_Store
 Thumbs.db
+
+# Files for work
+NEXT_CHAT_PROMPT.md
+HANDOFF.md
