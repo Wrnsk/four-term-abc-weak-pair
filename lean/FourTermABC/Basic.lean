@@ -10,14 +10,14 @@ module
     and y = x₁ + x₂, then gcd(y, x₃) = gcd(y, x₄) = 1.
 -/
 
-import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Tactic
 
 namespace FourTermABC
 
 /-- If `x₁ + x₂ + x₃ + x₄ = 0` and `IsCoprime x₃ x₄`, then
 `IsCoprime (x₁ + x₂) x₃`. -/
-theorem isCoprime_add_add_of_sum_zero
+public theorem isCoprime_add_add_of_sum_zero
     (x₁ x₂ x₃ x₄ : ℤ)
     (h_sum : x₁ + x₂ + x₃ + x₄ = 0)
     (h_34 : IsCoprime x₃ x₄) :
@@ -29,7 +29,7 @@ theorem isCoprime_add_add_of_sum_zero
   linear_combination huv
 
 /-- Symmetric version: `IsCoprime (x₁ + x₂) x₄`. -/
-theorem isCoprime_add_add_of_sum_zero'
+public theorem isCoprime_add_add_of_sum_zero'
     (x₁ x₂ x₃ x₄ : ℤ)
     (h_sum : x₁ + x₂ + x₃ + x₄ = 0)
     (h_34 : IsCoprime x₃ x₄) :
@@ -41,7 +41,7 @@ theorem isCoprime_add_add_of_sum_zero'
   linear_combination huv
 
 /-- Combined statement. -/
-theorem isCoprime_pair_compl
+public theorem isCoprime_pair_compl
     (x₁ x₂ x₃ x₄ : ℤ)
     (h_sum : x₁ + x₂ + x₃ + x₄ = 0)
     (h_34 : IsCoprime x₃ x₄) :
@@ -50,7 +50,7 @@ theorem isCoprime_pair_compl
    isCoprime_add_add_of_sum_zero' x₁ x₂ x₃ x₄ h_sum h_34⟩
 
 /-- Corollary in terms of `Int.gcd`. -/
-theorem gcd_pair_compl
+public theorem gcd_pair_compl
     (x₁ x₂ x₃ x₄ : ℤ)
     (h_sum : x₁ + x₂ + x₃ + x₄ = 0)
     (h_34 : IsCoprime x₃ x₄) :

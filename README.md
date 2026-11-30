@@ -27,7 +27,7 @@ This repository records:
 ## Status
 
 - **Notes only.** No peer-reviewed publication; the Lean project contains
-  only the first coprimality lemma.
+  the coprimality lemma and the Step-1 reduction of note 04.
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -71,6 +71,8 @@ This repository records:
       Numerical experiments in `computations/` probe which additional
       hypotheses (`A1'`, `A1'''`, etc.) are typical.
 - [ ] Recursion for `|J| ≥ 3` in note 06.
+- [x] Lean formalization of the Step-1 reduction of note 04
+      (`lean/FourTermABC/Reduction.lean`, no `sorry`).
 - [ ] Lean formalization of `01_setup.md`.
 - [ ] Unconditional bound for `n = 5` (open).
 
