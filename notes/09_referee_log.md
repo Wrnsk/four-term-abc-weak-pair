@@ -185,7 +185,7 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
 - **Эффективность.** Нигде не используется эффективность; `C_δ` не
   вычислена, но это вопрос явных констант, а не корректности. Формулировка
   в §5.2 заметки 04 уточнена.
-- **Lean.** `lake build` проходит: 6643 jobs, Lean 4.37.0-rc1. Step 1
+- **Lean.** `lake build` проходит: 6647 jobs, Lean 4.37.0-rc1. Step 1
   формализован в `lean/FourTermABC/Reduction.lean`
   (`FourTermABC.exists_triple`, без `sorry`). В
   `lean/FourTermABC/Radical.lean` определён `rad` и доказана
@@ -199,8 +199,10 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
   `public`/`public import`. В `lean/FourTermABC/Absorption.lean` доказано
   поглощение. В `lean/FourTermABC/Step5.lean` определены `C0` и `F`,
   доказано `F u = g(log u)` на `[C0,∞)` и строгая монотонность `F` там же
-  (через производную `g`). Осталось сравнение `F(R') ≤ C_1 F(R)`
-  (компактность на `[2,C0]`) и Corollary 2.
+  (через производную `g`). В `lean/FourTermABC/Comparison.lean` доказано
+  `F(R') ≤ C1 F(R)` для `2 ≤ R' ≤ R` с явной
+  `C1 = exp(exp 1)/log 2` (вместо компактности/min-max). Осталась только
+  Corollary 2.
 - **Git.** Папка инициализирована из GitHub-клона
   (`Wrnsk/four-term-abc-weak-pair`, коммит `48d6be6`); сверху добавлены
   локальные коммиты. `lean/.lake` в `.gitignore`.

@@ -19,11 +19,12 @@ axiom, and Steps 3–4 in logarithmic form are done; the hard analytic part
   eventually).
 - `lean/FourTermABC/Step5.lean`: `C0`, `F`, `F = g(log u)` on
   `[C0, ∞)`, and `F` strictly increasing on `[C0, ∞)`.
+- `lean/FourTermABC/Comparison.lean`: `F(R') ≤ C1 F(R)` for
+  `2 ≤ R' ≤ R`, with explicit `C1` (no compactness).
 
 So the combinatorial reduction, the radical interface, `log_k^*`, the
-Theorem 2.2 axiom, Steps 3–4, the absorption step, and the monotonicity
-of `F` are done. What remains is the comparison `F(R') ≤ C_1 F(R)`
-(compactness on `[2, C0]`) and Corollary 2.
+Theorem 2.2 axiom, Steps 3–4, the absorption step, the monotonicity of
+`F`, and the comparison are done. What remains is Corollary 2.
 
 ## `log_k^*` (implemented)
 
@@ -84,8 +85,8 @@ theorem.
    (`Absorption.lean`).
 5. Monotonicity of
    `F u = (logStar 3 u / logStar 2 u) * Real.log u` — done
-   (`Step5.lean`); the comparison `F R' ≤ C_1 F R` for `2 ≤ R' ≤ R`
-   (compactness on `[2, C0]`) — **not done**.
+   (`Step5.lean`); the comparison `F R' ≤ C1 F R` for `2 ≤ R' ≤ R`
+   — done (`Comparison.lean`, explicit constants).
 6. Corollary 2: `(★)` ⇒ `log H ≪_ε rad^ε` — **not done**.
 
 ## Real-analysis ingredients
@@ -101,9 +102,8 @@ theorem.
 
 This is much larger than the reduction: likely a multi-session project.
 The reduction, `rad` interface, `logStar`, the Theorem 2.2 axiom,
-Steps 3–4, the absorption, and the monotonicity of `F` are done. The
-remaining comparison `F(R') ≤ C_1 F(R)` and Corollary 2 are mostly real
-analysis and can be deferred without affecting the correctness of the notes.
+Steps 3–4, the absorption, the monotonicity of `F`, and the comparison
+are done. Only Corollary 2 remains.
 
 ## References
 
