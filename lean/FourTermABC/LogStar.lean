@@ -10,15 +10,21 @@ import Mathlib.Tactic
   `log_k^*(t) = max (log_k t, 1)`, with the convention that an undefined
   iterated logarithm is replaced by `1`.
 
-  Mathlib's `Real.log` is `0` on non-positive inputs, so the `max ... 1`
-  implements the paper's truncation convention: once an inner iterate is
-  non-positive, the next `Real.log` is `0`, and the maximum is `1`.
+  **Caveat on Mathlib's `Real.log`.**  Mathlib defines `Real.log x` as
+  `log |x|` for `x ≠ 0` (and `0` at `0`), not as a junk value on
+  non-positive inputs.  For the arguments used in this project (`t ≥ 2`
+  and `k ≤ 3`), the iterates stay in a range where
+  `max (Nat.iterate Real.log k t) 1` still matches the paper's truncation
+  convention: the only possibly negative intermediate is `log (log t)`,
+  whose absolute value is `< e` for `t ≥ 2`, so the next logarithm is
+  `< 1`.  For very small `t`, the definition can deviate from the paper at
+  `k ≥ 2`; this is not used anywhere in the project.
 -/
 
 namespace FourTermABC
 
-/-- `log_k^*(t) = max (log_k t, 1)`, with undefined iterates treated as `1`
-via Mathlib's junk value `Real.log x = 0` for `x ≤ 0`. -/
+/-- `log_k^*(t) = max (log_k t, 1)` for the arguments used here (`t ≥ 2`,
+`k ≤ 3`); see the file docstring for the caveat on Mathlib's `Real.log`. -/
 public noncomputable def logStar (k : ℕ) (t : ℝ) : ℝ :=
   max (Nat.iterate Real.log k t) 1
 
