@@ -80,6 +80,10 @@ The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
 downstream files can use the lemmas.
 
+See [`../notes/13_lean_formalization_summary.md`](../notes/13_lean_formalization_summary.md)
+for a module map, the exact statements, and the caveat that `corollary2`
+is currently stated per quadruple rather than with a uniform `K`.
+
 ## Roadmap
 
 - [x] Coprimality lemma from note 04, Step 1.

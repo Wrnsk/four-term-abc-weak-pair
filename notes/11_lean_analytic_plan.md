@@ -115,6 +115,9 @@ Steps 3–4, the absorption, the monotonicity of `F`, the comparison, the
 auxiliary assembly lemmas, the final theorem `(★)`, and Corollary 2 are
 done. The only unproved mathematical input is `theorem_2_2`.
 
+See `notes/13_lean_formalization_summary.md` for the module map, exact
+statements, and the uniformity caveat on `corollary2`.
+
 ## References
 
 - `notes/04_four_term_weakened.md`, Steps 3–5 and Corollary 2.
