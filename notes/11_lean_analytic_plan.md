@@ -1,36 +1,44 @@
 # 11. Lean plan: the analytic chain (Steps 3–5)
 
-**Status:** plan, session 3. Not implemented. Not a mathematical note.
+**Status:** partially implemented (session 3): `logStar` and its basic
+lemmas are done; the analytic chain and Theorem 2.2 are not.
 
 ## What is already formalized
 
 - `lean/FourTermABC/Reduction.lean`: Step 1 (`exists_triple`).
 - `lean/FourTermABC/Radical.lean`: `rad` and `exists_triple_rad`
   (`R' | R`).
+- `lean/FourTermABC/LogStar.lean`: `logStar` and basic truncation lemmas.
 
-So the combinatorial reduction and the radical interface are done. What
-remains is the analytic part of note 04.
+So the combinatorial reduction, the radical interface, and the definition
+of `log_k^*` are done. What remains is the analytic part of note 04.
 
-## Next: `log_k^*`
+## `log_k^*` (implemented)
 
-Define the truncated iterated logarithm in Lean:
+Done in `lean/FourTermABC/LogStar.lean`:
 
 ```lean
 noncomputable def logStar (k : ℕ) (t : ℝ) : ℝ :=
   max (Nat.iterate Real.log k t) 1
 ```
 
-Prove:
+Proved:
 
-- `1 ≤ logStar k t`;
-- `logStar 1 t = max (Real.log t) 1`, and similarly for `k = 2, 3`;
-- on the region where the iterated logarithm is defined and `≥ 1`,
-  `logStar k t = log_k t`;
-- continuity and positivity where needed.
+- `1 ≤ logStar k t` and `0 < logStar k t`;
+- unfolding for `k = 0, 1, 2, 3`;
+- `logStar k t = 1` when the iterate is `≤ 1`, and
+  `logStar k t = log_k t` when the iterate is `≥ 1`;
+- `logStar (k+1) t = Real.log (logStar k t)` when both relevant iterates
+  are `≥ 1`;
+- `logStar 3 t = Real.log (logStar 2 t)` under the explicit hypotheses
+  `1 ≤ log (log t)` and `1 ≤ log (log (log t))`.
 
-Potential issue: Mathlib's `Real.log` is a junk value (`0`) on non-positive
-inputs.  The `max ... 1` masks this, and matches the paper's truncation
-convention (undefined ⇒ 1).  This should be checked carefully.
+Potential issue handled: Mathlib's `Real.log` is a junk value (`0`) on
+non-positive inputs.  The `max ... 1` masks this and matches the paper's
+truncation convention (undefined ⇒ 1).  The `rfl` proofs had to be replaced
+by `simp [logStar]` because exported theorems in Lean's `module` mode may
+not rely on unfolding a definition without exposing it; the current proofs
+compile.
 
 ## Theorem 2.2 as a clearly marked axiom
 
