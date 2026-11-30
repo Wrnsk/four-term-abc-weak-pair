@@ -87,7 +87,9 @@ public lemma strictMonoOn_g :
   exact div_pos hnum (pow_pos hxlog 2)
 
 /-- The absolute threshold from note 04, Step 4. -/
-public noncomputable def C0 : ℝ := Real.exp (Real.exp (Real.exp 1))
+@[expose] public noncomputable def C0 : ℝ := Real.exp (Real.exp (Real.exp 1))
+
+@[simp] public lemma C0_def : C0 = Real.exp (Real.exp (Real.exp 1)) := rfl
 
 public lemma one_lt_C0 : 1 < C0 := by
   unfold C0
@@ -104,8 +106,11 @@ public lemma one_lt_log_of_C0_le {u : ℝ} (hu : C0 ≤ u) : 1 < Real.log u := b
   exact lt_of_lt_of_le h1 hlogu_ge
 
 /-- `F(u) = (log_3^* u / log_2^* u) · log u`. -/
-public noncomputable def F (u : ℝ) : ℝ :=
+@[expose] public noncomputable def F (u : ℝ) : ℝ :=
   (logStar 3 u / logStar 2 u) * Real.log u
+
+@[simp] public lemma F_def (u : ℝ) :
+    F u = (logStar 3 u / logStar 2 u) * Real.log u := rfl
 
 /-- On `u ≥ C0`, all truncations are inactive and `F(u) = g(log u)`. -/
 public lemma F_eq_g {u : ℝ} (hu : C0 ≤ u) :
