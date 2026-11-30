@@ -33,14 +33,24 @@ builds are fast.
   plus basic lemmas: `1 ≤ logStar`, positivity, unfolding for
   `k = 0,1,2,3`, and `logStar (k+1) t = Real.log (logStar k t)` when the
   relevant iterates are `≥ 1`.
+- `FourTermABC/Theorem22.lean` — **Theorem 2.2 of Pasten–Sepúlveda-Manso,
+  taken as an axiom** (`FourTermABC.theorem_2_2`), with the exact statement
+  `log(c/a)/log_2^*(c) ≤ exp(κ · (log_3^* rad(bc)/log_2^* rad(bc)) ·
+  log rad(bc))`.  This is the only unproved mathematical input.
+- `FourTermABC/Analytic.lean` — the easy part of the analytic chain:
+  from the weakened-pair hypothesis `(W)` plus Theorem 2.2, derive
+  `(log c)^τ · sqrt(log_2^* c) / log_2^* c ≤ exp(κ F(R'))` and its
+  logarithmic form `τ log log c − (1/2) log log_2^* c ≤ κ F(R')`.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6633 jobs) with Lean
+The project compiles: `lake build` succeeds (6637 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
-The reduction, the `R' | R` interface, and `log_k^*` are formalized.  The
-analytic chain (Steps 3–5 of note 04) and Theorem 2.2 are not formalized.
+The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
+and Steps 3–4 (logarithmic form) are formalized.  The hard analytic part —
+absorption of `log_3^* c = o(log log c)`, monotonicity of `F`, and
+Corollary 2 — is not formalized.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
@@ -55,7 +65,10 @@ downstream files can use the lemmas.
       `FourTermABC/Radical.lean`.
 - [x] Definition of `log_k^*` and basic truncation lemmas:
       `FourTermABC/LogStar.lean`.
-- [ ] Analytic chain (Steps 3–5 of note 04): absorption of iterated logs;
-      plan in `../notes/11_lean_analytic_plan.md`.
-- [ ] Theorem 2.2 of Pasten–Sepúlveda-Manso as a clearly marked axiom,
-      followed by the full Lemma 1.
+- [x] Theorem 2.2 of Pasten–Sepúlveda-Manso as a clearly marked axiom:
+      `FourTermABC/Theorem22.lean`.
+- [x] Steps 3–4 (logarithmic form):
+      `FourTermABC/Analytic.lean` (`step3_combined`, `step4_log`).
+- [ ] Hard analytic part: absorption of `log_3^* c = o(log log c)`,
+      monotonicity of `F`, and Corollary 2; plan in
+      `../notes/11_lean_analytic_plan.md`.

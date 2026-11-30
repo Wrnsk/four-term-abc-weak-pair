@@ -1,7 +1,8 @@
 # 11. Lean plan: the analytic chain (Steps 3–5)
 
-**Status:** partially implemented (session 3): `logStar` and its basic
-lemmas are done; the analytic chain and Theorem 2.2 are not.
+**Status:** partially implemented (session 3): `logStar`, the Theorem 2.2
+axiom, and Steps 3–4 in logarithmic form are done; the hard analytic part
+(absorption, monotonicity of `F`, Corollary 2) is not.
 
 ## What is already formalized
 
@@ -9,9 +10,14 @@ lemmas are done; the analytic chain and Theorem 2.2 are not.
 - `lean/FourTermABC/Radical.lean`: `rad` and `exists_triple_rad`
   (`R' | R`).
 - `lean/FourTermABC/LogStar.lean`: `logStar` and basic truncation lemmas.
+- `lean/FourTermABC/Theorem22.lean`: Theorem 2.2 as a clearly marked
+  axiom.
+- `lean/FourTermABC/Analytic.lean`: Steps 3–4 in logarithmic form
+  (`step3_combined`, `step4_log`).
 
-So the combinatorial reduction, the radical interface, and the definition
-of `log_k^*` are done. What remains is the analytic part of note 04.
+So the combinatorial reduction, the radical interface, `log_k^*`, the
+Theorem 2.2 axiom, and the first half of the analytic chain are done.
+What remains is the absorption/monotonicity/Corollary 2 part.
 
 ## `log_k^*` (implemented)
 
@@ -40,9 +46,11 @@ by `simp [logStar]` because exported theorems in Lean's `module` mode may
 not rely on unfolding a definition without exposing it; the current proofs
 compile.
 
-## Theorem 2.2 as a clearly marked axiom
+## Theorem 2.2 as a clearly marked axiom (implemented)
 
-The exact interface, with `R' = rad (b * c)`:
+Implemented in `lean/FourTermABC/Theorem22.lean` as
+`FourTermABC.theorem_2_2`, with `κ` existential. The exact interface, with
+`R' = rad (b * c)`:
 
 ```lean
 axiom theorem_2_2
@@ -60,15 +68,17 @@ theorem.
 
 ## Analytic chain (Steps 3–5)
 
-1. `(W)` ⇒ `log (c/a) ≥ (log c)^τ * sqrt (logStar 2 c)`.
-2. Divide by `logStar 2 c`; apply Theorem 2.2.
+1. `(W)` ⇒ `log (c/a) ≥ (log c)^τ * sqrt (logStar 2 c)` — done
+   (`step3_log_ge`).
+2. Divide by `logStar 2 c`; apply Theorem 2.2 — done
+   (`step3_div`, `step3_combined`).
 3. Take logs:
-   `τ log log c - (1/2) log (logStar 2 c) ≤ ...`.
-4. Absorb `logStar 3 c = o (log log c)` and get `C_δ`.
+   `τ log log c - (1/2) log (logStar 2 c) ≤ ...` — done (`step4_log`).
+4. Absorb `logStar 3 c = o (log log c)` and get `C_δ` — **not done**.
 5. Monotonicity of
    `F u = (logStar 3 u / logStar 2 u) * Real.log u` and the comparison
-   `F R' ≤ C_1 F R` (for `2 ≤ R' ≤ R`) give `(★)`.
-6. Corollary 2: `(★)` ⇒ `log H ≪_ε rad^ε`.
+   `F R' ≤ C_1 F R` (for `2 ≤ R' ≤ R`) give `(★)` — **not done**.
+6. Corollary 2: `(★)` ⇒ `log H ≪_ε rad^ε` — **not done**.
 
 ## Real-analysis ingredients
 
@@ -82,9 +92,9 @@ theorem.
 ## Effort
 
 This is much larger than the reduction: likely a multi-session project.
-The reduction and `rad` interface are the parts where formalization catches
-the most errors (signs, cases, coprimality, divisibility); the analytic
-chain is mostly real analysis and can be deferred without affecting the
+The reduction, `rad` interface, `logStar`, the Theorem 2.2 axiom, and
+Steps 3–4 are done. The remaining absorption/monotonicity/Corollary 2 part
+is mostly real analysis and can be deferred without affecting the
 correctness of the notes.
 
 ## References

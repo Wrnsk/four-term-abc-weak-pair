@@ -4,3 +4,5 @@ public import FourTermABC.Basic
 public import FourTermABC.Reduction
 public import FourTermABC.Radical
 public import FourTermABC.LogStar
+public import FourTermABC.Theorem22
+public import FourTermABC.Analytic
