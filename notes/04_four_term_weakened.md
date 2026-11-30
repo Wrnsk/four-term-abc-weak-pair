@@ -423,7 +423,10 @@ log H  ≤  exp(C M_ε)  ≤  exp(C M_ε) · R^ε
    - `H = 1`: handled in Step 0; `(W)` is not used before this.
    - `H = 2` and `log_2^* H = 1`: `(W)` is well-defined; Step 1 is valid;
      `R ≥ 2` because `H ≥ 2`; Theorem 2.2 is applied to the resulting
-     triple, which satisfies `R' ≥ 2`.
+     triple, which satisfies `R' ≥ 2`. (In fact no admissible quadruple has
+     `H = 2`: pairwise coprimality allows at most one even entry, and a
+     zero sum then forces all four entries to be odd, so `H` is odd. The
+     case is vacuous but harmless.)
    - `c = 2` (so `log log c < 0`): the range `c < C_δ` is absorbed into the
      final constant; the identity `log log_2^* c = log_3^* c` is never used
      for such `c`. The split `c < C_δ` vs `c ≥ C_δ` is inclusive at

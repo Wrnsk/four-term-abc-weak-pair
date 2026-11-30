@@ -49,6 +49,7 @@ This repository records:
       07_attempt_recursion.md        -- documented failed attempt
       08_general_alpha.md            -- general α ∈ (0, 1]
       09_referee_log.md              -- referee log (session 2)
+      10_lean_reduction_plan.md      -- plan for the Lean Step-1 reduction
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I

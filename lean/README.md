@@ -33,6 +33,8 @@ scope. The reduction itself (Step 1 of note 04) is elementary.
 ## Roadmap
 
 - [x] Coprimality lemma from note 04, Step 1.
+- [ ] Step-1 reduction (combinatorial): plan in
+      `../notes/10_lean_reduction_plan.md`.
 - [ ] Definitions of `rad`, `log_k^*` (from note 01).
 - [ ] The full weakened pair lemma (note 04, Lemma 1) — depends on
       Theorem 2.2 of Pasten–Sepúlveda-Manso, which will be axiomatized
