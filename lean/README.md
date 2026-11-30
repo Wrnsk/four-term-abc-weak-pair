@@ -50,6 +50,7 @@ downstream files can use the lemmas.
 - [x] Definition of `rad` and the `R' | R` interface:
       `FourTermABC/Radical.lean`.
 - [ ] Definition of `log_k^*` (from note 01).
-- [ ] Analytic chain (Steps 3–5 of note 04): absorption of iterated logs.
+- [ ] Analytic chain (Steps 3–5 of note 04): absorption of iterated logs;
+      plan in `../notes/11_lean_analytic_plan.md`.
 - [ ] Theorem 2.2 of Pasten–Sepúlveda-Manso as a clearly marked axiom,
       followed by the full Lemma 1.
