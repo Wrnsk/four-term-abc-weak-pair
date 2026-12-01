@@ -40,6 +40,9 @@ This repository records:
    and also examples in the nontrivial regime `R < H`.  The large-`H`
    examples reduce to `S`-unit equations
    (`notes/17_H_on_I_obstruction.md`).
+8. A **no-go** for the `|J| ≥ 3` recursion: the natural pair/move
+   reductions to `|J| = 2` fail, with an explicit `n = 6` example
+   (`notes/18_J_ge_3_recursion.md`).
 
 ## Status
 
@@ -84,6 +87,7 @@ This repository records:
       15_alpha_D.md                  -- the combined (alpha, D) condition
       16_theorem_2_2_feasibility.md  -- what closing Theorem 2.2 would take
       17_H_on_I_obstruction.md       -- no-go for repartitioning H-on-I
+      18_J_ge_3_recursion.md         -- no-go for the |J|>=3 reduction
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -113,7 +117,10 @@ This repository records:
       `notes/17_H_on_I_obstruction.md`; a different argument is needed.
       Numerical experiments in `computations/` probe which additional
       hypotheses (`A1'`, `A1'''`, etc.) are typical.
-- [ ] Recursion for `|J| ≥ 3` in note 06.
+- [ ] Recursion for `|J| ≥ 3` in note 06.  The simple pair/move
+      reductions are ruled out by `notes/18_J_ge_3_recursion.md`; a
+      genuinely new argument (small singleton / non-coprime terms) is
+      needed.
 - [x] Lean formalization of the Step-1 reduction of note 04
       (`lean/FourTermABC/Reduction.lean`, no `sorry`).
 - [x] Lean formalization of `rad` and the `R' | R` interface
