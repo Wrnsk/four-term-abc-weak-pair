@@ -118,6 +118,25 @@ public lemma step3_combined_with_kappa {a b c : ℕ} {τ : ℝ} (κ : ℝ)
           Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ))) := by
   exact le_trans (step3_div (by exact_mod_cast ha) hW) h22
 
+/-- Step 3 with `κ` and `D` fixed externally. -/
+public lemma step3_combined_with_kappa_D {a b c : ℕ} {τ : ℝ} (κ : ℝ)
+    (h22 : Real.log ((c : ℝ) / (a : ℝ)) / logStar 2 (c : ℝ) ≤
+      Real.exp
+        (κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+              logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+          Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ))))
+    (ha : 0 < a) {D : ℝ} (hD : 0 < D)
+    (hW : (a : ℝ) ≤
+      (c : ℝ) / Real.exp (((Real.log (c : ℝ)) ^ τ *
+        Real.sqrt (logStar 2 (c : ℝ))) / D)) :
+    (Real.log (c : ℝ)) ^ τ * Real.sqrt (logStar 2 (c : ℝ)) /
+        (D * logStar 2 (c : ℝ)) ≤
+      Real.exp
+        (κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+              logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+          Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ))) := by
+  exact le_trans (step3_div_D (by exact_mod_cast ha) hD hW) h22
+
 /-- Step 4 from an externally supplied Step-3 inequality. -/
 public lemma step4_log_of_step3 {b c : ℕ} {τ κ : ℝ} (hc1 : 1 < c)
     (hstep3 : (Real.log (c : ℝ)) ^ τ * Real.sqrt (logStar 2 (c : ℝ)) /
@@ -233,5 +252,24 @@ public lemma step4_log_with_kappa {a b c : ℕ} {τ : ℝ} (κ : ℝ)
             logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
         Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ)) := by
   exact step4_log_of_step3 hc1 (step3_combined_with_kappa κ h22 ha hW)
+
+/-- Step 4 with `κ` and `D` fixed externally. -/
+public lemma step4_log_with_kappa_D {a b c : ℕ} {τ : ℝ} (κ : ℝ)
+    (h22 : Real.log ((c : ℝ) / (a : ℝ)) / logStar 2 (c : ℝ) ≤
+      Real.exp
+        (κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+              logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+          Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ))))
+    (ha : 0 < a) (hc1 : 1 < c) {D : ℝ} (hD : 0 < D)
+    (hW : (a : ℝ) ≤
+      (c : ℝ) / Real.exp (((Real.log (c : ℝ)) ^ τ *
+        Real.sqrt (logStar 2 (c : ℝ))) / D)) :
+    τ * Real.log (Real.log (c : ℝ)) -
+        (1 / 2) * Real.log (logStar 2 (c : ℝ)) - Real.log D ≤
+      κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+            logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+        Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ)) := by
+  exact step4_log_of_step3_D hc1 hD
+    (step3_combined_with_kappa_D κ h22 ha hD hW)
 
 end FourTermABC

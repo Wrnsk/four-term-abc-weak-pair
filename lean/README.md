@@ -74,10 +74,13 @@ builds are fast.
 - `FourTermABC/Budget.lean` — the budget step of note 14:
   `step4_log_budget`, which turns a `D` factor consuming at most `τ - η`
   of the `τ log log c` budget into `(η/2) log log c ≤ κ F(R')`.
+- `FourTermABC/UniformD.lean` — the full `D`-general theorem of note 14:
+  `main_bound_uniform_D` and `corollary2_uniform_D`, under
+  `log D(u) ≤ (τ - η) log log u` on `u ≥ C0`.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6657 jobs) with Lean
+The project compiles: `lake build` succeeds (6659 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -85,10 +88,11 @@ Steps 3–4 (logarithmic form), the absorption step, the monotonicity of
 `F`, the comparison `F(R') ≤ C1 F(R)`, the auxiliary assembly lemmas, the
 final theorem `(★)`, Corollary 2 (`log H ≪_ε rad^ε`), and the **uniform**
 forms of both are formalized.  The analytic `D`-chain of note 14
-(`step3_div_D`, `step4_log_of_step3_D`, `step4_log_budget`) is also
-formalized; the full `D`-general `main_bound` / `corollary2` is not yet.
-The only unproved mathematical input is the axiom `theorem_2_2`
-(Theorem 2.2 of Pasten–Sepúlveda-Manso); there is no `sorry`.
+(`step3_div_D`, `step4_log_of_step3_D`, `step4_log_budget`) and the full
+`D`-general `main_bound_uniform_D` / `corollary2_uniform_D` are also
+formalized.  The only unproved mathematical input is the axiom
+`theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); there is no
+`sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so

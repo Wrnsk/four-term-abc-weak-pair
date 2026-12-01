@@ -277,7 +277,12 @@ The analytic `D`-chain is now formalized in Lean:
   `τ log log c − log D(c) ≥ η log log c` plus the absorption of
   `(1/2) log_3^* c`).
 
-Remaining: the `D`-general versions of `main_bound` and `corollary2`,
-i.e. copying `Uniform.lean` with the new hypothesis `(W_D)` and the
-budget hypothesis.  The pen-and-paper proof above is complete; the
-analytic core is already checked by Lean.
+The full `D`-general theorem is now formalized in
+`lean/FourTermABC/UniformD.lean`:
+
+- `main_bound_uniform_D` — `(★)` for `(W_D)` with a uniform `C`;
+- `corollary2_uniform_D` — `log H ≪_ε rad^ε` for `(W_D)`, uniform in the
+  quadruple.
+
+The pen-and-paper proof above is complete, and its Lean counterpart is
+checked (modulo the single axiom `theorem_2_2`).
