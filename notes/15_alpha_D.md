@@ -133,8 +133,15 @@ methodological no-go as in note 14, §4.1.
 
 ## 5. Lean status
 
-The case `α = 1/2` with arbitrary `D` is formalized in
-`lean/FourTermABC/UniformD.lean` (`main_bound_uniform_D`,
-`corollary2_uniform_D`).  The general `α` requires replacing `sqrt` by
-`(log_2^* c)^α` in `step3_div`/`step4_log`; the rest of the chain is
-unchanged.  This is not yet formalized.
+Two of the three axes are formalized:
+
+- `α ∈ [0,1]`, `D ≡ 1`: `lean/FourTermABC/UniformAlpha.lean`
+  (`main_bound_uniform_alpha`, `corollary2_uniform_alpha`);
+- `α = 1/2`, arbitrary `D` satisfying the budget:
+  `lean/FourTermABC/UniformD.lean` (`main_bound_uniform_D`,
+  `corollary2_uniform_D`).
+
+The combined `(α, D)` version requires replacing `sqrt` by
+`(log_2^* c)^α` in the `D`-chain of `UniformD.lean`; the analytic pieces
+are already present (`step3_div_alpha`, `step4_log_of_step3_alpha`,
+`step4_log_budget`).  This is not yet formalized.

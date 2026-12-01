@@ -45,8 +45,9 @@ This repository records:
   assembly lemmas, the final theorem `(★)`, Corollary 2
   (`log H ≪_ε rad^ε`), the uniform forms of both, the analytic
   `D`-chain of note 14 (`step3_div_D`, `step4_log_of_step3_D`,
-  `step4_log_budget`), and the full `D`-general theorem
-  (`main_bound_uniform_D`, `corollary2_uniform_D`).
+  `step4_log_budget`), the full `D`-general theorem
+  (`main_bound_uniform_D`, `corollary2_uniform_D`), and the `α`-general
+  theorem (`main_bound_uniform_alpha`, `corollary2_uniform_alpha`).
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -127,7 +128,9 @@ This repository records:
 - [x] Full `D`-general `main_bound` / `corollary2` (note 14,
       `lean/FourTermABC/UniformD.lean`).
 - [x] The combined `(α, D)` condition (`notes/15_alpha_D.md`).
-- [ ] Lean formalization of the general `α` (note 15).
+- [x] Lean formalization of the general `α` (note 08,
+      `lean/FourTermABC/UniformAlpha.lean`).
+- [ ] Lean formalization of the combined `(α, D)` condition (note 15).
 - [x] Lemma 1 + Corollary 2 formalized modulo the axiom
       `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); no `sorry`.
 - [ ] Unconditional bound for `n = 5` (open).
@@ -150,7 +153,10 @@ Main public theorems:
   uniform;
 - `FourTermABC.main_bound_uniform_D` and
   `FourTermABC.corollary2_uniform_D` — the `D`-general versions of
-  note 14.
+  note 14;
+- `FourTermABC.main_bound_uniform_alpha` and
+  `FourTermABC.corollary2_uniform_alpha` — the `α`-general versions of
+  note 08.
 
 `#print axioms FourTermABC.corollary2_uniform` reports only `propext`,
 `Classical.choice`, `theorem_2_2`, `Quot.sound`; there is no `sorry`.  See
