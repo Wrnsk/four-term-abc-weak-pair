@@ -107,8 +107,9 @@ default, and the public API is marked `public` (with `public import`), so
 downstream files can use the lemmas.
 
 See [`../notes/13_lean_formalization_summary.md`](../notes/13_lean_formalization_summary.md)
-for a module map, the exact statements, and the caveat that `corollary2`
-is currently stated per quadruple rather than with a uniform `K`.
+for a module map and the exact statements, and
+[`../notes/16_theorem_2_2_feasibility.md`](../notes/16_theorem_2_2_feasibility.md)
+for what closing the last axiom (Theorem 2.2) would require.
 
 ## Roadmap
 

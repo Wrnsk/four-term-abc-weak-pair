@@ -18,8 +18,10 @@ import Mathlib.Tactic
         exp( κ · (log_3^*(rad(bc)) / log_2^*(rad(bc))) · log(rad(bc)) ).
 
   The constant `κ > 0` is existential and absolute.  We do **not** prove
-  Theorem 2.2 here; formalizing Mathlib's Matveev bound / linear forms in
-  logarithms is out of scope.  See `lean/README.md`.
+  Theorem 2.2 here: the paper derives it from Matveev's theorem on linear
+  forms in logarithms (Lemma 2.1 of the paper).  See
+  `notes/16_theorem_2_2_feasibility.md` for the proof sketch, what a Lean
+  proof would require, and the realistic three-level scope.
 -/
 
 namespace FourTermABC
