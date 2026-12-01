@@ -32,6 +32,9 @@ This repository records:
    factor `D(H)` that is subpolynomial in `log H`
    (`log D(H) = o(log log H)`), e.g. `D(H) = exp((log log H)^γ)` with
    `γ < 1` (`notes/14_subpoly_weakening.md`).
+6. The **most general condition** proved here, combining `α` and `D`:
+   `|x_i+x_j| ≤ H / exp((log H)^τ (log_2^* H)^α / D(H))`
+   (`notes/15_alpha_D.md`).
 
 ## Status
 
@@ -70,6 +73,7 @@ This repository records:
       12_alpha_tradeoff.md           -- negative alpha: compact-uniformity/trade-off
       13_lean_formalization_summary.md -- module map, exact Lean statements
       14_subpoly_weakening.md        -- subpolynomial factor D(H)
+      15_alpha_D.md                  -- the combined (alpha, D) condition
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -122,6 +126,8 @@ This repository records:
       (`step3_div_D`, `step4_log_of_step3_D`, `step4_log_budget`).
 - [x] Full `D`-general `main_bound` / `corollary2` (note 14,
       `lean/FourTermABC/UniformD.lean`).
+- [x] The combined `(α, D)` condition (`notes/15_alpha_D.md`).
+- [ ] Lean formalization of the general `α` (note 15).
 - [x] Lemma 1 + Corollary 2 formalized modulo the axiom
       `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); no `sorry`.
 - [ ] Unconditional bound for `n = 5` (open).
