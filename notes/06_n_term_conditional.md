@@ -144,10 +144,15 @@ with `C := C' C_1`. Since `c = H`, this is `(★n)`.  ∎
 3. **Small pair in `n ≥ 5`.** If `y = x_{j_1} + x_{j_2}` is small but `H`
    is attained on `I` (i.e. on the complementary side), then `y` need not
    be coprime to any element of `I`. Two possible workarounds:
-   - require **two disjoint small pairs** (so the pairwise coprimality of
-     the resulting sub-sums is automatic);
-   - allow non-coprime inputs, using the weaker Theorem 1.2 of
-     Pasten–Sepúlveda-Manso (`rad(abc)` rather than `rad(bc)`).
+   - require **two disjoint small pairs plus an extra coprimality
+     hypothesis**.  Disjointness alone does not make the sub-sums
+     coprime: if `y = x_i + x_j` and `y' = x_k + x_l` are disjoint and
+     `x_m` is the remaining term, then `y + y' = -x_m`, so
+     `gcd(y, y') = gcd(y, x_m)`, which need not be `1`;
+   - allow non-coprime inputs.  Note that Theorem 1.2 of
+     Pasten–Sepúlveda-Manso is stated for coprime `a, b, c`; replacing
+     `rad(bc)` by `rad(abc)` does not by itself make it applicable to
+     non-coprime triples.
    Both are left for future work.
 
 4. **Comparison with the literature.** For `n = 4`, the sharpest

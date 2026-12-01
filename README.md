@@ -38,9 +38,8 @@ This repository records:
 7. A **no-go** for the remaining `n = 5` case `H` on `I`: the natural
    repartitioning to the pair-side case fails for `τ = 1/2` and
    `H ≥ 11` (general `τ < 1`: `H ≥ H₀(τ)`), with an explicit family and
-   also examples in the nontrivial regime `R < H`.  The large-`H`
-   examples are found in a restricted smooth search; whether non-smooth
-   ones exist is open (`notes/17_H_on_I_obstruction.md`).
+   also examples in the nontrivial regime `R < H`, including a
+   non-smooth example at `τ = 3/4` (`notes/17_H_on_I_obstruction.md`).
 8. A **no-go** for the `|J| ≥ 3` recursion: the natural repartitioning
    to `|J| = 2` fails, for each fixed `τ < 1` and all sufficiently large
    `H`, with an infinite family of `n = 6` examples
