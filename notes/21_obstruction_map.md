@@ -1,0 +1,166 @@
+# The `n ≥ 5` open cases: an obstruction map
+
+This note consolidates notes 17–20.  It does not prove a new bound; it
+records what is proved, what is conditional, and exactly which input is
+missing for the remaining cases of the conditional `n`-term theorem.
+
+## 1. What is proved
+
+For `n = 4`, the project proves (conditionally on Theorem 2.2, i.e. on
+Matveev's linear forms) the sharpened four-term bound with the radical
+`R = rad(x_1 x_2 x_3 x_4)`, formalized in Lean
+(`notes/04`, `notes/13`, `lean/FourTermABC`).
+
+For `n ≥ 5`, note 06 proves a conditional bound under a partition
+`{1,...,n} = I ⊔ J` with `|J| = 2`, `H` attained on `J`, and the
+complementary sum `z = Σ_{i∈I} x_i` small.  The proof reduces to a
+three-term abc triple and applies Theorem 2.2.
+
+The remaining cases are:
+
+1. `n = 5`, `|J| = 2`, but `H` attained on `I` (the triple side);
+2. `|J| ≥ 3`.
+
+## 2. Case `H` on `I`
+
+Note 17 gives the explicit family, for primes `H ≡ 5 (mod 6)`, `H ≥ 11`,
+
+```
+(H, -(H-1)/2, -(H-3)/2, -3, 1).
+```
+
+It has `z = 2`, the small pair `(-3,1)`, and **every** pair containing
+`H` has sum at least `(H+1)/2`.  For `τ = 1/2` and `H ≥ 11`,
+`T(H) < H/2 < (H+1)/2`, so no repartitioning with `H` on the pair side
+satisfies the smallness hypothesis.  For general `τ < 1` the same holds
+for `H ≥ H₀(τ)`.  The `H = 5` member is not a witness (`z = 2 > T(5)`).
+
+The obstruction is not confined to the trivial regime `R ≥ H` (where
+the Corollary 2 form is easy).  Note 17 also gives `R < H` examples,
+found by a restricted smooth search:
+
+```
+(32, -27, -1, -5, 1),        z = 4,  R = 30;
+(256, -243, -11, -1, -1),    z = 2,  R = 66;
+(1024, -289, -729, -5, -1),  z = 6,  R = 510.
+```
+
+At `τ = 1/2` the smallest pairs with `H` are `5, 13, 295`, all above
+`T(H)`.  At `τ = 3/4`, the tuple `(32768, -32761, -5, -1, -1)` is a
+**non-smooth** `R < H` obstruction (`T ≈ 4.65`, `z = 2`, smallest pair
+`7`, `R = 1810`).
+
+Note 19 analyses the natural small-singleton reduction: the triple
+
+```
+(-z) + x_1 + (x_2+x_3) = 0
+```
+
+has a small term `-z`, but Theorem 2.2 then involves the radical
+
+```
+R'' = rad(z · x_1 · (x_1 - z)),
+```
+
+and `x_1 - z` can contain primes not in `R`.  The first few `R < H`
+examples have `R'' > R` (e.g. `254 > 66`, `3054 > 510`), and in those
+examples the triple also fails coprimality (`gcd(z,x_1) > 1`).
+
+Note 20 turns this into a conditional lemma.  After dividing by
+`d = gcd(z,x_1)` (which handles the `gcd > 1` examples) and normalising
+`x_1 = H > 0`, if `z ≠ 0`, `|z| ≤ H^{1-η}` (`0 < η < 1`), and
+
+```
+R'' ≤ C R          (or   R'' ≤ R^{1+o(1)}),
+```
+
+then
+
+```
+log H ≤ exp(C_1 F(R)),      C_1 = C_1(η,C,κ,c_0).
+```
+
+So the `H`-on-`I` case is **reduced exactly** to this radical estimate.
+Numerically `R''/R` stays bounded on the two families up to `2·10^5`
+(max `≈ 6.88` and `≈ 5.20`, no growth), but a uniform bound is a
+number-theoretic statement about smooth consecutive numbers (an
+`S`-unit-type condition), not a combinatorial one.
+
+## 3. Case `|J| ≥ 3`
+
+Note 18 gives an infinite family for `H ≡ 5 (mod 12)`, `H ≥ 5`:
+
+```
+(H, -(H+1)/2, -(H-3)/2, -1, -1, 1),      J = {1,2,3},  z = -1.
+```
+
+It is pairwise coprime, has `H` on `J`, and every pair containing `H`
+has sum at least `(H-1)/2`.  For each fixed `τ < 1` and `H ≥ H₀(τ)`,
+
+```
+1 = |z| ≤ T(H) < H/e < (H-1)/2 ≤ |z'|,
+```
+
+so no repartitioning to `|J| = 2` works.  The `H = 5` member is a
+universal witness for every `τ < 1`.
+
+For `|J| = 3`, "choose a pair" and "move one element" are the same
+operation; there is only one repartitioning to test.  The note checks
+all five pairs containing `H` and retracts an earlier averaging
+heuristic (a large mean does not preclude one small value).
+
+## 4. The common pattern
+
+In both cases, a **small sum** (a triple sum `z`, or a complementary sum
+`z`) does not produce a **small pair** to which the four-term or
+three-term abc bound applies.  The natural reductions either:
+
+- lose the condition `H` on the small side (note 17 repartitioning), or
+- introduce an auxiliary term whose radical is not controlled by `R`
+  (note 19: `x_1 - z`; note 17 §5.1: `x_2+x_3`).
+
+This is the same wall in two guises.  The four-term lemma avoids it
+because its small pair consists of two original terms and the
+complementary pair's radical divides `R` by pairwise coprimality.  A
+small singleton, or a sum of three or more terms, does not have this
+property.
+
+## 5. What is missing
+
+For `H` on `I`, the missing input is the radical estimate
+
+```
+R'' = rad(z · x_1 · (x_1 - z)) ≤ C R
+```
+
+(or `R'' ≤ R^{1+o(1)}`).  This is a number-theoretic estimate about
+radicals of differences, related to smooth consecutive numbers.  It is
+not a consequence of Theorem 2.2 or of pairwise coprimality.
+
+For `|J| ≥ 3`, the missing input is a genuinely new reduction: a bound
+for `(|J|+1)`-term equations with a small **single term** and controlled
+auxiliary radicals, or an induction that avoids the repartitioning.
+
+## 6. Status table
+
+| Case | Status | Missing input |
+|---|---|---|
+| `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
+| `n = 5`, `|J| = 2`, `H` on `J` | note 06, conditional | Theorem 2.2 |
+| `n = 5`, `H` on `I` | no-go for repartitioning; conditional on `R''≤CR` | radical estimate |
+| `|J| ≥ 3` | no-go for simple repartitioning | new reduction |
+
+The Lean development covers `n = 4` only; notes 17–20 are pen-and-paper
+`n = 5/6` statements.  The only unproved Lean input remains
+`theorem_2_2`.
+
+## 7. Recommendations
+
+1. The `H`-on-`I` case should be attacked through the radical estimate
+   `R'' ≤ C R` (or a restricted version), not through more
+   repartitioning.
+2. The `|J| ≥ 3` case needs a new lemma, not a case split; the infinite
+   family of note 18 shows that the obvious reductions are unavailable.
+3. A Lean formalization of the conditional `n = 5` theorem, with
+   `R'' ≤ C R` as an explicit hypothesis, is feasible and would separate
+   the combinatorial part from the number-theoretic input.
