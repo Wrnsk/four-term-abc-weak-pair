@@ -77,6 +77,7 @@ This repository records:
       13_lean_formalization_summary.md -- module map, exact Lean statements
       14_subpoly_weakening.md        -- subpolynomial factor D(H)
       15_alpha_D.md                  -- the combined (alpha, D) condition
+      16_theorem_2_2_feasibility.md  -- what closing Theorem 2.2 would take
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -134,6 +135,9 @@ This repository records:
       `lean/FourTermABC/UniformAlpha.lean`).
 - [x] Lean formalization of the combined `(α, D)` condition (note 15,
       `lean/FourTermABC/UniformAlphaD.lean`).
+- [ ] Conditional proof of Theorem 2.2 from Matveev's linear forms in
+      logarithms (feasibility study in
+      `notes/16_theorem_2_2_feasibility.md`).
 - [x] Lemma 1 + Corollary 2 formalized modulo the axiom
       `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); no `sorry`.
 - [ ] Unconditional bound for `n = 5` (open).
