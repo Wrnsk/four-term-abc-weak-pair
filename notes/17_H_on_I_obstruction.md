@@ -8,12 +8,14 @@ attained on `J'`, and hope that the complementary triple sum is still
 small.
 
 This note gives an explicit family showing that this repartitioning
-**fails** for the relevant range `τ < 1`.  It is a no-go for the simple
+**fails** for `τ = 1/2` (the case of notes 04/05/06), and more generally
+for `τ < 1` once `H` is large enough.  It is a no-go for the simple
 reduction, not a counterexample to the conjecture.
 
 ## 1. The family
 
-Let `H > 3` be a prime with `H ≡ 5 (mod 6)`, and put
+Let `H ≥ 11` be a prime with `H ≡ 5 (mod 6)` (the case `H = 5` is a
+small exception: `z = 2 > T(5)`), and put
 
 ```
 x_1 = H,
@@ -30,7 +32,7 @@ Then:
 3. the `x_i` are pairwise coprime;
 4. `z := x_1 + x_2 + x_3 = 2`;
 5. `x_4 + x_5 = -2`;
-6. every pair containing `x_1` has sum at least `H - 3` in absolute
+6. every pair containing `x_1` has sum at least `(H+1)/2` in absolute
    value.
 
 Indeed, (1) is immediate:
@@ -47,7 +49,9 @@ For (6), the sums with `x_1` are
 (H+1)/2,  (H+3)/2,  H-3,  H+1,
 ```
 
-whose minimum absolute value is `H-3`.
+whose minimum absolute value is `(H+1)/2` for `H > 7` (indeed
+`(H+1)/2 < H-3` exactly when `H > 7`).  The earlier claim `H-3` was
+wrong; `H-3` is the *largest* of the first three, not the smallest.
 
 ## 2. The threshold for `τ < 1`
 
@@ -57,25 +61,23 @@ Let
 T(H) = H / exp( (log H)^τ · sqrt(log_2^* H) ).
 ```
 
-For `τ < 1`,
+For `τ = 1/2` and `H ≥ 11`,
 
 ```
-(log H)^τ · sqrt(log_2^* H) = o(log H),
+(log H)^{1/2} · sqrt(log_2^* H) ≥ (log 11)^{1/2} > 1.5,
 ```
 
-because `log_2^* H = log log H` and `sqrt(log log H) = o((log H)^{1-τ})`
-for every `τ < 1`.  Hence
+so `T(H) < H/2`.  Also `T(H) > 2` for `H ≥ 11` (checked directly; see
+`computations/verify_H_on_I_family.py`).  Hence
 
 ```
-T(H) = exp( log H - o(log H) )  →  ∞,
-T(H)/H = exp( -o(log H) )  →  0.
+2 ≤ T(H)  <  H/2  <  (H+1)/2.
 ```
 
-So for all sufficiently large `H` (and in fact already for `H ≥ 11`),
-
-```
-2 ≤ T(H)  <  H - 3.
-```
+For general `τ < 1`, the same conclusion holds for `H ≥ H_0(τ)`:
+`(log H)^τ sqrt(log_2^* H) → ∞` and is `o(log H)`, so `T(H) → ∞` and
+`T(H)/H → 0`.  The threshold `H_0(τ)` depends on `τ` (for `τ = 0.9`,
+for instance, `T(11) < 2`).
 
 ## 3. The obstruction
 
@@ -95,7 +97,7 @@ z' = -(x_1 + x_k),
 ```
 
 so the smallness condition (c) for this partition is
-`|x_1 + x_k| ≤ T(H)`.  But by (6), `|x_1 + x_k| ≥ H - 3 > T(H)`.
+`|x_1 + x_k| ≤ T(H)`.  But by (6), `|x_1 + x_k| ≥ (H+1)/2 > T(H)`.
 Hence **no** partition with `H` on the pair side satisfies (c).
 
 This is the no-go: the `H`-on-`I` case cannot be reduced to the
@@ -103,11 +105,14 @@ This is the no-go: the `H`-on-`I` case cannot be reduced to the
 
 ### 3.1 The `R < H` regime
 
-In the prime family of §1, `H` is prime, so `R = rad(x_1 ... x_5) ≥ H`,
-and the desired conclusion `log H ≪_ε R^ε` is **trivial** for large `H`
+In the prime family of §1, `H` is prime, so `R = rad(x_1 ... x_5) ≥ H`.
+The **Corollary 2 form** `log H ≪_ε R^ε` is then trivial for large `H`
 (since `R ≥ H`, the right-hand side grows like `H^ε`, much faster than
-`log H`).  So the prime family only rules out the reduction in a regime
-where the theorem is easy.
+`log H`).  The stronger form of note 05/Lean,
+`log H ≤ exp(C F(R))`, is not addressed by this remark; it is also true
+for `R ≥ H` and large `H`, but requires a separate estimate.  So the
+prime family only rules out the reduction in a regime where the
+Corollary 2 estimate is easy.
 
 The obstruction is not confined to that regime.  A small search
 (`computations/search_R_lt_H_obstruction.py`) finds, already for
@@ -151,29 +156,35 @@ The examples have a number-theoretic shape.  In the pattern
 (H, -B, -(A-z), C, -(z+C)),      A + B = H = 2^k,
 ```
 
-the condition `R < H` forces `A`, `B`, `A-z` to be smooth, i.e. to be
-`S`-units for a small set of primes `S`.  Thus the large-`H`
-obstructions correspond to solutions of the **`S`-unit equation**
+the examples found are `S`-smooth for `S = {3,5,7,11,13,17}`.  **This is
+a property of the search, not a consequence of `R < H`:** the condition
+`R < H` bounds the product of the radicals, but a number can have a
+large prime factor and still small radical, and the set of primes may
+depend on `H`.
+
+Within the restricted `S`-smooth regime, the obstructions correspond to
+solutions of the **`S`-unit equation**
 
 ```
 A + B = 2^k,        A, B ∈ Z_S,
 ```
 
-with `A, B` positive and `A-z` also in `Z_S`.  By the theory of
-`S`-unit equations (Baker's method, linear forms in logarithms), for a
-fixed finite `S` there are only finitely many solutions.  The examples
+with `A, B` positive and `A-z` also in `Z_S`.  For a fixed finite `S`,
+this equation has finitely many solutions (Baker's method, linear forms
+in logarithms).  The examples
 
 ```
 32 = 5 + 27,      256 = 13 + 243,      1024 = 735 + 289
 ```
 
-are such solutions for `S = {3,5,7,11,13,17}`; the search suggests they
-may be the only ones in this range.
+are such solutions for `S = {3,5,7,11,13,17}`; the restricted search
+finds no further ones up to `2^30`.  Whether **non-`S`-smooth**
+obstructions exist is open, so this is a heuristic/restricted-regime
+statement, not a completeness result.
 
-This explains why the combinatorial repartitioning stalls: proving that
-the list is complete, or finding further examples, is an `S`-unit
-computation, not a finite-case check.  It is another deep input of the
-same family as Matveev's theorem (note 16).
+This is a side question about the obstruction search, not an input to the
+main conditional bound.  Note 16's statement that `theorem_2_2` is the
+only unproved input refers to the main development, not to this search.
 
 ## 4. What this does and does not show
 
