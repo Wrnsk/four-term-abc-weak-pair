@@ -83,10 +83,15 @@ builds are fast.
 - `FourTermABC/UniformAlphaD.lean` — the combined `(α, D)` theorem of
   note 15: `main_bound_uniform_alpha_D` and
   `corollary2_uniform_alpha_D`.
+- `FourTermABC/ConditionalSingleton.lean` — the analytic core of note 20:
+  `conditional_triple_bound` (from `rad (b*c) ≤ R`) and
+  `conditional_triple_bound_rad` (from `rad (a*b*c) ≤ R`); both conclude
+  `log c ≤ exp(C F R)` for a pairwise coprime triple `a+b=c` satisfying
+  `(W)`.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6663 jobs) with Lean
+The project compiles: `lake build` succeeds (6665 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -98,9 +103,12 @@ forms of both are formalized.  The analytic `D`-chain of note 14
 `D`-general `main_bound_uniform_D` / `corollary2_uniform_D`, and the
 `α`-general `main_bound_uniform_alpha` / `corollary2_uniform_alpha`, and
 the combined `(α, D)` `main_bound_uniform_alpha_D` /
-`corollary2_uniform_alpha_D` are also formalized.  The only unproved
-mathematical input is the axiom `theorem_2_2` (Theorem 2.2 of
-Pasten–Sepúlveda-Manso); there is no `sorry`.
+`corollary2_uniform_alpha_D` are also formalized.  The conditional
+triple transfer of note 20 is formalized in
+`ConditionalSingleton.lean` (`conditional_triple_bound`,
+`conditional_triple_bound_rad`).  The only unproved mathematical input is
+the axiom `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); there is
+no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
