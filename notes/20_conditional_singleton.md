@@ -22,113 +22,167 @@ and suppose `H` is attained on `I = {1,2,3}`:
 z := x_1 + x_2 + x_3 = -(x_4 + x_5),        |z| small.
 ```
 
-Assume, for the orientation in which `x_1 = H > 0` and `x_2 + x_3 < 0`,
+Assume `z ≠ 0`, and put
 
 ```
-a := |z|,    b := |x_2 + x_3|,    c := H,
-a + b = c.
+d := gcd(z, x_1),        z_1 := z/d,   y_1 := x_1/d,
+w := (x_2 + x_3)/d = (z - x_1)/d.
 ```
 
-Assume also `gcd(z, x_1) = 1`; then `gcd(z, x_2+x_3) = 1` as well,
-because `x_2+x_3 = z - x_1`, and `gcd(x_1, x_2+x_3) = gcd(x_1, -z) = 1`.
-So the triple
+Then
 
 ```
--z,   x_1,   x_2 + x_3
+-z_1 + y_1 + w = 0,                                       (20.1)
 ```
 
-is pairwise coprime.
+and the three terms are pairwise coprime: `gcd(z_1,y_1)=1`,
+`gcd(z_1,w)=gcd(z_1,z_1-y_1)=1`, and `gcd(y_1,w)=1`.  This division
+step is what allows the `R < H` examples of note 17, where
+`gcd(z,x_1) = 4, 2, 2`, to be covered.
 
-Write
+Let `a', b', c'` be the absolute values of the three terms of (20.1),
+ordered so that `a' + b' = c'`.  Since one of the terms is `y_1 = H/d`,
 
 ```
-R  = rad(x_1 x_2 x_3 x_4 x_5),
+c' ≥ H/d.                                                 (20.2)
+```
+
+Define
+
+```
+R   = rad(x_1 x_2 x_3 x_4 x_5),
 R'' = rad(z · x_1 · (x_1 - z)).
 ```
 
+The radical of the divided triple is
+
+```
+R''' = rad(z_1 · y_1 · w) = rad( (z/d)(x_1/d)((x_1-z)/d) ),
+```
+
+and `R''' | R''`, hence `R''' ≤ R''`.
+
 ## 2. The conditional lemma
 
-**Lemma.**  Suppose `|z| ≤ H^{1-η}` for some fixed `η > 0`, and suppose
-there is a constant `C` with
+**Lemma.**  Work in the setup of §1 (in particular `z ≠ 0` and
+`d = gcd(z,x_1)`).  Assume:
+
+1. `|z| ≤ H^{1-η}` for some fixed `0 < η < 1`;
+2. `R'' ≤ C R` for some constant `C`.
+
+Then there is a constant `C_1` (depending on `η`, `C`, and the constants
+of Theorem 2.2) such that
 
 ```
-R'' ≤ C R.                                                (H1)
+log H  ≤  exp( C_1 F(R) ).                                (20.3)
 ```
 
-Then there is a constant `C_1` (depending on `η`, `C`, and the
-constants of Theorem 2.2) such that
-
-```
-log H  ≤  exp( C_1 F(R) ).                                (20.1)
-```
-
-If instead `R'' ≤ R^{1+o(1)}`, then (20.1) holds with `C_1` replaced by
-`2κ` for large `R`, where `κ` is the constant of Theorem 2.2.
+If instead `R'' ≤ R^{1+o(1)}`, then (20.3) holds with a larger constant
+(for large `R`).
 
 ## 3. Proof
 
-Apply Theorem 2.2 to the triple `(a, b, c) = (|z|, |x_2+x_3|, H)`.
-The triple is pairwise coprime, `a + b = c`, and `a ≤ c^{1-η}` by
-hypothesis.  Hence
+**Step 1: reduce to a coprime triple.**  By §1, (20.1) is a three-term
+equation in pairwise coprime integers.  Let `a',b',c'` be as above.
+
+We claim `a' ≤ (c')^{1-η}`.  Indeed, `a' = |z|/d`, while
+`c' ≥ H/d`, so
 
 ```
-log H  ≤  exp( κ F(R'') )                                 (20.2)
+(c')^{1-η} ≥ (H/d)^{1-η} = H^{1-η}/d^{1-η} ≥ H^{1-η}/d ≥ |z|/d = a',
 ```
 
-for the constant `κ` of Theorem 2.2.
+where we used `d ≥ 1` and `|z| ≤ H^{1-η}`.
 
-If Theorem 2.2 is stated in the `log(c/a)` form rather than the
-`log c` form, the same conclusion follows: `log a ≤ (1-η) log H`, so
-
-```
-log H  =  log a + log(H/a)
-       ≤  (1-η) log H + exp( κ F(R'') ),
-```
-
-hence `η log H ≤ exp(κ F(R''))` and `log H ≤ (1/η) exp(κ F(R''))`.
-The factor `1/η` is absorbed into the constant.
-
-Now use (H1).  The function `F(u) = (log_3^* u / log_2^* u) · log u` is
-increasing for `u ≥ 2`, and for fixed `C`,
+**Step 2: apply Theorem 2.2.**  The theorem gives
 
 ```
-F(C R) = F(R) + O_C(1)                                    (20.3)
+log(c'/a') / log_2^* c'  ≤  exp( κ F(R''') )              (20.4)
 ```
 
-because the iterated logarithms change by `o(1)` and `log(CR) =
-log R + O(1)`.  Therefore
+for the constant `κ` of Theorem 2.2 (this is the form with the
+`log_2^* c'` denominator; see note 04, eq. (2.1)).  Since
+`a' ≤ (c')^{1-η}`,
 
 ```
-exp( κ F(R'') )  ≤  exp( κ F(R) + O_C(1) )
-                 =  O_C(1) · exp( κ F(R) ).
+η log c' / log_2^* c'  ≤  exp( κ F(R''') ).                (20.5)
 ```
 
-Absorbing `O_C(1)` into the exponent (e.g. `exp(κF)+O(1) ≤
-exp((κ+1)F)` for `F ≥ 0`) gives (20.1) with `C_1 = κ + 1` (or any
-larger constant).
+**Step 3: absorb `log_2^*`.**  From (20.5), the elementary absorption of
+note 04, Steps 3–4 gives, for every `ε > 0`,
 
-If `R'' ≤ R^{1+o(1)}`, then `F(R'') ≤ (1+o(1)) F(R) + O(1)`, and
-(20.2) gives `log H ≤ exp((1+o(1))κF(R)) ≤ exp(2κF(R))` for large `R`.
+```
+log c'  ≤  exp( (κ+ε) F(R''') )                           (20.6)
+```
+
+after enlarging the constant (the `log_2^*` factor is absorbed into the
+exponential; this is the same step as `step3_div` / `step4_log` in the
+Lean development).  We do not claim the sharp constant `κ+1`.
+
+**Step 4: replace `R'''` by `R`.**  Since `R''' ≤ R'' ≤ C R` and `F` is
+increasing on the relevant range (note 04, Step 5; with the compact-range
+bound `M_0/c_0`),
+
+```
+F(R''')  ≤  F(C R)  =  F(R) + O_C(1).                     (20.7)
+```
+
+Substituting into (20.6),
+
+```
+log c'  ≤  exp( (κ+ε)(F(R)+O_C(1)) )
+        ≤  exp( C_1 F(R) )                                (20.8)
+```
+
+for a suitable `C_1` (enlarge the constant to absorb `ε` and the
+additive `O_C(1)`; `F(R) ≥ c_0 > 0` by note 04, Step 5(iii)).
+
+**Step 5: return from `c'` to `H`.**  By (20.2),
+`log(H/d) ≤ log c' ≤ exp(C_1 F(R))`.  Also `d ≤ |z| ≤ H^{1-η}`, so
+`log d ≤ (1-η) log H`.  Hence
+
+```
+log H  =  log(H/d) + log d
+       ≤  exp(C_1 F(R)) + (1-η) log H,
+```
+
+so `η log H ≤ exp(C_1 F(R))` and
+
+```
+log H  ≤  (1/η) exp(C_1 F(R))  =  exp( C_1 F(R) - log η )
+       ≤  exp( (C_1 + (-log η)/c_0) F(R) )
+```
+
+for `0 < η < 1`, using again `F(R) ≥ c_0 > 0`.  This proves (20.3)
+with `C_1` enlarged by `(-log η)/c_0`.
 
 ## 4. What is missing
 
 Hypothesis (H1) is exactly the radical estimate that note 19 could not
-prove.  Numerically, `R''/R` stays bounded on the two families of notes
-17/18 up to `2·10^5` (max `≈ 6.88` and `≈ 5.20`, no growth), but a
-uniform bound is a number-theoretic question about smooth consecutive
-numbers (an `S`-unit condition), not a combinatorial one.
+prove.  Note that `R''` contains `rad(z)` as well as `rad(x_1-z)`;
+`rad(z)` need not divide `R`.  So (H1) is **stronger** than a bound on
+`rad(x_1-z)` alone; note 19's discussion focused on `rad(x_1-z)`, but
+the full estimate is `R'' ≤ C R`.  For the families of note 17,
+`z = ±1, 2`, so `rad(z)` is bounded and the numerical ratios of note 19
+are unaffected.
 
-Without (H1), (20.2) is still a valid bound, but in terms of `R''`
-rather than `R`; if `R''` is much larger than `R`, it does not imply the
-desired `log H ≪_ε R^ε`.
+Numerically, `R''/R` stays bounded on the two families up to `2·10^5`
+(max `≈ 6.88` and `≈ 5.20`, no growth).  Large ratios require
+consecutive numbers such as `(H-1)/2`, `(H-3)/2` to be smooth, which is
+an `S`-unit-type rarity; but a **uniform** bound `R'' ≤ C R` is a
+stronger radical-ratio statement, not a consequence of fixed-`S`
+finiteness.  It remains open.
 
 ## 5. Scope
 
 - This is **not** a proof of the `H`-on-`I` case.  It is a conditional
   reduction: the case would follow from a uniform radical estimate
   `R'' ≤ C R` (or `R'' ≤ R^{1+o(1)}`) for the relevant tuples.
-- It makes precise what a small-singleton lemma would need, and it
-  separates the combinatorial part (done here) from the number-theoretic
-  part (the radical estimate).
-- The same shape applies to the `|J| ≥ 3` family of note 18, with the
-  roles of `z` and the complementary sum interchanged.
+- The division by `d = gcd(z,x_1)` means the lemma covers the `R < H`
+  examples of note 17 (where `d = 4,2,2`), not only the prime family.
+- For the `|J| ≥ 3` family of note 18, the roles of `z` and the
+  complementary sum are interchanged: there `z = -1` and
+  `x_2+x_3 = -(x_1+z)`, so the analogue is
+  `R'' = rad(z·x_1·(x_1+z))` (for `z=-1`, `rad(H(H-1))`).  The same
+  conditional argument applies with this replacement, and the missing
+  input is again the radical estimate.
