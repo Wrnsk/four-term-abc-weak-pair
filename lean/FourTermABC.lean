@@ -14,3 +14,4 @@ public import FourTermABC.Main
 public import FourTermABC.Corollary2
 public import FourTermABC.Uniform
 public import FourTermABC.Budget
+public import FourTermABC.UniformD

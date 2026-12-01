@@ -40,9 +40,10 @@ This repository records:
   `log_k^*`, the Theorem 2.2 axiom, Steps 3–4, the absorption step, the
   monotonicity of `F`, the comparison `F(R') ≤ C1 F(R)`, the auxiliary
   assembly lemmas, the final theorem `(★)`, Corollary 2
-  (`log H ≪_ε rad^ε`), the uniform forms of both, and the analytic
+  (`log H ≪_ε rad^ε`), the uniform forms of both, the analytic
   `D`-chain of note 14 (`step3_div_D`, `step4_log_of_step3_D`,
-  `step4_log_budget`).
+  `step4_log_budget`), and the full `D`-general theorem
+  (`main_bound_uniform_D`, `corollary2_uniform_D`).
 - **Main results:**
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
@@ -119,7 +120,8 @@ This repository records:
       (`notes/14_subpoly_weakening.md`).
 - [x] Analytic `D`-chain of note 14 in Lean
       (`step3_div_D`, `step4_log_of_step3_D`, `step4_log_budget`).
-- [ ] Full `D`-general `main_bound` / `corollary2` (note 14).
+- [x] Full `D`-general `main_bound` / `corollary2` (note 14,
+      `lean/FourTermABC/UniformD.lean`).
 - [x] Lemma 1 + Corollary 2 formalized modulo the axiom
       `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); no `sorry`.
 - [ ] Unconditional bound for `n = 5` (open).
@@ -139,7 +141,10 @@ Main public theorems:
 - `FourTermABC.main_bound_uniform` — `(★)` with a constant uniform in the
   quadruple;
 - `FourTermABC.corollary2_uniform` — `log H ≪_ε rad(x₁x₂x₃x₄)^ε`, also
-  uniform.
+  uniform;
+- `FourTermABC.main_bound_uniform_D` and
+  `FourTermABC.corollary2_uniform_D` — the `D`-general versions of
+  note 14.
 
 `#print axioms FourTermABC.corollary2_uniform` reports only `propext`,
 `Classical.choice`, `theorem_2_2`, `Quot.sound`; there is no `sorry`.  See
