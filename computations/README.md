@@ -75,6 +75,10 @@ but no pair with the maximum is small.  Hence no repartitioning with
   `R < H` and finds, for example, `(32, -27, -1, -5, 1)` with
   `z = 4`, `R = 30`, `T(32) ≈ 4.016`, and smallest pair with the
   maximum `5 > T(32)`.
+- `search_power_of_two_H_on_I.py` searches `H = 2^k` with smooth
+  `A, B, A-z` and small `C`, and finds `R < H` obstructions for
+  `H = 32, 256, 1024` (e.g. `(1024, -289, -729, -5, -1)`, `z = 6`,
+  `R = 510`, `T ≈ 26.263`, smallest pair with `H` is `295`).
 
 ### Running
 

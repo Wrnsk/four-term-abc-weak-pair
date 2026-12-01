@@ -122,10 +122,26 @@ Here `R < H`, so the desired bound is nontrivial; `z = 4 ≤ T(32)`, but
 the smallest pair containing `H` has sum `5 > T(32)`.  Thus the
 repartitioning fails in the hard regime too.
 
-Whether such `R < H` obstructions persist for **large** `H` is open.
-The search up to `H = 40` finds only `H = 32`; this may be a small-`H`
-phenomenon, or the beginning of a second family.  Either way, the simple
-repartitioning argument is not available.
+A restricted smooth search (`computations/search_power_of_two_H_on_I.py`)
+finds further examples for `H = 2^k`:
+
+```
+H = 256:  (256, -243, -11, -1, -1),  z = 2,  R = 66,
+          T(256) ≈ 11.743,  pairs with H: 13, 245, 255, 255;
+
+H = 1024: (1024, -289, -729, -5, -1),  z = 6,  R = 510,
+          T(1024) ≈ 26.263,  pairs with H: 735, 295, 1019, 1023.
+```
+
+In both cases `R < H`, `z ≤ T(H)`, and the smallest pair containing `H`
+is `13 > T(256)` and `295 > T(1024)`.  So the `R < H` obstruction is
+**not** a small-`H` artifact; it persists at least to `H = 1024`.
+
+Whether it persists for arbitrarily large `H` is open.  The search is
+restricted to `A, B, A-z` that are smooth in the primes `3, 5, 7, 11,
+13, 17` and to small `C`; it covers `H = 2^k` up to `2^30` and finds no
+further examples beyond `H = 1024`.  This may be a finite list, or a
+sporadic sequence; the present data do not decide it.
 
 ## 4. What this does and does not show
 
