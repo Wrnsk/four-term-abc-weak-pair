@@ -71,6 +71,10 @@ but no pair with the maximum is small.  Hence no repartitioning with
 - `search_repartitioning_obstruction.py` searches small quintuples for
   the same obstruction under the actual threshold, for
   `τ = 0.5, 1, 2`.
+- `search_R_lt_H_obstruction.py` restricts to the nontrivial regime
+  `R < H` and finds, for example, `(32, -27, -1, -5, 1)` with
+  `z = 4`, `R = 30`, `T(32) ≈ 4.016`, and smallest pair with the
+  maximum `5 > T(32)`.
 
 ### Running
 

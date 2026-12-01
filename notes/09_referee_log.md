@@ -226,8 +226,11 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
   семейство `(H, -(H-1)/2, -(H-3)/2, -3, 1)` (простые `H ≡ 5 mod 6`)
   показывает, что переразбиение на пару с максимумом не работает при
   `τ < 1`: `z = 2` мало, но все пары с `H` имеют сумму `≥ H-3`.
-  Скрипты: `computations/verify_H_on_I_family.py`,
-  `computations/search_repartitioning_obstruction.py`.
+  Препятствие есть и в нетривиальном режиме `R < H` (например, `H=32`,
+  `(32,-27,-1,-5,1)`, `z=4`, `R=30`, `T≈4.016`, минимальная пара с
+  максимумом `5`). Скрипты: `computations/verify_H_on_I_family.py`,
+  `computations/search_repartitioning_obstruction.py`,
+  `computations/search_R_lt_H_obstruction.py`.
 - **Git.** Папка инициализирована из GitHub-клона
   (`Wrnsk/four-term-abc-weak-pair`, коммит `48d6be6`); сверху добавлены
   локальные коммиты. `lean/.lake` в `.gitignore`.
