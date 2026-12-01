@@ -80,10 +80,13 @@ builds are fast.
 - `FourTermABC/UniformAlpha.lean` — the `α`-general theorem
   (`α ∈ [0,1]`): `main_bound_uniform_alpha` and
   `corollary2_uniform_alpha`.
+- `FourTermABC/UniformAlphaD.lean` — the combined `(α, D)` theorem of
+  note 15: `main_bound_uniform_alpha_D` and
+  `corollary2_uniform_alpha_D`.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6661 jobs) with Lean
+The project compiles: `lake build` succeeds (6663 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -93,11 +96,11 @@ final theorem `(★)`, Corollary 2 (`log H ≪_ε rad^ε`), and the **uniform**
 forms of both are formalized.  The analytic `D`-chain of note 14
 (`step3_div_D`, `step4_log_of_step3_D`, `step4_log_budget`) and the full
 `D`-general `main_bound_uniform_D` / `corollary2_uniform_D`, and the
-`α`-general `main_bound_uniform_alpha` / `corollary2_uniform_alpha` are
-also formalized.  The combined `(α, D)` version of note 15 is not yet
-formalized.  The only unproved mathematical input is the axiom
-`theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); there is no
-`sorry`.
+`α`-general `main_bound_uniform_alpha` / `corollary2_uniform_alpha`, and
+the combined `(α, D)` `main_bound_uniform_alpha_D` /
+`corollary2_uniform_alpha_D` are also formalized.  The only unproved
+mathematical input is the axiom `theorem_2_2` (Theorem 2.2 of
+Pasten–Sepúlveda-Manso); there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so

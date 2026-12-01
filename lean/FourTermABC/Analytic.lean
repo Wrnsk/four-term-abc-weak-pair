@@ -373,4 +373,104 @@ public lemma step4_log_alpha {a b c : ℕ} {τ α : ℝ}
   refine ⟨κ, hκ, step4_log_with_kappa_alpha κ ?_ ha hc1 hW⟩
   exact h22 a b c ha hb hc hcop_ab hcop_ac hcop_bc hab
 
+/-- Step 3 with both `α` and `D`. -/
+public lemma step3_div_alpha_D {a c τ α D : ℝ} (ha : 0 < a) (hD : 0 < D)
+    (hW : a ≤ c / Real.exp (((Real.log c) ^ τ *
+      (logStar 2 c) ^ α) / D)) :
+    (Real.log c) ^ τ * (logStar 2 c) ^ α / (D * logStar 2 c) ≤
+      Real.log (c / a) / logStar 2 c := by
+  have h := log_ge_of_le_div_exp_div (a := a) (c := c)
+    (E := (Real.log c) ^ τ * (logStar 2 c) ^ α) (D := D) ha hW
+  have hL : 0 < logStar 2 c := logStar_pos 2 c
+  have hDne : D ≠ 0 := ne_of_gt hD
+  have hLne : logStar 2 c ≠ 0 := ne_of_gt hL
+  calc
+    (Real.log c) ^ τ * (logStar 2 c) ^ α / (D * logStar 2 c) =
+        ((Real.log c) ^ τ * (logStar 2 c) ^ α / D) / logStar 2 c := by
+      field_simp [hDne, hLne]
+    _ ≤ Real.log (c / a) / logStar 2 c :=
+      div_le_div_of_nonneg_right h (le_of_lt hL)
+
+/-- Step 4 with both `α` and `D`. -/
+public lemma step4_log_of_step3_alpha_D {b c : ℕ} {τ α κ : ℝ} (hc1 : 1 < c)
+    {D : ℝ} (hD : 0 < D)
+    (hstep3 : (Real.log (c : ℝ)) ^ τ * (logStar 2 (c : ℝ)) ^ α /
+        (D * logStar 2 (c : ℝ)) ≤
+      Real.exp
+        (κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+              logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+          Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ)))) :
+    τ * Real.log (Real.log (c : ℝ)) +
+        (α - 1) * Real.log (logStar 2 (c : ℝ)) - Real.log D ≤
+      κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+            logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+        Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ)) := by
+  have hlc : 0 < Real.log (c : ℝ) := Real.log_pos (by exact_mod_cast hc1)
+  have hL : 0 < logStar 2 (c : ℝ) := logStar_pos 2 (c : ℝ)
+  have hpow : 0 < (Real.log (c : ℝ)) ^ τ := Real.rpow_pos_of_pos hlc τ
+  have hLα : 0 < (logStar 2 (c : ℝ)) ^ α := Real.rpow_pos_of_pos hL α
+  have hLHS_pos : 0 < (Real.log (c : ℝ)) ^ τ *
+      (logStar 2 (c : ℝ)) ^ α / (D * logStar 2 (c : ℝ)) :=
+    div_pos (mul_pos hpow hLα) (mul_pos hD hL)
+  have hlog := Real.log_le_log hLHS_pos hstep3
+  have hlogLHS :
+      Real.log ((Real.log (c : ℝ)) ^ τ * (logStar 2 (c : ℝ)) ^ α /
+          (D * logStar 2 (c : ℝ))) =
+        τ * Real.log (Real.log (c : ℝ)) +
+          (α - 1) * Real.log (logStar 2 (c : ℝ)) - Real.log D := by
+    have hEq : (Real.log (c : ℝ)) ^ τ * (logStar 2 (c : ℝ)) ^ α /
+        (D * logStar 2 (c : ℝ)) =
+        ((Real.log (c : ℝ)) ^ τ * (logStar 2 (c : ℝ)) ^ α / D) /
+          logStar 2 (c : ℝ) := by
+      field_simp [ne_of_gt hD, ne_of_gt hL]
+    rw [hEq]
+    rw [Real.log_div
+      (div_ne_zero (mul_ne_zero (ne_of_gt hpow) (ne_of_gt hLα)) (ne_of_gt hD))
+      (ne_of_gt hL)]
+    rw [Real.log_div (mul_ne_zero (ne_of_gt hpow) (ne_of_gt hLα)) (ne_of_gt hD)]
+    rw [Real.log_mul (ne_of_gt hpow) (ne_of_gt hLα)]
+    rw [Real.log_rpow hlc τ]
+    rw [Real.log_rpow hL α]
+    ring
+  rw [hlogLHS, Real.log_exp] at hlog
+  exact hlog
+
+/-- Step 3 with `κ`, `α`, and `D` fixed externally. -/
+public lemma step3_combined_with_kappa_alpha_D {a b c : ℕ} {τ α : ℝ} (κ : ℝ)
+    (h22 : Real.log ((c : ℝ) / (a : ℝ)) / logStar 2 (c : ℝ) ≤
+      Real.exp
+        (κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+              logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+          Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ))))
+    (ha : 0 < a) {D : ℝ} (hD : 0 < D)
+    (hW : (a : ℝ) ≤
+      (c : ℝ) / Real.exp (((Real.log (c : ℝ)) ^ τ *
+        (logStar 2 (c : ℝ)) ^ α) / D)) :
+    (Real.log (c : ℝ)) ^ τ * (logStar 2 (c : ℝ)) ^ α /
+        (D * logStar 2 (c : ℝ)) ≤
+      Real.exp
+        (κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+              logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+          Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ))) := by
+  exact le_trans (step3_div_alpha_D (by exact_mod_cast ha) hD hW) h22
+
+/-- Step 4 with `κ`, `α`, and `D` fixed externally. -/
+public lemma step4_log_with_kappa_alpha_D {a b c : ℕ} {τ α : ℝ} (κ : ℝ)
+    (h22 : Real.log ((c : ℝ) / (a : ℝ)) / logStar 2 (c : ℝ) ≤
+      Real.exp
+        (κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+              logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+          Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ))))
+    (ha : 0 < a) (hc1 : 1 < c) {D : ℝ} (hD : 0 < D)
+    (hW : (a : ℝ) ≤
+      (c : ℝ) / Real.exp (((Real.log (c : ℝ)) ^ τ *
+        (logStar 2 (c : ℝ)) ^ α) / D)) :
+    τ * Real.log (Real.log (c : ℝ)) +
+        (α - 1) * Real.log (logStar 2 (c : ℝ)) - Real.log D ≤
+      κ * (logStar 3 (((rad ((b * c : ℕ) : ℤ)) : ℝ)) /
+            logStar 2 (((rad ((b * c : ℕ) : ℤ)) : ℝ))) *
+        Real.log (((rad ((b * c : ℕ) : ℤ)) : ℝ)) := by
+  exact step4_log_of_step3_alpha_D hc1 hD
+    (step3_combined_with_kappa_alpha_D κ h22 ha hD hW)
+
 end FourTermABC

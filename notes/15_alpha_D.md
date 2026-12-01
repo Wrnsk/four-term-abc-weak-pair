@@ -141,7 +141,13 @@ Two of the three axes are formalized:
   `lean/FourTermABC/UniformD.lean` (`main_bound_uniform_D`,
   `corollary2_uniform_D`).
 
-The combined `(α, D)` version requires replacing `sqrt` by
-`(log_2^* c)^α` in the `D`-chain of `UniformD.lean`; the analytic pieces
-are already present (`step3_div_alpha`, `step4_log_of_step3_alpha`,
-`step4_log_budget`).  This is not yet formalized.
+The combined `(α, D)` version is formalized in
+`lean/FourTermABC/UniformAlphaD.lean`:
+
+- `main_bound_uniform_alpha_D`;
+- `corollary2_uniform_alpha_D`.
+
+The analytic pieces are `step3_div_alpha_D`,
+`step4_log_of_step3_alpha_D`, and `step4_log_budget_alpha`.  All three
+variants (α-only, D-only, α+D) are now checked by Lean, modulo the single
+axiom `theorem_2_2`.
