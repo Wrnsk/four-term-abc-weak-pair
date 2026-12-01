@@ -51,8 +51,7 @@ For (6), the sums with `x_1` are
 ```
 
 whose minimum absolute value is `(H+1)/2` for `H > 7` (indeed
-`(H+1)/2 < H-3` exactly when `H > 7`).  The earlier claim `H-3` was
-wrong; `H-3` is the *largest* of the first three, not the smallest.
+`(H+1)/2 < H-3` exactly when `H > 7`).
 
 ## 2. The threshold for `τ < 1`
 
@@ -85,8 +84,8 @@ for instance, `T(11) < 2`).
 Take the family of §1.  For the partition `I = {1,2,3}`, `J = {4,5}`:
 
 - `H` is attained on `I`, not on `J`;
-- `z = 2 ≤ T(H)`, so the small-triple-sum hypothesis (c) of note 05
-  holds;
+- `z = 2 ≤ T(H)` (for `τ = 1/2` and `H ≥ 11`; for general `τ < 1`,
+  `H ≥ H₀(τ)`), so the small-triple-sum hypothesis (c) of note 05 holds;
 - `x_4 + x_5 = -2`, so the complementary pair is small.
 
 Now try to repartition so that `H` is attained on the pair side.  Any
@@ -170,8 +169,8 @@ an obstruction: its smallest pair with `H` is `7`, below
 
 Whether non-smooth `R < H` obstructions exist is open.  This is a side
 question about the obstruction search, not an input to the main
-conditional bound; note 16's statement that `theorem_2_2` is the only
-unproved input refers to the main development.
+conditional bound; the statement in `lean/README.md` and `notes/13` that
+`theorem_2_2` is the only unproved input refers to the main development.
 
 ## 4. What this does and does not show
 
@@ -213,6 +212,7 @@ unproved input refers to the main development.
 
 The `H`-on-`I` case is a barrier for the note-05 **repartitioning**
 argument.  The family above is a clean, explicit witness that the natural
-"move the maximum to the pair side" reduction cannot work for `τ < 1`.
-It does not rule out other reductions (e.g. a non-coprime four-term
-bound); it only shows that this one is unavailable.
+"move the maximum to the pair side" reduction cannot work for `τ = 1/2`
+and `H ≥ 11` (general `τ < 1`: `H ≥ H₀(τ)`).  It does not rule out other
+reductions (e.g. a non-coprime four-term bound); it only shows that this
+one is unavailable.

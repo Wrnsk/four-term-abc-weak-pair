@@ -53,17 +53,19 @@ These support `notes/17_H_on_I_obstruction.md`, which studies the
 remaining `H`-on-`I` case of the `n = 5` problem and the natural
 attempt to repartition so that `H` is attained on the pair side `J`.
 
-The note gives an explicit family: for primes `H ≡ 5 (mod 6)`,
+The note gives an explicit family: for primes `H ≡ 5 (mod 6)`, `H ≥ 11`
+(at `H = 5`, `z = 2 > T(5)`, so it is not a witness),
 
     (H, -(H-1)/2, -(H-3)/2, -3, 1).
 
 It sums to zero, is pairwise coprime, has `z = 2`, has the small pair
-`(-3,1)`, and every pair containing `H` has sum at least `H-3` in
-absolute value.  For `τ < 1` the threshold
+`(-3,1)`, and every pair containing `H` has sum at least `(H+1)/2` in
+absolute value.  For `τ = 1/2` and `H ≥ 11`, the threshold
 `T(H) = H / exp((log H)^τ sqrt(log_2^* H))` satisfies
-`T(H) → ∞`, `T(H)/H → 0`, so for large `H` the pair `(-3,1)` is small
-but no pair with the maximum is small.  Hence no repartitioning with
-`H` on the pair side can satisfy condition (c) of note 05.
+`T(H) < H/2 < (H+1)/2`, so the pair `(-3,1)` is small but no pair with
+the maximum is small.  For general `τ < 1` the same holds for
+`H ≥ H₀(τ)`.  Hence no repartitioning with `H` on the pair side can
+satisfy condition (c) of note 05.
 
 - `verify_H_on_I_family.py` checks the family for primes
   `H ≡ 5 (mod 6)` up to `300`, and prints `T(H)`, `2 ≤ T(H)`, and the

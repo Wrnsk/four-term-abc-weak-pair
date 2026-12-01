@@ -137,8 +137,9 @@ with `C := C' C_1`. Since `c = H`, this is `(★n)`.  ∎
 2. **`|J| > 2`.** As noted in Remark 5, the case `|J| ≥ 3` requires a
    recursion through the `|J| + 1`-term bound. Whether such a recursion
    can be closed with the present techniques is unclear.  The simple
-   pair/move reductions to `|J| = 2` are ruled out by
-   `notes/18_J_ge_3_recursion.md` (explicit `n = 6` example).
+   repartitioning to `|J| = 2` is ruled out by
+   `notes/18_J_ge_3_recursion.md` (infinite family of `n = 6` examples,
+   for each fixed `τ < 1` and large `H`).
 
 3. **Small pair in `n ≥ 5`.** If `y = x_{j_1} + x_{j_2}` is small but `H`
    is attained on `I` (i.e. on the complementary side), then `y` need not

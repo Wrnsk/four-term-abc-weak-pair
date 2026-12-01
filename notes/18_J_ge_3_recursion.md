@@ -67,8 +67,10 @@ Indeed, (1) is
 For (2), `(H+1)/2 < H` and `(H-3)/2 < H` for `H ≥ 5`.
 For (3), `H ≡ 5 (mod 12)` is odd and `≡ 1 (mod 4)`; the two halves
 `(H+1)/2 = 6k+3` and `(H-3)/2 = 6k+1` (with `H = 12k+5`) are odd and
-differ by `2`, so they are coprime; `gcd(H, (H±1)/2) = 1` because `H`
-is odd and coprime to `H±1`; and `±1` are coprime to everything.
+differ by `2`, so they are coprime.  Also
+`gcd(H, (H+1)/2) = gcd(H, H+1) = 1`, and
+`gcd(H, (H-3)/2) = gcd(H, H-3) = gcd(H,3) = 1`, because `H ≡ 2 (mod 3)`.
+Finally `±1` are coprime to everything.
 
 For (4): `x_4+x_5+x_6 = -1`.
 
@@ -129,7 +131,8 @@ threshold `H_0(τ)` is larger, and `H = 17` may not qualify: at
   bound.  The tuples are legitimate; they simply fall outside the
   hypothesis of note 06 for every partition with `|J| = 2`.
 - It does show that the **simple repartitioning** to `|J| = 2` is not
-  available for `|J| = 3`, for every `τ < 1`.
+  available for `|J| = 3`, for each fixed `τ < 1` and all sufficiently
+  large `H` in the family (not for every `H` at `τ` close to `1`).
 - The note does not claim that no other reduction exists.  The four-term
   route applied to `(z, x_1, x_2, x_3)` fails here because all its pair
   sums are at least `(H-1)/2 > T(H)`; a genuinely new argument is
