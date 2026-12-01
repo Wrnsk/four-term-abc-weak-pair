@@ -101,6 +101,7 @@ This repository records:
       search_power_of_two_H_on_I.py  -- H = 2^k obstructions (smooth search)
       verify_H_on_I_family.py        -- explicit H-on-I family check
       verify_J_ge_3_family.py        -- infinite |J|>=3 family check
+      check_R_double_prime_ratio.py  -- R''/R on the H-on-I families
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
     lean/

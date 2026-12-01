@@ -84,6 +84,29 @@ pairwise coprime.  There, however, `R'' < R`:
 `R'' = 966`.  So the prime family does not exhibit the new-radical
 problem; the `R < H` family does, but it also fails coprimality.
 
+### 2.1 Numerical behaviour of `R''/R`
+
+The ratio is not obviously unbounded.  A search over the two families
+(`computations/check_R_double_prime_ratio.py`, `H ≤ 2·10^5`) gives:
+
+- family A (prime `H ≡ 5 mod 6`): maximum `R''/R ≈ 6.88`
+  (at `H = 13721`), with no upward trend in `H`;
+- family B (`H ≡ 5 mod 12`): maximum `R''/R ≈ 5.20`
+  (at `H = 140453`), again no trend.
+
+Why: for family A,
+`R''/R ≈ rad(H-2) / (rad((H-1)/2) · rad((H-3)/2) · 3)`, so a large
+ratio requires `H-2` to have a large prime while the two consecutive
+numbers `(H-3)/2`, `(H-1)/2` are smooth.  For family B the denominator
+involves `(H+1)/2` and `(H-3)/2`.  Making consecutive numbers smooth is
+an `S`-unit condition, so large ratios are rare and number-theoretic in
+nature.
+
+This suggests that an **unconditional bound `R'' ≤ C R`** for these
+families is plausible, but it is not proved.  If it holds (or if
+`R'' ≤ R·H^{o(1)}`), the small-singleton reduction would give a bound
+of the desired shape; without it, the route remains blocked.
+
 If one only uses the trivial `rad(x_1 - z) ≤ |x_1 - z| ≤ H`, one gets
 
 ```
