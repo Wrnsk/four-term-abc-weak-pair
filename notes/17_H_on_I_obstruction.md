@@ -101,6 +101,32 @@ Hence **no** partition with `H` on the pair side satisfies (c).
 This is the no-go: the `H`-on-`I` case cannot be reduced to the
 `H`-on-`J` case of note 05 by repartitioning.
 
+### 3.1 The `R < H` regime
+
+In the prime family of §1, `H` is prime, so `R = rad(x_1 ... x_5) ≥ H`,
+and the desired conclusion `log H ≪_ε R^ε` is **trivial** for large `H`
+(since `R ≥ H`, the right-hand side grows like `H^ε`, much faster than
+`log H`).  So the prime family only rules out the reduction in a regime
+where the theorem is easy.
+
+The obstruction is not confined to that regime.  A small search
+(`computations/search_R_lt_H_obstruction.py`) finds, already for
+`H = 32`:
+
+```
+(32, -27, -1, -5, 1),    z = 4,   R = rad(2^5 · 3^3 · 5) = 30 < 32,
+T(32) ≈ 4.016,   pairs with H: 5, 31, 27, 33.
+```
+
+Here `R < H`, so the desired bound is nontrivial; `z = 4 ≤ T(32)`, but
+the smallest pair containing `H` has sum `5 > T(32)`.  Thus the
+repartitioning fails in the hard regime too.
+
+Whether such `R < H` obstructions persist for **large** `H` is open.
+The search up to `H = 40` finds only `H = 32`; this may be a small-`H`
+phenomenon, or the beginning of a second family.  Either way, the simple
+repartitioning argument is not available.
+
 ## 4. What this does and does not show
 
 - It does **not** contradict the five-term abc conjecture or the
