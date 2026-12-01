@@ -35,6 +35,9 @@ This repository records:
 6. The **most general condition** proved here, combining `α` and `D`:
    `|x_i+x_j| ≤ H / exp((log H)^τ (log_2^* H)^α / D(H))`
    (`notes/15_alpha_D.md`).
+7. A **no-go** for the remaining `n = 5` case `H` on `I`: the natural
+   repartitioning to the pair-side case fails, with an explicit family
+   (`notes/17_H_on_I_obstruction.md`).
 
 ## Status
 
@@ -78,9 +81,12 @@ This repository records:
       14_subpoly_weakening.md        -- subpolynomial factor D(H)
       15_alpha_D.md                  -- the combined (alpha, D) condition
       16_theorem_2_2_feasibility.md  -- what closing Theorem 2.2 would take
+      17_H_on_I_obstruction.md       -- no-go for repartitioning H-on-I
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
+      search_repartitioning_obstruction.py -- search for H-on-I obstructions
+      verify_H_on_I_family.py        -- explicit H-on-I family check
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
     lean/
@@ -99,6 +105,8 @@ This repository records:
 - [x] Conditional bound for `n = 5` (note 05).
 - [x] Conditional bound for `n ≥ 5` with `|J| = 2` and `H` attained on `J` (note 06).
 - [ ] Remaining case for `n = 5`: `H` attained on `I` (the triple side).
+      The simple repartitioning to the pair-side case is ruled out by
+      `notes/17_H_on_I_obstruction.md`; a different argument is needed.
       Numerical experiments in `computations/` probe which additional
       hypotheses (`A1'`, `A1'''`, etc.) are typical.
 - [ ] Recursion for `|J| ≥ 3` in note 06.

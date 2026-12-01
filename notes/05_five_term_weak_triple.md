@@ -124,7 +124,10 @@ with C := C' C_1. Since c = H, this is (★5).  ∎
    reduce to a three-term abc? The natural attempt is to take
    y = x_4 + x_5 = −z, but gcd(y, x_i) need not be 1 for i ∈ I
    (e.g. x = (2, 3, 5, 7, −17), z = 10, gcd(z, x_1) = 2). A different
-   argument seems needed.
+   argument seems needed.  The even more naive **repartitioning** attempt
+   (move the maximum to the pair side) is ruled out by
+   `notes/17_H_on_I_obstruction.md`, which gives an explicit family where
+   no pair containing the maximum has a small sum.
 
 2. **Small pair in n = 5.** If y = x_1 + x_2 is small, then
    y + x_3 + x_4 + x_5 = 0 is a four-term equation, but y need not be

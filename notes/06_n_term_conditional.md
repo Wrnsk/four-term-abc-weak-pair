@@ -130,7 +130,9 @@ with `C := C' C_1`. Since `c = H`, this is `(★n)`.  ∎
 1. **Case `H` attained on `I`.** If `H = |x_i|` for some `i ∈ I`, the
    argument breaks: `z` is still small, but each element of `I` can be as
    large as `H`, and there is no obvious small pair to which the three-term
-   abc bound applies. This is the natural next barrier.
+   abc bound applies. This is the natural next barrier.  The simple
+   repartitioning to `H` on the pair side is ruled out by
+   `notes/17_H_on_I_obstruction.md` (explicit family, `τ < 1`).
 
 2. **`|J| > 2`.** As noted in Remark 5, the case `|J| ≥ 3` requires a
    recursion through the `|J| + 1`-term bound. Whether such a recursion

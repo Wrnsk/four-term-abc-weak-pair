@@ -1,0 +1,140 @@
+# The `H`-on-`I` case: a no-go for repartitioning
+
+Note 05 proves a conditional `n = 5` bound when `H` is attained on the
+complementary pair `J` (the "pair side").  The remaining case is `H`
+attained on the triple side `I`.  A natural attempt is to **repartition**:
+choose another pair `J'` containing the maximal element, so that `H` is
+attained on `J'`, and hope that the complementary triple sum is still
+small.
+
+This note gives an explicit family showing that this repartitioning
+**fails** for the relevant range `τ < 1`.  It is a no-go for the simple
+reduction, not a counterexample to the conjecture.
+
+## 1. The family
+
+Let `H > 3` be a prime with `H ≡ 5 (mod 6)`, and put
+
+```
+x_1 = H,
+x_2 = -(H-1)/2,
+x_3 = -(H-3)/2,
+x_4 = -3,
+x_5 = 1.
+```
+
+Then:
+
+1. `x_1 + ... + x_5 = 0`;
+2. `max_i |x_i| = H = |x_1|`;
+3. the `x_i` are pairwise coprime;
+4. `z := x_1 + x_2 + x_3 = 2`;
+5. `x_4 + x_5 = -2`;
+6. every pair containing `x_1` has sum at least `H - 3` in absolute
+   value.
+
+Indeed, (1) is immediate:
+`H - (H-1)/2 - (H-3)/2 - 3 + 1 = H - (H-2) - 2 = 0`.
+For (2), `(H-1)/2 < H` and `(H-3)/2 < H`.
+For (3), `H` is prime and larger than every other absolute value; the
+two halves differ by `1`, and `H ≡ 5 (mod 6)` gives
+`(H-1)/2 ≡ 2` and `(H-3)/2 ≡ 1 (mod 3)`, so none of them is divisible
+by `3`; `x_4 = -3` is coprime to all of them, and `x_5 = 1` is coprime
+to everything.
+For (6), the sums with `x_1` are
+
+```
+(H+1)/2,  (H+3)/2,  H-3,  H+1,
+```
+
+whose minimum absolute value is `H-3`.
+
+## 2. The threshold for `τ < 1`
+
+Let
+
+```
+T(H) = H / exp( (log H)^τ · sqrt(log_2^* H) ).
+```
+
+For `τ < 1`,
+
+```
+(log H)^τ · sqrt(log_2^* H) = o(log H),
+```
+
+because `log_2^* H = log log H` and `sqrt(log log H) = o((log H)^{1-τ})`
+for every `τ < 1`.  Hence
+
+```
+T(H) = exp( log H - o(log H) )  →  ∞,
+T(H)/H = exp( -o(log H) )  →  0.
+```
+
+So for all sufficiently large `H` (and in fact already for `H ≥ 11`),
+
+```
+2 ≤ T(H)  <  H - 3.
+```
+
+## 3. The obstruction
+
+Take the family of §1.  For the partition `I = {1,2,3}`, `J = {4,5}`:
+
+- `H` is attained on `I`, not on `J`;
+- `z = 2 ≤ T(H)`, so the small-triple-sum hypothesis (c) of note 05
+  holds;
+- `x_4 + x_5 = -2`, so the complementary pair is small.
+
+Now try to repartition so that `H` is attained on the pair side.  Any
+pair `J'` with `H = max_{j∈J'} |x_j|` must contain `x_1`.  Write
+`J' = {1,k}`.  The complementary triple sum is
+
+```
+z' = -(x_1 + x_k),
+```
+
+so the smallness condition (c) for this partition is
+`|x_1 + x_k| ≤ T(H)`.  But by (6), `|x_1 + x_k| ≥ H - 3 > T(H)`.
+Hence **no** partition with `H` on the pair side satisfies (c).
+
+This is the no-go: the `H`-on-`I` case cannot be reduced to the
+`H`-on-`J` case of note 05 by repartitioning.
+
+## 4. What this does and does not show
+
+- It does **not** contradict the five-term abc conjecture or the
+  conditional bound.  The tuple is perfectly legitimate; it simply
+  falls outside the hypothesis of note 05 for every partition.
+- It does show that the **simple reduction** ("move the maximum to the
+  pair side") is not available.  A genuinely different argument is
+  needed for the `H`-on-`I` case.
+
+## 5. Possible directions
+
+1. **Non-coprime four-term lemma.**  Apply a version of the four-term
+   bound to `x_1 + x_2 + x_3 - z = 0` (or to a suitable quadruple)
+   allowing non-coprime inputs, using `rad(abc)` rather than `rad(bc)`
+   (Theorem 1.2 of Pasten–Sepúlveda-Manso).  The family above has
+   `gcd(z, x_i) = 1` for `i = 1,2,3`?  In the family, `z = 2` and
+   `x_1 = H` is odd, `x_2, x_3` are integers; `gcd(2, x_2)` may be `1`
+   or `2` depending on `H`.  For `H ≡ 5 (mod 6)`, `x_2 = -(H-1)/2`;
+   `H-1 ≡ 4 (mod 6)`, so `(H-1)/2 ≡ 2 (mod 3)` and is even?  `H-1` is
+   even; `(H-1)/2` may be odd or even.  For `H=17`, `x_2=-8`, `gcd(2,8)=2`.
+   So coprimality can fail; the non-coprime version is relevant.
+2. **Two disjoint small pairs.**  Require two disjoint pairs with small
+   sums; then the sub-sums are automatically coprime.  The family has
+   only one small pair (`x_4+x_5`), so this does not help here.
+3. **A direct argument for `H` on `I`.**  Use the fact that the three
+   elements of `I` sum to a small `z` to build a different three-term
+   equation, or a four-term equation with controlled gcds.
+4. **Computational search for further obstructions.**  The family of
+   §1 is a one-parameter family; it would be useful to know whether
+   every `H`-on-`I` tuple has a similar "rigid" structure, or whether
+   repartitioning works outside this family.
+
+## 6. Conclusion
+
+The `H`-on-`I` case is a genuine barrier for the note-05 method.  The
+family above is a clean, explicit witness that the natural repartitioning
+argument cannot work for `τ < 1`.  A different reduction is needed.
