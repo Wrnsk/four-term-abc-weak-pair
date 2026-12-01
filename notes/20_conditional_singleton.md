@@ -92,7 +92,9 @@ log H  ≤  exp( C_1 F(R) ).                                (20.4)
 ```
 
 If instead `R'' ≤ R^{1+o(1)}`, then (20.4) holds with a larger constant
-(for large `R`).
+(for large `R`).  Indeed, `R'' ≤ R^{1+o(1)}` gives
+`F(R'') = (1+o(1))F(R) + O(1)` (the iterated logarithms change by
+`O(1)` or `o(1)`), and substituting into (20.7)–(20.9) gives the claim.
 
 ## 3. Proof
 
@@ -127,7 +129,7 @@ is increasing, (20.5) holds with `R'''`.  Since `a' ≤ (c')^{1-η}`,
 note 04, Steps 3–4 gives, for every `ε > 0`,
 
 ```
-log c'  ≤  exp( (κ+ε) F(R''') )                           (20.7)
+log c'  ≤  exp( (κ+ε) F(R''') + O(1) )                    (20.7)
 ```
 
 after enlarging the constant (the `log_2^*` factor is absorbed into the
@@ -148,7 +150,7 @@ F(R''')  ≤  F(C R)  =  F(R) + O_C(1).                     (20.8)
 Substituting into (20.7),
 
 ```
-log c'  ≤  exp( (κ+ε)(F(R)+O_C(1)) )
+log c'  ≤  exp( (κ+ε)(F(R)+O_C(1)) + O(1) )
         ≤  exp( C_1 F(R) )                                (20.9)
 ```
 
@@ -186,8 +188,9 @@ prime family `z = 2`, for note 18's family `z = -1`, and for the
 `rad(z) ≤ 6` is bounded, so the numerical ratios of note 19 are
 unaffected.
 
-Numerically, `R''/R` stays bounded on the two families up to `2·10^5`
-(max `≈ 6.88` and `≈ 5.20`, no growth).  Large ratios require
+Numerically, `R''/R` stays bounded up to `2·10^5` on note 17's family
+and on the note-18 analogue (with `rad(z·x_1·(x_1+z))`); the maxima are
+`≈ 6.88` and `≈ 5.20`, with no growth.  Large ratios require
 consecutive numbers such as `(H-1)/2`, `(H-3)/2` to be smooth, which is
 an `S`-unit-type rarity; but a **uniform** bound `R'' ≤ C R` is a
 stronger radical-ratio statement, not a consequence of fixed-`S`
