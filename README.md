@@ -47,6 +47,9 @@ This repository records:
 9. A **structural obstruction** for the small-singleton route: the
    natural three-term reduction introduces the radical of `x_1 - z`,
    which can contain new primes not in `R` (`notes/19_small_singleton.md`).
+10. A **conditional small-singleton lemma**: if the new radical satisfies
+    `R'' ≤ C R`, then `log H ≤ exp(C_1 F(R))`; the missing input is
+    exactly that radical estimate (`notes/20_conditional_singleton.md`).
 
 ## Status
 
@@ -93,6 +96,7 @@ This repository records:
       17_H_on_I_obstruction.md       -- no-go for repartitioning H-on-I
       18_J_ge_3_recursion.md         -- no-go for |J|>=3 (infinite family)
       19_small_singleton.md          -- new-radical obstruction for singleton route
+      20_conditional_singleton.md    -- conditional lemma: R''<=CR suffices
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -127,8 +131,9 @@ This repository records:
 - [ ] Recursion for `|J| ≥ 3` in note 06.  The simple repartitioning to
       `|J| = 2` is ruled out by `notes/18_J_ge_3_recursion.md`; the
       small-singleton route hits a new-radical obstruction
-      (`notes/19_small_singleton.md`), so a genuinely new argument is
-      needed.
+      (`notes/19_small_singleton.md`); conditionally, `R'' ≤ C R`
+      would suffice (`notes/20_conditional_singleton.md`), but that
+      radical estimate is a separate number-theoretic input.
 - [x] Lean formalization of the Step-1 reduction of note 04
       (`lean/FourTermABC/Reduction.lean`, no `sorry`).
 - [x] Lean formalization of `rad` and the `R' | R` interface
