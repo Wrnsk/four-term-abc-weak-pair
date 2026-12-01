@@ -12,9 +12,10 @@ z + Σ_{j∈J} x_j = 0
 has `|J| + 1` terms, so one would need an `(|J|+1)`-term bound, i.e. a
 recursion.
 
-This note records a simple no-go: the two natural reductions to
-`|J| = 2` fail, with an explicit `n = 6` example.  It is a no-go for the
-**reduction**, not a counterexample to the conjecture.
+This note gives an **infinite family** of `n = 6`, `|J| = 3` tuples for
+which the natural repartitioning to `|J| = 2` fails, for each fixed
+`τ < 1` and all sufficiently large `H` in the family.  It is a no-go for
+the reduction, not a counterexample to the conjecture.
 
 ## 1. Setup
 
@@ -28,119 +29,124 @@ z = Σ_{i∈I} x_i = -Σ_{j∈J} x_j,
 
 and suppose `H` is attained on `J` and `|z|` is small.
 
-The two natural reductions to `|J| = 2` are:
-
-1. **Pair reduction.**  Choose a pair `J' ⊂ J` with `|J'| = 2` and
-   `H` still attained on `J'`.  The new complementary sum is
-
-   ```
-   z' = -Σ_{j∈J'} x_j = z + Σ_{j∈J \ J'} x_j.
-   ```
-
-   One needs `|z'|` small.
-
-2. **Move reduction.**  Move one element `j ∈ J` (not the maximum) from
-   `J` to `I`, so the new pair is `J' = J \ {j}`.  The new complementary
-   sum is
-
-   ```
-   z' = z + x_j.
-   ```
-
-   One needs `|z'|` small.
-
-## 2. The example
-
-Take
+A repartitioning to `|J| = 2` must choose a pair `J'` with `|J'| = 2`
+and `H` attained on `J'`.  The new complementary sum is
 
 ```
-(x_1, ..., x_6) = (17, -9, -7, -1, -1, 1),
+z' = -Σ_{j∈J'} x_j.
+```
+
+One needs `|z'|` small.  For `|J| = 3`, moving one element `j` from `J`
+to `I` is the same operation as choosing the pair `J' = J \ {j}`; there
+is only one reduction, not two.
+
+## 2. The family
+
+For every integer `H ≡ 5 (mod 12)` with `H ≥ 5`, put
+
+```
+x_1 = H,
+x_2 = -(H+1)/2,
+x_3 = -(H-3)/2,
+x_4 = -1,
+x_5 = -1,
+x_6 = 1,
 J = {1,2,3},   I = {4,5,6}.
 ```
 
 Then:
 
-- the sum is zero;
-- the `x_i` are pairwise coprime (the only repeated values are `±1`);
-- `H = 17 = |x_1|`, attained on `J`;
-- `z = -1 - 1 + 1 = -1`, so `|z| = 1`;
-- with `τ = 1/2`,
+1. `x_1 + ... + x_6 = 0`;
+2. `max_i |x_i| = H = |x_1|`;
+3. the `x_i` are pairwise coprime;
+4. `z := x_4 + x_5 + x_6 = -1`, so `|z| = 1`;
+5. `x_4 + x_5 = -2`.
 
-  ```
-  T(17) = 17 / exp( (log 17)^{1/2} · sqrt(log_2^* 17) ) ≈ 3.05,
-  ```
+Indeed, (1) is
+`H - (H+1)/2 - (H-3)/2 - 1 - 1 + 1 = H - (H-1) - 1 = 0`.
+For (2), `(H+1)/2 < H` and `(H-3)/2 < H` for `H ≥ 5`.
+For (3), `H ≡ 5 (mod 12)` is odd and `≡ 1 (mod 4)`; the two halves
+`(H+1)/2 = 6k+3` and `(H-3)/2 = 6k+1` (with `H = 12k+5`) are odd and
+differ by `2`, so they are coprime; `gcd(H, (H±1)/2) = 1` because `H`
+is odd and coprime to `H±1`; and `±1` are coprime to everything.
 
-  so `|z| = 1 ≤ T(17)`: the smallness hypothesis holds.
+For (4): `x_4+x_5+x_6 = -1`.
 
-Now check the reductions.
+## 3. The no-go
 
-**Pair reduction.**  A pair `J' ⊂ J` with `H` attained on `J'` must
-contain the maximum `17`; the candidates are `{17,-9}` and `{17,-7}`.
-Their sums are
-
-```
-17 + (-9) = 8,     17 + (-7) = 10,
-```
-
-so the complementary sums are `-8, -10`, both of absolute value `> T(17)`.
-The third pair `{-9,-7}` is not a candidate: `H = 17` is not attained on
-it.  Hence no pair `J'` with `H` on the pair side has a small
-complementary sum.
-
-**Move reduction.**  Moving a non-maximum element gives
+Let `J'` be a pair with `H = max_{j∈J'} |x_j|`.  Such a pair must
+contain `x_1`; write `J' = {1,k}` with `k ∈ {2,...,6}`.  The
+complementary sum is
 
 ```
-z + (-9) = -10,      z + (-7) = -8,
+z' = -(x_1 + x_k).
 ```
 
-both `> T(17)` in absolute value.  Moving the maximum `17` would lose the
-condition `H` attained on `J` (the new pair has maximum `9`), so it is
-not allowed.
-
-Thus neither reduction produces a partition with `|J| = 2`, `H` on the
-pair, and a small complementary sum.
-
-## 3. Why this is not an accident
-
-The move reduction has a simple averaging obstruction.  For `|J| = m`,
+The sums with `x_1` are
 
 ```
-(1/(m-1)) Σ_{j∈J, j≠j*} (z + x_j)
-    = z + (-z - x_{j*})/(m-1)
-    = z(1 - 1/(m-1)) - x_{j*}/(m-1),
+k = 2:   (H-1)/2,
+k = 3:   (H+3)/2,
+k = 4,5: H-1,
+k = 6:   H+1,
 ```
 
-where `j*` is the index with `|x_{j*}| = H`.  This average is of size
-about `H/(m-1)`, which is **large**, not small.  So there is no reason
-for one of the `z + x_j` to be small; the example above realizes the
-worst case.
+whose minimum is `(H-1)/2`.
 
-The pair reduction is even less constrained: the sums `Σ_{j∈J'} x_j`
-for pairs `J' ⊂ J` can all be large, as in the example.
+Let
 
-## 4. Consequences
+```
+T(H) = H / exp( (log H)^τ · sqrt(log_2^* H) ).
+```
 
-- For `τ = 1/2` (the case of notes 04/05/06), the `|J| ≥ 3` case is
-  **not** reducible to `|J| = 2` by the obvious combinatorial
-  operations.  The example is specific to this range: at `τ = 1`,
-  `T(17) ≈ 0.94 < |z| = 1`, so it does not even satisfy (c).  For other
-  `τ` one needs a different example or a direct check.
-- A recursion, if it exists, needs a genuinely new hypothesis: a bound
-  for `(m+1)`-term equations with a **small single term** (not a small
-  pair sum), and it must handle the non-coprimality of `z` with the
-  `x_j`, as well as the fact that the maximum may sit on the `J` side.
-- The example is small (`H = 17`), so the conclusion of the `n`-term
-  bound is trivial for it; the no-go concerns the **method**, not the
-  truth of the bound.
+Fix `τ ∈ (0,1)`.  For all sufficiently large `H` (say `H ≥ H_0(τ)`):
 
-## 5. Relation to the `H`-on-`I` no-go
+- `(log H)^τ · sqrt(log_2^* H) > 1`, so `T(H) < H/e`;
+- `(log H)^τ · sqrt(log_2^* H) < log H`, because
+  `sqrt(log_2^* H) = o((log H)^{1-τ})`; hence `T(H) > 1`;
+- and `(H-1)/2 > H/e` for `H ≥ 5` (since `1 - 2/e > 0`).
 
-Note 17 gives an analogous no-go for the `n = 5` case `H` on `I`: the
-natural repartitioning fails.  Both notes point to the same phenomenon:
-the smallness of a **sum** (pair, triple, or complementary sum) does not
-automatically produce a small **pair** to which the three-term abc bound
-applies.  The remaining cases need a different reduction, not a
-repartitioning.
+Hence
+
+```
+|z| = 1  ≤  T(H)  <  H/e  <  (H-1)/2  ≤  |z'|.
+```
+
+So `|z|` is small, but **no** pair `J'` with `H` attained on it has a
+small complementary sum.  Pairs not containing `x_1` fail the condition
+`H = max_{j∈J'} |x_j|` outright.  Therefore no repartitioning to
+`|J| = 2` satisfies both (b) and (c) of note 06.
+
+For each fixed `τ < 1` there are infinitely many `H ≡ 5 (mod 12)` with
+`H ≥ H_0(τ)`, so this is an infinite family, not a single example.  The
+`H = 17` tuple is the `τ = 1/2` instance (for `τ` close to `1` the
+threshold `H_0(τ)` is larger, and `H = 17` may not qualify: at
+`τ = 0.99`, `T(17) < 1 = |z|`).
+
+## 4. What this does and does not show
+
+- It does **not** contradict the `n`-term conjecture or the conditional
+  bound.  The tuples are legitimate; they simply fall outside the
+  hypothesis of note 06 for every partition with `|J| = 2`.
+- It does show that the **simple repartitioning** to `|J| = 2` is not
+  available for `|J| = 3`, for every `τ < 1`.
+- The note does not claim that no other reduction exists.  The four-term
+  route applied to `(z, x_1, x_2, x_3)` fails here because all its pair
+  sums are at least `(H-1)/2 > T(H)`; a genuinely new argument is
+  needed.
+
+## 5. Why the averaging heuristic is not a proof
+
+A previous version of this note argued that the average of the values
+`z + x_j` is of size `H/(m-1)`, hence "one of them cannot be small".
+That is not a proof: a large mean does not preclude one small value
+(e.g. `0.001` and `-18.001` have mean `-9`).  The correct statement is
+the family above, which checks all pairs directly.
+
+For `|J| = 3` one can say slightly more: if two different moves both
+gave `|z + x_j| ≤ T`, then `x_{j*} = z + O(T)`, contradicting
+`|x_{j*}| = H` for large `H`.  So at most one move can work — but one
+move might still work, which is why the direct family check is needed.
 
 ## 6. Next questions
 
@@ -149,6 +155,5 @@ repartitioning.
    inputs?
 2. Can one prove a direct `(|J|+1)`-term bound by induction, allowing a
    small singleton and controlling the radicals?
-3. Computational search for larger `|J| ≥ 3` examples where all natural
-   reductions fail, to see whether the obstruction is typical or
-   sporadic.
+3. Computational search for `|J| ≥ 4` examples where all natural
+   reductions fail.

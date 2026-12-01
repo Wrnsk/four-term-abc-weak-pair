@@ -38,10 +38,10 @@ This repository records:
 7. A **no-go** for the remaining `n = 5` case `H` on `I`: the natural
    repartitioning to the pair-side case fails, with an explicit family
    and also examples in the nontrivial regime `R < H`.  The large-`H`
-   examples reduce to `S`-unit equations
-   (`notes/17_H_on_I_obstruction.md`).
-8. A **no-go** for the `|J| ≥ 3` recursion: the natural pair/move
-   reductions to `|J| = 2` fail, with an explicit `n = 6` example
+   examples are found in a restricted smooth search; whether non-smooth
+   ones exist is open (`notes/17_H_on_I_obstruction.md`).
+8. A **no-go** for the `|J| ≥ 3` recursion: the natural repartitioning
+   to `|J| = 2` fails, with an infinite family of `n = 6` examples
    (`notes/18_J_ge_3_recursion.md`).
 
 ## Status
@@ -87,7 +87,7 @@ This repository records:
       15_alpha_D.md                  -- the combined (alpha, D) condition
       16_theorem_2_2_feasibility.md  -- what closing Theorem 2.2 would take
       17_H_on_I_obstruction.md       -- no-go for repartitioning H-on-I
-      18_J_ge_3_recursion.md         -- no-go for the |J|>=3 reduction
+      18_J_ge_3_recursion.md         -- no-go for |J|>=3 (infinite family)
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -95,6 +95,7 @@ This repository records:
       search_R_lt_H_obstruction.py   -- H-on-I obstructions with R < H
       search_power_of_two_H_on_I.py  -- H = 2^k obstructions (smooth search)
       verify_H_on_I_family.py        -- explicit H-on-I family check
+      verify_J_ge_3_family.py        -- infinite |J|>=3 family check
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
     lean/
