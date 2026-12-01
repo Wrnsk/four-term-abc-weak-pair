@@ -74,14 +74,18 @@ Then:
 
 Now check the reductions.
 
-**Pair reduction.**  The three pairs in `J` have sums
+**Pair reduction.**  A pair `J' ⊂ J` with `H` attained on `J'` must
+contain the maximum `17`; the candidates are `{17,-9}` and `{17,-7}`.
+Their sums are
 
 ```
-17 + (-9) = 8,    17 + (-7) = 10,    (-9) + (-7) = -16.
+17 + (-9) = 8,     17 + (-7) = 10,
 ```
 
-The complementary sums are `-8, -10, 16`, all of absolute value `> T(17)`.
-So no pair `J' ⊂ J` has a small complementary sum.
+so the complementary sums are `-8, -10`, both of absolute value `> T(17)`.
+The third pair `{-9,-7}` is not a candidate: `H = 17` is not attained on
+it.  Hence no pair `J'` with `H` on the pair side has a small
+complementary sum.
 
 **Move reduction.**  Moving a non-maximum element gives
 
@@ -116,8 +120,11 @@ for pairs `J' ⊂ J` can all be large, as in the example.
 
 ## 4. Consequences
 
-- The `|J| ≥ 3` case is **not** reducible to `|J| = 2` by the obvious
-  combinatorial operations.
+- For `τ = 1/2` (the case of notes 04/05/06), the `|J| ≥ 3` case is
+  **not** reducible to `|J| = 2` by the obvious combinatorial
+  operations.  The example is specific to this range: at `τ = 1`,
+  `T(17) ≈ 0.94 < |z| = 1`, so it does not even satisfy (c).  For other
+  `τ` one needs a different example or a direct check.
 - A recursion, if it exists, needs a genuinely new hypothesis: a bound
   for `(m+1)`-term equations with a **small single term** (not a small
   pair sum), and it must handle the non-coprimality of `z` with the
