@@ -44,6 +44,9 @@ This repository records:
    to `|J| = 2` fails, for each fixed `τ < 1` and all sufficiently large
    `H`, with an infinite family of `n = 6` examples
    (`notes/18_J_ge_3_recursion.md`).
+9. A **structural obstruction** for the small-singleton route: the
+   natural three-term reduction introduces the radical of `x_1 - z`,
+   which can contain new primes not in `R` (`notes/19_small_singleton.md`).
 
 ## Status
 
@@ -89,6 +92,7 @@ This repository records:
       16_theorem_2_2_feasibility.md  -- what closing Theorem 2.2 would take
       17_H_on_I_obstruction.md       -- no-go for repartitioning H-on-I
       18_J_ge_3_recursion.md         -- no-go for |J|>=3 (infinite family)
+      19_small_singleton.md          -- new-radical obstruction for singleton route
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -120,8 +124,9 @@ This repository records:
       Numerical experiments in `computations/` probe which additional
       hypotheses (`A1'`, `A1'''`, etc.) are typical.
 - [ ] Recursion for `|J| ≥ 3` in note 06.  The simple repartitioning to
-      `|J| = 2` is ruled out by `notes/18_J_ge_3_recursion.md`; a
-      genuinely new argument (small singleton / non-coprime terms) is
+      `|J| = 2` is ruled out by `notes/18_J_ge_3_recursion.md`; the
+      small-singleton route hits a new-radical obstruction
+      (`notes/19_small_singleton.md`), so a genuinely new argument is
       needed.
 - [x] Lean formalization of the Step-1 reduction of note 04
       (`lean/FourTermABC/Reduction.lean`, no `sorry`).
