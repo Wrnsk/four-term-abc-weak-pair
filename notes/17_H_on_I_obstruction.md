@@ -143,6 +143,38 @@ restricted to `A, B, A-z` that are smooth in the primes `3, 5, 7, 11,
 further examples beyond `H = 1024`.  This may be a finite list, or a
 sporadic sequence; the present data do not decide it.
 
+### 3.2 S-unit interpretation
+
+The examples have a number-theoretic shape.  In the pattern
+
+```
+(H, -B, -(A-z), C, -(z+C)),      A + B = H = 2^k,
+```
+
+the condition `R < H` forces `A`, `B`, `A-z` to be smooth, i.e. to be
+`S`-units for a small set of primes `S`.  Thus the large-`H`
+obstructions correspond to solutions of the **`S`-unit equation**
+
+```
+A + B = 2^k,        A, B ∈ Z_S,
+```
+
+with `A, B` positive and `A-z` also in `Z_S`.  By the theory of
+`S`-unit equations (Baker's method, linear forms in logarithms), for a
+fixed finite `S` there are only finitely many solutions.  The examples
+
+```
+32 = 5 + 27,      256 = 13 + 243,      1024 = 735 + 289
+```
+
+are such solutions for `S = {3,5,7,11,13,17}`; the search suggests they
+may be the only ones in this range.
+
+This explains why the combinatorial repartitioning stalls: proving that
+the list is complete, or finding further examples, is an `S`-unit
+computation, not a finite-case check.  It is another deep input of the
+same family as Matveev's theorem (note 16).
+
 ## 4. What this does and does not show
 
 - It does **not** contradict the five-term abc conjecture or the

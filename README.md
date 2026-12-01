@@ -37,7 +37,8 @@ This repository records:
    (`notes/15_alpha_D.md`).
 7. A **no-go** for the remaining `n = 5` case `H` on `I`: the natural
    repartitioning to the pair-side case fails, with an explicit family
-   and also examples in the nontrivial regime `R < H`
+   and also examples in the nontrivial regime `R < H`.  The large-`H`
+   examples reduce to `S`-unit equations
    (`notes/17_H_on_I_obstruction.md`).
 
 ## Status
