@@ -82,6 +82,20 @@ satisfy condition (c) of note 05.
   `H = 32, 256, 1024` (e.g. `(1024, -289, -729, -5, -1)`, `z = 6`,
   `R = 510`, `T ≈ 26.263`, smallest pair with `H` is `295`).
 
+## `check_R_double_prime_ratio.py`
+
+Supports `notes/19_small_singleton.md`.  For the two `H`-on-`I`
+families it computes `R''/R`, where `R'' = rad(z·x_1·(x_1+z))` is the
+radical from the small-singleton reduction.
+
+Running:
+
+    python3 check_R_double_prime_ratio.py
+
+With `H <= 2·10^5`, the maxima are about `6.88` (prime family A) and
+`5.20` (family B), with no upward trend.  This is numerical evidence
+only; it suggests `R'' <= C R` may be plausible, but does not prove it.
+
 ## `verify_J_ge_3_family.py`
 
 Verifies the infinite `|J| >= 3` family of `notes/18`: for
