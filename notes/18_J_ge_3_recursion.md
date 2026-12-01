@@ -106,7 +106,8 @@ Fix `τ ∈ (0,1)`.  For all sufficiently large `H` (say `H ≥ H_0(τ)`):
 - `(log H)^τ · sqrt(log_2^* H) > 1`, so `T(H) < H/e`;
 - `(log H)^τ · sqrt(log_2^* H) < log H`, because
   `sqrt(log_2^* H) = o((log H)^{1-τ})`; hence `T(H) > 1`;
-- and `(H-1)/2 > H/e` for `H ≥ 5` (since `1 - 2/e > 0`).
+- and `(H-1)/2 > H/e` for `H ≥ 5`: equivalently `H(1-2/e) > 1`, and
+  `1-2/e > 1/5`, so `H ≥ 5` suffices.
 
 Hence
 
@@ -124,6 +125,11 @@ For each fixed `τ < 1` there are infinitely many `H ≡ 5 (mod 12)` with
 `H = 17` tuple is the `τ = 1/2` instance (for `τ` close to `1` the
 threshold `H_0(τ)` is larger, and `H = 17` may not qualify: at
 `τ = 0.99`, `T(17) < 1 = |z|`).
+
+The smallest member `H = 5` is a **universal witness** for every
+`τ < 1`: `T(5) > 1` because `(log 5)^τ < log 5`, and
+`2 = (H-1)/2 > 5/e > T(5)`.  So the family is not merely asymptotic;
+`H = 5` already works for all `τ < 1`.
 
 ## 4. What this does and does not show
 

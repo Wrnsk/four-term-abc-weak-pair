@@ -67,8 +67,8 @@ For `τ = 1/2` and `H ≥ 11`,
 (log H)^{1/2} · sqrt(log_2^* H) ≥ (log 11)^{1/2} > 1.5,
 ```
 
-so `T(H) < H/2`.  Also `T(H) > 2` for `H ≥ 11` (checked directly; see
-`computations/verify_H_on_I_family.py`).  Hence
+so `T(H) < H/2`.  Also `T(H) > 2` for `H ≥ 11` (one checks directly
+that the minimum over `H ≥ 11` is at `H = 11`).  Hence
 
 ```
 2 ≤ T(H)  <  H/2  <  (H+1)/2.
@@ -163,13 +163,16 @@ not force smoothness.**  For example,
 
 has `H = 2^15`, `B = 181^2`, `z = 2`, and
 `R = rad(2^15 · 181^2 · 5) = 2 · 181 · 5 = 1810 < 32768 = H`, but `B`
-has a prime factor `181` far outside the smooth set.  (This tuple is not
-an obstruction: its smallest pair with `H` is `7`, below
-`T(32768) ≈ 235.8`.)
+has a prime factor `181` far outside the smooth set.
 
-Whether non-smooth `R < H` obstructions exist is open.  This is a side
-question about the obstruction search, not an input to the main
-conditional bound; the statement in `lean/README.md` and `notes/13` that
+At `τ = 1/2` this tuple is **not** an obstruction: its smallest pair
+with `H` is `7`, below `T(32768) ≈ 235.8`.  But at `τ = 3/4`,
+`T(32768) ≈ 4.65`, so `z = 2 ≤ T < 7 = min pair`, while `R = 1810 < H`.
+Thus it **is** a non-smooth `R < H` obstruction at `τ = 3/4`.  So
+non-smooth obstructions do exist (for some `τ`), and the restricted
+smooth search is not exhaustive for all `τ`.  This is a side question
+about the obstruction search, not an input to the main conditional
+bound; the statement in `lean/README.md` and `notes/13` that
 `theorem_2_2` is the only unproved input refers to the main development.
 
 ## 4. What this does and does not show
@@ -198,8 +201,10 @@ conditional bound; the statement in `lean/README.md` and `notes/13` that
    coprime sub-sums: if `y = x_i + x_j` and `y' = x_k + x_l` are disjoint
    and `x_m` is the remaining term, then `y + y' = -x_m`, so
    `gcd(y, y') = gcd(y, x_m)`, which need not be `1`.  An additional
-   coprimality hypothesis is needed.  The family has only one small pair
-   (`x_4 + x_5`), so this does not help here.
+   coprimality hypothesis is needed.  At `τ = 1/2` the family has only
+   one small pair (`x_4 + x_5`); for smaller `τ` other pairs may also be
+   small, but they share a term and are not disjoint.  So this does not
+   help here.
 3. **A direct argument for `H` on `I`.**  Use the fact that the three
    elements of `I` sum to a small `z` to build a different three-term
    equation, or a four-term equation with controlled gcds.
