@@ -36,12 +36,14 @@ This repository records:
    `|x_i+x_j| ≤ H / exp((log H)^τ (log_2^* H)^α / D(H))`
    (`notes/15_alpha_D.md`).
 7. A **no-go** for the remaining `n = 5` case `H` on `I`: the natural
-   repartitioning to the pair-side case fails, with an explicit family
-   and also examples in the nontrivial regime `R < H`.  The large-`H`
+   repartitioning to the pair-side case fails for `τ = 1/2` and
+   `H ≥ 11` (general `τ < 1`: `H ≥ H₀(τ)`), with an explicit family and
+   also examples in the nontrivial regime `R < H`.  The large-`H`
    examples are found in a restricted smooth search; whether non-smooth
    ones exist is open (`notes/17_H_on_I_obstruction.md`).
 8. A **no-go** for the `|J| ≥ 3` recursion: the natural repartitioning
-   to `|J| = 2` fails, with an infinite family of `n = 6` examples
+   to `|J| = 2` fails, for each fixed `τ < 1` and all sufficiently large
+   `H`, with an infinite family of `n = 6` examples
    (`notes/18_J_ge_3_recursion.md`).
 
 ## Status
@@ -118,8 +120,8 @@ This repository records:
       `notes/17_H_on_I_obstruction.md`; a different argument is needed.
       Numerical experiments in `computations/` probe which additional
       hypotheses (`A1'`, `A1'''`, etc.) are typical.
-- [ ] Recursion for `|J| ≥ 3` in note 06.  The simple pair/move
-      reductions are ruled out by `notes/18_J_ge_3_recursion.md`; a
+- [ ] Recursion for `|J| ≥ 3` in note 06.  The simple repartitioning to
+      `|J| = 2` is ruled out by `notes/18_J_ge_3_recursion.md`; a
       genuinely new argument (small singleton / non-coprime terms) is
       needed.
 - [x] Lean formalization of the Step-1 reduction of note 04

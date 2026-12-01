@@ -125,7 +125,8 @@ with C := C' C_1. Since c = H, this is (★5).  ∎
    y = x_4 + x_5 = −z, but gcd(y, x_i) need not be 1 for i ∈ I
    (e.g. x = (2, 3, 5, 7, −17), z = 10, gcd(z, x_1) = 2). A different
    argument seems needed.  The even more naive **repartitioning** attempt
-   (move the maximum to the pair side) is ruled out by
+   (move the maximum to the pair side) is ruled out for `τ = 1/2` and
+   `H ≥ 11` (general `τ < 1`: `H ≥ H₀(τ)`) by
    `notes/17_H_on_I_obstruction.md`, which gives an explicit family where
    no pair containing the maximum has a small sum.
 
