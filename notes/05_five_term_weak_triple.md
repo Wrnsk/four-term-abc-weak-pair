@@ -132,11 +132,15 @@ with C := C' C_1. Since c = H, this is (★5).  ∎
 2. **Small pair in n = 5.** If y = x_1 + x_2 is small, then
    y + x_3 + x_4 + x_5 = 0 is a four-term equation, but y need not be
    coprime to x_3, x_4, x_5. Two approaches:
-   - require two disjoint small pairs (then coprimality is automatic);
+   - require two disjoint small pairs **plus an extra coprimality
+     hypothesis**.  Disjointness alone does not make the sub-sums
+     coprime: if `y = x_i + x_j` and `y' = x_k + x_l` are disjoint and
+     `x_m` is the remaining term, then `y + y' = -x_m`, so
+     `gcd(y, y') = gcd(y, x_m)`, which need not be `1`;
    - develop a version of the four-term lemma allowing non-coprime
-     inputs, using rad(abc) rather than rad(bc) — but this uses the
-     weaker Theorem 1.2 of Pasten–Sepúlveda-Manso, not the sharper
-     Theorem 1.3.
+     inputs.  Note that Theorem 1.2 of Pasten–Sepúlveda-Manso is stated
+     for coprime `a, b, c`; replacing `rad(bc)` by `rad(abc)` does not by
+     itself make it applicable to non-coprime triples.
 
 3. **Generalisation to arbitrary n ≥ 5.** The natural pattern: partition
    {1,...,n} = I ⊔ J with |J| = 2 and H attained on J, require the

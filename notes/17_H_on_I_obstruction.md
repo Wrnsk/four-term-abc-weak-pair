@@ -15,7 +15,8 @@ reduction, not a counterexample to the conjecture.
 ## 1. The family
 
 Let `H ≥ 11` be a prime with `H ≡ 5 (mod 6)` (the case `H = 5` is a
-small exception: `z = 2 > T(5)`), and put
+small exception: `z = 2 > T(5)`; there are infinitely many such primes
+by Dirichlet's theorem), and put
 
 ```
 x_1 = H,
@@ -105,6 +106,9 @@ This is the no-go: the `H`-on-`I` case cannot be reduced to the
 
 ### 3.1 The `R < H` regime
 
+All numerical examples in this subsection use `τ = 1/2`; the thresholds
+are τ-dependent and the examples are not claimed to work for other `τ`.
+
 In the prime family of §1, `H` is prime, so `R = rad(x_1 ... x_5) ≥ H`.
 The **Corollary 2 form** `log H ≪_ε R^ε` is then trivial for large `H`
 (since `R ≥ H`, the right-hand side grows like `H^ε`, much faster than
@@ -148,43 +152,26 @@ restricted to `A, B, A-z` that are smooth in the primes `3, 5, 7, 11,
 further examples beyond `H = 1024`.  This may be a finite list, or a
 sporadic sequence; the present data do not decide it.
 
-### 3.2 S-unit interpretation
+### 3.2 The search is restricted
 
-The examples have a number-theoretic shape.  In the pattern
-
-```
-(H, -B, -(A-z), C, -(z+C)),      A + B = H = 2^k,
-```
-
-the examples found are `S`-smooth for `S = {3,5,7,11,13,17}`.  **This is
-a property of the search, not a consequence of `R < H`:** the condition
-`R < H` bounds the product of the radicals, but a number can have a
-large prime factor and still small radical, and the set of primes may
-depend on `H`.
-
-Within the restricted `S`-smooth regime, the obstructions correspond to
-solutions of the **`S`-unit equation**
+The search for the `R < H` examples is restricted to `A, B, A-z` that
+are smooth in `{3,5,7,11,13,17}`, and to small `C`.  **`R < H` alone does
+not force smoothness.**  For example,
 
 ```
-A + B = 2^k,        A, B ∈ Z_S,
+(H, -B, -(A-z), C, -(z+C)) = (32768, -32761, -5, -1, -1)
 ```
 
-with `A, B` positive and `A-z` also in `Z_S`.  For a fixed finite `S`,
-this equation has finitely many solutions (Baker's method, linear forms
-in logarithms).  The examples
+has `H = 2^15`, `B = 181^2`, `z = 2`, and
+`R = rad(2^15 · 181^2 · 5) = 2 · 181 · 5 = 1810 < 32768 = H`, but `B`
+has a prime factor `181` far outside the smooth set.  (This tuple is not
+an obstruction: its smallest pair with `H` is `7`, below
+`T(32768) ≈ 235.8`.)
 
-```
-32 = 5 + 27,      256 = 13 + 243,      1024 = 735 + 289
-```
-
-are such solutions for `S = {3,5,7,11,13,17}`; the restricted search
-finds no further ones up to `2^30`.  Whether **non-`S`-smooth**
-obstructions exist is open, so this is a heuristic/restricted-regime
-statement, not a completeness result.
-
-This is a side question about the obstruction search, not an input to the
-main conditional bound.  Note 16's statement that `theorem_2_2` is the
-only unproved input refers to the main development, not to this search.
+Whether non-smooth `R < H` obstructions exist is open.  This is a side
+question about the obstruction search, not an input to the main
+conditional bound; note 16's statement that `theorem_2_2` is the only
+unproved input refers to the main development.
 
 ## 4. What this does and does not show
 
@@ -198,18 +185,22 @@ only unproved input refers to the main development, not to this search.
 ## 5. Possible directions
 
 1. **Non-coprime four-term lemma.**  Apply a version of the four-term
-   bound to `x_1 + x_2 + x_3 - z = 0` (or to a suitable quadruple)
-   allowing non-coprime inputs, using `rad(abc)` rather than `rad(bc)`
-   (Theorem 1.2 of Pasten–Sepúlveda-Manso).  The family above has
-   `gcd(z, x_i) = 1` for `i = 1,2,3`?  In the family, `z = 2` and
-   `x_1 = H` is odd, `x_2, x_3` are integers; `gcd(2, x_2)` may be `1`
-   or `2` depending on `H`.  For `H ≡ 5 (mod 6)`, `x_2 = -(H-1)/2`;
-   `H-1 ≡ 4 (mod 6)`, so `(H-1)/2 ≡ 2 (mod 3)` and is even?  `H-1` is
-   even; `(H-1)/2` may be odd or even.  For `H=17`, `x_2=-8`, `gcd(2,8)=2`.
-   So coprimality can fail; the non-coprime version is relevant.
-2. **Two disjoint small pairs.**  Require two disjoint pairs with small
-   sums; then the sub-sums are automatically coprime.  The family has
-   only one small pair (`x_4+x_5`), so this does not help here.
+   bound to a quadruple such as `(H, -(H-1)/2, -(H-3)/2, -2)` allowing
+   non-coprime inputs.  In the family, `z = 2` and exactly one of
+   `x_2, x_3` is even (the halves differ by `1`), so `gcd(z, x_i) = 2`
+   for exactly one `i ∈ {2,3}`; non-coprimality is **unavoidable**, not
+   occasional.  The quadruple also fails the small-pair hypothesis of
+   note 04 (all pair sums are `≥ (H+1)/2`), so this route needs both a
+   non-coprime version **and** a different smallness mechanism.  Note
+   that Theorem 1.2 of Pasten–Sepúlveda-Manso is stated for coprime
+   `a, b, c`; replacing `rad(bc)` by `rad(abc)` does not by itself make
+   it applicable to non-coprime triples.
+2. **Two disjoint small pairs.**  They do **not** automatically have
+   coprime sub-sums: if `y = x_i + x_j` and `y' = x_k + x_l` are disjoint
+   and `x_m` is the remaining term, then `y + y' = -x_m`, so
+   `gcd(y, y') = gcd(y, x_m)`, which need not be `1`.  An additional
+   coprimality hypothesis is needed.  The family has only one small pair
+   (`x_4 + x_5`), so this does not help here.
 3. **A direct argument for `H` on `I`.**  Use the fact that the three
    elements of `I` sum to a small `z` to build a different three-term
    equation, or a four-term equation with controlled gcds.
@@ -220,6 +211,8 @@ only unproved input refers to the main development, not to this search.
 
 ## 6. Conclusion
 
-The `H`-on-`I` case is a genuine barrier for the note-05 method.  The
-family above is a clean, explicit witness that the natural repartitioning
-argument cannot work for `τ < 1`.  A different reduction is needed.
+The `H`-on-`I` case is a barrier for the note-05 **repartitioning**
+argument.  The family above is a clean, explicit witness that the natural
+"move the maximum to the pair side" reduction cannot work for `τ < 1`.
+It does not rule out other reductions (e.g. a non-coprime four-term
+bound); it only shows that this one is unavailable.

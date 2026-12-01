@@ -80,6 +80,22 @@ but no pair with the maximum is small.  Hence no repartitioning with
   `H = 32, 256, 1024` (e.g. `(1024, -289, -729, -5, -1)`, `z = 6`,
   `R = 510`, `T ≈ 26.263`, smallest pair with `H` is `295`).
 
+## `verify_J_ge_3_family.py`
+
+Verifies the infinite `|J| >= 3` family of `notes/18`: for
+`H = 5 (mod 12)`, `H >= 5`,
+
+    (H, -(H+1)/2, -(H-3)/2, -1, -1, 1)
+
+sums to zero, is pairwise coprime, has max `H`, `z = -1`, and every pair
+containing `H` has sum at least `(H-1)/2`.  For `tau = 1/2` the script
+checks `1 <= T(H) < min pair`.  Running:
+
+    python3 verify_J_ge_3_family.py
+
+The family is a proof for all `H` in the progression; the script is a
+numerical check of the algebraic conditions.
+
 ### Running
 
     python3 verify_H_on_I_family.py
