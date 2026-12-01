@@ -237,6 +237,11 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
   `computations/search_repartitioning_obstruction.py`,
   `computations/search_R_lt_H_obstruction.py`,
   `computations/search_power_of_two_H_on_I.py`.
+- **`|J| ≥ 3` no-go (note 18).** Для `n=6` пример
+  `(17,-9,-7,-1,-1,1)`, `J={17,-9,-7}`, `z=-1` мал, но все пары и
+  переносы дают дополнительные суммы `> T(17)`. Простая рекурсия к
+  `|J|=2` не проходит; нужен новый аргумент (малый одиночный член,
+  некопмессивные входы).
 - **Git.** Папка инициализирована из GitHub-клона
   (`Wrnsk/four-term-abc-weak-pair`, коммит `48d6be6`); сверху добавлены
   локальные коммиты. `lean/.lake` в `.gitignore`.
