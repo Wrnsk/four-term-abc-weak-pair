@@ -16,3 +16,4 @@ public import FourTermABC.Uniform
 public import FourTermABC.Budget
 public import FourTermABC.UniformD
 public import FourTermABC.UniformAlpha
+public import FourTermABC.UniformAlphaD

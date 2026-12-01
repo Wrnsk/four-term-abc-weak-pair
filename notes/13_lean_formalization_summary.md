@@ -34,6 +34,7 @@ writing: **6653 jobs**, no `sorry`, no `admit`.
 | `FourTermABC/Budget.lean` | `step4_log_budget` (note 14) |
 | `FourTermABC/UniformD.lean` | `main_bound_uniform_D`, `corollary2_uniform_D` |
 | `FourTermABC/UniformAlpha.lean` | `main_bound_uniform_alpha`, `corollary2_uniform_alpha` |
+| `FourTermABC/UniformAlphaD.lean` | `main_bound_uniform_alpha_D`, `corollary2_uniform_alpha_D` |
 
 ## Main theorems
 
