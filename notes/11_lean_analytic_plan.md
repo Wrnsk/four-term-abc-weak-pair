@@ -36,6 +36,8 @@ axiom, and Steps 3–4 in logarithmic form are done; the hard analytic part
   budget step of note 14.
 - `lean/FourTermABC/UniformD.lean`: `main_bound_uniform_D`,
   `corollary2_uniform_D` — the full `D`-general theorem of note 14.
+- `lean/FourTermABC/UniformAlpha.lean`: `main_bound_uniform_alpha`,
+  `corollary2_uniform_alpha` — the `α`-general theorem of note 08.
 
 So the combinatorial reduction, the radical interface, `log_k^*`, the
 Theorem 2.2 axiom, Steps 3–4, the absorption step, the monotonicity of

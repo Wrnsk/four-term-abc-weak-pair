@@ -186,7 +186,20 @@ note 04, Step 5(v). This gives (★_α) with
 
 ---
 
-## 5. References
+## 5. Lean status
+
+The `α`-general theorem is formalized in
+`lean/FourTermABC/UniformAlpha.lean`:
+
+- `main_bound_uniform_alpha` — `(★)` for `α ∈ [0,1]`;
+- `corollary2_uniform_alpha` — `log H ≪_ε rad^ε` for `α ∈ [0,1]`.
+
+Both are uniform in the quadruple and depend only on the axiom
+`theorem_2_2`.
+
+---
+
+## 6. References
 
 - `04_four_term_weakened.md` (this repository): the case α = 1/2.
 - `05_five_term_weak_triple.md` (this repository): the case n = 5,

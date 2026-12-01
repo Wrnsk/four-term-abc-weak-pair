@@ -57,4 +57,30 @@ public lemma exists_logStar_three_le_mul_log_log (τ : ℝ) (hτ : 0 < τ) :
   rw [← div_mul_cancel₀ (logStar 3 c) (ne_of_gt hpos')]
   exact mul_le_mul_of_nonneg_right (le_of_lt hlt') (le_of_lt hpos')
 
+/-- For `α ≤ 1`, the loss `(1 - α) log_3^* c` is eventually below
+`(τ/2) log log c`. -/
+public lemma exists_alpha_absorption (τ α : ℝ) (hτ : 0 < τ) (hα : α ≤ 1) :
+    ∃ Cδ : ℝ, ∀ c ≥ Cδ,
+      (1 - α) * logStar 3 c ≤ (τ / 2) * Real.log (Real.log c) := by
+  rcases lt_or_eq_of_le hα with hlt | heq
+  · have hA : 0 < 1 - α := by linarith
+    obtain ⟨Cδ, hCδ⟩ :=
+      exists_logStar_three_le_mul_log_log (τ / (2 * (1 - α))) (by positivity)
+    refine ⟨Cδ, fun c hc => ?_⟩
+    have h := hCδ c hc
+    calc
+      (1 - α) * logStar 3 c ≤
+          (1 - α) * ((τ / (2 * (1 - α))) * Real.log (Real.log c)) :=
+        mul_le_mul_of_nonneg_left h (le_of_lt hA)
+      _ = (τ / 2) * Real.log (Real.log c) := by
+        field_simp [ne_of_gt hA]
+  · subst α
+    refine ⟨Real.exp 1, fun c hc => ?_⟩
+    have hc1 : 1 ≤ Real.log c := by
+      have h := Real.log_le_log (Real.exp_pos 1) hc
+      simpa using h
+    have hloglog_nonneg : 0 ≤ Real.log (Real.log c) := Real.log_nonneg hc1
+    have hτhalf : 0 ≤ τ / 2 := by positivity
+    nlinarith
+
 end FourTermABC
