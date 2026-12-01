@@ -210,3 +210,8 @@ finiteness.  It remains open.
   `R'' = rad(z·x_1·(x_1+z))` (for `z=-1`, `rad(H(H-1))`).  The same
   conditional argument applies with this replacement, and the missing
   input is again the radical estimate.
+- The analytic core — the triple transfer with `rad(a*b*c) ≤ R` — is
+  formalized in Lean as `conditional_triple_bound_rad`
+  (`lean/FourTermABC/ConditionalSingleton.lean`).  The `n = 5`
+  combinatorial instantiation (the division by `d` and the choice of the
+  triple) is not yet formalized.
