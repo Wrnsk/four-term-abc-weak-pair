@@ -1,0 +1,132 @@
+# The small-singleton route: where it hits a new radical
+
+Notes 17 and 18 show that the natural repartitioning reductions fail for
+the `H`-on-`I` case and for `|J| ≥ 3`.  A natural next attempt is a
+**small-singleton lemma**: an `(m+1)`-term equation
+
+```
+z + x_1 + ... + x_m = 0
+```
+
+with one term `z` small, instead of a small **pair** sum.  This note
+records what the straightforward reduction gives, and where it fails.
+
+## 1. The natural reduction
+
+Consider the `H`-on-`I` family of note 17:
+
+```
+x_1 + x_2 + x_3 = z,        |z| small.
+```
+
+Equivalently,
+
+```
+(-z) + x_1 + (x_2 + x_3) = 0.
+```
+
+This is a three-term equation with the small term `-z` and two other
+terms `x_1` and `x_2 + x_3`.  If these three terms are pairwise coprime,
+Theorem 2.2 applies to the triple
+
+```
+a = |z|,   b = |x_2 + x_3|,   c = |x_1|,
+```
+
+provided the signs line up (which they do when `|x_1| > |z|`, as in the
+family).  This would give
+
+```
+log(|x_1|/|z|)  ≤  exp( κ F(R'') ),
+R'' := rad( z · x_1 · (x_2 + x_3) ).                     (19.1)
+```
+
+Note that `x_2 + x_3 = z - x_1`, so
+
+```
+R'' = rad( z · x_1 · (x_1 - z) ).                        (19.2)
+```
+
+## 2. The problem: `R''` is not bounded by `R`
+
+The desired bound is in terms of
+
+```
+R = rad(x_1 x_2 x_3 x_4 x_5),
+```
+
+not `R''`.  The new factor is `rad(x_1 - z)`, and it need not divide `R`:
+`x_1 - z` is a **difference** of two terms, and its prime factors can be
+new.
+
+Concrete examples from note 17:
+
+| `H` | `z` | `x_1 - z` | `R` | `R''` |
+|---|---|---|---|---|
+| `32` | `4` | `28 = 2^2·7` | `30` | `14` |
+| `256` | `2` | `254 = 2·127` | `66` | `254` |
+| `1024` | `6` | `1018 = 2·509` | `510` | `3054` |
+
+In the first case `R'' < R`; in the second and third `R'' > R`, and the
+new primes `127`, `509` are not in `R`.  So (19.1) is **not** a bound in
+terms of `R`.
+
+There is a second problem in those three `R < H` examples: the triple
+`(-z, x_1, x_2+x_3)` is not even pairwise coprime.  For `H = 32`,
+`z = 4` and `x_1 = 32` have `gcd = 4`; for `H = 256` and `H = 1024`,
+`gcd(z, x_1) = 2`.  So Theorem 2.2 does not apply to them at all; the
+table only shows that `R''` can exceed `R`.
+
+In the **prime** family of note 17 the triple *is* coprime: `z = 2`,
+`x_1 = H` is odd, and `x_2+x_3 = -(H-2)` is odd, so all three terms are
+pairwise coprime.  There, however, `R'' < R`:
+`H = 17` gives `R = 714`, `R'' = 510`; `H = 23` gives `R = 7590`,
+`R'' = 966`.  So the prime family does not exhibit the new-radical
+problem; the `R < H` family does, but it also fails coprimality.
+
+If one only uses the trivial `rad(x_1 - z) ≤ |x_1 - z| ≤ H`, one gets
+
+```
+R'' ≤ R · H,
+log H  ≪_ε  (R H)^ε = R^ε H^ε,
+```
+
+which is a subexponential bound in `H` but **not** the desired
+`log H ≪_ε R^ε` when `R` is much smaller than `H`.
+
+## 3. What would be needed
+
+A small-singleton lemma of the required strength would need one of:
+
+1. an estimate `rad(x_1 - z) ≤ R^{1+o(1)}` (or `≤ R · H^{o(1)}`) for the
+   tuples in question;
+2. a different decomposition in which the auxiliary term is a product of
+   the original `x_i`, not a difference;
+3. a version of the abc bound that controls the radical of a **sum**
+   `x_i + x_j` in terms of the radicals of the summands — which is
+   essentially a new abc-type input, not a formal manipulation.
+
+None of these is available in the present toolkit.  This is the same
+"new radical" wall that blocks the naive non-coprime four-term route in
+note 17, §5.1.
+
+## 4. Relation to the earlier no-gos
+
+- Note 17: repartitioning fails; the triple reduction above is an
+  alternative, but it changes `R` to `R''`.
+- Note 18: for `|J| = 3`, the analogous reduction would use the small
+  term `z` and the sum of the `J`-terms, again producing a new radical.
+- Note 04's four-term lemma avoids this because its small **pair** sum
+  is a sum of two original terms, and the auxiliary term in the abc
+  triple is the **complementary pair**, whose radical divides `R` by
+  pairwise coprimality.  A small **singleton** does not have this
+  property.
+
+## 5. Conclusion
+
+The small-singleton route is not a formal consequence of Theorem 2.2.
+It reduces the problem to controlling the radical of the difference
+`x_1 - z`, which can introduce new primes (examples above).  A genuine
+small-singleton lemma would need a new input about radicals of sums, or
+a different decomposition.  This is a research-level obstruction, not a
+missing case split.
