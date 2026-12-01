@@ -88,6 +88,7 @@ This repository records:
       search_A1.py                   -- search for the remaining case H on I
       search_repartitioning_obstruction.py -- search for H-on-I obstructions
       search_R_lt_H_obstruction.py   -- H-on-I obstructions with R < H
+      search_power_of_two_H_on_I.py  -- H = 2^k obstructions (smooth search)
       verify_H_on_I_family.py        -- explicit H-on-I family check
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
