@@ -56,6 +56,9 @@ This repository records:
 12. A **Lean plan** for the conditional `n = 5` theorem, with a related
     abstract `(W)`-transfer and the `n = 5` definitions already
     formalized (`notes/22_lean_n5_plan.md`).
+13. A **status report** after the Lean work and review cycles: what is
+    formalized, what is not, and the two remaining analytic inputs
+    (`notes/23_status.md`).
 
 ## Status
 
@@ -105,6 +108,7 @@ This repository records:
       20_conditional_singleton.md    -- conditional lemma: R''<=CR suffices
       21_obstruction_map.md          -- map of the n>=5 open cases
       22_lean_n5_plan.md             -- Lean plan for conditional n=5
+      23_status.md                   -- status after Lean/review cycles
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I

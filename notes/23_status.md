@@ -1,0 +1,77 @@
+# Status after the `n = 5` formalization and review cycles
+
+This note records the state of the project after the Lean work on
+`notes/19–22` and the hostile reviews.  It is a status report, not a new
+mathematical result.
+
+## 1. What is formalized
+
+Lean 4.37.0-rc1, `lake build` succeeds with **6671 jobs**, no `sorry`.
+
+- The full four-term chain (`notes/04`): reduction, radical interface,
+  `log_k^*`, the Theorem 2.2 axiom, Steps 3–4, absorption, Step 5,
+  comparison, `main_bound` `(★)`, Corollary 2, and the uniform,
+  `D`-general, `α`-general and `(α,D)`-general variants.
+- `ConditionalSingleton.lean`: an abstract `(W)`-transfer.  For a
+  pairwise coprime triple `a + b = c` with `(W)` and
+  `rad(b*c) ≤ R` (or `rad(a*b*c) ≤ R`), it proves
+  `log c ≤ exp(C F R)`.  This is **not** note 20's power-saving lemma.
+- `N5Basic.lean`: `PairwiseCoprime5`, `maxAbs5` and basic lemmas.
+- `N5Triple.lean`: the zero-sum triple, the division by `d = gcd(z,x_1)`
+  with pairwise coprimality, and the radical divisibility
+  `rad(a*b*c) ∣ rad(z*x_1*(z-x_1))`, including a version with
+  `Nat.Coprime a b`, `Nat.Coprime a c`, `Nat.Coprime b c` and
+  `c = max(...)`.
+- `ConditionalN5.lean`: the Step-5 log return
+  (`H ≤ c*d`, `d ≤ H^{1-η}`), and `conditional_n5_log_compare`, which
+  takes an explicit `R'` with `rad(a*b*c) ≤ R'` and the comparison
+  `F R' ≤ C1 * F R` as a hypothesis.
+
+## 2. What is not formalized
+
+The intended conditional `n = 5` theorem with `R'' ≤ C₀ R` is **not**
+stated in Lean.  Two inputs are missing:
+
+1. the compactness comparison
+   `F(C₀ R) ≤ C₁(C₀) F(R)`;
+2. the transfer from `|z| ≤ H^{1-η}` to `(W)` for the triple
+   (requires a threshold `H ≥ H₀` or an explicit hypothesis).
+
+`conditional_n5_log_compare` makes both the `C₀` comparison and `(W)`
+explicit hypotheses; it does not prove them.  The only unproved Lean
+**axiom** is `theorem_2_2`; the two inputs above are unproved analytic
+hypotheses, not axioms.
+
+## 3. Review history
+
+- Notes 17/18 were reviewed twice.  The first review found a false
+  minimum-pair bound `H−3` (correct is `(H+1)/2`), an overclaimed
+  S-unit interpretation, and a false disjoint-pairs coprimality claim.
+  All were fixed.
+- Note 20 was reviewed three times.  The final version has the
+  nondegeneracy assumptions, the `log_2^*` denominator, the
+  `F(CR)` compactness comparison, and no claim that the Lean theorem
+  is literally its lemma.
+- Notes 19–22 were reviewed twice.  The second review found residual
+  overclaims (`R·H^{o(1)}` as a sufficient condition, “analytic core”,
+  “only unproved input”, the `C₀` assembly, and the `x₂+x₃` citation);
+  these were fixed in `d474e1b`.
+
+## 4. Honest assessment
+
+- The combinatorial part of the `n = 5` reduction is formalized.
+- The remaining gaps are analytic:
+  - the `C₀` comparison is a compactness statement about `F`;
+  - the `(W)` transfer needs `exp((log c)^τ sqrt(log_2^* c)) ≤ H^η`,
+    which holds only for large `H` (or under an extra hypothesis).
+- Neither gap is a missing case split, and neither is a Lean
+  engineering detail.
+- No claim is made that the five-term abc conjecture or the full
+  conditional `n`-term theorem is proved.
+
+## 5. Possible next steps
+
+1. Prove `F(C₀R) ≤ C₁(C₀)F(R)` in Lean (compactness; technical).
+2. Prove the `(W)` transfer with an explicit threshold `H₀`.
+3. Stop the Lean line at the current honest interfaces and return to
+   the mathematics (the `S`-unit/radical estimates of notes 17/19/20).
