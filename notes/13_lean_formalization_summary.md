@@ -30,6 +30,7 @@ writing: **6653 jobs**, no `sorry`, no `admit`.
 | `FourTermABC/Assembly.lean` | `rad_pos`, `two_le_rad_of_two_le`, `logStar_three_eq_log_of_C0_le` |
 | `FourTermABC/Main.lean` | `main_bound`, i.e. `(★)` |
 | `FourTermABC/ConditionalSingleton.lean` | `conditional_triple_bound`, `conditional_triple_bound_rad` (note 20 core) |
+| `FourTermABC/N5Basic.lean` | `PairwiseCoprime5`, `maxAbs5`, `maxAbs5_eq`, `natAbs_le_maxAbs5` (n=5 definitions) |
 | `FourTermABC/Corollary2.lean` | `corollary2`, i.e. `log H ≪_ε rad^ε` |
 | `FourTermABC/Uniform.lean` | `main_bound_uniform`, `corollary2_uniform` |
 | `FourTermABC/Budget.lean` | `step4_log_budget` (note 14) |
