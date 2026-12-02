@@ -189,10 +189,11 @@ with `C_1` enlarged by `(-log η)/c_0`.
 
 ## 4. What is missing
 
-Hypothesis (H1) is the full form of the radical estimate that note 19
-could not prove.  Note that `R''` contains `rad(z)` as well as
-`rad(x_1-z)`; `rad(z)` need not divide `R`.  So (H1) is **stronger**
-than a bound on `rad(x_1-z)` alone; note 19's discussion focused on
+The radical estimate (condition 2 in the lemma) is the full form of the
+estimate that note 19 could not prove.  Note that `R''` contains
+`rad(z)` as well as `rad(x_1-z)`; `rad(z)` need not divide `R`.  So
+this condition is **stronger** than a bound on `rad(x_1-z)` alone;
+note 19's discussion focused on
 `rad(x_1-z)`, but the full estimate is `R'' ≤ C R`.  For note 17's
 prime family `z = 2`, for note 18's family `z = -1`, and for the
 `R < H` examples of note 17 §3.1 `z = 4, 2, 6`; in all cases
@@ -226,8 +227,9 @@ finiteness.  It remains open.
   `step4_log`; it does **not** formalize the power-saving route
   `a' ≤ (c')^{1-η} → (20.4)` of this note, nor the `F(CR)` comparison
   with its constants.  It is not literally the lemma above.
-- The `n = 5` combinatorial reduction (the division by `d` and the
-  choice of the triple) **is** formalized in `N5Triple.lean`; what is
-  missing is the `(W)` transfer and the `C_0` comparison
-  (`F(C_0 R) ≤ C_1(C_0) F(R)`), which are explicit hypotheses in the
-  Lean interfaces.
+- The `n = 5` reduction (the division by `d`, the triple, and the
+  radical divisibility) **is** formalized in `N5Triple.lean`.  What is
+  missing: the `(W)` transfer, the `C_0` comparison
+  (`F(C_0 R) ≤ C_1(C_0) F(R)`), and the link `H ≤ c*d`,
+  `d ≤ H^{1-η}` from the max data.  All three are explicit hypotheses
+  in the Lean interfaces.

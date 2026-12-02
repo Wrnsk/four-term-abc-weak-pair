@@ -33,7 +33,7 @@ Done in `lean/FourTermABC/Radical.lean`:
 - public theorem `FourTermABC.exists_triple_rad`, which additionally gives
   `rad (b * c) ∣ rad (x₁ x₂ x₃ x₄)` — the note's `R' | R`.
 
-`lake build` passes (6631 jobs).  The statement includes `hne` (all four
+`lake build` passes (6671 jobs).  The statement includes `hne` (all four
 entries nonzero).  The files use Lean's `module` system; `Basic.lean`,
 `Reduction.lean` and `Radical.lean` export their public API with
 `public`/`public import`.

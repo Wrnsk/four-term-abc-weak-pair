@@ -15,8 +15,13 @@ the complementary sum:
 z := Σ_{i∈I} x_i = -(a+b+c),        |z| small.
 ```
 
-Assume `z ≠ 0`, `gcd(z,a) = 1`, and `|a| = H` (after relabelling and
-flipping signs).
+Assume `z ≠ 0` and `|a| = H` (after relabelling and flipping signs).
+If `gcd(z,a) = 1`, the triple below is already coprime.  If
+`d = gcd(z,a) > 1`, divide the triple by `d` as in note 20; the
+argument applies to the divided triple, and the return to `H` uses
+`H ≤ c*d` and `d ≤ H^{1-η}`.  The coprime case is the clean one; the
+example `(15,-7,-11,1,1,1)` has `z=3`, `gcd(z,15)=3`, so the division
+is genuinely needed in general.
 
 Then
 
@@ -74,16 +79,18 @@ R   = rad(H · (H+1)/2 · (H-3)/2).
 For `H = 17`, `R = 3·7·17 = 357`, while `R'' = rad(17·16) = 2·17 = 34`
 (the prime `2` is new).  The ratio `R''/R` is the family-B ratio of
 note 19; its observed maximum up to `10^7` is `5.196` at
-`H = 140453`, and the targeted searches of note 19 find no larger
-value up to `10^15`.
+`H = 140453`.  The targeted `10^15` searches in note 19 are for
+family A; family B has not been searched that far.
 
 ## 3. Conditional consequence
 
 Assume:
 
-1. the triple `(z, a, -(z+a))` satisfies `(W)`;
+1. the (possibly divided) triple satisfies `(W)`;
 2. `R'' ≤ C R`;
-3. the comparison `F(C R) ≤ C_1(C) F(R)` (as in note 20, Step 4).
+3. the comparison `F(C R) ≤ C_1(C) F(R)` (as in note 20, Step 4);
+4. in the non-coprime case, `H ≤ c*d` and `d ≤ H^{1-η}` as in
+   note 20.
 
 Then applying the triple transfer with `R' = C R` and using the
 comparison gives
