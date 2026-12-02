@@ -185,9 +185,10 @@ R''/R   = 153.374004856... .
 ```
 
 So family B also refutes any small constant; together with family A,
-any uniform `C` must be at least `153.374`.  The `o(1)` version is
-still not refuted: for this example
-`log(R''/R)/log R ≈ 0.185`, i.e. `R'' ≈ R^{1.185}`.
+any uniform `C` must be at least `153.374`.  A streaming search with
+`S ≤ 47`, `a ≤ 10^13` gives 57 hits and the same maximum `153.374`;
+no larger value appears.  The `o(1)` version is still not refuted: for
+this example `log(R''/R)/log R ≈ 0.185`, i.e. `R'' ≈ R^{1.185}`.
 
 Why: for family A,
 `R''/R = 2 · rad(H-2) / (3 · rad((H-1)/2) · rad((H-3)/2))`, so a large

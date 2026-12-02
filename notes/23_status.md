@@ -58,7 +58,8 @@ R''/R = 58.289255932... .
 ```
 
 A targeted family-B search (`S≤53`, `a≤10^12`, 12 036 382 smooth `a`,
-72 hits) finds a larger value:
+72 hits; `S≤47`, `a≤10^13` gives 57 hits, no larger) finds a larger
+value:
 
 ```
 a = 7 263 025 = 5^2·7^4·11^2,
