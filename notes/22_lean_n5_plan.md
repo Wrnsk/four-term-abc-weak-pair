@@ -77,7 +77,7 @@ division lemmas should cover `gcd(Z,X)=1`; for `Y` use
 Formalized in `N5Triple.lean` as `exists_coprime_triple`, using
 `Int.exists_gcd_one'` and the `gcd_add_mul_right_right` identities.
 
-## Stage 4: radical divisibility
+## Stage 4 (done): radical divisibility
 
 Let `a, b, c` be the natural triple from Stage 2 applied to `Z, X, Y`.
 Prove
@@ -90,6 +90,9 @@ R'' = rad (z * x₀ * (x₀ - z)).
 Since `a, b, c` are the absolute values of `Z, X, Y`, their product is
 `|z * x₀ * (x₁+x₂)| / d^3`, and `x₁+x₂ = z - x₀`; the radical divides
 `rad (z * x₀ * (x₀ - z))`.
+
+Formalized in `N5Triple.lean` as `rad_abc_dvd_of_coprime_triple` and
+`exists_abc_rad_dvd`.
 
 ## Stage 5: assembly
 
