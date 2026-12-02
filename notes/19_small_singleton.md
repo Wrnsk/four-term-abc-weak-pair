@@ -115,6 +115,7 @@ constant bound; the ratio grows with `S`:
 | `≤ 19` | 2 088 013 | 31 214 | `6.877` |
 | `≤ 23` | 4 254 753 | 67 900 | `17.356` |
 | `≤ 29` (`a ≤ 10^14`) | 4 633 644 | 86 446 | `58.289` |
+| `≤ 31` (`a ≤ 10^14`) | 7 826 886 | 151 938 | `58.289` |
 
 The `S ≤ 23` example:
 
@@ -145,9 +146,10 @@ the ratios were checked independently by trial division.
 
 **Retracted conjecture.**  The guess
 `R''/R ≤ 4573/665 ≈ 6.877` (equality at `H=13721`) is **false**.  The
-data show `6.877 → 17.356 → 58.289` as `S` grows, so any uniform
-constant would have to be at least `58.289`, and the trend gives no
-support for a constant at all.
+data show `6.877 → 17.356 → 58.289` as `S` grows (then no further
+increase at `31`), so any uniform constant would have to be at least
+`58.289`; the trend gives no support for a small constant, and
+monotonic growth with `S` is not established.
 
 **What is *not* refuted.**  Note 20's lemma has the weaker hypothesis
 `R'' ≤ R^{1+o(1)}`, and the examples do not contradict it.  For the
