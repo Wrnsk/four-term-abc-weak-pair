@@ -13,6 +13,7 @@ public import FourTermABC.Assembly
 public import FourTermABC.Main
 public import FourTermABC.ConditionalSingleton
 public import FourTermABC.N5Basic
+public import FourTermABC.N5Triple
 public import FourTermABC.Corollary2
 public import FourTermABC.Uniform
 public import FourTermABC.Budget

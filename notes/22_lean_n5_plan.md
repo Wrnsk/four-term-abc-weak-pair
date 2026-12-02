@@ -34,7 +34,7 @@ log H ≤ exp(C F R),   assuming R'' ≤ C₀ R.
 - `maxAbs5_eq`: the maximum is one of the five absolute values;
 - `natAbs_le_maxAbs5`: every `|x_i|` is at most `maxAbs5`.
 
-## Stage 2: the zero-sum triple
+## Stage 2 (done): the zero-sum triple
 
 For `z x y : ℤ` with `-z + x + y = 0` and `z, x, y ≠ 0`, produce
 `a b c : ℕ` with
@@ -51,7 +51,10 @@ other two; this is the three-term analogue of
 `natAbs_eq_add_of_natAbs_add_lt` in `Reduction.lean`.  No coprimality is
 used at this stage.
 
-## Stage 3: division by `d = gcd(z, x₀)`
+Formalized in `N5Triple.lean` as `natAbs_eq_add_of_add_eq_zero` and
+`exists_abc_of_add_eq_zero`.
+
+## Stage 3 (done): division by `d = gcd(z, x₀)`
 
 Define
 
@@ -70,6 +73,9 @@ The coprimality lemmas are the main work: after dividing by the gcd, the
 three terms are pairwise coprime.  Mathlib's `Int.gcd`/`Nat.gcd`
 division lemmas should cover `gcd(Z,X)=1`; for `Y` use
 `Y = Z - X` and `gcd(Z, Z-X) = gcd(Z,X)`.
+
+Formalized in `N5Triple.lean` as `exists_coprime_triple`, using
+`Int.exists_gcd_one'` and the `gcd_add_mul_right_right` identities.
 
 ## Stage 4: radical divisibility
 
