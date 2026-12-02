@@ -9,7 +9,8 @@ Large ratios require a and a+1 to have small radical (S-smooth) and
 2a+1 to have a large prime factor.  This script:
 
 1. generates S-smooth a up to N;
-2. keeps a such that a+1 is S-smooth and H=2a+3 is prime;
+2. keeps family-A a (a >= 2, a = 1 mod 3) such that a+1 is S-smooth
+   and H=2a+3 is prime;
 3. factors 2a+1 (Pollard rho) and computes the exact ratio.
 
 This is a targeted S-unit search, not a complete scan.

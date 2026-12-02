@@ -91,19 +91,20 @@ family-dependent:
     family A (z=2):   R'' = rad(z·x_1·(x_1-z)) = rad(2·H·(H-2)),
     family B (z=-1):  R'' = rad(z·x_1·(x_1+z)) = rad(H·(H-1)).
 
-There are two versions:
+Several versions:
 
 - `check_R_double_prime_ratio.py` — trial division, `H <= 2·10^5`;
 - `search_large_R_ratio.py` — radical sieve, `H <= 10^7`;
-- `search_smooth_neighbors.py` — S-smooth `a, a+1`, `H=2a+3` prime,
-  up to `10^15`;
-- `search_prime_power_neighbors.py` — prime powers `a=p^k` with
-  `a+1` S-smooth and `H` prime, up to `10^15`.
+- `search_smooth_neighbors.py` — family-A S-smooth `a, a+1`
+  (`a ≡ 1 mod 3`), `H=2a+3` prime, up to `10^15`;
+- `search_prime_power_neighbors.py` — all prime powers `a=p^k`
+  (including `p^2` up to `p <= sqrt(10^15)`), `a+1` S-smooth and `H`
+  prime, up to `10^15`.
 
 With `H <= 10^7`, family A has maximum `6.877` at `H=13721` and family
 B has maximum `5.196` at `H=140453`; no larger ratios appear up to
-`10^7`.  The targeted searches find only 14 smooth pairs and 6
-prime-power hits up to `10^15`; the maximum remains `6.877` at
+`10^7`.  The targeted searches find only 14 family-A smooth pairs and
+6 prime-power hits up to `10^15`; the maximum remains `6.877` at
 `H=13721` (`a=19^3`).  This is numerical evidence only; it suggests
 `R'' <= C R` may be plausible, but does not prove it.
 

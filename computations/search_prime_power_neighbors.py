@@ -14,7 +14,7 @@ from math import gcd, isqrt
 
 PRIMES_S = (2, 3, 5, 7, 11, 13, 17)
 N = 10 ** 15
-PMAX = 10 ** 6
+PMAX = 32_000_000  # covers p^2 <= 1e15
 
 MR_BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
