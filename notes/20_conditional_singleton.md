@@ -224,7 +224,8 @@ finiteness.  It remains open.
   input is again the radical estimate.
 - The constant hypothesis `R'' ≤ C R` is **numerically challenged**:
   the targeted searches of note 19 give `R''/R = 17.356` and `58.289`
-  for larger smooth sets, so no small uniform constant is supported.
+  for family A and `153.374` for family B, so no small uniform
+  constant is supported.
   The weaker `R'' ≤ R^{1+o(1)}` (also in the lemma) is **not** refuted;
   for the `58.289` example the exponent is `≈ 1.066`, compatible with
   `o(1)`.  The conditional lemma remains conditional; only its

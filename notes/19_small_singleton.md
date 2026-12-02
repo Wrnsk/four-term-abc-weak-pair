@@ -163,6 +163,32 @@ data.  The searches refute a uniform **constant** `C`, not the
 `o(1)`-version.  Whether `R''/R` is unbounded, or only grows like a
 power `R^{o(1)}`, is open.
 
+### 2.2 Family B
+
+For `H=2a+3` (`a=(H-3)/2`),
+
+```
+R''/R = rad(2(a+1)) / (rad(a) · rad(a+2)).
+```
+
+The old maximum `5.196` at `H=140453` (`a=5^2·53^2`,
+`a+2=3^5·17^2`) is **not** the record.  A targeted S-smooth search
+(`S ≤ 53`, `a ≤ 10^12`, 12 036 382 smooth `a`, 72 hits) finds:
+
+```
+a       = 7 263 025 = 5^2 · 7^4 · 11^2,          rad(a)     = 385,
+a + 2   = 7 263 027 = 3^11 · 41,                 rad(a+2)   = 123,
+2a + 2  = 14 526 052 = 2 · 37 · 61 · 1609,       rad(2a+2)  = 7 263 026,
+H       = 14 526 053   (prime, H ≡ 5 mod 12),
+
+R''/R   = 153.374004856... .
+```
+
+So family B also refutes any small constant; together with family A,
+any uniform `C` must be at least `153.374`.  The `o(1)` version is
+still not refuted: for this example
+`log(R''/R)/log R ≈ 0.185`, i.e. `R'' ≈ R^{1.185}`.
+
 Why: for family A,
 `R''/R = 2 · rad(H-2) / (3 · rad((H-1)/2) · rad((H-3)/2))`, so a large
 ratio requires `H-2` to have a large prime while the two consecutive
@@ -171,9 +197,10 @@ involves `(H+1)/2` and `(H-3)/2`.  Making consecutive numbers smooth is
 an `S`-unit condition, so large ratios are rare and number-theoretic in
 nature.
 
-The growth with `S` is a warning: the data do **not** support a small
-uniform constant, and whether `R'' ≤ C R` holds for some `C` is open
-(it may be false).  If it holds (or if `R'' ≤ R^{1+o(1)}`), the
+The data do **not** support a small uniform constant: family A reaches
+`58.289` and family B reaches `153.374`, so any common `C` must be at
+least `153.374`.  Whether `R'' ≤ C R` holds for some (larger) `C` is
+open and may be false.  If it holds (or if `R'' ≤ R^{1+o(1)}`), the
 small-singleton reduction would give a bound of the desired shape;
 without it, the route remains blocked.  Note that `R·H^{o(1)}` is
 **not** enough: if `log R ≪ log H`, then `R''` can be much larger than

@@ -81,9 +81,11 @@ R   = rad(H · (H+1)/2 · (H-3)/2).
 
 For `H = 17`: `R = 357`, `R'' = 34` (the prime `2` is new, but
 `R'' < R`).  For `H = 53`: `R = 795`, `R'' = 1378`, so `R'' > R`.
-The ratio is the family-B ratio of note 19; its observed maximum up to
-`10^7` is `5.196` at `H = 140453`.  The targeted `10^15` searches in
-note 19 are for family A; family B has not been searched that far.
+The ratio is the family-B ratio of note 19.  The old maximum `5.196`
+at `H=140453` is not the record: a targeted family-B search
+(`S≤53`, `a≤10^12`) finds `R''/R = 153.374` at
+`a = 7 263 025`, `H = 14 526 053`.  So family B also refutes any small
+constant.
 
 ## 3. Conditional consequence
 

@@ -86,10 +86,11 @@ log H ≤ exp(C_1 F(R)),      C_1 = C_1(η,C,κ,c_0).
 So the `H`-on-`I` case is reduced to this radical estimate **together
 with** `z ≠ 0`, `|z| ≤ H^{1-η}`, and the `F(C R)` comparison; it is
 sufficient, not claimed necessary.  Numerically the ratio is not
-bounded by a small constant: `R''/R = 6.877` for `S ≤ 17`, `17.356`
-for `S ≤ 23`, and `58.289` for `S ≤ 29` (note 19).  This refutes a
+bounded by a small constant: family A gives `6.877`, `17.356`, and
+`58.289`, and family B gives `153.374` (note 19).  This refutes a
 uniform **constant** `C`, but not the weaker `R'' ≤ R^{1+o(1)}`: the
-`58.289` example has exponent `≈ 1.066`, compatible with `o(1)`.
+examples have exponents `≈ 1.066` and `≈ 1.185`, compatible with
+`o(1)`.
 Whether the ratio is unbounded is open; a uniform bound would be a
 number-theoretic statement about smooth consecutive numbers (an
 `S`-unit-type condition), not a combinatorial one.
