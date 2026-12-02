@@ -114,6 +114,21 @@ operation; there is only one repartitioning to test.  The note checks
 all five pairs containing `H` and retracts an earlier averaging
 heuristic (a large mean does not preclude one small value).
 
+Note 24 gives the **other** reduction: the complementary equation is
+the triple
+
+```
+z + a - (z+a) = 0,        R'' = rad(z · a · (z+a)),
+```
+
+with `a` the maximal `J`-term (after relabelling) and `b+c = -(z+a)`.
+If `gcd(z,a)=1`, the triple is coprime; if not, divide by
+`d = gcd(z,a)` as in note 20.  For `|J| = 3` the case is therefore
+**not** a separate combinatorial problem: it reduces to the same
+radical estimate `R'' ≤ C R` plus `(W)`.  For `|J| ≥ 4` such a
+three-term reduction is not available without grouping several
+`J`-terms, and the new-radical problem returns.
+
 ## 4. The common pattern
 
 In both cases, a **small sum** (a triple sum `z`, or a complementary sum
@@ -153,7 +168,8 @@ auxiliary radicals, or an induction that avoids the repartitioning.
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
 | `n = 5`, `|J| = 2`, `H` on `J` | note 06, conditional | Theorem 2.2 |
 | `n = 5`, `H` on `I` | no-go for repartitioning; conditional on `R''≤CR` (plus `z≠0`, `|z|≤H^{1-η}`, `F(CR)` comparison) | radical estimate and the two side conditions |
-| `|J| ≥ 3` | no-go for simple repartitioning | new reduction |
+| `|J| = 3` | no-go for repartitioning; same radical barrier as `H`-on-`I` (note 24) | radical estimate plus `(W)` |
+| `|J| ≥ 4` | no-go for simple repartitioning | new reduction |
 
 The Lean development covers `n = 4`, the abstract transfer
 `conditional_triple_bound_rad` (which assumes `(W)`, not note 20's
@@ -162,11 +178,11 @@ power-saving hypothesis), the `n = 5` definitions and reduction
 `conditional_n5_log`, and `conditional_n5_log_compare` (which takes
 the `C₀` comparison `F R' ≤ C1 * F R` as an explicit hypothesis).
 It does **not** state the intended conditional `n = 5` theorem with
-`R'' ≤ C₀ R`; the `F(C₀R) ≤ C₁(C₀)F(R)` comparison and the `(W)`
-transfer are unproved analytic inputs, and `(W)` is an explicit
-hypothesis in the interfaces.  Formally, the only unproved Lean
-**axiom** is `theorem_2_2`; the `(W)`/`C₀` inputs are not axioms but
-unproved hypotheses.
+`R'' ≤ C₀ R`; the `F(C₀R) ≤ C₁(C₀)F(R)` comparison, the `(W)`
+transfer, and the link `H ≤ c*d`, `d ≤ H^{1-η}` are unproved inputs.
+`(W)`, `H ≤ c*d` and `d ≤ H^{1-η}` are explicit hypotheses in the
+interfaces.  Formally, the only unproved Lean **axiom** is
+`theorem_2_2`; these inputs are unproved hypotheses, not axioms.
 
 ## 7. Recommendations
 

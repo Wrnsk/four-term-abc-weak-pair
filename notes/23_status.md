@@ -30,16 +30,19 @@ Lean 4.37.0-rc1, `lake build` succeeds with **6671 jobs**, no `sorry`.
 ## 2. What is not formalized
 
 The intended conditional `n = 5` theorem with `R'' ≤ C₀ R` is **not**
-stated in Lean.  Two inputs are missing:
+stated in Lean.  Three inputs are missing:
 
 1. the compactness comparison
    `F(C₀ R) ≤ C₁(C₀) F(R)`;
 2. the transfer from `|z| ≤ H^{1-η}` to `(W)` for the triple
-   (requires a threshold `H ≥ H₀` or an explicit hypothesis).
+   (requires a threshold `H ≥ H₀` or an explicit hypothesis);
+3. the link `H ≤ c*d` and `d ≤ H^{1-η}` from the `maxAbs5`/`N5Triple`
+   data.  `ConditionalN5.lean` takes both as explicit hypotheses; the
+   arithmetic lemma deriving them from `c = max(...)` is not proved.
 
-`conditional_n5_log_compare` makes both the `C₀` comparison and `(W)`
+`conditional_n5_log_compare` makes the `C₀` comparison and `(W)`
 explicit hypotheses; it does not prove them.  The only unproved Lean
-**axiom** is `theorem_2_2`; the two inputs above are unproved analytic
+**axiom** is `theorem_2_2`; the three inputs above are unproved
 hypotheses, not axioms.
 
 Numerically, the central radical ratio is small: up to `10^7`,
@@ -66,13 +69,15 @@ value.  This supports `R'' ≤ C R` numerically but does not prove it.
 
 ## 4. Honest assessment
 
-- The combinatorial part of the `n = 5` reduction is formalized.
-- The remaining gaps are analytic:
+- The zero-sum triple, the division by `d`, and the radical divisibility
+  of the `n = 5` reduction are formalized.
+- The remaining gaps are:
   - the `C₀` comparison is a compactness statement about `F`;
   - the `(W)` transfer needs `exp((log c)^τ sqrt(log_2^* c)) ≤ H^η`,
-    which holds only for large `H` (or under an extra hypothesis).
-- Neither gap is a missing case split, and neither is a Lean
-  engineering detail.
+    which holds only for large `H` (or under an extra hypothesis);
+  - the link `H ≤ c*d`, `d ≤ H^{1-η}` from the max data is not proved.
+- The first two gaps are analytic; the third is arithmetic/combinatorial.
+  None is a missing case split, and none is just Lean engineering.
 - No claim is made that the five-term abc conjecture or the full
   conditional `n`-term theorem is proved.
 

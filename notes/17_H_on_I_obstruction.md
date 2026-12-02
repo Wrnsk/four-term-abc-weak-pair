@@ -105,8 +105,9 @@ This is the no-go: the `H`-on-`I` case cannot be reduced to the
 
 ### 3.1 The `R < H` regime
 
-All numerical examples in this subsection use `τ = 1/2`; the thresholds
-are τ-dependent and the examples are not claimed to work for other `τ`.
+The numerical examples in this subsection use `τ = 1/2`; the
+thresholds are τ-dependent.  The non-smooth example in §3.2 is
+explicitly at `τ = 3/4` and is not part of the `τ = 1/2` list.
 
 In the prime family of §1, `H` is prime, so `R = rad(x_1 ... x_5) ≥ H`.
 The **Corollary 2 form** `log H ≪_ε R^ε` is then trivial for large `H`
