@@ -143,7 +143,7 @@ This is the Lean version of note 20, **Step 5 only** (the return from
 `c` to `H`).  Step 4 (replacing `R'''` by `R` with the `C₀` factor) is
 not in `ConditionalN5.lean`.
 
-**Remaining analytic inputs (two).**
+**Remaining inputs (two analytic + one arithmetic).**
 
 1. The hypothesis `(W)` for `a, b, c` is not yet derived from
    `|z| ≤ H^{1-η}`.  The implication needs
@@ -154,9 +154,10 @@ not in `ConditionalN5.lean`.
    is not proved in Lean.  `conditional_n5_log_compare` takes it as an
    explicit hypothesis; the compactness proof is still missing.
 
-These are two separate inputs; neither is "the last piece" alone.
+These are two analytic inputs; the arithmetic `H ≤ c*d`, `d ≤ H^{1-η}`
+link is the third.
 
-Two interfaces are formalized in `ConditionalN5.lean`:
+Three interfaces are formalized in `ConditionalN5.lean`:
 
 - `conditional_n5_of_abc` (simplified):
   ```
@@ -166,6 +167,11 @@ Two interfaces are formalized in `ConditionalN5.lean`:
   ```
   (W) → rad(a*b*c) ≤ R → H ≤ c*d → d ≤ H^{1-η}
       → log H ≤ exp(C' F R).
+  ```
+- `conditional_n5_log_compare` (explicit comparison):
+  ```
+  (W) → rad(a*b*c) ≤ R' → F R' ≤ c1 * F R
+      → H ≤ c*d → d ≤ H^{1-η} → log H ≤ exp(C' F R).
   ```
 
 `conditional_n5_log` is the actual Step-5 return: from
@@ -211,9 +217,9 @@ triple) is a design choice; the cleanest is to state `(W)` for the triple
 `conditional_n5_log_compare` closes this gap **logically**: it takes an
 explicit `R'` with `rad(a*b*c) ≤ R'` and the comparison hypothesis
 `F R' ≤ c1 * F R` for an arbitrary `c1 > 0`, and concludes
-`log H ≤ exp(C' F R)`.  What remains
-unproved is exactly that comparison (a compactness statement) and the
-`(W)` transfer; neither is hidden.
+`log H ≤ exp(C' F R)`.  What remains unproved is exactly that
+comparison (a compactness statement), the `(W)` transfer, and the
+arithmetic link `H ≤ c*d`, `d ≤ H^{1-η}`; none is hidden.
 
 ## Risk
 

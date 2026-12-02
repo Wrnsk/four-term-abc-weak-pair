@@ -158,9 +158,11 @@ R'' = rad(z · x_1 · (x_1 - z)) ≤ C R
 radicals of differences, related to smooth consecutive numbers.  It is
 not a consequence of Theorem 2.2 or of pairwise coprimality.
 
-For `|J| ≥ 3`, the missing input is a genuinely new reduction: a bound
+For `|J| ≥ 4`, the missing input is a genuinely new reduction: a bound
 for `(|J|+1)`-term equations with a small **single term** and controlled
 auxiliary radicals, or an induction that avoids the repartitioning.
+The `|J| = 3` case is reduced to the same barrier as `H`-on-`I` in
+note 24, with the division by `d = gcd(z,a)`.
 
 ## 6. Status table
 
@@ -168,8 +170,8 @@ auxiliary radicals, or an induction that avoids the repartitioning.
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
 | `n = 5`, `|J| = 2`, `H` on `J` | note 06, conditional | Theorem 2.2 |
-| `n = 5`, `H` on `I` | no-go for repartitioning; conditional on `R''≤CR` (plus `z≠0`, `|z|≤H^{1-η}`, `F(CR)` comparison) | radical estimate, side conditions, and the `H≤c*d` link |
-| `|J| = 3` | no-go for repartitioning; same radical barrier as `H`-on-`I` (note 24) | radical estimate plus `(W)` |
+| `n = 5`, `H` on `I` | no-go for repartitioning; conditional on `R''≤CR` (plus `z≠0`, `|z|≤H^{1-η}` or `(W)`, `F(CR)` comparison) | radical estimate, `(W)`/smallness, `F` comparison, and the `H≤c*d` link |
+| `|J| = 3` | no-go for repartitioning; same radical barrier as `H`-on-`I` (note 24) | radical estimate, `(W)`, `F` comparison, `H≤c*d` |
 | `|J| ≥ 4` | no-go for simple repartitioning | new reduction |
 
 The Lean development covers `n = 4`, the abstract transfer
@@ -191,9 +193,11 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 1. The `H`-on-`I` case should be attacked through the radical estimate
    `R'' ≤ C R` (or a restricted version), not through more
    repartitioning.
-2. The `|J| ≥ 3` case needs a new lemma, not a case split; the infinite
+2. The `|J| ≥ 4` case needs a new lemma, not a case split; the infinite
    family of note 18 shows that the obvious reductions are unavailable.
+   For `|J| = 3` the reduction of note 24 applies, with the `d`-division.
 3. A Lean formalization of the conditional `n = 5` theorem, with
    `R'' ≤ C R` as an explicit hypothesis, is feasible but still needs
-   the `F(C R)` comparison and the `(W)` transfer; these are
-   analytic/compactness inputs, not pure engineering.
+   the `F(C R)` comparison, the `(W)` transfer, and the `H≤c*d` link;
+   these are analytic/compactness and arithmetic inputs, not pure
+   engineering.
