@@ -126,6 +126,16 @@ very smooth, `rad(a)=19`, and `H-2 = 13719 = 3·17·269` contributes a
 large prime.  The targeted searches give no evidence of growth beyond
 this isolated spike.
 
+**Conjecture (family A).**  For every prime `H ≡ 5 (mod 6)`,
+
+```
+R''/R  ≤  4573/665  ≈  6.877,
+```
+
+with equality at `H = 13721` (`a = 19^3`).  The evidence is the
+exhaustive search to `10^7` and the smooth-successor search to
+`10^15`; this is a conjecture, not a theorem.
+
 Why: for family A,
 `R''/R = 2 · rad(H-2) / (3 · rad((H-1)/2) · rad((H-3)/2))`, so a large
 ratio requires `H-2` to have a large prime while the two consecutive

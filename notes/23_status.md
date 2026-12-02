@@ -51,8 +51,9 @@ no upward trend (`computations/search_large_R_ratio.py`).  The prime-power
 broad smooth-successor search up to `10^15` (919 814 smooth `b=a+1`,
 12 549 hits) finds the maximum `6.877` at `H = 13721`, `a = 19^3`,
 and no larger value (second `2.868`).  The narrower smooth-neighbour
-search finds only `0.714`.  This supports `R'' ≤ C R` numerically but
-does not prove it.
+search finds only `0.714`.  This supports the conjecture
+`R''/R ≤ 4573/665` (family A) numerically but does not prove it; the
+full `R'' ≤ C R` estimate remains open.
 
 ## 3. Review history
 
