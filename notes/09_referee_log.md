@@ -185,7 +185,7 @@ C2 (Corollary 2) и C3 (пример `H = 25`) критик подтвердил
 - **Эффективность.** Нигде не используется эффективность; `C_δ` не
   вычислена, но это вопрос явных констант, а не корректности. Формулировка
   в §5.2 заметки 04 уточнена.
-- **Lean.** `lake build` проходит: 6669 jobs, Lean 4.37.0-rc1. Step 1
+- **Lean.** `lake build` проходит: 6671 jobs, Lean 4.37.0-rc1. Step 1
   формализован в `lean/FourTermABC/Reduction.lean`
   (`FourTermABC.exists_triple`, без `sorry`). В
   `lean/FourTermABC/Radical.lean` определён `rad` и доказана

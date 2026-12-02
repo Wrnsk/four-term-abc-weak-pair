@@ -130,6 +130,16 @@ statement should either take `(W)` as an explicit hypothesis or add a
 threshold `H ≥ H_0` and the corresponding analytic lemma.  This is the
 last missing piece of Stage 5.
 
+The final interface with explicit hypotheses is already formalized in
+`ConditionalN5.lean` as `conditional_n5_of_abc`:
+
+```
+(W) → rad(a*b*c) ≤ R → H ≤ c → log H ≤ exp(C F R).
+```
+
+So Stage 5b now consists only of deriving `(W)` and `H ≤ c` from the
+original five-term data.
+
 ## Stage 6: statement
 
 The final theorem should have the form
