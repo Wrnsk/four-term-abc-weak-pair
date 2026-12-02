@@ -1,6 +1,7 @@
 module
 
 public import FourTermABC.N5Basic
+public import FourTermABC.Radical
 import Mathlib.Tactic
 
 /-!
@@ -34,27 +35,33 @@ public theorem exists_abc_of_add_eq_zero {x y z : ℤ}
     (h : x + y + z = 0)
     (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
     ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b = c ∧
-      c = max (max x.natAbs y.natAbs) z.natAbs := by
+      c = max (max x.natAbs y.natAbs) z.natAbs ∧
+      a * b * c = (x * y * z).natAbs := by
   have hdisj := natAbs_eq_add_of_add_eq_zero h
   rcases hdisj with hx' | hy' | hz'
-  · refine ⟨y.natAbs, z.natAbs, x.natAbs, ?_, ?_, ?_, ?_, ?_⟩
+  · refine ⟨y.natAbs, z.natAbs, x.natAbs, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact Int.natAbs_pos.mpr hy
     · exact Int.natAbs_pos.mpr hz
     · exact Int.natAbs_pos.mpr hx
     · omega
     · omega
-  · refine ⟨x.natAbs, z.natAbs, y.natAbs, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [Int.natAbs_mul, Int.natAbs_mul]
+      ring
+  · refine ⟨x.natAbs, z.natAbs, y.natAbs, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact Int.natAbs_pos.mpr hx
     · exact Int.natAbs_pos.mpr hz
     · exact Int.natAbs_pos.mpr hy
     · omega
     · omega
-  · refine ⟨x.natAbs, y.natAbs, z.natAbs, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [Int.natAbs_mul, Int.natAbs_mul]
+      ring
+  · refine ⟨x.natAbs, y.natAbs, z.natAbs, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact Int.natAbs_pos.mpr hx
     · exact Int.natAbs_pos.mpr hy
     · exact Int.natAbs_pos.mpr hz
     · omega
     · omega
+    · rw [Int.natAbs_mul, Int.natAbs_mul]
 
 /-- Division by `d = gcd z x`: the divided triple is pairwise coprime
 and still sums to zero. -/
@@ -101,5 +108,48 @@ public theorem exists_coprime_triple
     hcopZX, hcopZY, hcopXY, g, hg, hz_eq, hx_eq, by
       rw [hz_eq, hx_eq]
       ring⟩
+
+/-- The radical of the natural triple divides `rad (Z * X * Y)`. -/
+public theorem rad_abc_dvd_of_coprime_triple
+    (Z X Y : ℤ) (hsum : -Z + X + Y = 0)
+    (hZ : Z ≠ 0) (hX : X ≠ 0) (hY : Y ≠ 0) :
+    ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b = c ∧
+      rad ((a * b * c : ℕ) : ℤ) ∣ rad (Z * X * Y) := by
+  obtain ⟨a, b, c, ha, hb, hc, hab, _hc, hprod⟩ :=
+    exists_abc_of_add_eq_zero hsum (by simpa using hZ) hX hY
+  have hprod' : a * b * c = (Z * X * Y).natAbs := by
+    rw [hprod]
+    rw [show (-Z) * X * Y = -(Z * X * Y) by ring, Int.natAbs_neg]
+  have hrad_eq : rad ((a * b * c : ℕ) : ℤ) = rad (Z * X * Y) := by
+    rw [hprod']
+    exact rad_natAbs (Z * X * Y)
+  refine ⟨a, b, c, ha, hb, hc, hab, ?_⟩
+  rw [hrad_eq]
+
+/-- Stage 4: the radical of the triple obtained from `z, x, z-x` divides
+`rad (z * x * (z - x))`. -/
+public theorem exists_abc_rad_dvd
+    (z x : ℤ) (hz : z ≠ 0) (hx : x ≠ 0) (hne : z ≠ x) :
+    ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b = c ∧
+      rad ((a * b * c : ℕ) : ℤ) ∣ rad (z * x * (z - x)) := by
+  obtain ⟨Z, X, Y, hZ, hX, hY, hsum, _hZX, _hZY, _hXY,
+    g, _hg, hz_eq, hx_eq, hzx_eq⟩ :=
+    exists_coprime_triple z x hz hx hne
+  obtain ⟨a, b, c, ha, hb, hc, hab, hradZ⟩ :=
+    rad_abc_dvd_of_coprime_triple Z X Y hsum hZ hX hY
+  have hdvd_int : (Z * X * Y) ∣ (z * x * (z - x)) := by
+    refine ⟨(g : ℤ) ^ 3, ?_⟩
+    rw [hzx_eq, hz_eq, hx_eq]
+    ring
+  have hdvd_nat : (Z * X * Y).natAbs ∣ (z * x * (z - x)).natAbs :=
+    Int.natAbs_dvd_natAbs.mpr hdvd_int
+  have hne_nat : (z * x * (z - x)).natAbs ≠ 0 := by
+    apply Int.natAbs_ne_zero.mpr
+    exact mul_ne_zero (mul_ne_zero hz hx) (sub_ne_zero.mpr hne)
+  have hrad_dvd : rad (((Z * X * Y).natAbs : ℕ) : ℤ) ∣
+      rad (((z * x * (z - x)).natAbs : ℕ) : ℤ) :=
+    rad_nat_dvd_rad_nat hdvd_nat hne_nat
+  rw [rad_natAbs, rad_natAbs] at hrad_dvd
+  exact ⟨a, b, c, ha, hb, hc, hab, dvd_trans hradZ hrad_dvd⟩
 
 end FourTermABC

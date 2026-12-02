@@ -91,10 +91,11 @@ builds are fast.
 - `FourTermABC/N5Basic.lean` — definitions for the `n = 5` case:
   `PairwiseCoprime5`, `maxAbs5`, `maxAbs5_eq`, `natAbs_le_maxAbs5`.
 - `FourTermABC/N5Triple.lean` — the zero-sum triple lemma
-  (`natAbs_eq_add_of_add_eq_zero`, `exists_abc_of_add_eq_zero`) and the
+  (`natAbs_eq_add_of_add_eq_zero`, `exists_abc_of_add_eq_zero`), the
   division by `gcd` with pairwise coprimality
-  (`exists_coprime_triple`).  The remaining stages are planned in
-  `notes/22_lean_n5_plan.md`.
+  (`exists_coprime_triple`), and the radical divisibility
+  (`rad_abc_dvd_of_coprime_triple`, `exists_abc_rad_dvd`).  The
+  remaining stages are planned in `notes/22_lean_n5_plan.md`.
 
 ## Status
 
