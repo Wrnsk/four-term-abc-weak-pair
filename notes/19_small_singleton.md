@@ -147,9 +147,15 @@ the ratios were checked independently by trial division.
 `R''/R ≤ 4573/665 ≈ 6.877` (equality at `H=13721`) is **false**.  The
 data show `6.877 → 17.356 → 58.289` as `S` grows, so any uniform
 constant would have to be at least `58.289`, and the trend gives no
-support for a constant at all.  Whether `R''/R` is unbounded is open;
-the numerical evidence for `R'' ≤ C R` is now much weaker (the
-conditional lemma remains conditional, but its hypothesis may fail).
+support for a constant at all.
+
+**What is *not* refuted.**  Note 20's lemma has the weaker hypothesis
+`R'' ≤ R^{1+o(1)}`, and the examples do not contradict it.  For the
+`58.289` example, `log(R''/R)/log R ≈ 0.066`, so
+`R'' ≈ R^{1.066}`; a subpolynomial growth is still compatible with the
+data.  The searches refute a uniform **constant** `C`, not the
+`o(1)`-version.  Whether `R''/R` is unbounded, or only grows like a
+power `R^{o(1)}`, is open.
 
 Why: for family A,
 `R''/R = 2 · rad(H-2) / (3 · rad((H-1)/2) · rad((H-3)/2))`, so a large

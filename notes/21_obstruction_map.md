@@ -87,10 +87,12 @@ So the `H`-on-`I` case is reduced to this radical estimate **together
 with** `z ≠ 0`, `|z| ≤ H^{1-η}`, and the `F(C R)` comparison; it is
 sufficient, not claimed necessary.  Numerically the ratio is not
 bounded by a small constant: `R''/R = 6.877` for `S ≤ 17`, `17.356`
-for `S ≤ 23`, and `58.289` for `S ≤ 29` (note 19).  So the radical
-estimate is not supported by the data and may fail; a uniform bound
-would be a number-theoretic statement about smooth consecutive numbers
-(an `S`-unit-type condition), not a combinatorial one.
+for `S ≤ 23`, and `58.289` for `S ≤ 29` (note 19).  This refutes a
+uniform **constant** `C`, but not the weaker `R'' ≤ R^{1+o(1)}`: the
+`58.289` example has exponent `≈ 1.066`, compatible with `o(1)`.
+Whether the ratio is unbounded is open; a uniform bound would be a
+number-theoretic statement about smooth consecutive numbers (an
+`S`-unit-type condition), not a combinatorial one.
 
 ## 3. Case `|J| ≥ 3`
 
