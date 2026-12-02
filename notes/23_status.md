@@ -45,12 +45,11 @@ explicit hypotheses; it does not prove them.  The only unproved Lean
 **axiom** is `theorem_2_2`; the three inputs above are unproved
 hypotheses, not axioms.
 
-Numerically, up to `10^7` the ratio is `R''/R ≤ 6.877` in family A
-and `≤ 5.196` in family B (`computations/search_large_R_ratio.py`).
-The smooth-successor search with primes `≤ 17` finds `6.877`, with
-`≤ 23` it finds `17.356`, and with `≤ 29` (`a ≤ 10^14`) it finds
-(adding `31`/`37` at `a≤10^14`, or `S≤31` at `a≤10^15`, gives no
-larger value):
+Numerically, up to `10^7` family A has `R''/R ≤ 6.877` and family B
+has `≤ 5.196`, but these are not the records.  The smooth-successor
+search for family A finds `6.877` (`S≤17`), `17.356` (`S≤23`), and
+`58.289` (`S≤29`, `a≤10^14`; adding `31`/`37` or `N=10^15` does not
+increase it):
 
 ```
 a = 84 397 424 534 527,
@@ -58,13 +57,21 @@ H = 168 794 849 069 057,
 R''/R = 58.289255932... .
 ```
 
+A targeted family-B search (`S≤53`, `a≤10^12`, 12 036 382 smooth `a`,
+72 hits) finds a larger value:
+
+```
+a = 7 263 025 = 5^2·7^4·11^2,
+H = 14 526 053,
+R''/R = 153.374004856... .
+```
+
 So the earlier constant conjecture `R''/R ≤ 4573/665` is **false**,
-and any uniform `C` would have to be at least `58.289`.  The weaker
-`R'' ≤ R^{1+o(1)}` is **not** refuted: the `58.289` example has
-`log(R''/R)/log R ≈ 0.066`, i.e. `R'' ≈ R^{1.066}`, compatible with
-`o(1)`.  Whether `R'' ≤ C R` holds for some larger constant, or
-whether the ratio is unbounded, is open; the trend gives no support
-for a small constant.
+and any common constant would have to be at least `153.374`.  The
+weaker `R'' ≤ R^{1+o(1)}` is **not** refuted: the family-A `58.289`
+example has exponent `≈1.066`, and the family-B `153.374` example has
+`≈1.185`; both are compatible with `o(1)`.  Whether `R'' ≤ C R` holds
+for some larger constant, or whether the ratio is unbounded, is open.
 
 ## 3. Review history
 

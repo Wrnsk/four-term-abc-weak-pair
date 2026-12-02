@@ -101,7 +101,9 @@ Several versions:
 - `search_smooth_neighbors.py` — narrower family-A case where both
   `a` and `a+1` are S-smooth;
 - `search_prime_power_neighbors.py` — sub-case `a=p^k`, `k >= 2`
-  (including `p^2` up to `p <= sqrt(10^15)`).
+  (including `p^2` up to `p <= sqrt(10^15)`);
+- `search_familyB_smooth.py` — family-B search over S-smooth `a` and
+  `a+2` (`S <= 53`), `H=2a+3` prime, up to `a <= 10^12`.
 
 With `H <= 10^7`, family A has maximum `6.877` at `H=13721` and family
 B has maximum `5.196` at `H=140453`; no larger ratios appear up to
@@ -117,11 +119,17 @@ larger value):
     R''/R = 58.289255932...
 
 So the earlier constant conjecture `R''/R <= 4573/665` is false, and
-any uniform constant would be at least `58.289`.  The weaker
-`R'' <= R^{1+o(1)}` is not refuted: the `58.289` example has exponent
-`~1.066`, compatible with `o(1)`.  Whether `R'' <= C R` holds for a
-larger constant, or the ratio is unbounded, is open; this is numerical
-evidence, not a proof.
+any uniform constant would be at least `58.289` (family A).  Family B
+gives an even larger value: `search_familyB_smooth.py` finds, among
+12 036 382 smooth `a` and 72 hits up to `10^12`,
+
+    a = 7 263 025, H = 14 526 053, R''/R = 153.374004856...
+
+So any common constant is at least `153.374`.  The weaker
+`R'' <= R^{1+o(1)}` is not refuted: the two examples have exponents
+`~1.066` and `~1.185`, compatible with `o(1)`.  Whether `R'' <= C R`
+holds for a larger constant, or the ratio is unbounded, is open; this
+is numerical evidence, not a proof.
 
 ## `verify_J_ge_3_family.py`
 
