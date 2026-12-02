@@ -8,8 +8,9 @@ same radical barrier as in note 19.
 
 ## 1. Setup
 
-Let `J = {a,b,c}` with `|J| = 3`, `H = max(|a|,|b|,|c|)`, and let `z` be
-the complementary sum:
+Let `J = {a,b,c}` with `|J| = 3`, let `H` be the global maximum of the
+five/six-term tuple and assume it is attained on `J` (so
+`H = max(|a|,|b|,|c|)`), and let `z` be the complementary sum:
 
 ```
 z := Σ_{i∈I} x_i = -(a+b+c),        |z| small.
@@ -104,7 +105,7 @@ where `a'` is the smallest of `|z_1|, |a_1|, |w|`.  Assume:
 Then applying the triple transfer with `R'` gives
 
 ```
-log c' ≤ exp(C F(R')),
+log c' ≤ exp(κ F(R')),
 ```
 
 and the comparison plus the return (24.2) give
@@ -127,6 +128,7 @@ combinatorial reduction would have to avoid such a sum; the note 18
 family shows that the obvious repartitionings do not.
 
 This is the same conclusion as note 19: the open cases are blocked by
-a radical estimate, not by a missing case split.  For `|J| ≥ 4` the
-grouping requires a sum of three or more `J`-terms, so the
-new-radical problem is at least as hard.
+a radical estimate, not by a missing case split.  For `|J| ≥ 4` one
+can group the `J`-terms into sums of two or three terms; each grouping
+introduces an auxiliary sum whose radical is not controlled by `R`.
+No reduction is proved for `|J| ≥ 4`.

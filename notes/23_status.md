@@ -48,7 +48,8 @@ hypotheses, not axioms.
 Numerically, the central radical ratio is small: up to `10^7`,
 `R''/R ≤ 6.877` in the prime family A and `≤ 5.196` in family B, with
 no upward trend (`computations/search_large_R_ratio.py`).  The prime-power
-targeted search up to `10^15` (1 962 689 prime powers) finds the
+targeted search up to `10^15` (1 962 689 prime powers `p^k`, `k ≥ 2`)
+finds the
 maximum `6.877` at `H = 13721`, `a = 19^3`, and no larger value; the
 smooth-neighbour search finds only `0.714`.  This supports
 `R'' ≤ C R` numerically but does not prove it.

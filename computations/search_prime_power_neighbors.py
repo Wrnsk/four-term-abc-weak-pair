@@ -6,8 +6,8 @@ Family A: H = 2a+3, H-2 = 2a+1,
 
 The record H=13721 has a=6859=19^3 and a+1=6860=2^2*5*7^3, so rad(a)
 is small but a is not S-smooth for S={2,...,17}.  This script searches
-all prime powers a=p^k <= N, checks that a+1 is S-smooth and H is
-prime, and computes the exact ratio.
+all prime powers a=p^k <= N with k >= 2, checks that a+1 is S-smooth
+and H is prime, and computes the exact ratio.
 """
 
 from math import gcd, isqrt
