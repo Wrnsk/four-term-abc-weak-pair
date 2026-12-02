@@ -152,4 +152,54 @@ public theorem exists_abc_rad_dvd
   rw [rad_natAbs, rad_natAbs] at hrad_dvd
   exact ⟨a, b, c, ha, hb, hc, hab, dvd_trans hradZ hrad_dvd⟩
 
+/-- If `a * b * c = |Z * X * Y|`, then `rad (a*b*c) ∣ rad (Z*X*Y)`. -/
+private lemma rad_dvd_of_natAbs_prod {a b c : ℕ} {Z X Y : ℤ}
+    (hprod : a * b * c = (Z * X * Y).natAbs) :
+    rad ((a * b * c : ℕ) : ℤ) ∣ rad (Z * X * Y) := by
+  rw [hprod, rad_natAbs]
+
+/-- Stage 5a: a pairwise coprime natural triple `a + b = c` whose
+radical divides `rad (Z * X * Y)`, built directly from the zero-sum
+triple. -/
+public theorem exists_abc_rad_dvd_coprime
+    (Z X Y : ℤ) (hsum : -Z + X + Y = 0)
+    (hZ : Z ≠ 0) (hX : X ≠ 0) (hY : Y ≠ 0)
+    (hXY : IsCoprime X Y) (hZY : IsCoprime Z Y) (hZX : IsCoprime Z X) :
+    ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b = c ∧
+      Nat.Coprime a b ∧ Nat.Coprime a c ∧ Nat.Coprime b c ∧
+      rad ((a * b * c : ℕ) : ℤ) ∣ rad (Z * X * Y) := by
+  have hXYn : Nat.Coprime X.natAbs Y.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp hXY
+  have hZYn : Nat.Coprime Z.natAbs Y.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp hZY
+  have hZXn : Nat.Coprime Z.natAbs X.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp hZX
+  rcases natAbs_eq_add_of_add_eq_zero hsum with h | h | h
+  · refine ⟨X.natAbs, Y.natAbs, Z.natAbs, ?_, ?_, ?_, ?_,
+      hXYn, hZXn.symm, hZYn.symm, ?_⟩
+    · exact Int.natAbs_pos.mpr hX
+    · exact Int.natAbs_pos.mpr hY
+    · exact Int.natAbs_pos.mpr hZ
+    · omega
+    · apply rad_dvd_of_natAbs_prod
+      rw [Int.natAbs_mul, Int.natAbs_mul]
+      ring
+  · refine ⟨Z.natAbs, Y.natAbs, X.natAbs, ?_, ?_, ?_, ?_,
+      hZYn, hZXn, hXYn.symm, ?_⟩
+    · exact Int.natAbs_pos.mpr hZ
+    · exact Int.natAbs_pos.mpr hY
+    · exact Int.natAbs_pos.mpr hX
+    · omega
+    · apply rad_dvd_of_natAbs_prod
+      rw [Int.natAbs_mul, Int.natAbs_mul]
+      ring
+  · refine ⟨Z.natAbs, X.natAbs, Y.natAbs, ?_, ?_, ?_, ?_,
+      hZXn, hZYn, hXYn, ?_⟩
+    · exact Int.natAbs_pos.mpr hZ
+    · exact Int.natAbs_pos.mpr hX
+    · exact Int.natAbs_pos.mpr hY
+    · omega
+    · apply rad_dvd_of_natAbs_prod
+      rw [Int.natAbs_mul, Int.natAbs_mul]
+
 end FourTermABC

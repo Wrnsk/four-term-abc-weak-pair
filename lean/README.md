@@ -94,8 +94,9 @@ builds are fast.
   (`natAbs_eq_add_of_add_eq_zero`, `exists_abc_of_add_eq_zero`), the
   division by `gcd` with pairwise coprimality
   (`exists_coprime_triple`), and the radical divisibility
-  (`rad_abc_dvd_of_coprime_triple`, `exists_abc_rad_dvd`).  The
-  remaining stages are planned in `notes/22_lean_n5_plan.md`.
+  (`rad_abc_dvd_of_coprime_triple`, `exists_abc_rad_dvd`,
+  `exists_abc_rad_dvd_coprime`).  The remaining stages are planned in
+  `notes/22_lean_n5_plan.md`.
 
 ## Status
 
