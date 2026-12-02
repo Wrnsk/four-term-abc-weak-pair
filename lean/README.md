@@ -38,7 +38,9 @@ builds are fast.
 - `FourTermABC/Theorem22.lean` — **Theorem 2.2 of Pasten–Sepúlveda-Manso,
   taken as an axiom** (`FourTermABC.theorem_2_2`), with the exact statement
   `log(c/a)/log_2^*(c) ≤ exp(κ · (log_3^* rad(bc)/log_2^* rad(bc)) ·
-  log rad(bc))`.  This is the only unproved mathematical input.
+  log rad(bc))`.  This is the only unproved **axiom** of the four-term
+  development; the `n = 5` interfaces have additional explicit analytic
+  hypotheses (see `notes/22_lean_n5_plan.md`).
 - `FourTermABC/Analytic.lean` — the easy part of the analytic chain:
   from the weakened-pair hypothesis `(W)` plus Theorem 2.2, derive
   `(log c)^τ · sqrt(log_2^* c) / log_2^* c ≤ exp(κ F(R'))` and its
@@ -83,7 +85,8 @@ builds are fast.
 - `FourTermABC/UniformAlphaD.lean` — the combined `(α, D)` theorem of
   note 15: `main_bound_uniform_alpha_D` and
   `corollary2_uniform_alpha_D`.
-- `FourTermABC/ConditionalSingleton.lean` — the analytic core of note 20:
+- `FourTermABC/ConditionalSingleton.lean` — a related abstract
+  `(W)`-transfer, **not** note 20's power-saving lemma:
   `conditional_triple_bound` (from `rad (b*c) ≤ R`) and
   `conditional_triple_bound_rad` (from `rad (a*b*c) ≤ R`); both conclude
   `log c ≤ exp(C F R)` for a pairwise coprime triple `a+b=c` satisfying
@@ -103,8 +106,8 @@ builds are fast.
   (`exists_coprime_triple`), and the radical divisibility
   (`rad_abc_dvd_of_coprime_triple`, `exists_abc_rad_dvd`,
   `exists_abc_rad_dvd_coprime`, the last also with
-  `c = max (max |Z| |X|) |Y|`).  The remaining stages are planned in
-  `notes/22_lean_n5_plan.md`.
+  `c = max (max |Z| |X|) |Y|`).  The remaining analytic inputs are
+  listed in `notes/22_lean_n5_plan.md` (Stage 5b).
 
 ## Status
 
@@ -120,12 +123,15 @@ forms of both are formalized.  The analytic `D`-chain of note 14
 `D`-general `main_bound_uniform_D` / `corollary2_uniform_D`, and the
 `α`-general `main_bound_uniform_alpha` / `corollary2_uniform_alpha`, and
 the combined `(α, D)` `main_bound_uniform_alpha_D` /
-`corollary2_uniform_alpha_D` are also formalized.  The conditional
-triple transfer of note 20 is formalized in
-`ConditionalSingleton.lean` (`conditional_triple_bound`,
-`conditional_triple_bound_rad`).  The only unproved mathematical input is
-the axiom `theorem_2_2` (Theorem 2.2 of Pasten–Sepúlveda-Manso); there is
-no `sorry`.
+`corollary2_uniform_alpha_D` are also formalized.  A related abstract
+`(W)`-transfer is formalized in `ConditionalSingleton.lean`
+(`conditional_triple_bound`, `conditional_triple_bound_rad`); it is not
+note 20's power-saving lemma.  The `n = 5` interfaces
+(`ConditionalN5.lean`) make the `(W)` transfer and the `C₀` comparison
+explicit hypotheses.  The only unproved **axiom** is `theorem_2_2`
+(Theorem 2.2 of Pasten–Sepúlveda-Manso); the `(W)` transfer and the
+`C₀` comparison are unproved analytic inputs, not axioms.  There is no
+`sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so

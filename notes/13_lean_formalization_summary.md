@@ -29,7 +29,7 @@ writing: **6671 jobs**, no `sorry`, no `admit` (fresh build).
 | `FourTermABC/Comparison.lean` | `F_lower`, `F_upper`, `C1`, `F_comparison` |
 | `FourTermABC/Assembly.lean` | `rad_pos`, `two_le_rad_of_two_le`, `logStar_three_eq_log_of_C0_le` |
 | `FourTermABC/Main.lean` | `main_bound`, i.e. `(★)` |
-| `FourTermABC/ConditionalSingleton.lean` | `conditional_triple_bound`, `conditional_triple_bound_rad` (note 20 core) |
+| `FourTermABC/ConditionalSingleton.lean` | `conditional_triple_bound`, `conditional_triple_bound_rad` (related abstract `(W)`-transfer, not note 20's power-saving lemma) |
 | `FourTermABC/N5Basic.lean` | `PairwiseCoprime5`, `maxAbs5`, `maxAbs5_eq`, `natAbs_le_maxAbs5` (n=5 definitions) |
 | `FourTermABC/N5Triple.lean` | `natAbs_eq_add_of_add_eq_zero`, `exists_abc_of_add_eq_zero`, `exists_coprime_triple`, `exists_abc_rad_dvd`, `exists_abc_rad_dvd_coprime` |
 | `FourTermABC/ConditionalN5.lean` | `conditional_n5_of_abc` (simplified), `conditional_n5_log` (full log return with `d`, `η`), `conditional_n5_log_compare` (explicit `C₀`-comparison hypothesis) |
@@ -75,11 +75,16 @@ log H ≤ K · rad(x₁x₂x₃x₄)^ε.
 ```
 
 `theorem_2_2` is Theorem 2.2 of Pasten–Sepúlveda-Manso, taken as an axiom
-in `Theorem22.lean`.  It is the only unproved mathematical input.
+in `Theorem22.lean`.  It is the only unproved input of the **four-term
+development**.  The `n = 5` interfaces in `ConditionalN5.lean` have extra
+explicit hypotheses (`(W)` transfer and the `C₀` comparison), which are
+not axioms and are not proved there.
 
 ## Caveats
 
-1. **Theorem 2.2 is an axiom.**  Everything else is proved.
+1. **Theorem 2.2 is an axiom.**  Everything else in the four-term
+   development is proved.  The `n = 5` interfaces have the additional
+   explicit inputs noted above.
 
 2. **Uniformity.**  Note 04 states `(★)` and Corollary 2 with constants
    uniform over all quadruples.  `FourTermABC/Uniform.lean` now provides
@@ -100,7 +105,9 @@ in `Theorem22.lean`.  It is the only unproved mathematical input.
 
 ## Suggested next steps
 
-1. **Theorem 2.2.**  The only remaining mathematical gap; research-level.
+1. **Theorem 2.2.**  The only remaining gap of the four-term development;
+   research-level.  The `n = 5` case also needs the `(W)` transfer and the
+   `C₀` comparison.
 
 2. Optional: a final `abc`-type corollary beyond `log H ≪_ε R^ε`, if
    desired.

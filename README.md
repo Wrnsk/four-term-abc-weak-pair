@@ -53,9 +53,9 @@ This repository records:
 11. An **obstruction map** for `n ≥ 5`, consolidating notes 17–20: what
     is proved, what is conditional, and what is missing
     (`notes/21_obstruction_map.md`).
-12. A **Lean plan** for the conditional `n = 5` theorem, with the
-    analytic core and the `n = 5` definitions already formalized
-    (`notes/22_lean_n5_plan.md`).
+12. A **Lean plan** for the conditional `n = 5` theorem, with a related
+    abstract `(W)`-transfer and the `n = 5` definitions already
+    formalized (`notes/22_lean_n5_plan.md`).
 
 ## Status
 
@@ -143,9 +143,10 @@ This repository records:
       would suffice (`notes/20_conditional_singleton.md`), but that
       radical estimate is a separate number-theoretic input.  The
       consolidated map is `notes/21_obstruction_map.md`.
-- [ ] Lean formalization of the conditional `n = 5` theorem.  The
-      analytic core and definitions are done; the plan is
-      `notes/22_lean_n5_plan.md`.
+- [ ] Lean formalization of the conditional `n = 5` theorem.  A related
+      abstract `(W)`-transfer, the `n = 5` definitions, and Step-5
+      interfaces are done; the `(W)` transfer and the `C₀` comparison
+      remain (`notes/22_lean_n5_plan.md`).
 - [x] Lean formalization of the Step-1 reduction of note 04
       (`lean/FourTermABC/Reduction.lean`, no `sorry`).
 - [x] Lean formalization of `rad` and the `R' | R` interface

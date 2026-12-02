@@ -122,7 +122,8 @@ three-term abc bound applies.  The natural reductions either:
 
 - lose the condition `H` on the small side (note 17 repartitioning), or
 - introduce an auxiliary term whose radical is not controlled by `R`
-  (note 19: `x_1 - z`; note 17 §5, item 1: `x_2+x_3`).
+  (note 19: `x_1 - z` and `rad(z)`; note 17 §5, item 1: the
+  non-coprime four-term route, a different attempt).
 
 This is the same wall in two guises.  The four-term lemma avoids it
 because all three terms of its abc triple are original `x_i`, so their
@@ -157,12 +158,15 @@ auxiliary radicals, or an induction that avoids the repartitioning.
 The Lean development covers `n = 4`, the abstract transfer
 `conditional_triple_bound_rad` (which assumes `(W)`, not note 20's
 power-saving hypothesis), the `n = 5` definitions and reduction
-(`N5Basic.lean`, `N5Triple.lean`), and the Step-5 log return
-`conditional_n5_log` (`ConditionalN5.lean`).  It does **not** state the
-intended conditional `n = 5` theorem with `R'' ≤ C₀ R`: the
-`F(C₀R) ≤ C₁(C₀)F(R)` comparison and the `(W)` transfer are missing,
-and `(W)` is an explicit hypothesis in the Lean interfaces.  Formally,
-the only unproved Lean axiom is `theorem_2_2`.
+(`N5Basic.lean`, `N5Triple.lean`), the Step-5 log return
+`conditional_n5_log`, and `conditional_n5_log_compare` (which takes
+the `C₀` comparison `F R' ≤ C1 * F R` as an explicit hypothesis).
+It does **not** state the intended conditional `n = 5` theorem with
+`R'' ≤ C₀ R`; the `F(C₀R) ≤ C₁(C₀)F(R)` comparison and the `(W)`
+transfer are unproved analytic inputs, and `(W)` is an explicit
+hypothesis in the interfaces.  Formally, the only unproved Lean
+**axiom** is `theorem_2_2`; the `(W)`/`C₀` inputs are not axioms but
+unproved hypotheses.
 
 ## 7. Recommendations
 

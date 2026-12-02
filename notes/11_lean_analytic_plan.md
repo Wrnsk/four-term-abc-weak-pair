@@ -45,7 +45,7 @@ So the combinatorial reduction, the radical interface, `log_k^*`, the
 Theorem 2.2 axiom, Steps 3–4, the absorption step, the monotonicity of
 `F`, the comparison, the auxiliary assembly lemmas, `(★)`, Corollary 2,
 and the uniform forms of both are done. The only unproved mathematical
-input is the axiom `theorem_2_2`.
+input of this four-term development is the axiom `theorem_2_2`.
 
 ## `log_k^*` (implemented)
 
@@ -125,8 +125,8 @@ This is much larger than the reduction: likely a multi-session project.
 The reduction, `rad` interface, `logStar`, the Theorem 2.2 axiom,
 Steps 3–4, the absorption, the monotonicity of `F`, the comparison, the
 auxiliary assembly lemmas, the final theorem `(★)`, Corollary 2, and the
-uniform forms are done. The only unproved mathematical input is
-`theorem_2_2`.
+uniform forms are done. The only unproved mathematical input of this
+four-term development is `theorem_2_2`.
 
 See `notes/13_lean_formalization_summary.md` for the module map, exact
 statements, and the uniformity caveat on `corollary2`.

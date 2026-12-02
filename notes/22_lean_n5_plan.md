@@ -1,7 +1,7 @@
 # Lean plan: the conditional `n = 5` theorem
 
-The analytic core of note 20 is formalized in
-`lean/FourTermABC/ConditionalSingleton.lean`:
+A **related abstract `(W)`-transfer** (not note 20's power-saving lemma)
+is formalized in `lean/FourTermABC/ConditionalSingleton.lean`:
 
 - `conditional_triple_bound`: from `rad (b*c) ≤ R`;
 - `conditional_triple_bound_rad`: from `rad (a*b*c) ≤ R`.
@@ -95,7 +95,8 @@ Since `a, b, c` are the absolute values of `Z, X, Y`, their product is
 Formalized in `N5Triple.lean` as `rad_abc_dvd_of_coprime_triple`,
 `exists_abc_rad_dvd`, and `exists_abc_rad_dvd_coprime` (the last one
 also returns `Nat.Coprime a b`, `Nat.Coprime a c`, `Nat.Coprime b c`,
-so the result feeds directly into `conditional_triple_bound_rad`).
+so it is the coprime triple needed by `conditional_triple_bound_rad`;
+the `C₀` factor still has to be handled as in Stage 5b).
 
 ## Stage 5a (done): coprime triple with radical divisibility
 
@@ -113,12 +114,23 @@ which gives `H ≤ c * d` once `x = X * d` and `H = x.natAbs`.
 ## Stage 5b: assembly
 
 Assume the radical hypothesis `R'' ≤ C₀ R` and the smallness hypothesis
-`|z| ≤ H^{1-η}` (or directly `(W)` for the triple).  Apply
-`conditional_triple_bound_rad` to get
+`|z| ≤ H^{1-η}` (or directly `(W)` for the triple).  Let `R'` be an
+integer upper bound for `C₀ R`.  Stage 4 gives
+`rad(a*b*c) ∣ R''`, hence `rad(a*b*c) ≤ R'`.  Apply
+`conditional_triple_bound_rad` **with `R'`**, not with `R`:
 
 ```
-log c ≤ exp(C F R).
+log c ≤ exp(C F R').
 ```
+
+The `C₀` factor is now in `F(R')`; use the comparison
+
+```
+F(R') ≤ C₁(C₀) F(R)
+```
+
+to get `log c ≤ exp(C' F R)`.  This is exactly the hypothesis of
+`conditional_n5_log_compare`.
 
 Then return to `H`:
 
@@ -131,13 +143,18 @@ This is the Lean version of note 20, **Step 5 only** (the return from
 `c` to `H`).  Step 4 (replacing `R'''` by `R` with the `C₀` factor) is
 not in `ConditionalN5.lean`.
 
-**Remaining analytic input.**  The hypothesis `(W)` for `a, b, c` is
-not yet derived from `|z| ≤ H^{1-η}`.  The implication
-`|z| ≤ H^{1-η} → (W)` needs `exp((log c)^τ sqrt(log_2^* c)) ≤ H^η`,
-which holds for large `H` but not unconditionally; the clean Lean
-statement should either take `(W)` as an explicit hypothesis or add a
-threshold `H ≥ H_0` and the corresponding analytic lemma.  This is the
-last missing piece of Stage 5.
+**Remaining analytic inputs (two).**
+
+1. The hypothesis `(W)` for `a, b, c` is not yet derived from
+   `|z| ≤ H^{1-η}`.  The implication needs
+   `exp((log c)^τ sqrt(log_2^* c)) ≤ H^η`, which holds for large `H`
+   but not unconditionally; either take `(W)` as an explicit hypothesis
+   or add a threshold `H ≥ H_0` and the analytic lemma.
+2. The comparison `F(R') ≤ C₁(C₀) F(R)` for the `C₀`-inflated radical
+   is not proved in Lean.  `conditional_n5_log_compare` takes it as an
+   explicit hypothesis; the compactness proof is still missing.
+
+These are two separate inputs; neither is "the last piece" alone.
 
 Two interfaces are formalized in `ConditionalN5.lean`:
 
