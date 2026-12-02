@@ -117,6 +117,7 @@ constant bound; the ratio grows with `S`:
 | `≤ 29` (`a ≤ 10^14`) | 4 633 644 | 86 446 | `58.289` |
 | `≤ 31` (`a ≤ 10^14`) | 7 826 886 | 151 938 | `58.289` |
 | `≤ 37` (`a ≤ 10^14`) | 12 408 241 | 248 798 | `58.289` |
+| `≤ 31` (`a ≤ 10^15`) | 13 723 431 | 240 575 | `58.289` |
 
 The `S ≤ 23` example:
 
@@ -148,8 +149,11 @@ the ratios were checked independently by trial division.
 **Retracted conjecture.**  The guess
 `R''/R ≤ 4573/665 ≈ 6.877` (equality at `H=13721`) is **false**.  The
 data show `6.877 → 17.356 → 58.289` as `S` grows, then **no further
-increase** at `31` or `37`; any uniform constant would have to be at
-least `58.289`, and monotonic growth with `S` is not established.
+increase** at `31`/`37` (and at `N=10^15`, `S≤31`); any uniform
+constant would have to be at least `58.289`, and monotonic growth with
+`S` is not established.  The observed maximum is stable at `58.289`
+across these ranges, but no new conjecture is claimed after the
+`6.877` one failed.
 
 **What is *not* refuted.**  Note 20's lemma has the weaker hypothesis
 `R'' ≤ R^{1+o(1)}`, and the examples do not contradict it.  For the
