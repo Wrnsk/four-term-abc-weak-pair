@@ -108,8 +108,8 @@ B has maximum `5.196` at `H=140453`; no larger ratios appear up to
 `10^7`.  The broad smooth-successor search finds 12 549 hits up to
 `10^15`; the maximum remains `6.877` at `H=13721` (`a=19^3`), with
 second `2.868`.  The narrower searches find 14 smooth pairs and 6
-prime-power hits.  This is numerical evidence only; it suggests
-`R'' <= C R` may be plausible, but does not prove it.
+prime-power hits.  This is numerical evidence for the conjecture
+`R''/R <= 4573/665` (family A), not a proof of `R'' <= C R`.
 
 ## `verify_J_ge_3_family.py`
 
