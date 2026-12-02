@@ -134,4 +134,40 @@ public theorem conditional_n5_log
       _ = (C + (-Real.log η) / Real.log 2) * F (R : ℝ) := by ring
   exact ⟨C', hC'pos, le_trans hlogH_bound hexp_le⟩
 
+/-- Log return with an explicit `C₀`-comparison hypothesis: the triple
+radical is bounded by `R'`, and `F R' ≤ C1 * F R`.  This is the
+`R'' ≤ C₀ R` interface with the compactness comparison left as an
+explicit hypothesis. -/
+public theorem conditional_n5_log_compare
+    (a b c H d R R' : ℕ) {τ η : ℝ}
+    (hτ : 0 < τ) (hη0 : 0 < η) (hη1 : η < 1)
+    (_hR2 : 2 ≤ R) (hR'2 : 2 ≤ R')
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hH : 0 < H) (hd : 0 < d)
+    (hHcd : H ≤ c * d)
+    (hdsmall : (d : ℝ) ≤ (H : ℝ) ^ (1 - η))
+    (hcop_ab : Nat.Coprime a b) (hcop_ac : Nat.Coprime a c)
+    (hcop_bc : Nat.Coprime b c)
+    (hab : a + b = c)
+    (hW : (a : ℝ) ≤
+      (c : ℝ) / Real.exp ((Real.log (c : ℝ)) ^ τ *
+        Real.sqrt (logStar 2 (c : ℝ))))
+    (hrad : rad ((a * b * c : ℕ) : ℤ) ≤ R')
+    (hF : F (R' : ℝ) ≤ C1 * F (R : ℝ)) :
+    ∃ C' : ℝ, 0 < C' ∧
+      Real.log (H : ℝ) ≤ Real.exp (C' * F (R : ℝ)) := by
+  obtain ⟨C, hC, hbound⟩ :=
+    conditional_n5_log a b c H d R' hτ hη0 hη1 hR'2
+      ha hb hc hH hd hHcd hdsmall
+      hcop_ab hcop_ac hcop_bc hab hW hrad
+  refine ⟨C * C1, mul_pos hC C1_pos, ?_⟩
+  have hexp : Real.exp (C * F (R' : ℝ)) ≤
+      Real.exp ((C * C1) * F (R : ℝ)) := by
+    apply Real.exp_le_exp.mpr
+    have h1 : 0 ≤ C := le_of_lt hC
+    have h2 : C * F (R' : ℝ) ≤ C * (C1 * F (R : ℝ)) :=
+      mul_le_mul_of_nonneg_left hF h1
+    nlinarith [h2]
+  exact le_trans hbound hexp
+
 end FourTermABC
