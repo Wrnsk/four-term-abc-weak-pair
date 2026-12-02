@@ -29,7 +29,8 @@ Then
 z := x_1 + x_2 + x_3 = -(x_4 + x_5),        |z| small.
 ```
 
-Assume `z ≠ 0`, and put
+Assume `z ≠ 0` and `x_2 + x_3 ≠ 0` (equivalently `z ≠ x_1`); then `w ≠ 0`,
+so all three terms of the divided triple are nonzero.  Put
 
 ```
 d := gcd(z, x_1),        z_1 := z/d,   y_1 := x_1/d,
@@ -82,7 +83,8 @@ and `R''' | R''`, hence `R''' ≤ R''`.
 `d = gcd(z,x_1)`).  Assume:
 
 1. `|z| ≤ H^{1-η}` for some fixed `0 < η < 1`;
-2. `R'' ≤ C R` for some constant `C`.
+2. `R'' ≤ C R` for some constant `C`;
+3. `x_2 + x_3 ≠ 0` (so `a' > 0`) and `2 ≤ R`.
 
 Then there is a constant `C_1` (depending on `η`, `C`, and the constants
 of Theorem 2.2) such that
@@ -93,8 +95,8 @@ log H  ≤  exp( C_1 F(R) ).                                (20.4)
 
 If instead `R'' ≤ R^{1+o(1)}`, then (20.4) holds with a larger constant
 (for large `R`).  Indeed, `R'' ≤ R^{1+o(1)}` gives
-`F(R'') = (1+o(1))F(R) + O(1)` (the iterated logarithms change by
-`O(1)` or `o(1)`), and substituting into (20.7)–(20.9) gives the claim.
+`F(R'') ≤ (1+o(1)) F(R)` (the iterated logarithms change by `o(1)`),
+and substituting into (20.7)–(20.9) gives the claim.
 
 ## 3. Proof
 
@@ -139,23 +141,30 @@ constant; note 04, Step 5(v) treats the compact range, and we absorb
 that absolute constant into `C_1` below.  We do not claim the sharp
 constant `κ+1`.
 
-**Step 4: replace `R'''` by `R`.**  Since `R''' ≤ R'' ≤ C R` and `F` is
-increasing on the relevant range (note 04, Step 5; with the compact-range
-bound `M_0/c_0`),
+**Step 4: replace `R'''` by `R`.**  Since `R''' ≤ R'' ≤ C R`, we need a
+comparison for `F(C R)` with `C > 1`.  There is a constant `C_1(C)`
+such that
 
 ```
-F(R''')  ≤  F(C R)  =  F(R) + O_C(1).                     (20.8)
+F(C R)  ≤  C_1(C) · F(R)        (R ≥ 2).                  (20.8)
 ```
+
+This is the compactness/comparison step of note 04, Step 5: for large
+`R` the ratio `F(CR)/F(R)` tends to `1`, and on the compact range it is
+bounded.  Note that note 04 states only `F(R') ≤ C1 F(R)` for
+`R' ≤ R`; the case `CR > R` is the same argument but is not literally
+one of its displayed lemmas, so we cite it as a compactness step rather
+than as `F(CR)=F(R)+O_C(1)`.
 
 Substituting into (20.7),
 
 ```
-log c'  ≤  exp( (κ+ε)(F(R)+O_C(1)) + O(1) )
+log c'  ≤  exp( (κ+ε) C_1(C) F(R) + O(1) )
         ≤  exp( C_1 F(R) )                                (20.9)
 ```
 
-for a suitable `C_1` (enlarge the constant to absorb `ε` and the
-additive `O_C(1)`; `F(R) ≥ c_0 > 0` by note 04, Step 5(iii)).
+for a suitable `C_1` (enlarge the constant to absorb `ε`, `C_1(C)` and
+the compact-range constant; `F(R) ≥ c_0 > 0` by note 04, Step 5(iii)).
 
 **Step 5: return from `c'` to `H`.**  By (20.3),
 `log(H/d) ≤ log c' ≤ exp(C_1 F(R))`.  Also `d ≤ |z| ≤ H^{1-η}`, so
@@ -210,8 +219,13 @@ finiteness.  It remains open.
   `R'' = rad(z·x_1·(x_1+z))` (for `z=-1`, `rad(H(H-1))`).  The same
   conditional argument applies with this replacement, and the missing
   input is again the radical estimate.
-- The analytic core — the triple transfer with `rad(a*b*c) ≤ R` — is
-  formalized in Lean as `conditional_triple_bound_rad`
-  (`lean/FourTermABC/ConditionalSingleton.lean`).  The `n = 5`
-  combinatorial instantiation (the division by `d` and the choice of the
-  triple) is not yet formalized.
+- The Lean formalization (`ConditionalSingleton.lean`) proves a
+  **related** transfer: it assumes `(W)` and `rad(a*b*c) ≤ R` and uses
+  `step4_log`; it does **not** formalize the power-saving route
+  `a' ≤ (c')^{1-η} → (20.4)` of this note, nor the `F(CR)` comparison
+  with its constants.  It is not literally the lemma above.
+- The `n = 5` combinatorial reduction (the division by `d` and the
+  choice of the triple) **is** formalized in `N5Triple.lean`; what is
+  missing is the `(W)` transfer and the `C_0` comparison
+  (`F(C_0 R) ≤ C_1(C_0) F(R)`), which are explicit hypotheses in the
+  Lean interfaces.

@@ -85,8 +85,11 @@ satisfy condition (c) of note 05.
 ## `check_R_double_prime_ratio.py`
 
 Supports `notes/19_small_singleton.md`.  For the two `H`-on-`I`
-families it computes `R''/R`, where `R'' = rad(z·x_1·(x_1+z))` is the
-radical from the small-singleton reduction.
+families it computes `R''/R`, where the auxiliary radical is
+family-dependent:
+
+    family A (z=2):   R'' = rad(z·x_1·(x_1-z)) = rad(2·H·(H-2)),
+    family B (z=-1):  R'' = rad(z·x_1·(x_1+z)) = rad(H·(H-1)).
 
 Running:
 

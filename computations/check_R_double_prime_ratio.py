@@ -1,11 +1,13 @@
 """Check the ratio R''/R for the small-singleton reduction of note 19.
 
 For the H-on-I families of notes 17/18, the natural three-term
-reduction uses the small term z and the triple (z, x_1, -(x_1+z)),
-with
+reduction uses the small term z and the triple (z, x_1, -(x_1+z)).
+The auxiliary term depends on the family:
 
-    R  = rad(x_1 x_2 x_3 x_4 x_5)
-    R''= rad(z * x_1 * (x_1+z)).
+    family A (z=2):   R'' = rad(z * x_1 * (x_1-z)) = rad(2*H*(H-2)),
+    family B (z=-1):  R'' = rad(z * x_1 * (x_1+z)) = rad(H*(H-1)),
+
+with R = rad(x_1 x_2 x_3 x_4 x_5) in both cases.
 
 If R''/R is unbounded, the reduction cannot give log H << R^eps.
 If it stays bounded (or subpolynomial), the route may be repairable.

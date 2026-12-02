@@ -6,18 +6,20 @@ import Mathlib.Tactic
 /-!
   ConditionalN5.lean
 
-  The final interface of the conditional `n = 5` theorem: given the
-  pairwise coprime triple `a + b = c` with `(W)`, the radical bound
-  `rad(a*b*c) ≤ R`, and `H ≤ c`, conclude
-  `log H ≤ exp(C F R)`.
+  Step-5 interfaces for the conditional `n = 5` theorem.
 
-  The remaining `n = 5` work is to derive `H ≤ c` and `(W)` from the
-  original five-term data (`notes/22_lean_n5_plan.md`, Stage 5b).
+  `conditional_n5_of_abc` is the simplified case `H ≤ c`.
+  `conditional_n5_log` is the actual log return from `H ≤ c*d` and
+  `d ≤ H^{1-η}`.  Both assume `(W)` and `rad(a*b*c) ≤ R`; neither
+  states the intended `R'' ≤ C₀ R` theorem, nor the `C₀` comparison
+  `F(C₀R) ≤ C₁(C₀)F(R)`, nor the `(W)` transfer from the five-term
+  data.  See `notes/22_lean_n5_plan.md`, Stage 5b.
 -/
 
 namespace FourTermABC
 
-/-- Conditional `n = 5` bound with explicit `(W)` and `H ≤ c`. -/
+/-- Simplified conditional bound with explicit `(W)` and `H ≤ c`
+(the `d = 1` case of the log return). -/
 public theorem conditional_n5_of_abc
     (a b c H R : ℕ) {τ : ℝ} (hτ : 0 < τ)
     (hR2 : 2 ≤ R)

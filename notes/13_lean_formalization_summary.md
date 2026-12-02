@@ -12,7 +12,7 @@ lake build
 ```
 
 Lean 4.37.0-rc1, Mathlib pinned in `lake-manifest.json`.  At the time of
-writing: **6653 jobs**, no `sorry`, no `admit`.
+writing: **6671 jobs**, no `sorry`, no `admit` (fresh build).
 
 ## Module map
 
