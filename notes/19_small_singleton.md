@@ -33,13 +33,18 @@ Theorem 2.2 applies to the triple
 a = |z|,   b = |x_2 + x_3|,   c = |x_1|,
 ```
 
-provided the signs line up (which they do when `|x_1| > |z|`, as in the
-family).  This would give
+provided the signs line up.  This is the orientation `0 < z < x_1`
+(which holds in the prime family, where `z = 2` and `x_1 = H`); for
+general `z` one orders the three absolute values as in note 20.  In
+this orientation Theorem 2.2 gives
 
 ```
-log(|x_1|/|z|)  ≤  exp( κ F(R'') ),
+log(|x_1|/|z|) / log_2^*(|x_1|)  ≤  exp( κ F(R'') ),
 R'' := rad( z · x_1 · (x_2 + x_3) ).                     (19.1)
 ```
+
+The `log_2^*` denominator is not optional: Theorem 2.2 is stated with
+it (note 20, (20.5)), and note 20 absorbs it separately.
 
 Note that `x_2 + x_3 = z - x_1`, so
 
@@ -55,9 +60,10 @@ The desired bound is in terms of
 R = rad(x_1 x_2 x_3 x_4 x_5),
 ```
 
-not `R''`.  The new factor is `rad(x_1 - z)`, and it need not divide `R`:
-`x_1 - z` is a **difference** of two terms, and its prime factors can be
-new.
+not `R''`.  The new factors are `rad(x_1 - z)` **and** `rad(z)`; neither
+need divide `R`.  `x_1 - z` is a **difference** of two terms, and
+`z = -(x_4+x_5)` is a sum of the small-pair terms, so both can have new
+prime factors.
 
 Concrete examples from note 17:
 
@@ -95,7 +101,7 @@ The ratio is not obviously unbounded.  A search over the two families
   (at `H = 140453`), again no trend.
 
 Why: for family A,
-`R''/R ≈ rad(H-2) / (rad((H-1)/2) · rad((H-3)/2) · 3)`, so a large
+`R''/R = 2 · rad(H-2) / (3 · rad((H-1)/2) · rad((H-3)/2))`, so a large
 ratio requires `H-2` to have a large prime while the two consecutive
 numbers `(H-3)/2`, `(H-1)/2` are smooth.  For family B the denominator
 involves `(H+1)/2` and `(H-3)/2`.  Making consecutive numbers smooth is
@@ -107,11 +113,13 @@ families is plausible, but it is not proved.  If it holds (or if
 `R'' ≤ R·H^{o(1)}`), the small-singleton reduction would give a bound
 of the desired shape; without it, the route remains blocked.
 
-If one only uses the trivial `rad(x_1 - z) ≤ |x_1 - z| ≤ H`, one gets
+If one only uses the trivial bounds `rad(z) ≤ |z| ≤ H` and
+`rad(x_1 - z) ≤ |x_1 - z| ≤ H` (in the orientation `0 < z < x_1`), one
+gets
 
 ```
-R'' ≤ R · H,
-log H  ≪_ε  (R H)^ε = R^ε H^ε,
+R'' ≤ R · H^2,
+log H  ≪_ε  (R H^2)^ε = R^ε H^{2ε},
 ```
 
 which is a subexponential bound in `H` but **not** the desired
@@ -121,8 +129,10 @@ which is a subexponential bound in `H` but **not** the desired
 
 A small-singleton lemma of the required strength would need one of:
 
-1. an estimate `rad(x_1 - z) ≤ R^{1+o(1)}` (or `≤ R · H^{o(1)}`) for the
-   tuples in question;
+1. an estimate `R'' = rad(z · x_1 · (x_1 - z)) ≤ R^{1+o(1)}` (or
+   `≤ R · H^{o(1)}`) for the tuples in question.  A bound on
+   `rad(x_1 - z)` alone is **not** enough: `R''` also contains `rad(z)`,
+   which need not divide `R` (note 20, §4);
 2. a different decomposition in which the auxiliary term is a product of
    the original `x_i`, not a difference;
 3. a version of the abc bound that controls the radical of a **sum**
@@ -131,7 +141,7 @@ A small-singleton lemma of the required strength would need one of:
 
 None of these is available in the present toolkit.  This is the same
 "new radical" wall that blocks the naive non-coprime four-term route in
-note 17, §5.1.
+note 17, §5, item 1.
 
 ## 4. Relation to the earlier no-gos
 
@@ -139,11 +149,12 @@ note 17, §5.1.
   alternative, but it changes `R` to `R''`.
 - Note 18: for `|J| = 3`, the analogous reduction would use the small
   term `z` and the sum of the `J`-terms, again producing a new radical.
-- Note 04's four-term lemma avoids this because its small **pair** sum
-  is a sum of two original terms, and the auxiliary term in the abc
-  triple is the **complementary pair**, whose radical divides `R` by
-  pairwise coprimality.  A small **singleton** does not have this
-  property.
+- Note 04's four-term lemma avoids this because all three terms of its
+  abc triple are **original** `x_i` (Case A: `(|y|,|x_2|,|x_1|)`;
+  Case B: `(|y|,|x_4|,|x_3|)`), not an auxiliary sum.  Their radical
+  therefore divides `R` by pairwise coprimality.  A small **singleton**
+  does not have this property: the auxiliary term `x_1 - z` is a
+  difference.
 
 ## 5. Conclusion
 

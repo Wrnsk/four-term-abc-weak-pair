@@ -6,8 +6,10 @@ missing for the remaining cases of the conditional `n`-term theorem.
 
 ## 1. What is proved
 
-For `n = 4`, the project proves (conditionally on Theorem 2.2, i.e. on
-Matveev's linear forms) the sharpened four-term bound with the radical
+For `n = 4`, the project proves (conditionally on the axiom
+`theorem_2_2`, i.e. Theorem 2.2 of the paper; the paper derives it from
+Matveev's linear forms, which are **not** formalized here) the sharpened
+four-term bound with the radical
 `R = rad(x_1 x_2 x_3 x_4)`, formalized in Lean
 (`notes/04`, `notes/13`, `lean/FourTermABC`).
 
@@ -62,9 +64,10 @@ has a small term `-z`, but Theorem 2.2 then involves the radical
 R'' = rad(z · x_1 · (x_1 - z)),
 ```
 
-and `x_1 - z` can contain primes not in `R`.  The first few `R < H`
-examples have `R'' > R` (e.g. `254 > 66`, `3054 > 510`), and in those
-examples the triple also fails coprimality (`gcd(z,x_1) > 1`).
+and `x_1 - z` can contain primes not in `R`.  Two of the first three
+`R < H` examples have `R'' > R` (`254 > 66`, `3054 > 510`); the first,
+`H = 32`, has `R'' = 14 < R = 30`.  In those three examples the triple
+also fails coprimality (`gcd(z,x_1) > 1`).
 
 Note 20 turns this into a conditional lemma.  After dividing by
 `d = gcd(z,x_1)` (which handles the `gcd > 1` examples) and normalising
@@ -80,11 +83,13 @@ then
 log H ≤ exp(C_1 F(R)),      C_1 = C_1(η,C,κ,c_0).
 ```
 
-So the `H`-on-`I` case is **reduced exactly** to this radical estimate.
-Numerically `R''/R` stays bounded on the two families up to `2·10^5`
-(max `≈ 6.88` and `≈ 5.20`, no growth), but a uniform bound is a
-number-theoretic statement about smooth consecutive numbers (an
-`S`-unit-type condition), not a combinatorial one.
+So the `H`-on-`I` case is reduced to this radical estimate **together
+with** `z ≠ 0`, `|z| ≤ H^{1-η}`, and the `F(C R)` comparison; it is
+sufficient, not claimed necessary.  Numerically the observed maximum of
+`R''/R` is `≈ 6.88` and `≈ 5.20` up to `2·10^5` (no upward trend), but
+a uniform bound is a number-theoretic statement about smooth
+consecutive numbers (an `S`-unit-type condition), not a combinatorial
+one.
 
 ## 3. Case `|J| ≥ 3`
 
@@ -117,13 +122,12 @@ three-term abc bound applies.  The natural reductions either:
 
 - lose the condition `H` on the small side (note 17 repartitioning), or
 - introduce an auxiliary term whose radical is not controlled by `R`
-  (note 19: `x_1 - z`; note 17 §5.1: `x_2+x_3`).
+  (note 19: `x_1 - z`; note 17 §5, item 1: `x_2+x_3`).
 
 This is the same wall in two guises.  The four-term lemma avoids it
-because its small pair consists of two original terms and the
-complementary pair's radical divides `R` by pairwise coprimality.  A
-small singleton, or a sum of three or more terms, does not have this
-property.
+because all three terms of its abc triple are original `x_i`, so their
+radical divides `R` by pairwise coprimality.  A small singleton, or a
+sum of three or more terms, does not have this property.
 
 ## 5. What is missing
 
@@ -147,16 +151,18 @@ auxiliary radicals, or an induction that avoids the repartitioning.
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
 | `n = 5`, `|J| = 2`, `H` on `J` | note 06, conditional | Theorem 2.2 |
-| `n = 5`, `H` on `I` | no-go for repartitioning; conditional on `R''≤CR` | radical estimate |
+| `n = 5`, `H` on `I` | no-go for repartitioning; conditional on `R''≤CR` (plus `z≠0`, `|z|≤H^{1-η}`, `F(CR)` comparison) | radical estimate and the two side conditions |
 | `|J| ≥ 3` | no-go for simple repartitioning | new reduction |
 
-The Lean development covers `n = 4`, the **analytic core** of note 20
-(`conditional_triple_bound_rad`, in
-`lean/FourTermABC/ConditionalSingleton.lean`), and the `n = 5`
-definitions (`N5Basic.lean`); notes 17–19 are pen-and-paper `n = 5/6`
-statements, and the `n = 5` combinatorial instantiation of the
-conditional lemma is planned in `notes/22_lean_n5_plan.md`.  The only
-unproved Lean input remains `theorem_2_2`.
+The Lean development covers `n = 4`, the abstract transfer
+`conditional_triple_bound_rad` (which assumes `(W)`, not note 20's
+power-saving hypothesis), the `n = 5` definitions and reduction
+(`N5Basic.lean`, `N5Triple.lean`), and the Step-5 log return
+`conditional_n5_log` (`ConditionalN5.lean`).  It does **not** state the
+intended conditional `n = 5` theorem with `R'' ≤ C₀ R`: the
+`F(C₀R) ≤ C₁(C₀)F(R)` comparison and the `(W)` transfer are missing,
+and `(W)` is an explicit hypothesis in the Lean interfaces.  Formally,
+the only unproved Lean axiom is `theorem_2_2`.
 
 ## 7. Recommendations
 
@@ -166,5 +172,6 @@ unproved Lean input remains `theorem_2_2`.
 2. The `|J| ≥ 3` case needs a new lemma, not a case split; the infinite
    family of note 18 shows that the obvious reductions are unavailable.
 3. A Lean formalization of the conditional `n = 5` theorem, with
-   `R'' ≤ C R` as an explicit hypothesis, is feasible and would separate
-   the combinatorial part from the number-theoretic input.
+   `R'' ≤ C R` as an explicit hypothesis, is feasible but still needs
+   the `F(C R)` comparison and the `(W)` transfer; these are
+   analytic/compactness inputs, not pure engineering.

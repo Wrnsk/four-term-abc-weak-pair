@@ -8,18 +8,21 @@ set_option maxHeartbeats 1000000
 /-!
   ConditionalSingleton.lean
 
-  The analytic core of the conditional small-singleton lemma
-  (`notes/20_conditional_singleton.md`).
+  An abstract triple transfer related to, but not identical with, the
+  conditional small-singleton lemma of
+  `notes/20_conditional_singleton.md`.
 
   Given a pairwise coprime triple `a + b = c` with the smallness
-  hypothesis `(W)`, and a radical bound `rad (b * c) ≤ R`, the same
-  Step-3/Step-4/Step-5 chain as in `Main.lean` gives
+  hypothesis `(W)`, and a radical bound `rad (b * c) ≤ R` (or
+  `rad (a*b*c) ≤ R`), the same Step-3/Step-4/Step-5 chain as in
+  `Main.lean` gives
 
       log c ≤ exp (C * F R).
 
-  This is the `R'' ≤ R` transfer: the only difference from
-  `main_bound` is that the radical bound is an explicit hypothesis
-  instead of coming from the four-term product.
+  **This is not note 20's `R'' ≤ C R` transfer.**  Note 20 uses the
+  power saving `a ≤ c^{1-η}` and its `R''` is a specific ambient
+  radical; here `R` is an abstract upper bound and the hypothesis is
+  `(W)`.  The relation between the two is discussed in notes 20 and 22.
 -/
 
 namespace FourTermABC
@@ -162,8 +165,10 @@ public theorem conditional_triple_bound
     exact lt_of_lt_of_le hA (le_max_left _ _)
   · simpa [F_def, mul_assoc] using hlogc_bound
 
-/-- Variant with the radical of the full triple, `rad (a * b * c) ≤ R`,
-which is the form of `R''` in `notes/20_conditional_singleton.md`. -/
+/-- Variant with the abstract radical bound `rad (a * b * c) ≤ R`.
+This is **not** literally note 20's `R'' ≤ C R`: `R''` there is a
+specific ambient radical, and note 20 uses the power-saving hypothesis
+`a ≤ c^{1-η}` rather than `(W)`. -/
 public theorem conditional_triple_bound_rad
     (a b c R : ℕ) {τ : ℝ} (hτ : 0 < τ)
     (hR2 : 2 ≤ R)

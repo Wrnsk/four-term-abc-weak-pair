@@ -66,6 +66,7 @@ Z : ℤ := z / d,   X : ℤ := x₀ / d,   Y : ℤ := (x₁ + x₂) / d.
 Prove:
 
 - `d ≠ 0` (from `z ≠ 0`);
+- `z ≠ x₀` (otherwise `Y = 0` and the triple is degenerate);
 - `-Z + X + Y = 0` (integer division; `x₁+x₂ = z-x₀`);
 - `IsCoprime Z X`, `IsCoprime Z Y`, `IsCoprime X Y`.
 
@@ -126,7 +127,9 @@ Then return to `H`:
 - combine `log H = log(H/d) + log d ≤ log c + (1-η)log H`, hence
   `η log H ≤ log c ≤ exp(C F R)` and `log H ≤ exp(C' F R)`.
 
-This is the Lean version of note 20, Steps 4–5.
+This is the Lean version of note 20, **Step 5 only** (the return from
+`c` to `H`).  Step 4 (replacing `R'''` by `R` with the `C₀` factor) is
+not in `ConditionalN5.lean`.
 
 **Remaining analytic input.**  The hypothesis `(W)` for `a, b, c` is
 not yet derived from `|z| ≤ H^{1-η}`.  The implication
@@ -153,10 +156,17 @@ Two interfaces are formalized in `ConditionalN5.lean`:
 `η log H ≤ exp(C F R)`, and the `1/η` factor is absorbed into the
 constant using `F(R) ≥ log 2`.
 
-So Stage 5b now consists only of deriving, from the five-term data:
+So Stage 5b now consists of deriving, from the five-term data:
 
 1. `(W)` for `a,b,c` from the smallness of `|z|`;
-2. `H ≤ c*d` and `d ≤ H^{1-η}` from the max property and `d ≤ |z|`.
+2. `H ≤ c*d` and `d ≤ H^{1-η}` from the max property and `d ≤ |z|`;
+3. the **`C₀` comparison**: Stage 4 gives only `rad(a*b*c) ∣ R''`, hence
+   `rad(a*b*c) ≤ C₀ R`, not `≤ R`.  Applying
+   `conditional_triple_bound_rad` with `R' = C₀ R` gives
+   `log c ≤ exp(C F(C₀R))`; to return to `F(R)` one needs
+   `F(C₀R) ≤ C₁(C₀) F(R)`, which is **not** in `Comparison.lean`
+   (it only has `2 ≤ R' ≤ R`).  This is a genuine analytic/compactness
+   input, not just a Lean wrapper.
 
 ## Stage 6: statement
 
@@ -179,8 +189,22 @@ The precise smallness hypothesis (`(W)` for the original `z`, or for the
 triple) is a design choice; the cleanest is to state `(W)` for the triple
 `a, b, c`, since that is what `conditional_triple_bound_rad` consumes.
 
+**Mismatch with the current Lean interfaces.**  `conditional_n5_of_abc`
+and `conditional_n5_log` assume `rad(a*b*c) ≤ R`, not `R'' ≤ C₀ R`.
+They are Step-5 interfaces for a triple whose radical is already bounded
+by `R`; the `C₀` transfer is absent.
+
 ## Risk
 
 Stages 2–4 are integer sign/division bookkeeping; no new mathematics.
-Stage 5 is the same absorption already used in `Main.lean`.  The main
-risk is Lean proof engineering time, not a mathematical gap.
+Stage 5 is the same log absorption already used in `Main.lean`.  But
+the remaining gaps are **not** only Lean engineering:
+
+- the `(W)` transfer from `|z| ≤ H^{1-η}` needs a threshold or an
+  explicit hypothesis;
+- the `C₀` comparison `F(C₀R) ≤ C₁(C₀)F(R)` is not in Lean and is a
+  separate compactness argument.
+
+With those two inputs, the conditional `n = 5` theorem would follow;
+without them, the Lean interfaces are conditional in a stronger sense
+than note 22's Stage 6 target.

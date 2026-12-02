@@ -2,7 +2,8 @@
 
 **Status:** draft / informal note. §1 and §3 refereed (see `notes/09_referee_log.md`);
 numerical check of `(W)` vs Theorem 1.6 in `computations/check_W_vs_Thm16.py`.
-Not yet formalized in Lean.
+The four-term chain is formalized in Lean; see
+`notes/13_lean_formalization_summary.md` and `lean/README.md`.
 **Depends on:** Pasten–Sepúlveda-Manso, *On the abc and the abcd conjectures*, arXiv:2406.05083 (Lemma 2.1, Theorem 2.2, Theorem 1.6).
 
 ---
@@ -396,11 +397,14 @@ log H  ≤  exp(C M_ε)  ≤  exp(C M_ε) · R^ε
    `log_3^* c = o(log log c)`, the compact-interval constants) can be made
    explicit. No effectivity is claimed.
 
-3. **Lean formalization.** Only the coprimality lemma from Step 1 is
-   formalized (`lean/FourTermABC/Basic.lean`; the project compiles). The
-   proof uses only elementary inequalities plus Theorem 2.2 as a black box;
-   a Lean formalization of Lemma 1 would require axiomatizing Theorem 2.2
-   and proving the reduction.
+3. **Lean formalization.** The four-term chain is formalized:
+   `Reduction.lean`, `Radical.lean`, `Theorem22.lean` (the axiom
+   `theorem_2_2`), `Analytic.lean`, `Absorption.lean`, `Step5.lean`,
+   `Comparison.lean`, `Assembly.lean`, `Main.lean` (`main_bound`),
+   `Corollary2.lean`, and the uniform variants.  See
+   `notes/13_lean_formalization_summary.md` for the exact statements.
+   The only unproved input is the axiom `theorem_2_2`; there is no
+   `sorry`.
 
 4. **Numerical verification (done).** `computations/check_W_vs_Thm16.py`
    (80-digit `Decimal` arithmetic) verifies explicit separators. The
