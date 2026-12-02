@@ -62,10 +62,14 @@ A targeted family-B search (`S≤53`, `a≤10^12`, 12 036 382 smooth `a`,
 value:
 
 ```
-a = 7 263 025 = 5^2·7^4·11^2,
+a = 7 263 025 = 2695^2,
 H = 14 526 053,
 R''/R = 153.374004856... .
 ```
+
+Both family-B records are squares (`x=265, 2695`) with `x^2+2` smooth;
+a square search over `x≤10^8` (282 397 smooth `x`, 7 hits) finds no
+larger value.  This is a sparse Ramanujan–Nagell-type structure.
 
 So the earlier constant conjecture `R''/R ≤ 4573/665` is **false**,
 and any common constant would have to be at least `153.374`.  The
