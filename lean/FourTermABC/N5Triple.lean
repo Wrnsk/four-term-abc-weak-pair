@@ -166,6 +166,7 @@ public theorem exists_abc_rad_dvd_coprime
     (hZ : Z ≠ 0) (hX : X ≠ 0) (hY : Y ≠ 0)
     (hXY : IsCoprime X Y) (hZY : IsCoprime Z Y) (hZX : IsCoprime Z X) :
     ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b = c ∧
+      c = max (max Z.natAbs X.natAbs) Y.natAbs ∧
       Nat.Coprime a b ∧ Nat.Coprime a c ∧ Nat.Coprime b c ∧
       rad ((a * b * c : ℕ) : ℤ) ∣ rad (Z * X * Y) := by
   have hXYn : Nat.Coprime X.natAbs Y.natAbs :=
@@ -175,29 +176,32 @@ public theorem exists_abc_rad_dvd_coprime
   have hZXn : Nat.Coprime Z.natAbs X.natAbs :=
     Int.isCoprime_iff_nat_coprime.mp hZX
   rcases natAbs_eq_add_of_add_eq_zero hsum with h | h | h
-  · refine ⟨X.natAbs, Y.natAbs, Z.natAbs, ?_, ?_, ?_, ?_,
+  · refine ⟨X.natAbs, Y.natAbs, Z.natAbs, ?_, ?_, ?_, ?_, ?_,
       hXYn, hZXn.symm, hZYn.symm, ?_⟩
     · exact Int.natAbs_pos.mpr hX
     · exact Int.natAbs_pos.mpr hY
     · exact Int.natAbs_pos.mpr hZ
     · omega
+    · omega
     · apply rad_dvd_of_natAbs_prod
       rw [Int.natAbs_mul, Int.natAbs_mul]
       ring
-  · refine ⟨Z.natAbs, Y.natAbs, X.natAbs, ?_, ?_, ?_, ?_,
+  · refine ⟨Z.natAbs, Y.natAbs, X.natAbs, ?_, ?_, ?_, ?_, ?_,
       hZYn, hZXn, hXYn.symm, ?_⟩
     · exact Int.natAbs_pos.mpr hZ
     · exact Int.natAbs_pos.mpr hY
     · exact Int.natAbs_pos.mpr hX
     · omega
+    · omega
     · apply rad_dvd_of_natAbs_prod
       rw [Int.natAbs_mul, Int.natAbs_mul]
       ring
-  · refine ⟨Z.natAbs, X.natAbs, Y.natAbs, ?_, ?_, ?_, ?_,
+  · refine ⟨Z.natAbs, X.natAbs, Y.natAbs, ?_, ?_, ?_, ?_, ?_,
       hZXn, hZYn, hXYn, ?_⟩
     · exact Int.natAbs_pos.mpr hZ
     · exact Int.natAbs_pos.mpr hX
     · exact Int.natAbs_pos.mpr hY
+    · omega
     · omega
     · apply rad_dvd_of_natAbs_prod
       rw [Int.natAbs_mul, Int.natAbs_mul]

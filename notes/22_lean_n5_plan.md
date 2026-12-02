@@ -101,7 +101,13 @@ so the result feeds directly into `conditional_triple_bound_rad`).
 `exists_abc_rad_dvd_coprime` builds `a, b, c` directly from the three
 zero-sum branches, so the `Nat.Coprime` facts come from
 `Int.isCoprime_iff_nat_coprime` and the radical divisibility from
-`rad_natAbs`.
+`rad_natAbs`.  It also returns
+
+```
+c = max (max Z.natAbs X.natAbs) Y.natAbs,
+```
+
+which gives `H ≤ c * d` once `x = X * d` and `H = x.natAbs`.
 
 ## Stage 5b: assembly
 
