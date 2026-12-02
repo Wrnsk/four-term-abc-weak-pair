@@ -117,10 +117,12 @@ log H ≤ exp(C_1 F(R)).
 This is the same conditional shape as the `H`-on-`I` case.  The general
 `|J| = 3` case needs the division by `d` and the return; it is **not**
 automatically the coprime case, and the note does not claim that
-`d = 1` is WLOG.  The hypothesis `R'' ≤ C R` is numerically challenged
-(note 19: `R''/R` reaches `17.356` and `58.289` for larger smooth
-sets), so the conditional statement may be vacuous for the intended
-families.
+`d = 1` is WLOG.  The constant hypothesis `R'' ≤ C R` is numerically
+challenged (note 19: `R''/R` reaches `17.356` and `58.289` for larger
+smooth sets), but the weaker `R'' ≤ R^{1+o(1)}` is not refuted (the
+`58.289` example has exponent `≈ 1.066`).  The conditional statement
+above is written with the constant form; replacing condition 2 by
+`R'' ≤ R^{1+o(1)}` gives the weak form, which is not refuted.
 
 ## 4. Consequence for the search for a "new reduction"
 

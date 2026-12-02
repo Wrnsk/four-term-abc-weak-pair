@@ -57,10 +57,12 @@ R''/R = 58.289255932... .
 ```
 
 So the earlier constant conjecture `R''/R ≤ 4573/665` is **false**,
-and any uniform `C` would have to be at least `58.289`.  Whether
-`R'' ≤ C R` holds for some larger constant is open; the trend
-`6.877 → 17.356 → 58.289` gives no support for a uniform constant,
-and the hypothesis of the conditional lemma may fail.
+and any uniform `C` would have to be at least `58.289`.  The weaker
+`R'' ≤ R^{1+o(1)}` is **not** refuted: the `58.289` example has
+`log(R''/R)/log R ≈ 0.066`, i.e. `R'' ≈ R^{1.066}`, compatible with
+`o(1)`.  Whether `R'' ≤ C R` holds for some larger constant, or
+whether the ratio is unbounded, is open; the trend gives no support
+for a small constant.
 
 ## 3. Review history
 

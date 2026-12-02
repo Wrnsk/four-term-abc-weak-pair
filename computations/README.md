@@ -115,8 +115,10 @@ B has maximum `5.196` at `H=140453`; no larger ratios appear up to
     R''/R = 58.289255932...
 
 So the earlier constant conjecture `R''/R <= 4573/665` is false, and
-any uniform constant would be at least `58.289`.  Whether
-`R'' <= C R` holds for a larger constant is open; this is numerical
+any uniform constant would be at least `58.289`.  The weaker
+`R'' <= R^{1+o(1)}` is not refuted: the `58.289` example has exponent
+`~1.066`, compatible with `o(1)`.  Whether `R'' <= C R` holds for a
+larger constant, or the ratio is unbounded, is open; this is numerical
 evidence, not a proof.
 
 ## `verify_J_ge_3_family.py`
