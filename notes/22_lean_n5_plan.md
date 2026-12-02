@@ -91,10 +91,19 @@ Since `a, b, c` are the absolute values of `Z, X, Y`, their product is
 `|z * x₀ * (x₁+x₂)| / d^3`, and `x₁+x₂ = z - x₀`; the radical divides
 `rad (z * x₀ * (x₀ - z))`.
 
-Formalized in `N5Triple.lean` as `rad_abc_dvd_of_coprime_triple` and
-`exists_abc_rad_dvd`.
+Formalized in `N5Triple.lean` as `rad_abc_dvd_of_coprime_triple`,
+`exists_abc_rad_dvd`, and `exists_abc_rad_dvd_coprime` (the last one
+also returns `Nat.Coprime a b`, `Nat.Coprime a c`, `Nat.Coprime b c`,
+so the result feeds directly into `conditional_triple_bound_rad`).
 
-## Stage 5: assembly
+## Stage 5a (done): coprime triple with radical divisibility
+
+`exists_abc_rad_dvd_coprime` builds `a, b, c` directly from the three
+zero-sum branches, so the `Nat.Coprime` facts come from
+`Int.isCoprime_iff_nat_coprime` and the radical divisibility from
+`rad_natAbs`.
+
+## Stage 5b: assembly
 
 Assume the radical hypothesis `R'' ≤ C₀ R` and the smallness hypothesis
 `|z| ≤ H^{1-η}` (or directly `(W)` for the triple).  Apply
@@ -112,6 +121,14 @@ Then return to `H`:
   `η log H ≤ log c ≤ exp(C F R)` and `log H ≤ exp(C' F R)`.
 
 This is the Lean version of note 20, Steps 4–5.
+
+**Remaining analytic input.**  The hypothesis `(W)` for `a, b, c` is
+not yet derived from `|z| ≤ H^{1-η}`.  The implication
+`|z| ≤ H^{1-η} → (W)` needs `exp((log c)^τ sqrt(log_2^* c)) ≤ H^η`,
+which holds for large `H` but not unconditionally; the clean Lean
+statement should either take `(W)` as an explicit hypothesis or add a
+threshold `H ≥ H_0` and the corresponding analytic lemma.  This is the
+last missing piece of Stage 5.
 
 ## Stage 6: statement
 
