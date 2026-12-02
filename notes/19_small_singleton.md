@@ -108,16 +108,17 @@ larger ratio.
 
 Two targeted `S`-unit searches push further:
 
-- `search_smooth_neighbors.py`: all `S`-smooth `a, a+1` up to `10^15`
-  with `H = 2a+3` prime.  There are only 14 such pairs; the maximum
-  ratio among them is `0.714` (at `a=7`, `H=17`).
+- `search_smooth_neighbors.py`: family-A `S`-smooth `a, a+1` up to
+  `10^15` (so `a ≥ 2`, `a ≡ 1 mod 3`) with `H = 2a+3` prime.  There
+  are only 14 such pairs; the maximum ratio among them is `0.714`
+  (at `a=7`, `H=17`).
 - `search_prime_power_neighbors.py`: all prime powers `a=p^k ≤ 10^15`
-  with `a+1` `S`-smooth and `H` prime.  There are 89 230 prime powers
-  and 6 hits; the maximum is again `6.877`, at `a = 6859 = 19^3`,
-  `H = 13721`.  No larger ratio appears.
+  with `a+1` `S`-smooth and `H` prime.  There are **1 962 689** prime
+  powers and 6 hits; the maximum is again `6.877`, at
+  `a = 6859 = 19^3`, `H = 13721`.  No larger ratio appears.
 
 The record `H=13721` is thus explained: `a+1 = 6860 = 2^2·5·7^3` is
-very smooth, `rad(a)=19`, and `H-2 = 13719 = 3·4573` contributes a
+very smooth, `rad(a)=19`, and `H-2 = 13719 = 3·17·269` contributes a
 large prime.  The targeted searches give no evidence of growth beyond
 this isolated spike.
 

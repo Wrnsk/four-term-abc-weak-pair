@@ -25,7 +25,7 @@ Lean 4.37.0-rc1, `lake build` succeeds with **6671 jobs**, no `sorry`.
 - `ConditionalN5.lean`: the Step-5 log return
   (`H ≤ c*d`, `d ≤ H^{1-η}`), and `conditional_n5_log_compare`, which
   takes an explicit `R'` with `rad(a*b*c) ≤ R'` and the comparison
-  `F R' ≤ C1 * F R` as a hypothesis.
+  `F R' ≤ c1 * F R` (arbitrary `c1 > 0`) as a hypothesis.
 
 ## 2. What is not formalized
 
@@ -47,10 +47,11 @@ hypotheses, not axioms.
 
 Numerically, the central radical ratio is small: up to `10^7`,
 `R''/R ≤ 6.877` in the prime family A and `≤ 5.196` in family B, with
-no upward trend (`computations/search_large_R_ratio.py`).  The targeted
-searches up to `10^15` (smooth neighbours and prime-power neighbours)
-find the same maximum `6.877` at `H = 13721`, `a = 19^3`, and no larger
-value.  This supports `R'' ≤ C R` numerically but does not prove it.
+no upward trend (`computations/search_large_R_ratio.py`).  The prime-power
+targeted search up to `10^15` (1 962 689 prime powers) finds the
+maximum `6.877` at `H = 13721`, `a = 19^3`, and no larger value; the
+smooth-neighbour search finds only `0.714`.  This supports
+`R'' ≤ C R` numerically but does not prove it.
 
 ## 3. Review history
 

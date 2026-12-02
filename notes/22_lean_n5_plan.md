@@ -210,7 +210,8 @@ triple) is a design choice; the cleanest is to state `(W)` for the triple
 `conditional_n5_log` assume `rad(a*b*c) ≤ R`, not `R'' ≤ C₀ R`.
 `conditional_n5_log_compare` closes this gap **logically**: it takes an
 explicit `R'` with `rad(a*b*c) ≤ R'` and the comparison hypothesis
-`F R' ≤ C1 * F R`, and concludes `log H ≤ exp(C' F R)`.  What remains
+`F R' ≤ c1 * F R` for an arbitrary `c1 > 0`, and concludes
+`log H ≤ exp(C' F R)`.  What remains
 unproved is exactly that comparison (a compactness statement) and the
 `(W)` transfer; neither is hidden.
 
@@ -223,8 +224,10 @@ the remaining gaps are **not** only Lean engineering:
 - the `(W)` transfer from `|z| ≤ H^{1-η}` needs a threshold or an
   explicit hypothesis;
 - the `C₀` comparison `F(C₀R) ≤ C₁(C₀)F(R)` is not in Lean and is a
-  separate compactness argument.
+  separate compactness argument;
+- the link `H ≤ c*d`, `d ≤ H^{1-η}` from the max data is not proved in
+  Lean.
 
-With those two inputs, the conditional `n = 5` theorem would follow;
+With these three inputs, the conditional `n = 5` theorem would follow;
 without them, the Lean interfaces are conditional in a stronger sense
 than note 22's Stage 6 target.

@@ -96,8 +96,8 @@ builds are fast.
   `conditional_n5_log` (the full log return: from `H ≤ c * d`,
   `d ≤ H^{1-η}`, `(W)` and `rad(a*b*c) ≤ R`, conclude
   `log H ≤ exp(C' F R)`), and `conditional_n5_log_compare` (the same
-  with an explicit `C₀`-comparison hypothesis
-  `F R' ≤ C1 * F R` and `rad(a*b*c) ≤ R'`).
+  with an explicit comparison hypothesis `F R' ≤ c1 * F R` for an
+  arbitrary `c1 > 0`, and `rad(a*b*c) ≤ R'`).
 - `FourTermABC/N5Basic.lean` — definitions for the `n = 5` case:
   `PairwiseCoprime5`, `maxAbs5`, `maxAbs5_eq`, `natAbs_le_maxAbs5`.
 - `FourTermABC/N5Triple.lean` — the zero-sum triple lemma
@@ -127,11 +127,11 @@ the combined `(α, D)` `main_bound_uniform_alpha_D` /
 `(W)`-transfer is formalized in `ConditionalSingleton.lean`
 (`conditional_triple_bound`, `conditional_triple_bound_rad`); it is not
 note 20's power-saving lemma.  The `n = 5` interfaces
-(`ConditionalN5.lean`) make the `(W)` transfer and the `C₀` comparison
-explicit hypotheses.  The only unproved **axiom** is `theorem_2_2`
-(Theorem 2.2 of Pasten–Sepúlveda-Manso); the `(W)` transfer and the
-`C₀` comparison are unproved analytic inputs, not axioms.  There is no
-`sorry`.
+(`ConditionalN5.lean`) make the `(W)` transfer, the comparison
+`F R' ≤ c1 * F R`, and the link `H ≤ c*d`, `d ≤ H^{1-η}` explicit
+hypotheses.  The only unproved **axiom** is `theorem_2_2` (Theorem 2.2
+of Pasten–Sepúlveda-Manso); these three inputs are unproved hypotheses,
+not axioms.  There is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
