@@ -88,11 +88,11 @@ builds are fast.
   `conditional_triple_bound_rad` (from `rad (a*b*c) ≤ R`); both conclude
   `log c ≤ exp(C F R)` for a pairwise coprime triple `a+b=c` satisfying
   `(W)`.
-- `FourTermABC/ConditionalN5.lean` — a simplified `n = 5` interface:
-  `conditional_n5_of_abc`, which turns `(W)`, `rad(a*b*c) ≤ R` and
-  `H ≤ c` into `log H ≤ exp(C F R)`.  The actual five-term return uses
-  `H ≤ c * d` and `d ≤ H^{1-η}`; that log return is not yet formalized
-  (see `notes/22_lean_n5_plan.md`, Stage 5b).
+- `FourTermABC/ConditionalN5.lean` — the `n = 5` interfaces:
+  `conditional_n5_of_abc` (simplified, with `H ≤ c`) and
+  `conditional_n5_log` (the full log return: from `H ≤ c * d`,
+  `d ≤ H^{1-η}`, `(W)` and `rad(a*b*c) ≤ R`, conclude
+  `log H ≤ exp(C' F R)`).
 - `FourTermABC/N5Basic.lean` — definitions for the `n = 5` case:
   `PairwiseCoprime5`, `maxAbs5`, `maxAbs5_eq`, `natAbs_le_maxAbs5`.
 - `FourTermABC/N5Triple.lean` — the zero-sum triple lemma
