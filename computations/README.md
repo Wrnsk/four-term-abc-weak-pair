@@ -91,13 +91,15 @@ family-dependent:
     family A (z=2):   R'' = rad(z·x_1·(x_1-z)) = rad(2·H·(H-2)),
     family B (z=-1):  R'' = rad(z·x_1·(x_1+z)) = rad(H·(H-1)).
 
-Running:
+There are two versions:
 
-    python3 check_R_double_prime_ratio.py
+- `check_R_double_prime_ratio.py` — trial division, `H <= 2·10^5`;
+- `search_large_R_ratio.py` — radical sieve, `H <= 10^7`.
 
-With `H <= 2·10^5`, the maxima are about `6.88` (prime family A) and
-`5.20` (family B), with no upward trend.  This is numerical evidence
-only; it suggests `R'' <= C R` may be plausible, but does not prove it.
+With `H <= 10^7`, family A has maximum `6.877` at `H=13721` and family
+B has maximum `5.196` at `H=140453`; no larger ratios appear up to
+`10^7`.  This is numerical evidence only; it suggests `R'' <= C R` may
+be plausible, but does not prove it.
 
 ## `verify_J_ge_3_family.py`
 

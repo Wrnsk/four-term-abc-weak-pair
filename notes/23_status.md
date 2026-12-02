@@ -42,6 +42,11 @@ explicit hypotheses; it does not prove them.  The only unproved Lean
 **axiom** is `theorem_2_2`; the two inputs above are unproved analytic
 hypotheses, not axioms.
 
+Numerically, the central radical ratio is small: up to `10^7`,
+`R''/R ≤ 6.877` in the prime family A and `≤ 5.196` in family B, with
+no upward trend (`computations/search_large_R_ratio.py`).  This
+supports `R'' ≤ C R` numerically but does not prove it.
+
 ## 3. Review history
 
 - Notes 17/18 were reviewed twice.  The first review found a false
