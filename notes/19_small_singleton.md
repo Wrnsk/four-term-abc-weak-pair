@@ -106,35 +106,50 @@ The earlier trial-division search up to `2·10^5` gave the same maxima;
 the radical-sieve search extends the range to `10^7` without finding a
 larger ratio.
 
-Three targeted `S`-unit searches push further:
+Targeted `S`-unit searches push further, and they **refute** any small
+constant bound; the ratio grows with `S`:
 
-- `search_smooth_successor.py`: **all** `a ≤ 10^15` with `a+1`
-  `S`-smooth (919 814 smooth `b = a+1`), `a ≡ 1 mod 3`, and
-  `H = 2a+3` prime.  There are 12 549 hits; the maximum is again
-  `6.877` at `a = 6859 = 19^3`, `H = 13721`; the second largest is
-  `2.868` at `a = 4 802 079 232`.  No larger ratio appears.  This
-  search contains both of the next two as sub-cases.
-- `search_smooth_neighbors.py`: the narrower case where **both** `a`
-  and `a+1` are `S`-smooth.  There are only 14 such family-A pairs;
-  the maximum ratio among them is `0.714` (at `a=7`, `H=17`).
-- `search_prime_power_neighbors.py`: the sub-case `a=p^k`, `k ≥ 2`.
-  There are 1 962 689 such prime powers and 6 hits; the maximum is
-  again `6.877` at `a = 6859 = 19^3`.
+| `S` (primes) | smooth `b = a+1` | hits | max `R''/R` |
+|---|---|---|---|
+| `≤ 17` | 919 814 | 12 549 | `6.877` |
+| `≤ 19` | 2 088 013 | 31 214 | `6.877` |
+| `≤ 23` | 4 254 753 | 67 900 | `17.356` |
+| `≤ 29` (`a ≤ 10^14`) | 4 633 644 | 86 446 | `58.289` |
 
-The record `H=13721` is thus explained: `a+1 = 6860 = 2^2·5·7^3` is
-very smooth, `rad(a)=19`, and `H-2 = 13719 = 3·17·269` contributes a
-large prime.  The targeted searches give no evidence of growth beyond
-this isolated spike.
-
-**Conjecture (family A).**  For every prime `H ≡ 5 (mod 6)`,
+The `S ≤ 23` example:
 
 ```
-R''/R  ≤  4573/665  ≈  6.877,
+a = 13 287 035 238 784,
+H = 26 574 070 477 571,
+
+a       = 2 · 1801 · 32003,
+a + 1   = 5 · 7 · 11 · 23,
+2a + 1  = 3 · 211 · 52561 · 798713,
+R''/R   = 17.355768868813... .
 ```
 
-with equality at `H = 13721` (`a = 19^3`).  The evidence is the
-exhaustive search to `10^7` and the smooth-successor search to
-`10^15`; this is a conjecture, not a theorem.
+The `S ≤ 29` example:
+
+```
+a = 84 397 424 534 527,
+H = 168 794 849 069 057,
+
+a       = 13 · 103 · 179 · 389,
+a + 1   = 2 · 7 · 17 · 29,
+2a + 1  = 3 · 5 · 11 · 211 · 1 616 112 299,
+R''/R   = 58.289255932... .
+```
+
+In both cases `H` is prime and `H ≡ 5 (mod 6)`; the factorizations and
+the ratios were checked independently by trial division.
+
+**Retracted conjecture.**  The guess
+`R''/R ≤ 4573/665 ≈ 6.877` (equality at `H=13721`) is **false**.  The
+data show `6.877 → 17.356 → 58.289` as `S` grows, so any uniform
+constant would have to be at least `58.289`, and the trend gives no
+support for a constant at all.  Whether `R''/R` is unbounded is open;
+the numerical evidence for `R'' ≤ C R` is now much weaker (the
+conditional lemma remains conditional, but its hypothesis may fail).
 
 Why: for family A,
 `R''/R = 2 · rad(H-2) / (3 · rad((H-1)/2) · rad((H-3)/2))`, so a large
@@ -144,12 +159,13 @@ involves `(H+1)/2` and `(H-3)/2`.  Making consecutive numbers smooth is
 an `S`-unit condition, so large ratios are rare and number-theoretic in
 nature.
 
-This suggests that an **unconditional bound `R'' ≤ C R`** for these
-families is plausible, but it is not proved.  If it holds (or if
-`R'' ≤ R^{1+o(1)}`), the small-singleton reduction would give a bound
-of the desired shape; without it, the route remains blocked.  Note that
-`R·H^{o(1)}` is **not** enough: if `log R ≪ log H`, then `R''` can be
-much larger than `R` without `F(R'')/F(R)` staying bounded.
+The growth with `S` is a warning: the data do **not** support a small
+uniform constant, and whether `R'' ≤ C R` holds for some `C` is open
+(it may be false).  If it holds (or if `R'' ≤ R^{1+o(1)}`), the
+small-singleton reduction would give a bound of the desired shape;
+without it, the route remains blocked.  Note that `R·H^{o(1)}` is
+**not** enough: if `log R ≪ log H`, then `R''` can be much larger than
+`R` without `F(R'')/F(R)` staying bounded.
 
 If one only uses the trivial bounds `rad(z) ≤ |z| ≤ H` and
 `rad(x_1 - z) ≤ |x_1 - z| ≤ H` (in the orientation `0 < z < x_1`), one
@@ -164,8 +180,9 @@ To turn this into a bound on `log H` one must first divide by
 coprimality; after that division the abc bound gives
 `log H ≪_ε (R H^2)^ε = R^ε H^{2ε}`.  This is a subexponential bound in
 `H` but **not** the desired `log H ≪_ε R^ε` when `R` is much smaller
-than `H`.  (In the prime family, where the triple is coprime, one has
-`R'' < R` anyway, so this fallback is not the relevant case.)
+than `H`.  In the prime family the triple is coprime, but `R''` can
+still exceed `R` (`H=13721` is an example), so the fallback is not
+confined to non-coprime tuples.
 
 ## 3. What would be needed
 

@@ -85,11 +85,12 @@ log H ≤ exp(C_1 F(R)),      C_1 = C_1(η,C,κ,c_0).
 
 So the `H`-on-`I` case is reduced to this radical estimate **together
 with** `z ≠ 0`, `|z| ≤ H^{1-η}`, and the `F(C R)` comparison; it is
-sufficient, not claimed necessary.  Numerically the observed maximum of
-`R''/R` is `≈ 6.88` and `≈ 5.20` up to `2·10^5` (no upward trend), but
-a uniform bound is a number-theoretic statement about smooth
-consecutive numbers (an `S`-unit-type condition), not a combinatorial
-one.
+sufficient, not claimed necessary.  Numerically the ratio is not
+bounded by a small constant: `R''/R = 6.877` for `S ≤ 17`, `17.356`
+for `S ≤ 23`, and `58.289` for `S ≤ 29` (note 19).  So the radical
+estimate is not supported by the data and may fail; a uniform bound
+would be a number-theoretic statement about smooth consecutive numbers
+(an `S`-unit-type condition), not a combinatorial one.
 
 ## 3. Case `|J| ≥ 3`
 

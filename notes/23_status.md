@@ -45,15 +45,22 @@ explicit hypotheses; it does not prove them.  The only unproved Lean
 **axiom** is `theorem_2_2`; the three inputs above are unproved
 hypotheses, not axioms.
 
-Numerically, the central radical ratio is small: up to `10^7`,
-`R''/R ≤ 6.877` in the prime family A and `≤ 5.196` in family B, with
-no upward trend (`computations/search_large_R_ratio.py`).  The prime-power
-broad smooth-successor search up to `10^15` (919 814 smooth `b=a+1`,
-12 549 hits) finds the maximum `6.877` at `H = 13721`, `a = 19^3`,
-and no larger value (second `2.868`).  The narrower smooth-neighbour
-search finds only `0.714`.  This supports the conjecture
-`R''/R ≤ 4573/665` (family A) numerically but does not prove it; the
-full `R'' ≤ C R` estimate remains open.
+Numerically, up to `10^7` the ratio is `R''/R ≤ 6.877` in family A
+and `≤ 5.196` in family B (`computations/search_large_R_ratio.py`).
+The smooth-successor search with primes `≤ 17` finds `6.877`, with
+`≤ 23` it finds `17.356`, and with `≤ 29` (`a ≤ 10^14`) it finds:
+
+```
+a = 84 397 424 534 527,
+H = 168 794 849 069 057,
+R''/R = 58.289255932... .
+```
+
+So the earlier constant conjecture `R''/R ≤ 4573/665` is **false**,
+and any uniform `C` would have to be at least `58.289`.  Whether
+`R'' ≤ C R` holds for some larger constant is open; the trend
+`6.877 → 17.356 → 58.289` gives no support for a uniform constant,
+and the hypothesis of the conditional lemma may fail.
 
 ## 3. Review history
 
