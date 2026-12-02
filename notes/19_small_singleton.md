@@ -93,12 +93,18 @@ problem; the `R < H` family does, but it also fails coprimality.
 ### 2.1 Numerical behaviour of `R''/R`
 
 The ratio is not obviously unbounded.  A search over the two families
-(`computations/check_R_double_prime_ratio.py`, `H ≤ 2·10^5`) gives:
+(`computations/search_large_R_ratio.py`, `H ≤ 10^7`) gives:
 
-- family A (prime `H ≡ 5 mod 6`): maximum `R''/R ≈ 6.88`
-  (at `H = 13721`), with no upward trend in `H`;
-- family B (`H ≡ 5 mod 12`): maximum `R''/R ≈ 5.20`
-  (at `H = 140453`), again no trend.
+- family A (prime `H ≡ 5 mod 6`): maximum `R''/R ≈ 6.877`
+  (at `H = 13721`), second largest `≈ 4.728` (at `H = 6602753`),
+  with no upward trend in `H`;
+- family B (`H ≡ 5 mod 12`): maximum `R''/R ≈ 5.196`
+  (at `H = 140453`), second largest `≈ 3.630` (at `H = 1906253`),
+  again no trend.
+
+The earlier trial-division search up to `2·10^5` gave the same maxima;
+the radical-sieve search extends the range to `10^7` without finding a
+larger ratio.
 
 Why: for family A,
 `R''/R = 2 · rad(H-2) / (3 · rad((H-1)/2) · rad((H-3)/2))`, so a large
