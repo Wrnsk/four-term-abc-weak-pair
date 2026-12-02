@@ -6,18 +6,19 @@ With a=(H-3)/2, H=2a+3,
 
 Large ratios require a and a+2 to be S-smooth (small denominators) and
 a+1 to have a large radical.  The old maximum 5.196 at H=140453 has
-a=5^2*53^2, a+2=3^5*17^2, a+1=2*35113.  This script finds a much larger
-value: a=7,263,025=5^2*7^4*11^2, a+2=3^11*41, H=14,526,053 prime,
+a=5^2*53^2, a+2=3^5*17^2, a+1=2*35113.  The search below finds
+a=7,263,025=5^2*7^4*11^2, a+2=3^11*41, H=14,526,053 prime,
 R''/R=153.374.
 
-This script generates S-smooth a, checks a+2 S-smooth, H prime, and
-factors a+1 to compute the exact ratio.
+The smooth numbers are generated as a stream (no large list), so N can
+be increased without huge memory.  With S<=47 and N=10^13 the maximum
+is still 153.374.
 """
 
 from math import gcd
 
-PRIMES_S = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53)
-N = 10 ** 12
+PRIMES_S = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47)
+N = 10 ** 13
 
 MR_BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
@@ -103,24 +104,22 @@ def rad_smooth(n: int) -> int:
     return r
 
 
-def smooth_numbers(limit: int):
-    out = [1]
-    for p in PRIMES_S:
-        new = []
-        for x in out:
-            y = x
-            while y <= limit:
-                new.append(y)
-                y *= p
-        out = new
-    return out
+def smooth_stream(limit: int, idx: int = 0, current: int = 1):
+    """Yield all PRIMES_S-smooth numbers <= limit without storing them."""
+    if idx == len(PRIMES_S):
+        yield current
+        return
+    p = PRIMES_S[idx]
+    y = current
+    while y <= limit:
+        yield from smooth_stream(limit, idx + 1, y)
+        y *= p
 
 
 def main():
-    smooth = smooth_numbers(N)
-    print(f"# {len(smooth)} smooth a up to {N}")
+    print(f"# streaming S-smooth a up to {N}")
     hits = []
-    for a in smooth:
+    for a in smooth_stream(N):
         if a < 2 or a % 6 != 1:
             continue
         b = a + 2
