@@ -53,6 +53,9 @@ This repository records:
 11. An **obstruction map** for `n ≥ 5`, consolidating notes 17–20: what
     is proved, what is conditional, and what is missing
     (`notes/21_obstruction_map.md`).
+12. A **Lean plan** for the conditional `n = 5` theorem, with the
+    analytic core and the `n = 5` definitions already formalized
+    (`notes/22_lean_n5_plan.md`).
 
 ## Status
 
@@ -101,6 +104,7 @@ This repository records:
       19_small_singleton.md          -- new-radical obstruction for singleton route
       20_conditional_singleton.md    -- conditional lemma: R''<=CR suffices
       21_obstruction_map.md          -- map of the n>=5 open cases
+      22_lean_n5_plan.md             -- Lean plan for conditional n=5
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -139,6 +143,9 @@ This repository records:
       would suffice (`notes/20_conditional_singleton.md`), but that
       radical estimate is a separate number-theoretic input.  The
       consolidated map is `notes/21_obstruction_map.md`.
+- [ ] Lean formalization of the conditional `n = 5` theorem.  The
+      analytic core and definitions are done; the plan is
+      `notes/22_lean_n5_plan.md`.
 - [x] Lean formalization of the Step-1 reduction of note 04
       (`lean/FourTermABC/Reduction.lean`, no `sorry`).
 - [x] Lean formalization of `rad` and the `R' | R` interface

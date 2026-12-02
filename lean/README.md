@@ -88,10 +88,13 @@ builds are fast.
   `conditional_triple_bound_rad` (from `rad (a*b*c) ≤ R`); both conclude
   `log c ≤ exp(C F R)` for a pairwise coprime triple `a+b=c` satisfying
   `(W)`.
+- `FourTermABC/N5Basic.lean` — definitions for the `n = 5` case:
+  `PairwiseCoprime5`, `maxAbs5`, `maxAbs5_eq`, `natAbs_le_maxAbs5`.
+  The remaining stages are planned in `notes/22_lean_n5_plan.md`.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6665 jobs) with Lean
+The project compiles: `lake build` succeeds (6667 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,

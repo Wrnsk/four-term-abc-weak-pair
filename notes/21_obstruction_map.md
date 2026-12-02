@@ -150,11 +150,12 @@ auxiliary radicals, or an induction that avoids the repartitioning.
 | `n = 5`, `H` on `I` | no-go for repartitioning; conditional on `R''≤CR` | radical estimate |
 | `|J| ≥ 3` | no-go for simple repartitioning | new reduction |
 
-The Lean development covers `n = 4` and the **analytic core** of note 20
+The Lean development covers `n = 4`, the **analytic core** of note 20
 (`conditional_triple_bound_rad`, in
-`lean/FourTermABC/ConditionalSingleton.lean`); notes 17–19 are
-pen-and-paper `n = 5/6` statements, and the `n = 5` combinatorial
-instantiation of the conditional lemma is not yet formalized.  The only
+`lean/FourTermABC/ConditionalSingleton.lean`), and the `n = 5`
+definitions (`N5Basic.lean`); notes 17–19 are pen-and-paper `n = 5/6`
+statements, and the `n = 5` combinatorial instantiation of the
+conditional lemma is planned in `notes/22_lean_n5_plan.md`.  The only
 unproved Lean input remains `theorem_2_2`.
 
 ## 7. Recommendations
