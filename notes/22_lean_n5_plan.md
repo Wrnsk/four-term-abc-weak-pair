@@ -130,25 +130,27 @@ statement should either take `(W)` as an explicit hypothesis or add a
 threshold `H ≥ H_0` and the corresponding analytic lemma.  This is the
 last missing piece of Stage 5.
 
-A **simplified** final interface with explicit hypotheses is formalized
-in `ConditionalN5.lean` as `conditional_n5_of_abc`:
+Two interfaces are formalized in `ConditionalN5.lean`:
 
-```
-(W) → rad(a*b*c) ≤ R → H ≤ c → log H ≤ exp(C F R).
-```
+- `conditional_n5_of_abc` (simplified):
+  ```
+  (W) → rad(a*b*c) ≤ R → H ≤ c → log H ≤ exp(C F R);
+  ```
+- `conditional_n5_log` (full log return):
+  ```
+  (W) → rad(a*b*c) ≤ R → H ≤ c*d → d ≤ H^{1-η}
+      → log H ≤ exp(C' F R).
+  ```
 
-The hypothesis `H ≤ c` is a stand-in for the actual `n = 5` return.  In
-the five-term setup one has `H ≤ c * d` (where `d = gcd(z,x₀)`) and
-`d ≤ |z| ≤ H^{1-η}`; the full log return
+`conditional_n5_log` is the actual Step-5 return: from
+`H ≤ c*d`, `log H ≤ log c + log d`, `log d ≤ (1-η)log H`, so
+`η log H ≤ exp(C F R)`, and the `1/η` factor is absorbed into the
+constant using `F(R) ≥ log 2`.
 
-```
-log H ≤ log c + log d ≤ exp(C F R) + (1-η) log H
-```
+So Stage 5b now consists only of deriving, from the five-term data:
 
-is **not** yet formalized.  So Stage 5b consists of:
-
-1. deriving `(W)` for `a,b,c` from the five-term smallness hypothesis;
-2. formalizing the log return with `d` and `η` instead of `H ≤ c`.
+1. `(W)` for `a,b,c` from the smallness of `|z|`;
+2. `H ≤ c*d` and `d ≤ H^{1-η}` from the max property and `d ≤ |z|`.
 
 ## Stage 6: statement
 
