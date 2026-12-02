@@ -68,6 +68,12 @@ smooth-neighbour search finds only `0.714`.  This supports
   overclaims (`R·H^{o(1)}` as a sufficient condition, “analytic core”,
   “only unproved input”, the `C₀` assembly, and the `x₂+x₃` citation);
   these were fixed in `d474e1b`.
+- Note 24 and the three search scripts were reviewed twice.  The first
+  review found the false `gcd(z,a)=1` WLOG, the family-B/`10^15`
+  conflation, the incomplete prime-power domain, and the fixed-`C1`
+  comparison interface; these were fixed in `8898a72` and `ae7d17b`.
+  The final pass confirmed the arithmetic and the script counts
+  (1 962 689 prime powers, 6 hits, max `6.877`).
 
 ## 4. Honest assessment
 
