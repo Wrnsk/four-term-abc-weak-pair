@@ -48,7 +48,8 @@ hypotheses, not axioms.
 Numerically, up to `10^7` the ratio is `R''/R ≤ 6.877` in family A
 and `≤ 5.196` in family B (`computations/search_large_R_ratio.py`).
 The smooth-successor search with primes `≤ 17` finds `6.877`, with
-`≤ 23` it finds `17.356`, and with `≤ 29` (`a ≤ 10^14`) it finds:
+`≤ 23` it finds `17.356`, and with `≤ 29` (`a ≤ 10^14`) it finds
+(adding `31` gives no larger value):
 
 ```
 a = 84 397 424 534 527,

@@ -6,7 +6,7 @@ Family A: H=2a+3, H-2=2a+1,
 
 Earlier searches required a itself to be S-smooth or a prime power.  This
 script only requires b=a+1 to be S-smooth; the default set is
-S={2,3,5,7,11,13,17,19,23,29} with N=10^14.  It covers a=19^3 (b=6860)
+S={2,3,5,7,11,13,17,19,23,29,31} with N=10^14.  It covers a=19^3 (b=6860)
 and the counterexamples to the 6.877 conjecture:
 a=13 287 035 238 784 (R''/R=17.356) and
 a=84 397 424 534 527 (R''/R=58.289).
@@ -19,7 +19,7 @@ For each b:
 
 from math import gcd
 
-PRIMES_S = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29)
+PRIMES_S = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31)
 N = 10 ** 14
 
 MR_BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
