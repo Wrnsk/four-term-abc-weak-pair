@@ -121,7 +121,8 @@ log(c'/a') / log_2^* c'  ≤  exp( κ F(R''') )              (20.5)
 for the constant `κ` of Theorem 2.2 (this is the form with the
 `log_2^* c'` denominator; see note 04, eq. (2.1)).  The theorem's
 radical is `rad(b'c')`, which divides `R''' = rad(a'b'c')`; since `F`
-is increasing, (20.5) holds with `R'''`.  Since `a' ≤ (c')^{1-η}`,
+is increasing on `[2,∞)` (direct on `[2,e^e]`, and note 04, Step 5
+beyond), (20.5) holds with `R'''`.  Since `a' ≤ (c')^{1-η}`,
 
 ```
 η log c' / log_2^* c'  ≤  exp( κ F(R''') ).                (20.6)
@@ -135,8 +136,9 @@ log c'  ≤  exp( (κ+ε) F(R''') + O(1) )                    (20.7)
 ```
 
 after enlarging the constant (the `log_2^*` factor is absorbed into the
-exponential; this is the same step as `step3_div` / `step4_log` in the
-Lean development).  For bounded `c'` this is trivial after enlarging the
+exponential; the underlying `log_3^* = o(log log)` absorption is the
+same as in `step3_div` / `step4_log`, although those Lean lemmas are
+used in the `(W)` route, not in this `η`-route).  For bounded `c'` this is trivial after enlarging the
 constant; note 04, Step 5(v) treats the compact range, and we absorb
 that absolute constant into `C_1` below.  We do not claim the sharp
 constant `κ+1`.

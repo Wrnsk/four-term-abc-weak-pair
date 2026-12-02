@@ -110,29 +110,35 @@ nature.
 
 This suggests that an **unconditional bound `R'' ≤ C R`** for these
 families is plausible, but it is not proved.  If it holds (or if
-`R'' ≤ R·H^{o(1)}`), the small-singleton reduction would give a bound
-of the desired shape; without it, the route remains blocked.
+`R'' ≤ R^{1+o(1)}`), the small-singleton reduction would give a bound
+of the desired shape; without it, the route remains blocked.  Note that
+`R·H^{o(1)}` is **not** enough: if `log R ≪ log H`, then `R''` can be
+much larger than `R` without `F(R'')/F(R)` staying bounded.
 
 If one only uses the trivial bounds `rad(z) ≤ |z| ≤ H` and
 `rad(x_1 - z) ≤ |x_1 - z| ≤ H` (in the orientation `0 < z < x_1`), one
 gets
 
 ```
-R'' ≤ R · H^2,
-log H  ≪_ε  (R H^2)^ε = R^ε H^{2ε},
+R'' ≤ R · H^2.
 ```
 
-which is a subexponential bound in `H` but **not** the desired
-`log H ≪_ε R^ε` when `R` is much smaller than `H`.
+To turn this into a bound on `log H` one must first divide by
+`d = gcd(z,x_1)` as in note 20, because the triple may fail
+coprimality; after that division the abc bound gives
+`log H ≪_ε (R H^2)^ε = R^ε H^{2ε}`.  This is a subexponential bound in
+`H` but **not** the desired `log H ≪_ε R^ε` when `R` is much smaller
+than `H`.  (In the prime family, where the triple is coprime, one has
+`R'' < R` anyway, so this fallback is not the relevant case.)
 
 ## 3. What would be needed
 
 A small-singleton lemma of the required strength would need one of:
 
-1. an estimate `R'' = rad(z · x_1 · (x_1 - z)) ≤ R^{1+o(1)}` (or
-   `≤ R · H^{o(1)}`) for the tuples in question.  A bound on
-   `rad(x_1 - z)` alone is **not** enough: `R''` also contains `rad(z)`,
-   which need not divide `R` (note 20, §4);
+1. an estimate `R'' = rad(z · x_1 · (x_1 - z)) ≤ R^{1+o(1)}` for the
+   tuples in question.  A bound on `rad(x_1 - z)` alone is **not**
+   enough: `R''` also contains `rad(z)`, which need not divide `R`
+   (note 20, §4);
 2. a different decomposition in which the auxiliary term is a product of
    the original `x_i`, not a difference;
 3. a version of the abc bound that controls the radical of a **sum**
@@ -147,8 +153,9 @@ note 17, §5, item 1.
 
 - Note 17: repartitioning fails; the triple reduction above is an
   alternative, but it changes `R` to `R''`.
-- Note 18: for `|J| = 3`, the analogous reduction would use the small
-  term `z` and the sum of the `J`-terms, again producing a new radical.
+- Note 18: for `|J| = 3`, the analogous reduction uses the small term
+  `z`, `x_1`, and the pair sum `x_2+x_3`, again producing the auxiliary
+  term `x_1+z` (or `x_1-z`, depending on the sign convention).
 - Note 04's four-term lemma avoids this because all three terms of its
   abc triple are **original** `x_i` (Case A: `(|y|,|x_2|,|x_1|)`;
   Case B: `(|y|,|x_4|,|x_3|)`), not an auxiliary sum.  Their radical
@@ -159,8 +166,9 @@ note 17, §5, item 1.
 ## 5. Conclusion
 
 The small-singleton route is not a formal consequence of Theorem 2.2.
-It reduces the problem to controlling the radical of the difference
-`x_1 - z`, which can introduce new primes (examples above).  A genuine
-small-singleton lemma would need a new input about radicals of sums, or
-a different decomposition.  This is a research-level obstruction, not a
-missing case split.
+It reduces the problem to controlling
+`R'' = rad(z · x_1 · (x_1 - z))`, which contains both `rad(z)` and
+`rad(x_1 - z)`; either can introduce new primes (examples above).  A
+genuine small-singleton lemma would need a new input about radicals of
+sums, or a different decomposition.  This is a research-level
+obstruction, not a missing case split.
