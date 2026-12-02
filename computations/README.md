@@ -109,7 +109,7 @@ B has maximum `5.196` at `H=140453`; no larger ratios appear up to
 12 549 hits up to `10^15` and maximum `6.877`; with primes `<= 23`
 (4 254 753 smooth `b`, 67 900 hits) it finds `17.356`; with primes
 `<= 29` (4 633 644 smooth `b`, 86 446 hits, `a <= 10^14`) it finds
-(and `<= 31` gives no larger value):
+(and `<= 31`, `<= 37` give no larger value):
 
     a = 84 397 424 534 527,
     H = 168 794 849 069 057,
