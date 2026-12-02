@@ -189,10 +189,13 @@ The precise smallness hypothesis (`(W)` for the original `z`, or for the
 triple) is a design choice; the cleanest is to state `(W)` for the triple
 `a, b, c`, since that is what `conditional_triple_bound_rad` consumes.
 
-**Mismatch with the current Lean interfaces.**  `conditional_n5_of_abc`
-and `conditional_n5_log` assume `rad(a*b*c) ≤ R`, not `R'' ≤ C₀ R`.
-They are Step-5 interfaces for a triple whose radical is already bounded
-by `R`; the `C₀` transfer is absent.
+**Current Lean interfaces.**  `conditional_n5_of_abc` and
+`conditional_n5_log` assume `rad(a*b*c) ≤ R`, not `R'' ≤ C₀ R`.
+`conditional_n5_log_compare` closes this gap **logically**: it takes an
+explicit `R'` with `rad(a*b*c) ≤ R'` and the comparison hypothesis
+`F R' ≤ C1 * F R`, and concludes `log H ≤ exp(C' F R)`.  What remains
+unproved is exactly that comparison (a compactness statement) and the
+`(W)` transfer; neither is hidden.
 
 ## Risk
 

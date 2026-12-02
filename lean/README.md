@@ -89,10 +89,12 @@ builds are fast.
   `log c ≤ exp(C F R)` for a pairwise coprime triple `a+b=c` satisfying
   `(W)`.
 - `FourTermABC/ConditionalN5.lean` — the `n = 5` interfaces:
-  `conditional_n5_of_abc` (simplified, with `H ≤ c`) and
+  `conditional_n5_of_abc` (simplified, with `H ≤ c`),
   `conditional_n5_log` (the full log return: from `H ≤ c * d`,
   `d ≤ H^{1-η}`, `(W)` and `rad(a*b*c) ≤ R`, conclude
-  `log H ≤ exp(C' F R)`).
+  `log H ≤ exp(C' F R)`), and `conditional_n5_log_compare` (the same
+  with an explicit `C₀`-comparison hypothesis
+  `F R' ≤ C1 * F R` and `rad(a*b*c) ≤ R'`).
 - `FourTermABC/N5Basic.lean` — definitions for the `n = 5` case:
   `PairwiseCoprime5`, `maxAbs5`, `maxAbs5_eq`, `natAbs_le_maxAbs5`.
 - `FourTermABC/N5Triple.lean` — the zero-sum triple lemma
