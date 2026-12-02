@@ -222,6 +222,11 @@ finiteness.  It remains open.
   `R'' = rad(z·x_1·(x_1+z))` (for `z=-1`, `rad(H(H-1))`).  The same
   conditional argument applies with this replacement, and the missing
   input is again the radical estimate.
+- The hypothesis `R'' ≤ C R` is **numerically challenged**: the
+  targeted searches of note 19 give `R''/R = 17.356` and `58.289` for
+  larger smooth sets, so a uniform constant is not supported and the
+  hypothesis may fail.  The lemma below is true conditionally, but its
+  applicability to the family is now doubtful.
 - The Lean formalization (`ConditionalSingleton.lean`) proves a
   **related** transfer: it assumes `(W)` and `rad(a*b*c) ≤ R` and uses
   `step4_log`; it does **not** formalize the power-saving route

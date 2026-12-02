@@ -105,11 +105,19 @@ Several versions:
 
 With `H <= 10^7`, family A has maximum `6.877` at `H=13721` and family
 B has maximum `5.196` at `H=140453`; no larger ratios appear up to
-`10^7`.  The broad smooth-successor search finds 12 549 hits up to
-`10^15`; the maximum remains `6.877` at `H=13721` (`a=19^3`), with
-second `2.868`.  The narrower searches find 14 smooth pairs and 6
-prime-power hits.  This is numerical evidence for the conjecture
-`R''/R <= 4573/665` (family A), not a proof of `R'' <= C R`.
+`10^7`.  The broad smooth-successor search with primes `<= 17` finds
+12 549 hits up to `10^15` and maximum `6.877`; with primes `<= 23`
+(4 254 753 smooth `b`, 67 900 hits) it finds `17.356`; with primes
+`<= 29` (4 633 644 smooth `b`, 86 446 hits, `a <= 10^14`) it finds:
+
+    a = 84 397 424 534 527,
+    H = 168 794 849 069 057,
+    R''/R = 58.289255932...
+
+So the earlier constant conjecture `R''/R <= 4573/665` is false, and
+any uniform constant would be at least `58.289`.  Whether
+`R'' <= C R` holds for a larger constant is open; this is numerical
+evidence, not a proof.
 
 ## `verify_J_ge_3_family.py`
 
