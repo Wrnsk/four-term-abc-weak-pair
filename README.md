@@ -127,6 +127,7 @@ This repository records:
       search_smooth_neighbors.py     -- narrow smooth-neighbour ratios
       search_prime_power_neighbors.py -- prime-power neighbour ratios
       search_familyB_smooth.py       -- family-B smooth-neighbour ratios
+      search_familyB_squares.py      -- family-B square sub-case
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
     lean/

@@ -104,7 +104,9 @@ Several versions:
   (including `p^2` up to `p <= sqrt(10^15)`);
 - `search_familyB_smooth.py` — streaming family-B search over
   S-smooth `a` and `a+2` (`S <= 47`), `H=2a+3` prime, up to
-  `a <= 10^13`.
+  `a <= 10^13`;
+- `search_familyB_squares.py` — the square sub-case `a=x^2`,
+  `x^2+2` S-smooth, up to `x <= 10^8`.
 
 With `H <= 10^7`, family A has maximum `6.877` at `H=13721` and family
 B has maximum `5.196` at `H=140453`; no larger ratios appear up to

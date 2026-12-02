@@ -187,8 +187,24 @@ R''/R   = 153.374004856... .
 So family B also refutes any small constant; together with family A,
 any uniform `C` must be at least `153.374`.  A streaming search with
 `S ≤ 47`, `a ≤ 10^13` gives 57 hits and the same maximum `153.374`;
-no larger value appears.  The `o(1)` version is still not refuted: for
-this example `log(R''/R)/log R ≈ 0.185`, i.e. `R'' ≈ R^{1.185}`.
+no larger value appears.
+
+**Square structure.**  Both family-B records have `a = x^2`:
+
+```
+x = 265   -> a = 70 225,    a+2 = 70 227  = 3^5·17^2,   ratio 5.196,
+x = 2695  -> a = 7 263 025, a+2 = 7 263 027 = 3^11·41,    ratio 153.374.
+```
+
+For `a=x^2`, `R''/R = rad(2(x^2+1)) / (rad(x) rad(x^2+2))`, so large
+ratios require `x` and `x^2+2` to be S-smooth — a Ramanujan–Nagell-type
+condition.  A targeted search over `S`-smooth `x ≤ 10^8` (282 397
+smooth `x`, 7 hits) finds the same maximum `153.374` at `x=2695`; no
+larger square example appears.  This suggests the records are sparse
+S-unit solutions, not a generic construction.
+
+The `o(1)` version is still not refuted: for this example
+`log(R''/R)/log R ≈ 0.185`, i.e. `R'' ≈ R^{1.185}`.
 
 Why: for family A,
 `R''/R = 2 · rad(H-2) / (3 · rad((H-1)/2) · rad((H-3)/2))`, so a large
