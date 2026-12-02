@@ -44,8 +44,10 @@ hypotheses, not axioms.
 
 Numerically, the central radical ratio is small: up to `10^7`,
 `R''/R ≤ 6.877` in the prime family A and `≤ 5.196` in family B, with
-no upward trend (`computations/search_large_R_ratio.py`).  This
-supports `R'' ≤ C R` numerically but does not prove it.
+no upward trend (`computations/search_large_R_ratio.py`).  The targeted
+searches up to `10^15` (smooth neighbours and prime-power neighbours)
+find the same maximum `6.877` at `H = 13721`, `a = 19^3`, and no larger
+value.  This supports `R'' ≤ C R` numerically but does not prove it.
 
 ## 3. Review history
 
