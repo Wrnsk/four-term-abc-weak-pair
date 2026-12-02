@@ -106,6 +106,21 @@ The earlier trial-division search up to `2·10^5` gave the same maxima;
 the radical-sieve search extends the range to `10^7` without finding a
 larger ratio.
 
+Two targeted `S`-unit searches push further:
+
+- `search_smooth_neighbors.py`: all `S`-smooth `a, a+1` up to `10^15`
+  with `H = 2a+3` prime.  There are only 14 such pairs; the maximum
+  ratio among them is `0.714` (at `a=7`, `H=17`).
+- `search_prime_power_neighbors.py`: all prime powers `a=p^k ≤ 10^15`
+  with `a+1` `S`-smooth and `H` prime.  There are 89 230 prime powers
+  and 6 hits; the maximum is again `6.877`, at `a = 6859 = 19^3`,
+  `H = 13721`.  No larger ratio appears.
+
+The record `H=13721` is thus explained: `a+1 = 6860 = 2^2·5·7^3` is
+very smooth, `rad(a)=19`, and `H-2 = 13719 = 3·4573` contributes a
+large prime.  The targeted searches give no evidence of growth beyond
+this isolated spike.
+
 Why: for family A,
 `R''/R = 2 · rad(H-2) / (3 · rad((H-1)/2) · rad((H-3)/2))`, so a large
 ratio requires `H-2` to have a large prime while the two consecutive

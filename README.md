@@ -119,6 +119,8 @@ This repository records:
       verify_J_ge_3_family.py        -- infinite |J|>=3 family check
       check_R_double_prime_ratio.py  -- R''/R on the H-on-I families
       search_large_R_ratio.py        -- R''/R up to 10^7 (radical sieve)
+      search_smooth_neighbors.py     -- targeted smooth-neighbour ratios
+      search_prime_power_neighbors.py -- prime-power neighbour ratios
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
     lean/
