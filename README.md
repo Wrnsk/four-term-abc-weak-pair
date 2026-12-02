@@ -59,6 +59,9 @@ This repository records:
 13. A **status report** after the Lean work and review cycles: what is
     formalized, what is not, and the two remaining analytic inputs
     (`notes/23_status.md`).
+14. The `|J| = 3` case reduces to the **same small-singleton barrier**
+    as `H`-on-`I`, with the auxiliary radical `R'' = rad(z·a·(z+a))`
+    (`notes/24_J_ge_3_reduction.md`).
 
 ## Status
 
@@ -109,6 +112,7 @@ This repository records:
       21_obstruction_map.md          -- map of the n>=5 open cases
       22_lean_n5_plan.md             -- Lean plan for conditional n=5
       23_status.md                   -- status after Lean/review cycles
+      24_J_ge_3_reduction.md         -- |J|=3 reduces to the same barrier
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -148,8 +152,10 @@ This repository records:
       small-singleton route hits a new-radical obstruction
       (`notes/19_small_singleton.md`); conditionally, `R'' ≤ C R`
       would suffice (`notes/20_conditional_singleton.md`), but that
-      radical estimate is a separate number-theoretic input.  The
-      consolidated map is `notes/21_obstruction_map.md`.
+      radical estimate is a separate number-theoretic input.  For
+      `|J| = 3` the reduction to the same barrier is in
+      `notes/24_J_ge_3_reduction.md`; the consolidated map is
+      `notes/21_obstruction_map.md`.
 - [ ] Lean formalization of the conditional `n = 5` theorem.  A related
       abstract `(W)`-transfer, the `n = 5` definitions, and Step-5
       interfaces are done; the `(W)` transfer and the `C₀` comparison
