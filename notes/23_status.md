@@ -101,14 +101,17 @@ side containing `a` (`|a|=H`), `M` the other side, `z=Σ_M ≠ 0`, and
 pairwise coprime and the theorem radical is `rad(a(a+z))`.  Thus
 there is no separate `|J|` case in this regime; only the radical
 estimate remains (`|J|=2` and `|J|=4` small-pair subcases are
-stronger).  The **zero** small-pair case `z=0` is covered for `n=5`
-by Theorem 2.2 on the remaining triple (note 32); for `n≥6`, note 33
-descends to a zero-pair-free core, so `z=0` reduces to the open
-no-small-pair case rather than a new phenomenon.
-Note 30 states the resulting conditional `n≥5` theorem: Theorem 2.2 +
-`R_bc^+≤CR` (or `R^{1+ε}`) imply the weakened `abcd` condition.  For
-the universal triple the family-B record gives `C≥306.75`; the value
-`153.374` belongs to the note-24 `z=-1` triple.
+stronger).  The **zero** small-pair case `z=0` is not closed for
+`n=5`: the naive Theorem 2.2 application to the remaining triple
+bounds only `c/a`; a valid reduction uses `(1,H,-(H+1))` and needs
+`rad(H(H±1))≤CR` (H1_0), or the case is open (note 32).  For `n≥6`,
+note 33 shows that `z=0` with no other nonzero small pair is
+**equivalent** to the open no-small-pair core, not a new phenomenon.
+Note 30 states the resulting conditional `n≥5` theorem for the
+nonzero-small-pair regime: Theorem 2.2 + `R_bc^+≤CR` (or
+`R^{1+ε}`) imply the weakened `abcd` condition.  For the universal
+triple the best data point is `C≥306.7479`; the value `153.374`
+belongs to the note-24 `z=-1` triple.
 Note 31 is the consolidated summary (conditional theorem, unconditional
 cases, records, Lean status).
 
@@ -116,7 +119,7 @@ So the earlier constant conjecture `R_abc/R ≤ 4573/665` is **false**;
 in the correct normalization the family-A record is `29.145`, and any
 common constant for the note-24 ratio would have to be at least the
 family-B `153.374`.  For the note-29 universal triple the same family-B
-tuple gives `C≥306.75` (small pair `(-1,-1)`).  The weaker
+tuple gives `C≥306.7479` (small pair `(-1,-1)`).  The weaker
 `R_bc^+ ≤ R^{1+ε}` is **not** refuted: the family-A `29.145` example
 has exponent `≈1.055`, and the `153.374` example has `≈1.185`; both
 are compatible with `ε→0`.  Whether `R_bc^+ ≤ C R` holds
@@ -159,6 +162,13 @@ for some larger constant, or whether the ratio is unbounded, is open.
   identification needs `H≥2^{1/η}` (small `H` compact); (iv) note 28
   dropped the `log_2^*` factor; (v) count provenance (`140/57` vs
   `72/178`).  Fixes in `2a87647` and `3f62d1e`.
+- A third review (2026-12-03) found note 32's `n=5,z=0` step vacuous:
+  Theorem 2.2 bounds `c/a`, not `c`, so the balanced remaining triple
+  gives no `H` bound.  The case now reduces to the auxiliary estimate
+  `rad(H(H±1))≤CR` (H1_0) or is open; note 33's descent is an
+  equivalence with the no-small-pair core, not a solution.  The
+  universal-triple data point is `C≥306.7479`.  Corrected in
+  `cd347d6` and subsequent commits.
 
 ## 4. Honest assessment
 

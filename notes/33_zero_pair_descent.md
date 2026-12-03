@@ -1,73 +1,74 @@
-# Zero-pair descent
+# Zero-pair descent: a classification, not a solution
 
 The universal reduction of note 29 needs a nonzero small pair.  This
-note handles the zero-pair case by **descent**: a zero pair is
-`{1,-1}`, and removing it reduces `n` by two without changing `H`.
-The descent terminates at a zero-pair-free core; the only open case is
-a small core with no small pair.
+note treats the zero-pair case by descent.  The conclusion is a
+**classification**: `z=0` with no other nonzero small pair is
+equivalent to a no-small-pair core.  It does not solve that core.
 
 ## 1. Removing a zero pair
 
-Let `x_i + x_j = 0`.  Pairwise coprimality gives
-`|x_i| = gcd(x_i,x_j) = 1`, so
+Let `H ≥ 2`.  Let `x_i + x_j = 0`.  Pairwise coprimality gives
 
 ```
-{x_i, x_j} = {1, -1}.
+|x_i| = gcd(x_i,x_j) = 1,
 ```
 
-Remove the pair.  The remaining `n-2` terms still sum to zero and are
-pairwise coprime, and
-
-```
-H' := max_{k ≠ i,j} |x_k| = H
-```
-
-unless `H = 1` (the trivial case).  So a zero pair can be deleted
-without losing the maximal element.
+so `{x_i,x_j} = {1,-1}`.  Remove the pair.  The remaining `n-2` terms
+still sum to zero and are pairwise coprime, and `H` is unchanged
+(the removed terms are `±1`, not the maximum).
 
 ## 2. Descent
 
-Iterate: while the tuple contains a zero pair, remove it.  Each step
-reduces `n` by two and preserves `H` (for `H ≥ 2`).  The process
-terminates at a tuple
+Iterate while the tuple contains a zero pair.  Each step reduces `n`
+by two and preserves `H`.  The process terminates at a tuple
 
 ```
-y_1 + ... + y_m = 0,        m ≥ 3,        H = max |y_k|,
+y_1 + ... + y_m = 0,        H = max |y_k|,
 ```
 
-with **no zero pair**.
+with **no zero pair**; `m ≡ n (mod 2)`, `m ≥ 3` (for `H ≥ 2`), and
+`m` need not be small.
 
-- If the remaining tuple has a **nonzero** small pair, note 29/30
-  applies to it:
-  - `m ≥ 5`: the universal triple and (H1);
-  - `m = 4`: note 04 four-term theorem (if the small pair exists);
-  - `m = 3`: Theorem 2.2 directly (the `n=5` zero-pair case of
-    note 32).
-- If the remaining tuple has **no** small pair, the case is the open
-  no-small-pair problem (the note 17/18 obstruction for `m=4`; the
-  general no-small-pair problem for larger `m`).
+## 3. The key equivalence
 
-## 3. Small cases
+Suppose the original tuple has a nonzero small pair
+`0<|x_p+x_q|≤T(H)`.  Then note 29/30 applies **directly to the
+original tuple**; no descent is needed.
 
-- `n = 5`, `z = 0`: one pair removed, `m = 3`; Theorem 2.2 (note 32).
-- `n = 6`, `z = 0`: one pair removed, `m = 4`; if the four-term core
-  has a small pair, note 04; otherwise the no-small-pair four-term
-  case, which is open.
-- Larger `n`: the descent stops at a zero-pair-free core of size
-  `m ≡ n (mod 2)`, `m ≥ 3`.  If the core has a small pair, the
-  conditional theorem applies; if not, the no-small-pair problem is
-  open.
+Suppose the original tuple has **no** nonzero small pair, and only a
+zero pair.  Removing the zero pair cannot create a nonzero small pair:
+a pair of remaining terms was already a pair of the original tuple.
+Hence the core has **no** small pair.  Conversely, adding `{1,-1}` to
+a no-small-pair tuple preserves pairwise coprimality, `H`, and `R`
+(since `rad(±1)=1`).
 
-## 4. Consequence
+Therefore, in the uncovered case,
 
-The `z=0` case does not introduce a new phenomenon.  It reduces to the
-**same** problems:
+```
+z=0 and no nonzero small pair   ⟺   a no-small-pair core.
+```
 
-- a nonzero small pair at a smaller `n` (note 29/30), or
-- a zero-pair-free tuple with no small pair, which is the open
-  no-small-pair case (notes 17/18).
+So `z=0` is **not a new phenomenon**, but it is also **not a
+reduction to a solved case**: it is exactly the open no-small-pair
+problem, shifted by `{1,-1}`.
 
-So the `n≥6`, `z=0` gap is not a separate combinatorial case; it is a
-descent to the no-small-pair core.  A proof of the no-small-pair case
-would close it; conversely, a counterexample to the no-small-pair case
-would also show that the `z=0` descent cannot be completed.
+## 4. Hardness
+
+Adding `{1,-1}` to a no-small-pair `m`-tuple produces a `z=0` tuple
+with the same `R` and `H`.  Hence a proof of the `z=0` case at `m+2`
+would imply the no-small-pair theorem at `m`.  The two problems are
+equally hard.
+
+In particular, `n=5`, `z=0` is the `m=3` core.  If the core is
+balanced, the naive Theorem 2.2 application is vacuous (note 32); a
+valid reduction needs the auxiliary-radical estimate
+`rad(H(H±1))≤CR` (H1_0), or the case remains open.
+
+## 5. Consequence
+
+- If the original tuple has a nonzero small pair: note 29/30.
+- If it has only a zero pair: equivalent to the no-small-pair core;
+  open in general.
+- `z=0` is a classification, not a new combinatorial case.
+- `n=5`, `z=0` is not closed by Theorem 2.2 alone; it reduces to
+  `(H1_0)` or is open (note 32).

@@ -1,18 +1,20 @@
 # The `n = 5` zero-pair case
 
 The universal reduction of note 29 needs a nonzero small pair sum.
-For `n = 5`, the remaining case `z=0` is **not** open: it reduces to
-Theorem 2.2 applied to the complementary triple.
+This note examines the remaining `n=5` case `z=0`.  It does **not**
+close it: the naive application of Theorem 2.2 to the remaining triple
+is vacuous, and a valid reduction needs a new auxiliary-radical
+estimate.
 
 ## 1. Setup
 
 Let `x_1, ..., x_5` be pairwise coprime nonzero integers with
 
 ```
-x_1 + ... + x_5 = 0,        H = max |x_i|.
+x_1 + ... + x_5 = 0,        H = max |x_i| ≥ 2.
 ```
 
-Suppose the small pair has zero sum, say `x_4 + x_5 = 0`.  Pairwise
+Suppose the small pair has zero sum, say `x_4+x_5=0`.  Pairwise
 coprimality forces
 
 ```
@@ -25,44 +27,64 @@ The other three terms satisfy
 x_1 + x_2 + x_3 = 0.
 ```
 
-They are pairwise coprime, so they form a three-term abc triple.  Let
-`c = max(|x_1|,|x_2|,|x_3|)`.  Since the pair is `{1,-1}` and `H ≥ 2`,
-we have `c = H`.
+They are pairwise coprime; let `a = min |x_k|`, `c = max |x_k| = H`.
 
-## 2. Theorem 2.2
+## 2. The naive application is vacuous
 
-Theorem 2.2 applies to the triple `(x_1,x_2,x_3)` and gives
+Theorem 2.2 applied to the remaining triple gives
 
 ```
 log(c/a) / log_2^*(c)  ≤  exp( κ F(R_3) ),
-R_3 = rad(x_1 x_2 x_3) ≤ R = rad(x_1 ... x_5).                (32.1)
+R_3 = rad(x_1 x_2 x_3) ≤ R.                                  (32.1)
 ```
 
-Here `a` is the smallest of the three absolute values.  Since
-`R_3 ≤ R`, the `F`-absorption of note 04, Steps 3–4 yields
+This bounds the **ratio** `c/a`, not `c` itself.  In the balanced case
+`a ≈ c/2`, the left side is `≈ log 2 / log_2^*(c)`, and (32.1) is
+automatic; it gives no bound on `H`.  Concretely,
+`(29,-13,-16,1,-1)` is pairwise coprime, `H=29`, and the remaining
+triple is balanced.
+
+So the naive `n=5`, `z=0` argument does **not** prove
+`log H ≤ exp(C F(R))`.
+
+## 3. A valid reduction to a new radical estimate
+
+Use the zero pair as the small term.  The triple
 
 ```
-log H ≤ exp(C F(R))                                           (32.2)
+1,  c,  -(c+1)
 ```
 
-for a constant `C` depending only on `κ, τ, α` (and the `D`-rate).
-No radical estimate (H1) is needed in this case.
+sums to zero and is pairwise coprime (`gcd(c,c+1)=1`).  Theorem 2.2
+gives
 
-## 3. Consequence
+```
+log(c+1) / log_2^*(c+1)  ≤  exp( κ F(R_bc) ),
+R_bc = rad(c(c+1)).                                          (32.2)
+```
 
-For `n = 5`:
+After the `log_2^*` absorption,
 
-- nonzero small pair sum: note 29/30, conditional on (H1)/(H2);
-- zero small pair sum: Theorem 2.2 on the complementary triple, with
-  `R_3 ≤ R`; no (H1) needed.
+```
+log H ≤ exp(C F(rad(H(H+1)))).                               (32.3)
+```
 
-So the `n=5` case has **no `z=0` gap**.  For `n ≥ 6`, note 33 iterates
-the removal of `{1,-1}` pairs to a zero-pair-free core; the case then
-reduces to the no-small-pair core, which is open (it contains the
-no-small-pair four-term problem).
+Thus the `n=5`, `z=0` case reduces to the auxiliary-radical estimate
 
-## 4. What this does not do
+```
+(H1_0)   rad(H(H±1)) ≤ C R       (or ≤ R^{1+ε}),             (32.4)
+```
 
-This does not prove the full `n≥5` theorem: for `n≥6` the zero-pair
-case is still open.  It only shows that the main `n=5` case is not
-affected by the `z=0` obstruction.
+plus the `F`-comparison.  This is **not** the same as note 30's (H1):
+(H1) quantifies over tuples with a nonzero small pair, while (H1_0)
+is the new estimate for the zero-pair triple `(1,H,-(H+1))`.  In
+general `H+1` is an auxiliary sum, and `rad(H(H+1))` may exceed `R`.
+
+## 4. Consequence
+
+- `n=5`, `z=0` is **not** closed by Theorem 2.2 alone.
+- It reduces to `(H1_0)`, a new radical estimate of the same S-unit
+  type.
+- Alternatively, it is open.
+- The `n≥6`, `z=0` case descends to the no-small-pair core (note 33)
+  and is at least as hard as the no-small-pair problem.
