@@ -85,14 +85,16 @@ reduction uses that pair and the ratio is `1`.  Linear H1_0 is
 **false** for a different, valid family: `(1,-1,H,-2^a,-3^b)`,
 `H=2^a+3^b`, has **only** the zero pair and `H` off all pairs; it gives
 `R_bc^+/R = rad(2^a+3^b+1)/6`, reaching `1.86·10^8` at `a=30,b=19`
-(note 38).  But its exponent is `<2`, so the quadratic H1_0_2 is not
-refuted and is sufficient (note 39).
+(note 38).  But `Q=R_bc/R²` is `≈23.4`; a finite `Q` does not refute
+the existential constant, and `K` can exceed `2` (it is `2.14` at the
+H1_0 record).  So quadratic H1_0_2 is not refuted and is sufficient
+(note 39).
 
 ## 4. Consequence
 
 - `n=5`, `z=0` is **not** closed by Theorem 2.2 alone.
-- Linear H1_0 is **false** (note 38); the quadratic H1_0_2 is **open**
-  and sufficient (note 39).
+- Linear H1_0 is **not refuted** (lower bound `1.86·10^8`, note 38);
+  the quadratic H1_0_2 is **open** and sufficient (note 39).
 - The case remains **open**; it reduces to H1_0_2 or requires a
   different argument (no-small-pair / full abc-type input).
 - The `n≥6`, `z=0` case descends to the no-small-pair core (note 33)

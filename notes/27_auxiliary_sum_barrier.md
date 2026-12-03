@@ -53,11 +53,12 @@ The small term `z` is **not** in `R_bc`.
 
 - `H` is bounded by Theorem 2.2 in terms of `R_bc`:
   `log(H/|z|)/log_2^*(H) ≤ exp(κF(R_bc))`.
-- The missing input is the radical estimate
-  `R_bc ≤ C R` (or `R_bc ≤ R^{1+o(1)}`), where
-  `R = rad(x_1...x_5)`.  This is **weaker** than the old estimate
+- The missing input is the **quadratic** radical estimate
+  `R_bc ≤ C R²` (H1_2, note 39), where `R = rad(x_1...x_5)`.  The
+  linear `R_bc≤C R` is not refuted but only has a large lower bound
+  (note 37).  The quadratic form is **weaker** than the old estimate
   `rad(z·x_1·(x_1-z)) ≤ C R`, because `R_bc` excludes the factor
-  `rad(z)`.
+  `rad(z)` and the bound is quadratic.
 - In the prime family `z=2`, `R_bc = rad(H(H-2))`, and
   `R = H·rad((H-1)/2)·rad((H-3)/2)·rad(3)`.  The ratio is
   `rad(H-2)/(3·rad((H-1)/2)·rad((H-3)/2))`; the old factor `2` from
@@ -87,7 +88,8 @@ in this example.  The earlier note's `R''=510` was the overestimate
 
 For `H=13721`, `R_bc/R = 3.438 > 1`; the radical can exceed `R`, but
 only by a constant in this example.  The correct obstruction is the
-quantitative estimate `R_bc ≤ C R`, not an absolute "new radical".
+quadratic estimate `R_bc ≤ C R²` (H1_2, note 39); the linear form only
+has a large lower bound (note 37).  It is not an absolute "new radical".
 
 ## 4. What is still true
 

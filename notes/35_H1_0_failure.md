@@ -60,7 +60,8 @@ case (note 29/28), with no radical estimate needed.
 - H1_0 is the estimate for the case where the **only** small pair is
   the zero pair and `H` is off it.  In this family `H` is on a nonzero
   small pair, so the case does not apply.
-- H1_0 is nevertheless **false**, but for a different family: note 38
-  gives `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, with only the zero pair and
-  `H` off all pairs.  The ratio above is a warning about choosing the
-  wrong partition, not the refutation.
+- H1_0 is **not refuted**; note 38 gives a different valid family
+  `(1,-1,H,-2^a,-3^b)`, with only the zero pair and `H` off all pairs,
+  whose ratio `1.86·10^8` is a **lower bound** on the constant.  The
+  ratio above is a warning about choosing the wrong partition, not a
+  refutation.

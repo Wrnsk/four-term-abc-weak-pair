@@ -1,8 +1,11 @@
-# H1 fails: a valid family with `H` off all small pairs
+# H1 lower bound: a valid family with `H` off all small pairs
 
 Note 36 recorded a family where the huge ratio came from choosing a
 pair not containing `H`.  This note gives a different family where `H`
-is genuinely off **every** small pair, and the H1 ratio still grows.
+is genuinely off **every** small pair and the H1 ratio is large.  This
+is a **lower bound** for the constant, not a proof that H1 is false:
+H1 is existential in `C`, and a finite ratio only forces `C` to be
+large.
 
 ## 1. The family
 
@@ -43,9 +46,9 @@ R_bc^+/R = rad(A+B)/6.                                       (37.1)
 ## 3. Values
 
 ```
-a=20, b=12: A+B = 1580017 (prime),
+a=20, b=12: A+B = 1580017, rad(A+B) = 1580017,
             H = 1580015, ratio = 263336.17,
-a=24, b=15: A+B = 31126123 = 7·4446589? (rad 4446589),
+a=24, b=15: A+B = 31126123, rad(A+B) = 4446589,
             ratio = 741098.17,
 a=30, b=19: A+B = 2236003291 (rad = A+B),
             ratio = 372667215.17.
@@ -57,15 +60,18 @@ For `a=30`, `H` is off all small pairs and the H1 quotient is
 
 ## 4. Consequence
 
-- Linear H1 is **false** for any constant `C < 3.7·10^8`; the sequence
-  grows.
-- Even `R_bc^+ ≤ R^{1+ε}` fails along such families when `rad(H)` and
-  `rad(A+B)` are of size `H`: then `R_bc^+ ≈ H²` while `R ≈ 6H`.
-- But the **quadratic** H1_2 (`≤C R^2`) is not refuted: the exponent is
-  `K=log(R_bc)/log(R)≈1.85<2` (note 39).  So the linear route is dead,
-  while the quadratic route remains open.
-- H1_0 (`n=5,z=0`) is **also linearly false**, but for a different
-  family: note 38 gives `(1,-1,H,-2^a,-3^b)` with only the zero pair;
-  its quadratic H1_0_2 is open.
+- Linear H1 is **not refuted**: it fails for every `C < 3.7·10^8`, but
+  a finite ratio does not prove that the ratio is unbounded.  H1 may
+  still hold with a larger constant.
+- The weak form `R_bc^+ ≤ R^{1+ε}` is likewise not refuted by a finite
+  value.  If one had a sequence with `rad(H)` and `rad(A+B)` both of
+  size `H`, then `R_bc^+ ≈ H²` and `R ≈ 6H`, so the exponent would
+  approach `2`; no such infinite sequence is proved here.
+- The **quadratic** H1_2 (`≤C R^2`) is open.  The valid example
+  `(1,1,H,-2^18,-3^13)` has `Q=R_bc/R²=793.36`; a finite `Q` does not
+  refute an existential constant, and `K=3.12>2` alone is not a
+  refutation (note 39).
+- H1_0 (`n=5,z=0`) has a similar large lower bound from note 38; it is
+  not refuted, and its quadratic H1_0_2 is open.
 
 This is the valid counterpart of note 36's caution.

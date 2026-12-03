@@ -82,7 +82,8 @@ suffices for the same reduction.
 
 ## 5. Status
 
-- Linear `H1`/`H1_0` are **false** (notes 37/38).
+- Linear `H1`/`H1_0` are **not refuted**: notes 37/38 give only the
+  lower bounds `3.7·10^8`/`1.86·10^8`.
 - Quadratic `H1_2`/`H1_0_2` are **open**.  The exponent
   `K=log(R_bc)/log(R)` can exceed `2`: the H1 family
   `(1,1,H,-2^18,-3^13)` has `K≈3.12` and `Q=R_bc/R²≈793`.

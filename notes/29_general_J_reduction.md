@@ -105,14 +105,16 @@ for a constant `C` depending on `κ, τ, α` and the rate of `D`.
 ## 3. Consequence
 
 For every `n ≥ 5` tuple with a **nonzero** small pair sum, the case
-reduces to the single radical estimate
+reduces to the single **quadratic** radical estimate
 
 ```
-R_bc^+ := rad(a(a+z)) ≤ C R      (or R_bc^+ ≤ R^{1+ε}),        (29.5)
+R_bc^+ := rad(a(a+z)) ≤ C R²,                                  (29.5)
 ```
 
-the `F(C R)` comparison being proved in note 34.  There is no
-separate `|J|` case in this regime.
+the `F(C R²)` comparison being proved in note 39.  The linear form
+`R_bc^+≤C R` is not refuted, but it only has a large lower bound
+(note 37), so note 30 uses (29.5).  There is no separate `|J|` case in
+this regime.
 
 - If `H` is on the small pair, `R_bc = rad(aw) | R`, so `C = 1`
   suffices; this is the note 06/28 small-pair subcase.
