@@ -243,6 +243,7 @@ This repository records:
       search_H1_2_exponent.py        -- Q=R_bc/R^2 scan; K>2 examples
       search_H1_2_large.py           -- larger Q scan (a,b<=50)
       search_H1_2_mixed.py           -- Q scan for 2^a,3^b / 2^a,5^c / 3^a,5^c
+      search_H1_2_primes.py          -- Q scan with bases 7 and 11
       enumerate_x2_plus_2.py         -- complete x^2+2=S-smooth list
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above

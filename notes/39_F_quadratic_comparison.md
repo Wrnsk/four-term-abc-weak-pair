@@ -94,7 +94,10 @@ suffices for the same reduction.
   (`computations/search_H1_2_large.py`).  A mixed scan over
   `(2^a,3^b)`, `(2^a,5^c)`, `(3^a,5^c)` (with `a≤50`, `c≤25`) also
   stays at `≈793`; the next values are `153`, `30.9`, `23.4`
-  (`computations/search_H1_2_mixed.py`).  This is evidence for
+  (`computations/search_H1_2_mixed.py`).  Adding bases `7` and `11`
+  gives new secondary peaks `101` (`3^24,11^12`) and `51.6`
+  (`3^28,7^14`), but still no value above `793`
+  (`computations/search_H1_2_primes.py`).  This is evidence for
   bounded `Q`, not a proof.
 - So the quadratic route is **not refuted**; it requires
   `Q` bounded, or a proof of H1_2/H1_0_2.  If a family with unbounded
