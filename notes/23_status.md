@@ -101,6 +101,8 @@ combinatorial case remains.  Note 29 generalizes this to **every**
 pairwise coprime and the theorem radical is `rad(a(a+z))`.  Thus
 there is no separate `|J|=2,3,4,5,...` case; only the radical estimate
 remains (`|J|=2` and `|J|=4` small-pair subcases are stronger).
+Note 30 states the resulting conditional `n≥5` theorem: Theorem 2.2 +
+`R_bc≤CR` (or `R^{1+o(1)}`) imply the weakened `abcd` condition.
 
 So the earlier constant conjecture `R_abc/R ≤ 4573/665` is **false**;
 in the correct normalization the family-A record is `29.145`, and any
