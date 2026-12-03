@@ -111,6 +111,7 @@ log H ≤ exp( C_2 F(R) ).                                      (30.5)
   `C ≥ 306.75` for the universal triple (family B; the value
   `153.374` belongs to the different note-24 triple).
 - **(H2):** the compactness comparison.
-- **`z=0`:** open; not covered by this theorem.
+- **`z=0`:** for `n=5` covered separately by Theorem 2.2 on the
+  remaining triple (note 32); for `n≥6` open.
 
 The theorem is conditional; it does not prove `(H1)`.

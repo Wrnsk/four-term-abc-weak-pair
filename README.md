@@ -92,7 +92,9 @@ This repository records:
     is `R_bc=rad(a(a+z))`.  Thus every `n≥5` tuple with a nonzero
     small pair sum reduces to the same radical estimate; there is no
     separate `|J|` case in this regime
-    (`notes/29_general_J_reduction.md`).  The `z=0` case is open.
+    (`notes/29_general_J_reduction.md`).  The `z=0` case is covered
+    for `n=5` by Theorem 2.2 on the remaining triple (note 32); for
+    `n≥6` it is open.
     The `|J|=2` small-pair subcase is stronger (note 06).
 20. **Conditional `n ≥ 5` theorem (nonzero small pair)**: assuming
     Theorem 2.2 and the uniform radical estimate `R_bc^+≤CR` (or
@@ -101,10 +103,14 @@ This repository records:
     (`notes/30_conditional_n_ge_5.md`).  The combinatorial part is
     complete in this regime; the remaining gaps are the radical
     estimate (data: `C≥306.75`), the `F(CR)` comparison, and the
-    `z=0` case.
+    `z=0` case for `n≥6` (`n=5` is covered, note 32).
 21. A **main-theorem summary** collecting the conditional `n≥5`
     theorem, the unconditional cases, the numerical records and the
     Lean status (`notes/31_main_theorem_summary.md`).
+22. The **`n=5` zero-pair case** is covered separately: the pair is
+    `{1,-1}`, the remaining three terms form a coprime abc triple, and
+    Theorem 2.2 applies with radical `≤R` (`notes/32_n5_zero_pair.md`).
+    So `n=5` has no `z=0` gap; for `n≥6` the zero-pair case is open.
 
 ## Status
 
@@ -166,6 +172,7 @@ This repository records:
       29_general_J_reduction.md      -- every n>=5: one small-singleton triple
       30_conditional_n_ge_5.md       -- conditional n>=5 theorem (R_bc<=CR)
       31_main_theorem_summary.md     -- summary: conditional theorem and status
+      32_n5_zero_pair.md             -- n=5 zero-pair case via Theorem 2.2
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -213,7 +220,8 @@ This repository records:
       every `n ≥ 5` with a **nonzero** small pair sum, note 29 gives
       one small-singleton triple and the same barrier; the `|J| = 4`
       small-pair subcase is stronger (`R_bc≤R`, note 28).  The
-      `z=0` case is open.  The consolidated map is
+      `z=0` case is open for `n≥6` (`n=5` is covered, note 32).  The
+      consolidated map is
       `notes/21_obstruction_map.md`.
 - [ ] Lean formalization of the conditional `n = 5` theorem.  A related
       abstract `(W)`-transfer, the `n = 5` definitions, and Step-5
