@@ -1,12 +1,14 @@
-"""Targeted search for large R''/R via smooth neighbours.
+"""Targeted search for large R_bc/R via smooth neighbours.
 
 Family A (note 17 prime family, z=2), with a = (H-3)/2:
 
     H = 2a+3,   H-2 = 2a+1,
     R_bc/R = rad(2a+1) / (3 * rad(a) * rad(a+1)).
 
-Large ratios require a and a+1 to have small radical (S-smooth) and
-2a+1 to have a large prime factor.  This script:
+A sufficient condition for a large ratio is that a and a+1 have small
+radical (S-smooth) and 2a+1 has a large prime factor; this script
+targets that subcase.  It is not necessary: the record a=19^3 has
+rad(a)=19 but is not 17-smooth.  The script:
 
 1. generates S-smooth a up to N;
 2. keeps family-A a (a >= 2, a = 1 mod 3) such that a+1 is S-smooth

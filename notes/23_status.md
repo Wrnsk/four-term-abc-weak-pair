@@ -64,7 +64,8 @@ R_bc/R = 29.145... .
 Family B has `z=-1`, so `R_bc=R''` and its values are unchanged.
 Note 18's family is defined for **every** `H≡5 (mod 12)`, not only
 prime `H`; the ratio formula does not use primality.  A targeted search
-without an `H`-prime filter (`S≤47`, `a≤10^13`, 140 hits) finds
+without an `H`-prime filter (`S≤47`, `a≥2`, `a≤10^13`, 140 hits;
+57 with `H` prime) finds
 
 ```
 a = 7 263 025 = 2695^2,
@@ -72,8 +73,9 @@ H = 14 526 053,
 R_bc/R = 153.374004856...,
 ```
 
-with second `19.694` at `a=9 447 152 317` (composite `H`).  The
-prime-`H` subset (`S≤53`, `a≤10^12`, 72 hits) gives the same record.
+with second `19.694` at `a=9 447 152 317` (composite `H`).  A separate
+run (`S≤53`, `a≥2`, `a≤10^12`) has 72 prime-`H` hits and the same
+record.
 Both family-B records are squares (`x=265, 2695`) with `x^2+2` smooth;
 the valid square search restricts to `x≡±1 mod6` and gives 15 hits
 (without an `H`-prime filter), maximum `x=2695`, second `5.196` at

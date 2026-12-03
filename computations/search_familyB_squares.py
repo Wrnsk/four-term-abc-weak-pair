@@ -10,7 +10,7 @@ The known records are squares:
 
 This script searches S-smooth x with S-smooth x^2+2 (no primality
 condition on H: note 18's family is defined for all H≡5 mod12) and
-factors x^2+1 to compute the exact ratio.  Only x≡±1 mod6 are valid
+factors 2(x^2+1) to compute the exact ratio.  Only x≡±1 mod6 are valid
 family-B tuples (a=x^2≡1 mod6); even x give a≡0 or 4 mod6 and a
 non-coprime six-term tuple.  XMAX=3,037,000,499 is the largest x with
 H=2x^2+3 < 2^64, so the Miller-Rabin bases are deterministic.

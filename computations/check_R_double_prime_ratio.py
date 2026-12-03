@@ -11,7 +11,7 @@ and the triple (z, x_1, -(x_1+z)).  The theorem radical is:
 
 with R = rad(x_1 x_2 x_3 x_4 x_5) in both cases.
 
-If R''/R is unbounded, the reduction cannot give log H << R^eps.
+If R_bc/R is unbounded, the reduction cannot give log H << R^eps.
 If it stays bounded (or subpolynomial), the route may be repairable.
 
 Families checked:

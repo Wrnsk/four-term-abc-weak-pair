@@ -105,9 +105,10 @@ Several versions:
 - `search_prime_power_neighbors.py` — sub-case `a=p^k`, `k >= 2`
   (including `p^2` up to `p <= sqrt(10^15)`);
 - `search_familyB_smooth.py` — streaming family-B search over
-  S-smooth `a` and `a+2` (`S <= 47`), no `H`-prime filter (note 18's
-  family is defined for all `H≡5 mod 12`), up to `a <= 10^13`;
-  140 hits, max `153.374`, second `19.694`;
+  S-smooth `a` and `a+2` (`S <= 47`), `a >= 2`, no `H`-prime filter
+  (note 18's family is defined for all `H≡5 mod 12`), up to
+  `a <= 10^13`; 140 hits (57 with `H` prime), max `153.374`, second
+  `19.694`;
 - `search_familyB_squares.py` — the square sub-case `a=x^2`,
   `x^2+2` S-smooth (`S <= 61`), streaming up to
   `x <= 3,037,000,499` (`H < 2^64`); only `x ≡ ±1 mod 6` are valid
@@ -120,9 +121,9 @@ B has maximum `5.196` at `H=140453`; no larger ratios appear up to
 `10^7`.  The broad smooth-successor search with primes `<= 17` finds
 12 549 hits up to `10^15` and maximum `3.438`; with primes `<= 23`
 (4 254 753 smooth `b`, 67 900 hits) it finds `8.678`; with primes
-`<= 29` (4 633 644 smooth `b`, 86 446 hits, `a <= 10^14`) it finds
-(and `<= 31`/`<= 37` at `a<=10^14`, or `<= 31` at `a<=10^15`, give no
-larger value):
+`<= 29` (4 633 644 smooth `b`, 86 446 hits, `b <= 10^14`) it finds
+`29.145`; the runs `<= 31`/`<= 37` at `b<=10^14`, and `<= 31` at
+`b<=10^15`, give no larger value):
 
     a = 84 397 424 534 527,
     H = 168 794 849 069 057,
@@ -134,7 +135,8 @@ was the overestimate `rad(2H(H-2))/R`, twice this.)
 So the earlier constant conjecture `R_abc/R <= 4573/665` is false, and
 any uniform constant would be at least `29.145` (family A).  Family B
 gives an even larger value: `search_familyB_smooth.py` finds, among
-12 036 382 smooth `a` and 72 hits up to `10^12`,
+12 036 382 smooth `a` (`S≤53`, `a≥2`, `a≤10^12`; 178 hits without an
+`H`-prime filter, 72 with `H` prime),
 
     a = 7 263 025, H = 14 526 053, R_bc/R = 153.374004856...
 

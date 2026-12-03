@@ -129,7 +129,9 @@ growth is still compatible with the searches.
 
 ## 4. Family B
 
-For `H=2a+3`, `z=-1`,
+This is the note 18/24 six-term family (`H` on `J`, triple
+`(-1,H,-(H-1))`), not the `H`-on-`I` convention of §1.  For
+`H=2a+3`, `z=-1`,
 
 ```
 R_bc = rad(H · (H-1)),      R = rad(H · (H+1)/2 · (H-3)/2),
@@ -143,9 +145,10 @@ The old maximum `5.196` at `H=140453` (`a=5^2·53^2`,
 `a+2=3^5·17^2`) is not the record.  Note 18's family is defined for
 **every** `H≡5 (mod 12)`, not only prime `H`; the ratio formula does not
 use primality of `H`.  A targeted search without the `H`-prime filter
-(`S≤47`, `a≤10^13`, 140 hits) finds the same record, with second
-`19.694` at `a=9 447 152 317` (composite `H`); the prime-`H` subset
-(`S≤53`, `a≤10^12`, 72 hits) also gives `153.374`.  The record is
+(`S≤47`, `a≥2`, `a≤10^13`, 140 hits; 57 with `H` prime) finds the
+same record, with second `19.694` at `a=9 447 152 317` (composite
+`H`).  A separate run (`S≤53`, `a≥2`, `a≤10^12`) has 72 prime-`H`
+hits and the same maximum.  The record is
 
 ```
 a      = 7 263 025 = 5^2 · 7^4 · 11^2,        rad(a)   = 385,
