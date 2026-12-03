@@ -43,14 +43,15 @@ stated in Lean.  (The Lean interfaces use the stronger upper bound
    arithmetic lemma deriving them from `c = max(...)` is not proved.
 
 `conditional_n5_log_compare` makes the `C₀` comparison and `(W)`
-explicit hypotheses; it does not prove them.  The only unproved Lean
-**axiom** is `theorem_2_2`; the three inputs above are unproved
-hypotheses, not axioms.
+explicit hypotheses; it does not prove them.  The comparison is proved
+on paper (note 34) but not formalized; `(W)` and the arithmetic link
+are the remaining unproved inputs.  The only unproved Lean **axiom**
+is `theorem_2_2`; these are hypotheses, not axioms.
 
 Theorem 2.2 uses the radical `rad(bc)`, not `rad(abc)`.  In the
 prime-family small-singleton triple the correct radical is
 `R_bc = rad(H(H-2))`; the earlier notes used
-`R'' = rad(z·H·(H-2)) = rad(z)·R_bc`, which is an upper bound.  In the
+`R'' = rad(z·H·(H-2)) ≤ rad(z)·R_bc`, which is an upper bound.  In the
 prime family `z=2`, this doubled all family-A ratios.  The corrected
 family-A values are `3.438` (`S≤17`), `8.678` (`S≤23`), and `29.145`
 (`S≤29`, `a≤10^14`; adding `31`/`37` or `N=10^15` does not increase
@@ -107,7 +108,8 @@ stronger).  The **zero** small-pair case `z=0` is not closed for
 bounds only `c/a`; a valid reduction uses `(1,H,-(H+1))` and needs
 `rad(H(H±1))≤CR` (H1_0), or the case is open (note 32).  For `n≥6`,
 note 33 shows that `z=0` with no other nonzero small pair is
-**equivalent** to the open no-small-pair core, not a new phenomenon.
+a **one-way descent** to a subproblem of the open no-small-pair core,
+not a new phenomenon and not an equivalence.
 Note 30 states the resulting conditional `n≥5` theorem for the
 nonzero-small-pair regime: Theorem 2.2 + `R_bc^+≤CR` (or
 `R^{1+ε}`) imply the weakened `abcd` condition.  For the universal
@@ -167,7 +169,8 @@ for some larger constant, or whether the ratio is unbounded, is open.
   Theorem 2.2 bounds `c/a`, not `c`, so the balanced remaining triple
   gives no `H` bound.  The case now reduces to the auxiliary estimate
   `rad(H(H±1))≤CR` (H1_0) or is open; note 33's descent is an
-  equivalence with the no-small-pair core, not a solution.  The
+  one-way descent to a subproblem of the no-small-pair core, not an
+  equivalence or a solution.  The
   universal-triple data point is `C≥306.7479`.  Corrected in
   `cd347d6` and subsequent commits.
 

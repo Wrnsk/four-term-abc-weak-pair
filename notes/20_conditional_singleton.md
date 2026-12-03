@@ -2,7 +2,7 @@
 
 Note 19 showed that the small-singleton reduction changes the radical
 from `R` to `R_bc = rad(x_1·(x_1-z))`, and that `x_1-z` can contain
-new primes.  The quantity `R'' = rad(z)·R_bc` is an upper bound.  This
+new primes.  The quantity `R'' ≤ rad(z)·R_bc` is an upper bound.  This
 note states what the reduction gives **under an extra radical
 hypothesis**, so that the dependency is explicit.
 
@@ -12,7 +12,7 @@ identifies the missing estimate.
 > **Correction (the theorem's radical).**  Theorem 2.2 uses `rad(bc)`,
 > not `rad(abc)`.  Define
 > `R_bc := rad(x_1·(x_1-z))`; the `R'' = rad(z·x_1·(x_1-z))` used below
-> is `rad(z)·R_bc`, only an upper bound.  The lemma remains true with
+> is `≤ rad(z)·R_bc`, only an upper bound.  The lemma remains true with
 > `R''`, but its hypothesis can be weakened to `R_bc ≤ C R`.  In the
 > prime family `z=2`, all family-A ratios below should be halved; see
 > note 19.
@@ -76,7 +76,7 @@ Define
 ```
 R     = rad(x_1 x_2 x_3 x_4 x_5),
 R_bc  = rad(x_1 · (x_1 - z)),
-R_abc = rad(z) · R_bc = rad(z · x_1 · (x_1 - z)).
+R_abc = rad(z · x_1 · (x_1 - z)) ≤ rad(z) · R_bc.
 ```
 
 Theorem 2.2 uses `rad(bc)`, so the relevant radical is the `bc`-part
@@ -233,7 +233,7 @@ not a consequence of fixed-`S` finiteness.  It remains open.
   reduction: in the setup of §1, with `|z| ≤ H^{1-η}`, the case would
   follow from a uniform radical estimate `R_bc ≤ C R` (or
   `R_bc ≤ R^{1+o(1)}`) for the relevant tuples.  The lemma as written
-  uses the stronger `R'' = rad(z)·R_bc`; it holds a fortiori.
+  uses the stronger `R'' ≤ rad(z)·R_bc`; it holds a fortiori.
 - The division by `d = gcd(z,x_1)` means the lemma covers the `R < H`
   examples of note 17 (where `d = 4,2,2`), not only the prime family.
 - For the `|J| ≥ 3` family of note 18, the roles of `z` and the

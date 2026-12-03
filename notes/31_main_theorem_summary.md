@@ -21,7 +21,7 @@ T(H) = H / exp( (log H)^τ (log_2^* H)^α / D(H) ),
 where `log D(H) = o(log log H)` (or `D ≡ 1`).  The zero-sum pair
 `x_i+x_j=0` is **excluded**; for `n=5` the `z=0` case reduces to
 `rad(H(H±1))≤CR` (H1_0) or is open (note 32), and for `n≥6` it is
-equivalent to the open no-small-pair core (note 33).
+descends to a subproblem of the open no-small-pair core (note 33).
 
 The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
 
@@ -85,7 +85,8 @@ on Theorem 2.2 and on the pair condition.
   estimate `rad(H(H±1))≤CR` (H1_0), or remains open (note 32); the
   naive Theorem 2.2 application to the remaining triple bounds only
   `c/a`, not `H`.  For `n≥6`, note 33 shows that `z=0` with no other
-  nonzero small pair is **equivalent** to the open no-small-pair core.
+  nonzero small pair **descends to a subproblem** of the open
+  no-small-pair core (one-way).
 - The Lean interfaces also take `(W)`, `H ≤ c*d`, and
   `d ≤ H^{1-η}` as explicit hypotheses.
 
@@ -98,12 +99,15 @@ is (H1); the comparison is proved.
 
 The `z=0` case for `n=5` is **not** closed: it reduces to H1_0
 `rad(H(H±1))≤CR`, or remains open (note 32).  For `n≥6`, note 33 shows
-that `z=0` with no other nonzero small pair is equivalent to the open
-no-small-pair core; it is not a new phenomenon, but it is not proved.
+that `z=0` with no other nonzero small pair descends to a subproblem
+of the open no-small-pair core (one-way); it is not a new phenomenon,
+but it is not proved.
 
-The data give `C ≥ 306.7479` for the universal triple; the
-`R^{1+ε}` version is not refuted (the family-A examples have exponents
-`≈1.055` and `≈1.185`).  Whether a uniform constant exists is open.
+The data give `C ≥ 306.7479` for the universal triple.  The
+`R^{1+ε}` version is not refuted: the family-A `29.145` example has
+exponent `≈1.055`, the note-24 `153.374` example (`R_bc`) `≈1.185`,
+and the universal-triple `306.7479` example (`R_bc^+`) `≈1.210`.
+Whether a uniform constant exists is open.
 This is the S-unit/Ramanujan–Nagell wall of notes 25/26.
 
 ## 6. Lean status

@@ -34,11 +34,12 @@ R_bc := rad( x_1 · (x_2+x_3) ) = rad( x_1 · (x_1-z) ).        (19.1)
 term `z` is **not** in `R_bc`.  The quantity
 
 ```
-R_abc := rad( z · x_1 · (x_1-z) ) = rad(z) · R_bc              (19.2)
+R_abc := rad( z · x_1 · (x_1-z) ) ≤ rad(z) · R_bc              (19.2)
 ```
 
-(where the product formula holds when `z` is coprime to the other two
-terms, as in the prime family) is only an **upper bound**.  Using
+with equality iff `gcd(z, x_1(x_1-z)) = 1` (in particular when
+`d = gcd(z,x_1) = 1`, as in the prime family).  It is only an
+**upper bound**.  Using
 `R_abc` in place of `R_bc` inflates the family-A ratios by the factor
 `rad(z)`; in the prime family `z=2`, by `2`.
 

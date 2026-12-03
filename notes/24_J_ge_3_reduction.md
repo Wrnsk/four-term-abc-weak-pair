@@ -77,8 +77,10 @@ It is not always `≤ R = rad(x_1 · ... · x_n)`: the factor
 not in `R`.  The quantity
 
 ```
-R'' = rad(z · a · (z + a)) = rad(z) · R_bc
+R'' = rad(z · a · (z + a)) ≤ rad(z) · R_bc
 ```
+
+with equality iff `gcd(z,a(z+a))=1` (in particular `d=gcd(z,a)=1`).
 
 is an upper bound; `rad(z)` can be new, e.g. `(5,11,-19,1,1,1)` has
 `z=3`, `R=5·11·19`, and `3∤R`.  For `z=-1` (the note 18 family) the
@@ -159,5 +161,6 @@ This is the same conclusion as note 19: the open cases are blocked by
 a radical estimate, not by a missing case split.  For `|J| = 4`, note
 28 gives a positive subcase: if a pair containing `H` has small sum,
 the theorem applies with radical `R_bc = rad(ab) ≤ R`, so no extra
-radical estimate is needed.  The complement case (no such small pair)
-remains open; it is not covered by note 27.
+radical estimate is needed.  The complement case reduces to the same
+small-singleton radical estimate `rad(a(a+z))≤CR` (note 28); it is
+not a separate combinatorial case.

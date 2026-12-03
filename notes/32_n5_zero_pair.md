@@ -38,7 +38,9 @@ log(c/a) / log_2^*(c)  ≤  exp( κ F(R_3) ),
 R_3 = rad(x_1 x_2 x_3) ≤ R.                                  (32.1)
 ```
 
-This bounds the **ratio** `c/a`, not `c` itself.  In the balanced case
+Here `R_3` is an upper bound for the theorem radical `rad(bc)` (the
+product of the two largest terms); `F` is nondecreasing, so the
+replacement is safe.  This bounds the **ratio** `c/a`, not `c` itself.  In the balanced case
 `a ≈ c/2`, the left side is `≈ log 2 / log_2^*(c)`, and (32.1) is
 automatic; it gives no bound on `H`.  Concretely,
 `(29,-13,-16,1,-1)` is pairwise coprime, `H=29`, and the remaining
