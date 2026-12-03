@@ -65,6 +65,9 @@ This repository records:
 15. The family-B square records reduce to the **Ramanujan–Nagell
     equation** `x²+2 = S-smooth`; a complete list for
     `S={2,3,17,41}` is in `notes/25_ramanujan_nagell.md`.
+16. **S-unit finiteness**: for fixed `S` there is a bound `C(S)`, but
+    no uniform `C` follows; the uniform radical estimate is exactly
+    the deep missing input (`notes/26_sunit_finiteness.md`).
 
 ## Status
 
@@ -117,6 +120,7 @@ This repository records:
       23_status.md                   -- status after Lean/review cycles
       24_J_ge_3_reduction.md         -- |J|=3 reduces to the same barrier
       25_ramanujan_nagell.md         -- square examples and x^2+2=S-smooth
+      26_sunit_finiteness.md         -- fixed-S finiteness vs uniform C
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I

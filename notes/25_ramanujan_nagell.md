@@ -94,4 +94,5 @@ number-theoretic structure behind the large values.
 A proof of `R'' ≤ C R` (or of `R'' ≤ R^{1+o(1)}`) for family B would
 require a uniform effective bound for these S-unit equations as `S`
 varies, which is far beyond the elementary toolkit.  This is the same
-wall as in note 19, now in a more explicit form.
+wall as in note 19, now in a more explicit form.  The fixed-`S`
+finiteness and the resulting `C(S)` are discussed in note 26.
