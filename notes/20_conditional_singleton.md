@@ -74,17 +74,21 @@ c' ≥ H/d,      and      a' ≤ |z_1| = |z|/d.                (20.3)
 Define
 
 ```
-R   = rad(x_1 x_2 x_3 x_4 x_5),
-R'' = rad(z · x_1 · (x_1 - z)).
+R     = rad(x_1 x_2 x_3 x_4 x_5),
+R_bc  = rad(x_1 · (x_1 - z)),
+R_abc = rad(z) · R_bc = rad(z · x_1 · (x_1 - z)).
 ```
 
-The radical of the divided triple is
+Theorem 2.2 uses `rad(bc)`, so the relevant radical is the `bc`-part
+of the divided triple:
 
 ```
-R''' = rad(z_1 · y_1 · w) = rad( (z/d)(x_1/d)((x_1-z)/d) ),
+R'''_bc = rad(y_1 · w) = rad( (x_1/d) · ((x_1-z)/d) ),
 ```
 
-and `R''' | R''`, hence `R''' ≤ R''`.
+which divides `R_bc`, hence `R'''_bc ≤ R_bc`.  The quantity
+`R''' = rad(z_1 · y_1 · w) = rad(z_1) · R'''_bc` is the old `abc`
+radical, an upper bound; it is not the theorem's radical.
 
 ## 2. The conditional lemma
 
@@ -106,7 +110,7 @@ log H  ≤  exp( C_1 F(R) ).                                (20.4)
 If instead `R_bc ≤ R^{1+o(1)}` (or the stronger
 `R'' ≤ R^{1+o(1)}`), then (20.4) holds with a larger constant
 (for large `R`).  Indeed, `R_bc ≤ R^{1+o(1)}` gives
-`F(R'') ≤ (1+o(1)) F(R)` (the iterated logarithms change by `o(1)`),
+`F(R_bc) ≤ (1+o(1)) F(R)` (the iterated logarithms change by `o(1)`),
 and substituting into (20.7)–(20.9) gives the claim.
 
 ## 3. Proof
@@ -126,24 +130,23 @@ where we used `d ≥ 1` and `|z| ≤ H^{1-η}`.
 **Step 2: apply Theorem 2.2.**  The theorem gives
 
 ```
-log(c'/a') / log_2^* c'  ≤  exp( κ F(R''') )              (20.5)
+log(c'/a') / log_2^* c'  ≤  exp( κ F(R'''_bc) )          (20.5)
 ```
 
 for the constant `κ` of Theorem 2.2 (this is the form with the
 `log_2^* c'` denominator; see note 04, eq. (2.1)).  The theorem's
-radical is `rad(b'c')`, which divides `R''' = rad(a'b'c')`; since `F`
-is increasing on `[2,∞)` (direct on `[2,e^e]`, and note 04, Step 5
-beyond), (20.5) holds with `R'''`.  Since `a' ≤ (c')^{1-η}`,
+radical is exactly `rad(b'c') = R'''_bc`, and
+`R'''_bc ≤ R_bc`.  Since `a' ≤ (c')^{1-η}`,
 
 ```
-η log c' / log_2^* c'  ≤  exp( κ F(R''') ).                (20.6)
+η log c' / log_2^* c'  ≤  exp( κ F(R'''_bc) ).             (20.6)
 ```
 
 **Step 3: absorb `log_2^*`.**  From (20.6), the elementary absorption of
 note 04, Steps 3–4 gives, for every `ε > 0`,
 
 ```
-log c'  ≤  exp( (κ+ε) F(R''') + O(1) )                    (20.7)
+log c'  ≤  exp( (κ+ε) F(R'''_bc) + O(1) )                 (20.7)
 ```
 
 after enlarging the constant (the `log_2^*` factor is absorbed into the
@@ -154,7 +157,8 @@ constant; note 04, Step 5(v) treats the compact range, and we absorb
 that absolute constant into `C_1` below.  We do not claim the sharp
 constant `κ+1`.
 
-**Step 4: replace `R'''` by `R`.**  Since `R''' ≤ R'' ≤ C R`, we need a
+**Step 4: replace `R'''_bc` by `R`.**  Since
+`R'''_bc ≤ R_bc ≤ C R`, we need a
 comparison for `F(C R)` with `C > 1`.  There is a constant `C_1(C)`
 such that
 
