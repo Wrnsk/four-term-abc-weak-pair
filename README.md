@@ -84,12 +84,14 @@ This repository records:
     If no such pair exists, the triple `(z,a,-(a+z))` reduces the
     complement to the same radical estimate `rad(a(a+z))≤CR`; no
     combinatorial case remains (`notes/28_J4_small_pair.md`).
-19. **General `|J| ≥ 3` reduction**: choosing `a` with `|a|=H` and
-    `w=Σ(J\{a})=-(a+z)` gives `z+a+w=0`; after dividing by
-    `d=gcd(z,a)` the triple is pairwise coprime and the theorem radical
-    is `R_bc=rad(a(a+z))`.  Thus every `|J|≥3` reduces to the same
-    radical estimate; there is no separate `|J|=3,4,5,...` case
-    (`notes/29_general_J_reduction.md`).
+19. **General `n ≥ 5` reduction**: let `L` be the side containing a
+    maximal element `a` (`|a|=H`), `M` the other side, `z=Σ_M x_i`
+    (small), and `w=Σ(L\{a})=-(a+z)`.  Then `z+a+w=0`; after dividing
+    by `d=gcd(z,a)` the triple is pairwise coprime and the theorem
+    radical is `R_bc=rad(a(a+z))`.  Thus every `n≥5` reduces to the
+    same radical estimate; there is no separate `|J|=2,3,4,5,...`
+    combinatorial case (`notes/29_general_J_reduction.md`).  The
+    `|J|=2` small-pair subcase is stronger (note 06).
 
 ## Status
 
@@ -148,7 +150,7 @@ This repository records:
       26_sunit_finiteness.md         -- fixed-S finiteness vs uniform C
       27_auxiliary_sum_barrier.md    -- 2+2+1 regrouping keeps H; radical needed
       28_J4_small_pair.md            -- |J|=4 small pair: direct triple reduction
-      29_general_J_reduction.md      -- every |J|>=3: one small-singleton triple
+      29_general_J_reduction.md      -- every n>=5: one small-singleton triple
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -193,7 +195,7 @@ This repository records:
       (`notes/19_small_singleton.md`); conditionally, `R_bc ≤ C R`
       would suffice (`notes/20_conditional_singleton.md`), but that
       radical estimate is a separate number-theoretic input.  For
-      every `|J| ≥ 3` note 29 gives one small-singleton triple and the
+      every `n ≥ 5` note 29 gives one small-singleton triple and the
       same barrier; the `|J| = 4` small-pair subcase is stronger
       (`R_bc≤R`, note 28).  The consolidated map is
       `notes/21_obstruction_map.md`.

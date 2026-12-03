@@ -95,10 +95,12 @@ so no extra radical input is needed.  If no such pair exists, the
 triple `(z,a,-(a+z))` still has the small term `z` and reduces the
 case to the same radical estimate `R_bc=rad(a(a+z))≤CR`; no new
 combinatorial case remains.  Note 29 generalizes this to **every**
-`|J|≥3`: choose `a` with `|a|=H`, `w=Σ(J\{a})=-(a+z)`; the divided
-triple is pairwise coprime and the theorem radical is `rad(a(a+z))`.
-Thus there is no separate `|J|=3,4,5,...` case; only the radical
-estimate remains.
+`n≥5`, both orientations: let `L` be the side containing `a`
+(`|a|=H`), `M` the other side, `z=Σ_M`, and
+`w=Σ(L\{a})=-(a+z)`; after dividing by `gcd(z,a)` the triple is
+pairwise coprime and the theorem radical is `rad(a(a+z))`.  Thus
+there is no separate `|J|=2,3,4,5,...` case; only the radical estimate
+remains (`|J|=2` and `|J|=4` small-pair subcases are stronger).
 
 So the earlier constant conjecture `R_abc/R ≤ 4573/665` is **false**;
 in the correct normalization the family-A record is `29.145`, and any
