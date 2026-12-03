@@ -1,9 +1,11 @@
-# H1_0 fails: a valid zero-pair family with `H` off all pairs
+# H1_0 lower bound: a valid zero-pair family with `H` off all pairs
 
 Note 35's zero-pair family had a nonzero small pair containing `H`,
 so it was a partition artifact.  This note gives a different family
 where the **only** small pair is the zero pair and `H` is off every
-pair; H1_0 still fails.
+pair; the H1_0 ratio is large.  This is a **lower bound** for the
+constant, not a proof that H1_0 is false: a finite ratio only forces
+`C` to be large.
 
 ## 1. The family
 
@@ -55,15 +57,16 @@ The ratio grows with `a` (with dips when `H+1` has repeated factors).
 
 ## 4. Consequence
 
-- Linear H1_0 is **false** for any constant `C < 1.86·10^8`; the
-  sequence grows.
-- Even `R_bc^+ ≤ R^{1+ε}` fails along such families when `rad(H)` and
-  `rad(H+1)` are of size `H`.
-- But the **quadratic** H1_0_2 (`≤C R^2`) is not refuted: the exponent
-  is `K≈1.82<2` (note 39).  The linear `z=0` route is dead, while the
-  quadratic route remains open.
-- Together with note 37 (linear H1 false, quadratic H1_2 open), the
-  radical route survives in **quadratic** form; the no-small-pair /
-  full abc-type input is the alternative.
+- Linear H1_0 is **not refuted**: it fails for every
+  `C < 1.86·10^8`, but a finite ratio does not prove unboundedness.
+  H1_0 may still hold with a larger constant.
+- The weak form `R_bc^+ ≤ R^{1+ε}` is likewise not refuted by a finite
+  value.
+- The **quadratic** H1_0_2 (`≤C R^2`) is open.  The H1_0 search record
+  `(a,b)=(40,22)` has `Q=R_bc/R²=23.36`; a finite `Q` does not refute
+  an existential constant (note 39).
+- Together with note 37 (linear H1 not refuted, quadratic H1_2 open),
+  the radical route survives in **quadratic** form; the no-small-pair
+  / full abc-type input is the alternative.
 
 This is the valid counterpart of note 35's caution.

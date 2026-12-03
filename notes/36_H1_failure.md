@@ -60,7 +60,8 @@ case (notes 06/28/29).
 - H1 is the estimate for the case where `H` is **off every small
   pair**.  In this family `H` is on a nonzero small pair, so the case
   does not apply.
-- H1 is nevertheless **false**, but for a different family: note 37
-  gives `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, with `H` off every small
-  pair.  The ratio above is a warning about choosing the wrong
+- H1 is **not refuted**; note 37 gives a different valid family
+  `(1,1,H,-2^a,-3^b)`, with `H` off every small pair, whose ratio
+  `3.7·10^8` is a **lower bound** on the constant.  The ratio above is
+  a warning about choosing the wrong
   partition, not the refutation.

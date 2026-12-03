@@ -20,12 +20,14 @@ three-term abc triple and applies Theorem 2.2.
 
 The current reduction (notes 24/28/29) covers all `n ≥ 5` tuples with
 a **nonzero** small pair: they reduce to the single estimate
-`R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  The **linear** H1 is false
-(note 37): the valid family `(1,1,H,-2^a,-3^b)` gives
-`rad(2^a+3^b)/6`, reaching `3.7·10^8`.  But the **quadratic** H1_2
-(`≤C R^2`) is open, sufficient (note 39), and not refuted (`Q≈793` observed; a finite `Q` does not refute an existential constant).
-The `z=0` case is separate: for `n=5`, linear H1_0 is false (note 38),
-but quadratic H1_0_2 is open and sufficient, so the case is open
+`R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  The **linear** H1 is not
+refuted: the valid family `(1,1,H,-2^a,-3^b)` gives
+`rad(2^a+3^b)/6`, reaching `3.7·10^8` (a lower bound on `C`, not a
+refutation).  The **quadratic** H1_2 (`≤C R^2`) is open, sufficient
+(note 39), and not refuted (`Q≈793` observed; a finite `Q` does not
+refute an existential constant).  The `z=0` case is separate: for
+`n=5`, linear H1_0 has the lower bound `1.86·10^8` (note 38), and
+quadratic H1_0_2 is open and sufficient, so the case is open
 (note 32); `n≥6` descends to a subproblem of the no-small-pair core
 (note 33).
 
@@ -185,11 +187,13 @@ radicals of differences, related to smooth consecutive numbers.  It is
 not a consequence of Theorem 2.2 or of pairwise coprimality.
 
 For every `|J| ≥ 3` with a nonzero small pair, note 29 gives one
-universal triple and the same estimate H1.  Linear H1 is **false**
-(note 37); quadratic H1_2 (`≤C R^2`) is **open** and sufficient
-(note 39).  There is no separate `|J|` case.  The `|J| = 4` small-pair
-subcase is stronger (`R_bc=rad(ab)≤R`, note 28).  The `z=0` case is
-separate: `n=5` is open, linear H1_0 false but quadratic H1_0_2 open
+universal triple and the same estimate H1.  Linear H1 is **not
+refuted** (lower bound `3.7·10^8`, note 37); quadratic H1_2 (`≤C R^2`)
+is **open** and sufficient (note 39).  There is no separate `|J|`
+case.  The `|J| = 4` small-pair subcase is stronger
+(`R_bc=rad(ab)≤R`, note 28).  The `z=0` case is separate: `n=5` is
+open; linear H1_0 has the lower bound `1.86·10^8`, quadratic H1_0_2 is
+open
 (note 38); `n≥6` descends to a subproblem of the no-small-pair core.
 
 ## 6. Status table
@@ -197,8 +201,8 @@ separate: `n=5` is open, linear H1_0 false but quadratic H1_0_2 open
 | Case | Status | Missing input |
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
-| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29); `|J|=2`/`|J|=4` small-pair subcases stronger (notes 06/28).  Linear H1 false; quadratic H1_2 open and sufficient (note 39) | `R_bc^+≤C R^2` (H1_2) |
-| `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; naive Theorem 2.2 on the remaining triple bounds only `c/a`, not `H`; linear H1_0 false, quadratic H1_0_2 open and sufficient | **open**; H1_0_2 or different argument (note 32) |
+| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29); `|J|=2`/`|J|=4` small-pair subcases stronger (notes 06/28).  Linear H1 not refuted (lower bound); quadratic H1_2 open and sufficient (note 39) | `R_bc^+≤C R^2` (H1_2) |
+| `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; naive Theorem 2.2 on the remaining triple bounds only `c/a`, not `H`; linear H1_0 not refuted (lower bound), quadratic H1_0_2 open and sufficient | **open**; H1_0_2 or different argument (note 32) |
 | `n ≥ 6`, zero small pair (`z=0`) | remove `{1,-1}` pairs to a zero-pair-free core (note 33); the uncovered case descends to a subproblem of the no-small-pair problem (one-way, not equivalent) | no-small-pair case |
 
 The Lean development covers `n = 4`, the abstract transfer
@@ -220,11 +224,13 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 
 ## 7. Recommendations
 
-1. Linear H1 is **false** (note 37): the valid family
-   `(1,1,H,-2^a,-3^b)` gives `rad(2^a+3^b)/6`, reaching `3.7·10^8`.
-   But the quadratic H1_2 (`≤C R^2`) is **open**, sufficient (note 39),
-   and not refuted (`Q≈793` observed; a finite `Q` does not refute an existential constant).  Linear H1_0 is also false (note 38,
-   ratio `1.86·10^8`), while quadratic H1_0_2 is open and sufficient.
+1. Linear H1 is **not refuted**: the valid family
+   `(1,1,H,-2^a,-3^b)` gives `rad(2^a+3^b)/6`, reaching `3.7·10^8`, a
+   lower bound on `C`.  The quadratic H1_2 (`≤C R^2`) is **open**,
+   sufficient (note 39), and not refuted (`Q≈793` observed; a finite
+   `Q` does not refute an existential constant).  Linear H1_0 has the
+   lower bound `1.86·10^8` (note 38), while quadratic H1_0_2 is open
+   and sufficient.
    The radical route survives in quadratic form; for `n=5`, `z=0` is
    open (note 32); for `n≥6`, `z=0` descends to a subproblem of the
    no-small-pair core (note 33).

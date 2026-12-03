@@ -29,12 +29,12 @@ Lean 4.37.0-rc1, `lake build` succeeds with **6671 jobs**, no `sorry`.
 
 ## 2. What is not formalized
 
-The intended conditional `n = 5` theorem with `R_bc ≤ C₀ R` is **not**
-stated in Lean.  (The Lean interfaces use the stronger upper bound
-`rad(a*b*c) ≤ R'`.)  Three inputs are missing:
+The intended conditional `n = 5` theorem with `R_bc ≤ C₀ R²` is
+**not** stated in Lean.  (The Lean interfaces use the stronger upper
+bound `rad(a*b*c) ≤ R'`.)  Three inputs are missing:
 
-1. the compactness comparison `F(C₀ R) ≤ C₁(C₀) F(R)`: proved on
-   paper in note 34, but not yet formalized; the Lean interface
+1. the compactness comparison `F(C₀ R²) ≤ C₂(C₀) F(R)`: proved on
+   paper in note 39, but not yet formalized; the Lean interface
    `conditional_n5_log_compare` still takes it as a hypothesis;
 2. the transfer from `|z| ≤ H^{1-η}` to `(W)` for the triple
    (requires a threshold `H ≥ H₀` or an explicit hypothesis);
@@ -90,14 +90,15 @@ gives `C(S)`, not a uniform `C` (note 26).
 Note 27's earlier "no regrouping keeps `H`" claim was **false**: the
 `2+2+1` regrouping keeps `H` and gives the theorem radical
 `R_bc=rad(H(H-z))`; for `H=17`, `R_bc=255≤R=714`.  The obstruction is
-the quantitative estimate `R_bc≤CR`, not the loss of `H`.  Note 28
+the quadratic estimate `R_bc≤C R²` (H1_2), not the loss of `H`; the
+linear form only has a large lower bound.  Note 28
 gives a positive subcase reduction for `|J|=4`: if a pair containing
 `H` has small sum, the theorem applies with radical `R_bc=rad(ab)≤R`,
 so no extra radical input is needed.  If no such pair exists, the
 triple `(z,a,-(a+z))` still has the small term `z` and reduces the
 case to the same radical estimate `R_bc=rad(a(a+z))≤CR`, which is
-**false** (note 37, valid family `(1,1,H,-2^a,-3^b)`); the huge ratios
-in note 36 are artifacts of the wrong partition.  Note 29 generalizes this to every `n≥5`
+**not refuted**: note 37 gives only the lower bound `3.7·10^8`; the
+huge ratios in note 36 are artifacts of the wrong partition.  Note 29 generalizes this to every `n≥5`
 **with a nonzero small pair sum**, both orientations: let `L` be the
 side containing `a` (`|a|=H`), `M` the other side, `z=Σ_M ≠ 0`, and
 `w=Σ(L\{a})=-(a+z)`; after dividing by `gcd(z,a)` the triple is
@@ -107,15 +108,15 @@ estimate remains (`|J|=2` and `|J|=4` small-pair subcases are
 stronger).  The **zero** small-pair case `z=0` is not closed for
 `n=5`: the naive Theorem 2.2 application to the remaining triple
 bounds only `c/a`; the auxiliary estimate H1_0
-(`rad(H(H±1))≤CR`) is **false** (note 38, valid zero-pair family), so
-the case is open (note 32).  For
+(`rad(H(H±1))≤CR`) is **not refuted** (note 38 gives the lower bound
+`1.86·10^8`), so the case is open (note 32).  For
 `n≥6`, note 33 shows that `z=0` with no other nonzero small pair is
 a **one-way descent** to a subproblem of the open no-small-pair core,
 not a new phenomenon and not an equivalence.
 Note 30 states a conditional `n≥5` theorem for the nonzero-small-pair
 regime with the **quadratic** hypothesis H1_2.  The linear H1 is
-**false** (note 37): the valid family `(1,1,H,-2^a,-3^b)` gives
-`rad(2^a+3^b)/6`, reaching `3.7·10^8`; but `Q=R_bc/R²` is only
+**not refuted** (note 37): the valid family `(1,1,H,-2^a,-3^b)` gives
+`rad(2^a+3^b)/6`, reaching `3.7·10^8` (a lower bound); but `Q=R_bc/R²` is only
 `≈793`, so a finite constant may cover it.  H1_2 is not refuted and is
 sufficient (note 39); `K` can exceed `2`, but that alone does not
 refute an existential `C`.
@@ -124,9 +125,9 @@ cases, records, Lean status).
 
 The earlier constant conjecture `R_abc/R ≤ 4573/665` is **false**;
 in the correct normalization the family-A record is `29.145`, and the
-note-24 ratio has record `153.374`.  Linear H1 and H1_0 are **false**
-(note 37; note 38, ratio `1.86·10^8`), but quadratic H1_2/H1_0_2 are
-**open** and sufficient.  The radical route survives in quadratic
+note-24 ratio has record `153.374`.  Linear H1 and H1_0 are **not
+refuted**: notes 37/38 give only the lower bounds `3.7·10^8` and
+`1.86·10^8`.  Quadratic H1_2/H1_0_2 are **open** and sufficient.  The radical route survives in quadratic
 form; the no-small-pair / full abc-type input is the alternative.
 
 ## 3. Review history
@@ -169,8 +170,9 @@ form; the no-small-pair / full abc-type input is the alternative.
 - A third review (2026-12-03) found note 32's `n=5,z=0` step vacuous:
   Theorem 2.2 bounds `c/a`, not `c`, so the balanced remaining triple
   gives no `H` bound.  The case reduces to the auxiliary estimate
-  `rad(H(H±1))≤CR` (H1_0), which is **false** (note 38); the case is
-  open.
+  `rad(H(H±1))≤CR` (H1_0), which is **not refuted**; note 38 gives only
+  the lower bound `1.86·10^8`, and quadratic H1_0_2 is open.  The case
+  is open.
   Note 33's descent is a one-way descent to a subproblem of the
   no-small-pair core, not an equivalence or a solution.  The
   universal-triple data point is `C≥306.7479`.  Corrected in
@@ -183,17 +185,17 @@ form; the no-small-pair / full abc-type input is the alternative.
 - The same applies to note 36: the family
   `(1,1,2^m,-1,-(2^m+1))` has the small pair
   `(2^m,-(2^m+1))` containing `H`, so its huge ratio is an artifact.
-- Note 37 gives a **valid** H1 counterexample:
+- Note 37 gives a **valid** H1 lower-bound example:
   `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, with `H` off every small pair.
   The ratio is `rad(2^a+3^b)/6`, reaching `3.7·10^8` at
-  `a=30,b=19`.  Linear H1 is false; quadratic H1_2 is open
-  (`Q=R_bc/R²≈793`; `K` can exceed `2`, but a finite `Q` does not
-  refute an existential constant).
-- Note 38 gives a **valid** H1_0 counterexample:
+  `a=30,b=19`.  This is a lower bound, not a refutation; quadratic
+  H1_2 is open (`Q=R_bc/R²≈793`; `K` can exceed `2`, but a finite `Q`
+  does not refute an existential constant).
+- Note 38 gives a **valid** H1_0 lower-bound example:
   `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, with only the zero pair and `H`
   off all pairs.  The ratio is `rad(2^a+3^b+1)/6`, reaching
-  `1.86·10^8` at `a=30,b=19`.  Linear H1_0 is false; quadratic H1_0_2
-  is open (`K≈1.82<2`).
+  `1.86·10^8` at `a=30,b=19`.  Linear H1_0 is not refuted; quadratic
+  H1_0_2 is open (`Q≈23.4`; `K` can exceed `2`).
 - Note 39 proves `F(CR^2)≤C_2(C)F(R)`; this is what makes H1_2/H1_0_2
   sufficient.  The radical route survives in quadratic form.
 
@@ -209,21 +211,21 @@ form; the no-small-pair / full abc-type input is the alternative.
   - the link `H ≤ c*d`, `d ≤ H^{1-η}` from the max data is not proved.
 - The `(W)` gap is analytic; the third is arithmetic/combinatorial.
   None is a missing case split, and none is just Lean engineering.
-- Beyond Lean, linear H1 is **false** (note 37) and linear H1_0 is
-  **false** (note 38), both via valid families.  But `Q=R_bc/R²`
-  reaches only `≈793` (H1) and `≈23` (H1_0); a finite `Q` does not
-  refute an existential constant, so the **quadratic** H1_2/H1_0_2
-  remain open and sufficient (note 39).  The radical route survives in
-  quadratic form; the no-small-pair / full abc-type input is the
-  alternative.
+- Beyond Lean, linear H1/H1_0 are **not refuted**: notes 37/38 give
+  only the lower bounds `3.7·10^8`/`1.86·10^8`.  `Q=R_bc/R²` reaches
+  only `≈793` (H1) and `≈23` (H1_0); a finite `Q` does not refute an
+  existential constant, so the **quadratic** H1_2/H1_0_2 remain open
+  and sufficient (note 39).  The radical route survives in quadratic
+  form; the no-small-pair / full abc-type input is the alternative.
 - No claim is made that the five-term abc conjecture or the full
   conditional `n`-term theorem is proved.
 
 ## 5. Possible next steps
 
-1. Formalize `F(C₀R) ≤ C₁(C₀)F(R)` in Lean (paper proof note 34;
+1. Formalize `F(C₀R²) ≤ C₂(C₀)F(R)` in Lean (paper proof note 39;
    technical).
 2. Prove the `(W)` transfer with an explicit threshold `H₀`.
 3. Prove the quadratic H1_2/H1_0_2 (notes 30/39), or find a family
-   with exponent `K>2` to refute them; the linear versions are false.
-   The no-small-pair / full abc-type input is the alternative.
+   with **unbounded `Q=R_bc/R²`** to refute them.  The linear versions
+   are not refuted; they only have lower bounds (notes 37/38).  The
+   no-small-pair / full abc-type input is the alternative.

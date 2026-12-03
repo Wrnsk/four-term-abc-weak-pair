@@ -5,9 +5,10 @@ Notes 19–29 reduce the `n ≥ 5` case to a single radical estimate,
 resulting conditional theorem.
 
 The **linear** radical estimates H1 (nonzero small pair) and H1_0
-(`n=5,z=0`) are **false**: notes 37/38 give valid families with
-`R_bc^+/R` growing like `H/6`.  However, the theorem only needs an
-`F`-comparison, and the **quadratic** estimates
+(`n=5,z=0`) are **not refuted**: notes 37/38 give valid families whose
+ratios reach `3.7·10^8`/`1.86·10^8`, but a finite ratio does not prove
+unboundedness.  The theorem only needs an `F`-comparison, and the
+**quadratic** estimates
 
 ```
 (H1_2)    R_bc^+ ≤ C R^2,
@@ -95,10 +96,11 @@ In the orientation where `H` is on the small pair,
 `R_bc = rad(aw) | R`, so the linear bound holds with `C=1`; `H1_2` is
 only needed when `H` is off the small pair.
 
-The **linear** estimate `R_bc^+≤C R` is false (note 37): the valid
-family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every small
-pair and gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`.
-The quadratic `H1_2` is not refuted by this family: `Q=R_bc/R²`
+The **linear** estimate `R_bc^+≤C R` is not refuted (note 37): the
+valid family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every
+small pair and gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`
+(a lower bound on `C`).  The quadratic `H1_2` is not refuted by this
+family: `Q=R_bc/R²`
 reaches `≈793`, and a finite `Q` does not refute an existential
 constant (note 39).  The exponent `K` can exceed `2`, but that alone is
 not a refutation.
@@ -116,16 +118,17 @@ Both are unconditional.
 
 **Theorem (conditional on Theorem 2.2 and (H1_2)).**  Under the
 hypotheses of §1 (in particular a **nonzero** small pair sum) and
-`H1_2`, there is a constant `C_2` such that
+`H1_2`, there is a constant `C_final` such that
 
 ```
-log H ≤ exp( C_2 F(R) ).                                      (30.5)
+log H ≤ exp( C_final F(R) ).                                  (30.5)
 ```
 
 **Proof.**  By (30.2), `log H ≤ exp(C_0 F(R_bc))`.  Under (30.3),
 `R_bc≤R_bc^+≤C R^2`; `F` is nondecreasing (note 34, §1.1), and the
 quadratic comparison of note 39 gives
-`F(R_bc)≤F(C R^2)≤C_2F(R)`, hence (30.5) with `C_2=C_0C_1(C)`.  ∎
+`F(R_bc)≤F(C R^2)≤C_2(C)F(R)`, hence (30.5) with
+`C_final=C_0·C_2(C)`.  ∎
 
 ## 5. What is proved and what is not
 
@@ -133,21 +136,21 @@ quadratic comparison of note 39 gives
   radical divisibility, the Lean `n=5` reduction, and the universal
   reduction of note 29 on paper (nonzero small pair).
 - **Theorem 2.2:** the only unproved Lean axiom.
-- **Linear H1:** **false** (note 37).  The valid family
+- **Linear H1:** **not refuted** (note 37).  The valid family
   `(1,1,H,-2^a,-3^b)` gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching
-  `3.7·10^8` at `a=30,b=19`.
+  `3.7·10^8` at `a=30,b=19`; this is a lower bound on `C`.
 - **Quadratic H1_2:** **open** and sufficient (note 39); `Q=R_bc/R²`
   reaches only `≈793`, so the family does not refute H1_2 (`K` can
   exceed `2`, but a finite `Q` does not refute an existential constant).
 - **Comparisons:** `F(CR)≤C_1(C)F(R)` (note 34) and
   `F(CR^2)≤C_2(C)F(R)` (note 39) are proved.
 - **`z=0`:** for `n=5` the linear H1_0
-  (`rad(H(H±1))≤CR`) is **false** (note 38): the valid family
+  (`rad(H(H±1))≤CR`) is **not refuted** (note 38): the valid family
   `(1,-1,H,-2^a,-3^b)` gives `rad(2^a+3^b+1)/6`, reaching
-  `1.86·10^8`.  The quadratic H1_0_2 (`≤C R^2`) is **open** and
-  sufficient.  For `n≥6`, note 33 shows `z=0` descends to a subproblem
+  `1.86·10^8` (a lower bound).  The quadratic H1_0_2 (`≤C R^2`) is
+  **open** and sufficient.  For `n≥6`, note 33 shows `z=0` descends to a subproblem
   of the open no-small-pair core.
 
 The theorem is conditional on the quadratic `H1_2`; the linear H1/H1_0
-are false, but the quadratic versions are not refuted.  The radical
-route survives in quadratic form.
+are not refuted (they only have large lower bounds), and the quadratic
+versions are open.  The radical route survives in quadratic form.

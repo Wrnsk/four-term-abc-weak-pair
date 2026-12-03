@@ -139,8 +139,9 @@ This is the same shape as the `|J| = 3` reduction of note 24 and the
 `H`-on-`I` reduction of note 19: a small singleton, with the auxiliary
 sum `a+z = b+c+d`.  After dividing by `d=gcd(z,a)` as in note 20, the
 divided triple is pairwise coprime.  The case therefore reduces to the
-radical estimate `R_bc ≤ C R` (or `R_bc ≤ R^{1+o(1)}`), not to a
-missing regrouping.
+**quadratic** radical estimate `R_bc ≤ C R²` (H1_2, note 39), not to a
+missing regrouping.  The linear form only has a large lower bound
+(note 37).
 
 The parity observation of an earlier version (all six terms odd, `z`
 and `c+d` even) only affects the four-term-lemma complement case; it
@@ -150,10 +151,11 @@ So for `|J| = 4`:
 
 1. a small pair containing `H`: reduced to Theorem 2.2 with radical
    `R_bc = rad(ab) ≤ R`, no extra radical input;
-2. no such pair: reduced to the same small-singleton radical estimate
-   `R_bc = rad(a(a+z)) ≤ C R` as notes 19/24.
+2. no such pair: reduced to the same small-singleton quadratic
+   estimate `R_bc = rad(a(a+z)) ≤ C R²` (H1_2) as notes 19/24/39.
 
 In both cases the combinatorics is complete.  The small-pair case is
-unconditional in the radical estimate; the complement case needs H1,
-which is **false** (note 36), so that route cannot close the case.  The
-`|J|=4` complement remains open.
+unconditional in the radical estimate; the complement case needs the
+quadratic H1_2 (note 39), which is open.  The linear H1 is not
+refuted, but only has a large lower bound (note 37); the `|J|=4`
+complement remains open.

@@ -91,32 +91,33 @@ This repository records:
     `d=gcd(z,a)` the triple is pairwise coprime and the theorem radical
     is `R_bc=rad(a(a+z))`.  Thus every `n≥5` tuple with a nonzero
     small pair sum reduces to the same radical estimate H1, which is
-    **false** (note 37, valid H-off-pair family); note 36's huge ratio
-    is a wrong-partition artifact.  There is no separate `|J|` case in
-    this regime
+    **not refuted**: note 37 gives only the lower bound `3.7·10^8`.
+    Note 36's huge ratio is a wrong-partition artifact.  There is no
+    separate `|J|` case in this regime
     (`notes/29_general_J_reduction.md`).  The `z=0` case is not
-    covered by this reduction; for `n=5` the auxiliary estimate H1_0
-    remains **open** (note 35's ratio is also a partition artifact), so
-    the case is open (note 32), and for `n≥6` it descends to a
-    subproblem of the open no-small-pair core (note 33).
+    covered by this reduction; for `n=5` linear H1_0 has the lower
+    bound `1.86·10^8` (note 38), and quadratic H1_0_2 is open, so the
+    case is open (note 32), and for `n≥6` it descends to a subproblem
+    of the open no-small-pair core (note 33).
     The `|J|=2` small-pair subcase is stronger (note 06).
 20. **Conditional `n ≥ 5` theorem (nonzero small pair)**: assuming
     Theorem 2.2 and the **quadratic** radical estimate `R_bc^+≤C R^2`,
     the weakened `abcd` condition holds for every `n≥5` tuple with a
     nonzero small pair sum (`notes/30_conditional_n_ge_5.md`,
-    `notes/39_F_quadratic_comparison.md`).  The linear H1 is **false**
-    (note 37, ratio `3.7·10^8`), but the quadratic H1_2 is open and
-    not refuted: `Q=R_bc/R²` reaches only `≈793` in the search, and a
-    finite `Q` does not refute an existential constant.
+    `notes/39_F_quadratic_comparison.md`).  Linear H1 is **not
+    refuted**: note 37 gives the lower bound `3.7·10^8`.  The quadratic
+    H1_2 is open and not refuted: `Q=R_bc/R²` reaches only `≈793` in
+    the search, and a finite `Q` does not refute an existential
+    constant.
 21. A **main-theorem summary** collecting the conditional `n≥5`
     theorem, the unconditional cases, the numerical records and the
     Lean status (`notes/31_main_theorem_summary.md`).
 22. The **`n=5` zero-pair case** is **not** closed by Theorem 2.2
     alone: the remaining triple is balanced in general, so the theorem
     only bounds `c/a`, not `H`.  Using the zero pair as the small term
-    leads to linear H1_0 (`rad(H(H±1))≤CR`), which is **false**
-    (note 38, ratio `1.86·10^8`); the quadratic H1_0_2 (`≤C R^2`) is
-    open and sufficient, so the case is open
+    leads to linear H1_0 (`rad(H(H±1))≤CR`), which is **not refuted**
+    (note 38 gives the lower bound `1.86·10^8`); the quadratic H1_0_2
+    (`≤C R^2`) is open and sufficient, so the case is open
     (`notes/32_n5_zero_pair.md`).
 23. **Zero-pair descent**: removing a zero pair `{1,-1}` reduces `n` by
     two and preserves `H`.  Iterating reaches a zero-pair-free core;
@@ -136,17 +137,20 @@ This repository records:
     `(1,1,2^m,-1,-(2^m+1))` has the small pair `(2^m,-(2^m+1))`
     containing `H`; the huge `rad(2^m+3)/2` is an artifact of using
     `(1,1)` (`notes/36_H1_failure.md`).
-27. **Linear H1 is false**: the valid family
+27. **Linear H1 lower bound**: the valid family
     `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, gives
-    `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`.  The
-    **quadratic** H1_2 is not refuted: `Q=R_bc/R²` reaches only
-    `≈793` (the exponent can exceed `2`, e.g. `3.12`, but a finite `Q`
-    does not refute an existential constant); it is sufficient
+    `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`.  This is a lower
+    bound, not a refutation: a finite ratio does not prove
+    unboundedness.  The **quadratic** H1_2 is open and not refuted:
+    `Q=R_bc/R²` reaches only `≈793` (the exponent can exceed `2`, e.g.
+    `3.12`, but a finite `Q` does not refute an existential constant);
+    it is sufficient
     (`notes/37_H1_valid_failure.md`, `notes/39_F_quadratic_comparison.md`).
-28. **Linear H1_0 is also false**: the valid family
+28. **Linear H1_0 lower bound**: the valid family
     `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, has only the zero pair and `H`
-    off all pairs; it gives `rad(2^a+3^b+1)/6`, reaching `1.86·10^8`.
-    The **quadratic** H1_0_2 is open and sufficient; the search gives
+    off all pairs; it gives `rad(2^a+3^b+1)/6`, reaching `1.86·10^8`
+    (again a lower bound, not a refutation).  The **quadratic** H1_0_2
+    is open and sufficient; the search gives
     `Q=R_bc/R²≤23.4` (`notes/38_H1_0_valid_failure.md`,
     `notes/39_F_quadratic_comparison.md`).
 29. **Quadratic `F`-comparison**: `F(CR^2)≤C₂(C)F(R)` is proved by the
@@ -202,7 +206,7 @@ This repository records:
       17_H_on_I_obstruction.md       -- no-go for repartitioning H-on-I
       18_J_ge_3_recursion.md         -- no-go for |J|>=3 (infinite family)
       19_small_singleton.md          -- new-radical obstruction for singleton route
-      20_conditional_singleton.md    -- conditional lemma: R_bc<=CR suffices
+      20_conditional_singleton.md    -- historical conditional lemma (linear)
       21_obstruction_map.md          -- map of the n>=5 open cases
       22_lean_n5_plan.md             -- Lean plan for conditional n=5
       23_status.md                   -- status after Lean/review cycles
@@ -212,15 +216,15 @@ This repository records:
       27_auxiliary_sum_barrier.md    -- 2+2+1 regrouping keeps H; radical needed
       28_J4_small_pair.md            -- |J|=4 small pair: direct triple reduction
       29_general_J_reduction.md      -- every n>=5: one small-singleton triple
-      30_conditional_n_ge_5.md       -- conditional n>=5 theorem (R_bc<=CR)
+      30_conditional_n_ge_5.md       -- conditional n>=5 theorem (H1_2: R_bc<=C R^2)
       31_main_theorem_summary.md     -- summary: conditional theorem and status
-      32_n5_zero_pair.md             -- n=5 zero pair: H1_0 false
+      32_n5_zero_pair.md             -- n=5 zero pair: H1_0 lower bound
       33_zero_pair_descent.md        -- zero-pair descent to no-small-pair core
       34_F_comparison.md             -- proof of F(CR)<=C1(C)F(R)
       35_H1_0_failure.md             -- partition caution for H1_0
       36_H1_failure.md               -- partition caution for H1
-      37_H1_valid_failure.md         -- H1 false: valid H-off-pair family
-      38_H1_0_valid_failure.md       -- H1_0 false: valid zero-pair family
+      37_H1_valid_failure.md         -- H1 lower bound: valid H-off-pair family
+      38_H1_0_valid_failure.md       -- H1_0 lower bound: valid zero-pair family
       39_F_quadratic_comparison.md   -- F(CR^2)<=C2(C)F(R); H1_2 sufficient
     computations/
       README.md                      -- description of numerical experiments
@@ -271,14 +275,15 @@ This repository records:
       `|J| = 2` is ruled out by `notes/18_J_ge_3_recursion.md`; the
       small-singleton route hits a new-radical obstruction
       (`notes/19_small_singleton.md`); the linear estimate
-      `R_bc^+ ≤ C R` (H1) is **false** (note 37), but the quadratic
-      H1_2 (`≤C R^2`) is open, sufficient (note 39), and not refuted
-      (`Q=R_bc/R²` reaches only `≈793`; `K` can exceed `2`, but a
-      finite `Q` does not refute an existential constant).  For every
-      `n ≥ 5` with a **nonzero** small pair,
-      note 29 gives one triple; the `|J| = 4` small-pair subcase is
-      stronger (`R_bc≤R`, note 28).  The `z=0` case: for `n=5` linear
-      H1_0 is false but quadratic H1_0_2 is open (note 38), so it is
+      `R_bc^+ ≤ C R` (H1) is **not refuted**: note 37 gives only the
+      lower bound `3.7·10^8`.  The quadratic H1_2 (`≤C R^2`) is open,
+      sufficient (note 39), and not refuted (`Q=R_bc/R²` reaches only
+      `≈793`; `K` can exceed `2`, but a finite `Q` does not refute an
+      existential constant).  For every `n ≥ 5` with a **nonzero**
+      small pair, note 29 gives one triple; the `|J| = 4` small-pair
+      subcase is stronger (`R_bc≤R`, note 28).  The `z=0` case: for
+      `n=5` linear H1_0 has the lower bound `1.86·10^8`, and quadratic
+      H1_0_2 is open (note 38), so it is
       open (note 32); for `n≥6` it descends to a subproblem of the open
       no-small-pair core (note 33).  The consolidated map is
       `notes/21_obstruction_map.md`.

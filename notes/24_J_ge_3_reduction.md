@@ -162,6 +162,6 @@ a radical estimate, not by a missing case split.  For `|J| = 4`, note
 28 gives a positive subcase: if a pair containing `H` has small sum,
 the theorem applies with radical `R_bc = rad(ab) ≤ R`, so no extra
 radical estimate is needed.  The complement case reduces to the same
-small-singleton radical estimate `rad(a(a+z))≤CR` (note 28); H1
-remains **open** (note 36's huge ratio is a partition artifact), so
-the complement remains open.
+small-singleton **quadratic** estimate `rad(a(a+z))≤C R²` (H1_2,
+note 39); the linear form is not refuted, but only has a large lower
+bound (note 37), so the complement remains open.
