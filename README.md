@@ -72,6 +72,9 @@ This repository records:
     into an abc equation either loses `H` or creates an auxiliary sum
     whose radical is not controlled by `R`
     (`notes/27_auxiliary_sum_barrier.md`).
+18. For `|J| = 4` with a small pair, the natural quadruple is **not
+    pairwise coprime** (parity obstruction), so the four-term lemma
+    does not apply (`notes/28_J4_small_pair.md`).
 
 ## Status
 
@@ -126,6 +129,7 @@ This repository records:
       25_ramanujan_nagell.md         -- square examples and x^2+2=S-smooth
       26_sunit_finiteness.md         -- fixed-S finiteness vs uniform C
       27_auxiliary_sum_barrier.md    -- no regrouping avoids auxiliary sums
+      28_J4_small_pair.md            -- |J|=4 small-pair coprimality obstruction
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
