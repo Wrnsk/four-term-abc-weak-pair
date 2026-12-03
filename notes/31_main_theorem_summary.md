@@ -27,7 +27,7 @@ The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
 
 ## 2. Conditional theorem
 
-**Theorem (conditional on Theorem 2.2 and (H1), (H2)).**  Assume:
+**Theorem (conditional on Theorem 2.2 and (H1)).**  Assume:
 
 - Theorem 2.2 of Pasten–Sepúlveda-Manso (the only unproved Lean axiom);
 - **(H1)** there is a constant `C` such that for the universal triple
@@ -35,9 +35,10 @@ The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
   ```
   R_bc^+ = rad(a(a+z)) ≤ C R,        R = rad(x_1 · ... · x_n),
   ```
-  or: for every `ε>0`, `R_bc^+ ≤ R^{1+ε}`;
-- **(H2)** in the constant form, `F(C R) ≤ C_1(C) F(R)` for `R ≥ 2`
-  (not needed in the `R^{1+ε}` form).
+  or: for every `ε>0`, `R_bc^+ ≤ R^{1+ε}`.
+
+The comparison `F(CR) ≤ C_1(C) F(R)` (formerly (H2)) is **proved** in
+note 34; it is not a hypothesis.
 
 Then there is a constant `C_2` such that
 
@@ -50,7 +51,8 @@ The partition is chosen using the small pair: `M` is the pair if `H`
 is outside it, and the complement if `H` is inside it.
 
 The proof is in note 30: note 29 gives the universal small-singleton
-triple, Theorem 2.2 bounds `H` in terms of `R_bc`, and (H1)+(H2)
+triple, Theorem 2.2 bounds `H` in terms of `R_bc`, and (H1)+the
+comparison of note 34
 replace `R_bc` by `R`.
 
 ## 3. What is proved without the radical estimate
@@ -76,7 +78,7 @@ on Theorem 2.2 and on the pair condition.
 - **(H1):** the uniform radical estimate `R_bc^+≤CR`.  This is the
   S-unit-type problem of notes 19/26.  Fixed `S` gives `C(S)`, not a
   uniform `C`.  The data give `C≥306.7479` for the universal triple.
-- **(H2):** the compactness comparison; a separate analytic input.
+- **Comparison `F(CR)≤C_1(C)F(R)`:** proved in note 34.
 - **`z=0`:** if the only small pair has zero sum, the universal
   reduction does not apply.  For `n=5` it reduces to the auxiliary
   estimate `rad(H(H±1))≤CR` (H1_0), or remains open (note 32); the
@@ -91,7 +93,7 @@ on Theorem 2.2 and on the pair condition.
 For the **nonzero** small-pair regime, the combinatorial part for
 `n ≥ 5` is complete (note 29): every case reduces to the same triple
 and the same estimate `R_bc^+ ≤ C R`.  The only mathematical gap there
-is (H1) (plus (H2) in the constant form).
+is (H1); the comparison is proved.
 
 The `z=0` case for `n=5` is **not** closed: it reduces to H1_0
 `rad(H(H±1))≤CR`, or remains open (note 32).  For `n≥6`, note 33 shows
@@ -126,5 +128,5 @@ are on paper, not yet in Lean.
   numerical evidence, and a Lean development for `n=4` and the
   `n=5` interfaces.
 - The remaining gaps are the uniform radical estimate (H1), the
-  comparison (H2), the zero-pair case `z=0` (H1_0 for `n=5`,
+  zero-pair case `z=0` (H1_0 for `n=5`,
   no-small-pair core for `n≥6`), and the no-small-pair problem.

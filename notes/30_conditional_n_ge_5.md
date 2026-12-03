@@ -65,7 +65,7 @@ log H ≤ exp( C_0 F(R_bc) )                                    (30.2)
 
 for a constant `C_0` depending on `κ, τ, α` and the rate of `D`.
 
-## 3. The two remaining hypotheses
+## 3. The remaining hypothesis
 
 **(H1) Uniform radical estimate.**  There is a constant `C` such that
 for every tuple as above (with a chosen nonzero small pair),
@@ -78,19 +78,19 @@ or the weaker: for every `ε>0`, `R_bc^+ ≤ R^{1+ε}`.  In the orientation
 where `H` is on the small pair, `R_bc = rad(aw) | R`, so `C=1` works;
 (H1) is only needed when `H` is off the small pair.
 
-**(H2) Comparison.**  For the constant form, there is `C_1 = C_1(C)`
-with
+**Comparison (proved).**  Note 34 proves that for every `C ≥ 1` there
+is `C_1 = C_1(C)` with
 
 ```
 F(C R) ≤ C_1 F(R)        (R ≥ 2).                             (30.4)
 ```
 
-For the `R^{1+ε}` form, `F(R_bc^+) ≤ (1+ε+o(1)) F(R)` and (30.4) is
-not needed.
+So the former (H2) is no longer a hypothesis.  For the `R^{1+ε}`
+form, `F(R_bc^+) ≤ (1+ε+o(1)) F(R)` and (30.4) is not needed.
 
 ## 4. Conditional theorem
 
-**Theorem (conditional on Theorem 2.2, (H1), (H2)).**  Under the
+**Theorem (conditional on Theorem 2.2 and (H1)).**  Under the
 hypotheses of §1 (in particular a **nonzero** small pair sum), there is
 a constant `C_2` such that
 
@@ -99,7 +99,8 @@ log H ≤ exp( C_2 F(R) ).                                      (30.5)
 ```
 
 **Proof.**  By (30.2), `log H ≤ exp(C_0 F(R_bc))`.  Under (30.3),
-`R_bc≤R_bc^+≤CR`, and (30.4) gives `F(R_bc)≤F(CR)≤C_1F(R)`, hence
+`R_bc≤R_bc^+≤CR`, and the comparison of note 34 gives
+`F(R_bc)≤F(CR)≤C_1F(R)`, hence
 (30.5) with `C_2=C_0C_1`.  Under the `R^{1+ε}` form,
 `F(R_bc)≤(1+ε+o(1))F(R)`, and (30.5) follows with
 `C_2=C_0(1+ε+o(1))`.  ∎
@@ -113,7 +114,8 @@ log H ≤ exp( C_2 F(R) ).                                      (30.5)
 - **(H1):** the uniform radical estimate.  The numerical data give
   `C ≥ 306.7479` for the universal triple (family B; the value
   `153.374` belongs to the different note-24 triple).
-- **(H2):** the compactness comparison.
+- **Comparison `F(CR)≤C_1(C)F(R)`:** proved in note 34 (no longer a
+  hypothesis).
 - **`z=0`:** for `n=5` reduces to the auxiliary estimate
   `rad(H(H±1))≤CR` (H1_0), or is open (note 32); for `n≥6`, note 33
   shows it is equivalent to the open no-small-pair core.
