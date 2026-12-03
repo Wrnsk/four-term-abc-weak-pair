@@ -78,16 +78,19 @@ estimate
 (H1_0)   rad(H(H±1)) ≤ C R       (or ≤ R^{1+ε}).             (32.4)
 ```
 
-But **H1_0 is false**: the family `(1,-1,2^k+1,-1,-2^k)` gives
-`R_bc^+/R = rad(2^k+2)/2`, which reaches `17 179 869 185` at `k=35`
-and grows (note 35).  So the constant-radical reduction does not close
-the case; it only identifies a false route.
+A naive computation with the zero pair can give a huge ratio: the
+family `(1,-1,2^k+1,-1,-2^k)` gives `rad(2^k+2)/2`, reaching
+`17 179 869 185` at `k=35`.  But this family has the **nonzero** small
+pair `(2^k+1,-2^k)` with sum `1`, which contains `H`; the reduction
+uses that pair, and the ratio is `1` (note 35).  So this is not a
+counterexample to H1_0.
 
 ## 4. Consequence
 
 - `n=5`, `z=0` is **not** closed by Theorem 2.2 alone.
-- The reduction to H1_0 is not viable: H1_0 fails (note 35).
-- The case is **open**; it requires a different argument (full abc-type
-  or no-small-pair input), not a constant radical estimate.
+- H1_0 remains **open**; the large ratios above are artifacts of
+  choosing the wrong partition when a small pair containing `H` exists.
+- The case where the only small pair is zero and `H` is off it remains
+  open; it requires H1_0 or a different argument.
 - The `n≥6`, `z=0` case descends to the no-small-pair core (note 33)
   and is at least as hard as the no-small-pair problem.

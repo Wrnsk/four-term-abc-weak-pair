@@ -1,64 +1,64 @@
-# H1_0 fails: a family with growing radical ratio
+# A partition caution for H1_0
+
+An earlier version of this note claimed that H1_0 is false, using the
+family `(1,-1,2^k+1,-1,-2^k)`.  That conclusion was **wrong**: the
+family has a nonzero small pair containing `H`, so the reduction uses
+that pair, not the zero pair, and the ratio is `1`, not
+`rad(2^k+2)/2`.
+
+This note records the correction.
 
 ## 1. The family
 
-For `k ≥ 2` consider the `n=5` tuple
-
 ```
-(1, -1, 2^k+1, -1, -2^k).
+(1, -1, 2^k+1, -1, -2^k),        H = 2^k+1.
 ```
 
-It sums to zero, is pairwise coprime, has `H = 2^k+1`, and the small
-pair `(1,-1)` has zero sum.  The remaining triple is
+It has the zero pair `(1,-1)` and the **nonzero** small pair
 
 ```
-2^k+1, -1, -2^k,        sum = 0.
+(2^k+1, -2^k),        sum = 1.
 ```
 
-## 2. The ratio
+The second pair contains `H`.
 
-Let `b = 2^k`, `H = b+1`.  Then
+## 2. The wrong partition
 
-```
-R  = rad(1·1·H·1·b) = rad(H)·rad(b) = 2·rad(H),
-R_bc^+ = rad(H(H+1)) = rad(H)·rad(H+1)
-```
-
-(the last equality because `gcd(H,H+1)=1`).  Hence
+If one insists on using the zero pair `(1,-1)` as `M`, then
 
 ```
-R_bc^+/R = rad(H+1)/2 = rad(2^k+2)/2 = rad(2(2^{k-1}+1))/2.
+R = 2·rad(H),        R_bc^+ = rad(H(H+2)),
+R_bc^+/R = rad(2^k+2)/2,
 ```
 
-This is exactly the H1_0 quotient.
+which reaches `17 179 869 185` at `k=35`.  But this is **not** the
+partition chosen by the reduction when a small pair containing `H`
+exists.
 
-## 3. Values
+## 3. The correct partition
+
+Use the pair `L = {2^k+1, -2^k}` containing `H`; the complement is
+`M = {1,-1,-1}`, with `z = -1`.  The universal triple is
 
 ```
-k=19: H+1 = 524290 = 2·5·13·37·109,   rad = 524290,   ratio = 262145,
-k=25: H+1 = 33554434 = 2·97·257·673,   rad = 33554434, ratio = 16777217,
-k=35: H+1 = 34359738370 = 2·5·137·953·26317,
-      rad = 34359738370, ratio = 17179869185.
+z + a + w = -1 + (2^k+1) + (-2^k) = 0,
+a = H,  w = -2^k.
 ```
 
-The values grow roughly like `2^{k-1}` along the subsequence where
-`2^{k-1}+1` is squarefree (or has a large radical); there are dips when
-`2^{k-1}+1` has repeated factors, but the computed maximum keeps
-growing.
+Its theorem radical is
+
+```
+R_bc = rad(H·2^k) ≤ R,
+```
+
+so `R_bc/R = 1`.  The tuple is covered by the small-pair-containing-`H`
+case (note 29/28), with no radical estimate needed.
 
 ## 4. Consequence
 
-- H1_0 with a uniform constant `C` is **false** for every
-  `C < 17 179 869 185`; the data already refute any small constant.
-- The sequence strongly suggests that `rad(2^k+2)/2` is unbounded; in
-  any case it is not bounded by any constant supported by the project's
-  other data.
-- Therefore the `n=5`, `z=0` case **cannot** be closed by the
-  constant radical estimate H1_0.  It requires a different argument
-  (full abc-type or no-small-pair input), or remains open.
-- This also shows that `z=0` is not a technicality: it contains a
-  family with a growing radical ratio, unlike the nonzero-small-pair
-  records (`306.7479`).
-
-The nonzero-small-pair H1 is a separate estimate and is not refuted by
-this family (the family has `z=0`).
+- The family does **not** refute H1_0.
+- H1_0 is the estimate for the case where the **only** small pair is
+  the zero pair and `H` is off it.  In this family `H` is on a nonzero
+  small pair, so the case does not apply.
+- H1_0 remains **open**; the ratio computation above is a warning
+  about choosing the wrong partition, not a counterexample.
