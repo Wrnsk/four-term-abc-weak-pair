@@ -73,7 +73,9 @@ larger value.  This is a sparse Ramanujan–Nagell-type structure; for
 `S={2,3,17,41}` the complete list of `x^2+2` S-smooth up to `10^16`
 has 14 solutions, with `x=2695` the largest (note 25).  Fixed-`S`
 finiteness gives a constant `C(S)`, but no uniform `C`; this is the
-precise missing input (note 26).
+precise missing input (note 26).  Note 27 records the structural
+auxiliary-sum barrier: no regrouping into an abc equation avoids the
+new radical or the loss of `H`.
 
 So the earlier constant conjecture `R''/R ≤ 4573/665` is **false**,
 and any common constant would have to be at least `153.374`.  The
