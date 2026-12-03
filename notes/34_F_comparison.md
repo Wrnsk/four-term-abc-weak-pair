@@ -20,7 +20,29 @@ log_3^* u = max( log log log u, 1 ),
 F(u) = (log_3^* u / log_2^* u) · log u.
 ```
 
-All three functions are continuous on `[2,∞)`, and `F(u) > 0`.
+Here `log_k u = −∞` when the iterated logarithm is undefined, and
+`log_k^* = max(log_k u,1)`, as in note 04 §1.  With this convention all
+three functions are continuous on `[2,∞)`, and `F(u) > 0`.
+
+## 1.1 Monotonicity
+
+**Lemma.**  `F` is nondecreasing on `[2,∞)`.
+
+**Proof.**  Split at the truncation points.
+
+- `2 ≤ u ≤ e^e`: both `log_2^*` and `log_3^*` equal `1`, so
+  `F(u)=log u`, increasing.
+- `e^e ≤ u ≤ e^{e^e}`: `log_3^*=1`, and with `t=log log u ∈ [1,e]`,
+  `F(u)=log u / t = e^t/t`; its derivative in `t` is
+  `e^t(t−1)/t^2 ≥ 0`.
+- `u ≥ e^{e^e}`: with `t=log u ≥ e^e`, `log_2 u=log t`,
+  `log_3 u=log log t`, so
+  `F(u)= t·log log t / log t`.  Put `s=log t ≥ e`; then
+  `F=e^s·log s/s`, whose derivative in `s` is
+  `e^s( log s·(s−1)+1 )/s^2 > 0`.
+
+The pieces match continuously at `e^e` and `e^{e^e}`; hence `F` is
+nondecreasing.  ∎
 
 ## 2. Lemma
 
@@ -30,12 +52,13 @@ All three functions are continuous on `[2,∞)`, and `F(u) > 0`.
 F(C u) ≤ C_1(C) F(u)        for all u ≥ 2.                    (34.1)
 ```
 
-**Proof.**  Fix `C ≥ 1`.
+**Proof.**  Fix `C ≥ 1`.  First choose `U_0` large enough:
+`U_0 ≥ max(C, e^{e^e}, U_1(C))`, where `U_1(C)` is a threshold making
+(34.3) hold for `u ≥ U_1(C)`.
 
-*Compact range.*  On `[2,U_0]` the function
+*Compact range.*  On the fixed interval `[2,U_0]` the function
 `u ↦ F(Cu)/F(u)` is continuous and positive (the denominator is
-positive), hence bounded by some `K = K(C,U_0)`.  Choose `U_0` large
-enough for the estimates below.
+positive), hence bounded by some `K = K(C,U_0)`.
 
 *Large range.*  For `u ≥ U_0`:
 
@@ -51,9 +74,16 @@ Also `log_2^*` is nondecreasing, so
 log_3^*(Cu) ≤ log_3^*(u) + 1.                                 (34.3)
 ```
 
-(Indeed, `log_3(Cu) = log_3(u) + o(1)`; for `u ≥ U_0` the difference is
-at most `1`, and the `max(·,1)` truncation only helps for small `u`,
-which is in the compact range.)
+Indeed,
+
+```
+log_3(Cu) − log_3(u)
+ = log( log_2(Cu)/log_2(u) )  →  0,
+```
+
+because `log_2(Cu)/log_2(u) → 1`.  For `u ≥ U_0 ≥ e^{e^e}` the
+iterated logs are untruncated, so for `u ≥ U_1(C)` the difference is
+at most `1`.
 
 Combining,
 
@@ -87,9 +117,13 @@ The `F`-comparison is no longer a gap.
 
 - The constant `C_1(C)` is not explicit; it comes from a compactness
   bound on `[2,U_0]`.  This is enough for the conditional theorem,
-  which only needs existence.
-- The same argument applies to any fixed number of iterated
-  logarithms, with `C_1` depending on the number.
+  which only needs existence.  The proof is paper-level: it is **not**
+  formalized in Lean, and `conditional_n5_log_compare` still takes the
+  comparison as a hypothesis.
+- The same argument applies to any fixed number `k` of iterated
+  logarithms: one proves `log_k^*(Cu) ≤ log_k^*(u)+1` eventually by
+  induction from `log_{k-1}(Cu)/log_{k-1}(u) → 1`; `C_1` then depends
+  on `k` and `C`.
 - The lemma is **not** the statement `F(CR)=F(R)+O(1)`; it is the
   weaker comparison needed in note 30.  The difference matters near
   truncation points, where the compactness argument is used.

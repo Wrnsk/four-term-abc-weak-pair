@@ -68,6 +68,8 @@ replace `R_bc` by `R`.
   an `H`-prime filter).  For the **note-29 universal triple** the
   family-B data point gives `R_bc^+/R ≈ 306.7479`, not `153.374`; the latter
   belongs to the different `z=−1` triple.
+- **`F`-comparison:** `F(CR)≤C_1(C)F(R)` is proved in note 34 (paper
+  level; not yet Lean-formalized).
 
 These are unconditional in the radical estimate, but still conditional
 on Theorem 2.2 and on the pair condition.
@@ -78,7 +80,6 @@ on Theorem 2.2 and on the pair condition.
 - **(H1):** the uniform radical estimate `R_bc^+≤CR`.  This is the
   S-unit-type problem of notes 19/26.  Fixed `S` gives `C(S)`, not a
   uniform `C`.  The data give `C≥306.7479` for the universal triple.
-- **Comparison `F(CR)≤C_1(C)F(R)`:** proved in note 34.
 - **`z=0`:** if the only small pair has zero sum, the universal
   reduction does not apply.  For `n=5` it reduces to the auxiliary
   estimate `rad(H(H±1))≤CR` (H1_0), or remains open (note 32); the

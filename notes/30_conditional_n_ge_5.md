@@ -86,7 +86,9 @@ F(C R) ≤ C_1 F(R)        (R ≥ 2).                             (30.4)
 ```
 
 So the former (H2) is no longer a hypothesis.  For the `R^{1+ε}`
-form, `F(R_bc^+) ≤ (1+ε+o(1)) F(R)` and (30.4) is not needed.
+form, for `R ≥ R_0(ε)` one has `F(R^{1+ε}) ≤ (1+ε)F(R)`; the compact
+range `R < R_0(ε)` is absorbed into the constant.  Thus (30.4) is not
+needed in this form.
 
 ## 4. Conditional theorem
 
@@ -99,7 +101,8 @@ log H ≤ exp( C_2 F(R) ).                                      (30.5)
 ```
 
 **Proof.**  By (30.2), `log H ≤ exp(C_0 F(R_bc))`.  Under (30.3),
-`R_bc≤R_bc^+≤CR`, and the comparison of note 34 gives
+`R_bc≤R_bc^+≤CR`; `F` is nondecreasing (note 34, §1.1), and the
+comparison of note 34 gives
 `F(R_bc)≤F(CR)≤C_1F(R)`, hence
 (30.5) with `C_2=C_0C_1`.  Under the `R^{1+ε}` form,
 `F(R_bc)≤(1+ε+o(1))F(R)`, and (30.5) follows with

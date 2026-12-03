@@ -151,11 +151,13 @@ not in `ConditionalN5.lean`.
    but not unconditionally; either take `(W)` as an explicit hypothesis
    or add a threshold `H ≥ H_0` and the analytic lemma.
 2. The comparison `F(R') ≤ C₁(C₀) F(R)` for the `C₀`-inflated radical
-   is not proved in Lean.  `conditional_n5_log_compare` takes it as an
-   explicit hypothesis; the compactness proof is still missing.
+   is proved on paper in note 34, but not in Lean.
+   `conditional_n5_log_compare` still takes it as an explicit
+   hypothesis.
 
-These are two analytic inputs; the arithmetic `H ≤ c*d`, `d ≤ H^{1-η}`
-link is the third.
+The remaining analytic input is the `(W)` transfer; the comparison is
+proved on paper.  The arithmetic `H ≤ c*d`, `d ≤ H^{1-η}` link is the
+third (non-analytic) input.
 
 Three interfaces are formalized in `ConditionalN5.lean`:
 
@@ -187,9 +189,9 @@ So Stage 5b now consists of deriving, from the five-term data:
    `rad(a*b*c) ≤ C₀ R`, not `≤ R`.  Applying
    `conditional_triple_bound_rad` with `R' = C₀ R` gives
    `log c ≤ exp(C F(C₀R))`; to return to `F(R)` one needs
-   `F(C₀R) ≤ C₁(C₀) F(R)`, which is **not** in `Comparison.lean`
-   (it only has `2 ≤ R' ≤ R`).  This is a genuine analytic/compactness
-   input, not just a Lean wrapper.
+   `F(C₀R) ≤ C₁(C₀) F(R)`.  This is proved on paper in note 34, but
+   **not** in `Comparison.lean` (which only has `2 ≤ R' ≤ R`); it
+   remains a Lean-formalization gap, not a mathematical one.
 
 ## Stage 6: statement
 
@@ -220,9 +222,9 @@ is stronger than the target `R_bc ≤ C₀ R` from notes 19/20.
 `conditional_n5_log_compare` closes this gap **logically**: it takes an
 explicit `R'` with `rad(a*b*c) ≤ R'` and the comparison hypothesis
 `F R' ≤ c1 * F R` for an arbitrary `c1 > 0`, and concludes
-`log H ≤ exp(C' F R)`.  What remains unproved is exactly that
-comparison (a compactness statement), the `(W)` transfer, and the
-arithmetic link `H ≤ c*d`, `d ≤ H^{1-η}`; none is hidden.
+`log H ≤ exp(C' F R)`.  The comparison is proved on paper (note 34)
+but not formalized; the `(W)` transfer and the arithmetic link
+`H ≤ c*d`, `d ≤ H^{1-η}` remain unproved; none is hidden.
 
 ## Risk
 
@@ -232,8 +234,8 @@ the remaining gaps are **not** only Lean engineering:
 
 - the `(W)` transfer from `|z| ≤ H^{1-η}` needs a threshold or an
   explicit hypothesis;
-- the `C₀` comparison `F(C₀R) ≤ C₁(C₀)F(R)` is not in Lean and is a
-  separate compactness argument;
+- the `C₀` comparison `F(C₀R) ≤ C₁(C₀)F(R)` is proved on paper
+  (note 34) but not in Lean;
 - the link `H ≤ c*d`, `d ≤ H^{1-η}` from the max data is not proved in
   Lean.
 
