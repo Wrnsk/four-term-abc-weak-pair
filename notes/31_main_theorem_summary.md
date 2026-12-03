@@ -19,7 +19,9 @@ T(H) = H / exp( (log H)^τ (log_2^* H)^α / D(H) ),
 ```
 
 where `log D(H) = o(log log H)` (or `D ≡ 1`).  The zero-sum pair
-`x_i+x_j=0` is **excluded**; the `z=0` case is open (note 29, §4).
+`x_i+x_j=0` is **excluded**; for `n=5` the `z=0` case reduces to
+`rad(H(H±1))≤CR` (H1_0) or is open (note 32), and for `n≥6` it is
+equivalent to the open no-small-pair core (note 33).
 
 The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
 
@@ -62,7 +64,7 @@ replace `R_bc` by `R`.
 - **Numerical records:** family A `R_bc/R = 3.438 → 8.678 → 29.145`;
   family B `153.374` for the note-24 triple (second `19.694` without
   an `H`-prime filter).  For the **note-29 universal triple** the
-  family-B record gives `R_bc^+/R ≈ 306.75`, not `153.374`; the latter
+  family-B data point gives `R_bc^+/R ≈ 306.7479`, not `153.374`; the latter
   belongs to the different `z=−1` triple.
 
 These are unconditional in the radical estimate, but still conditional
@@ -73,15 +75,14 @@ on Theorem 2.2 and on the pair condition.
 - **Theorem 2.2:** an axiom in Lean; a deep theorem in the paper.
 - **(H1):** the uniform radical estimate `R_bc^+≤CR`.  This is the
   S-unit-type problem of notes 19/26.  Fixed `S` gives `C(S)`, not a
-  uniform `C`.  The data give `C≥306.75` for the universal triple.
+  uniform `C`.  The data give `C≥306.7479` for the universal triple.
 - **(H2):** the compactness comparison; a separate analytic input.
 - **`z=0`:** if the only small pair has zero sum, the universal
-  reduction does not apply.  For `n=5` this case is covered separately:
-  the pair is `{1,-1}`, and Theorem 2.2 applies to the remaining
-  coprime triple (note 32).  For `n≥6`, note 33 descends by removing
-  `{1,-1}` pairs to a zero-pair-free core; if the core has a small
-  pair, the conditional theorem applies, otherwise the no-small-pair
-  case is open.
+  reduction does not apply.  For `n=5` it reduces to the auxiliary
+  estimate `rad(H(H±1))≤CR` (H1_0), or remains open (note 32); the
+  naive Theorem 2.2 application to the remaining triple bounds only
+  `c/a`, not `H`.  For `n≥6`, note 33 shows that `z=0` with no other
+  nonzero small pair is **equivalent** to the open no-small-pair core.
 - The Lean interfaces also take `(W)`, `H ≤ c*d`, and
   `d ≤ H^{1-η}` as explicit hypotheses.
 
@@ -92,12 +93,12 @@ For the **nonzero** small-pair regime, the combinatorial part for
 and the same estimate `R_bc^+ ≤ C R`.  The only mathematical gap there
 is (H1) (plus (H2) in the constant form).
 
-The `z=0` case for `n=5` is covered by Theorem 2.2 on the remaining
-triple (note 32); for `n≥6`, note 33 reduces it by descent to the
-open no-small-pair core.  It is not a new phenomenon, but it is not
-proved either.
+The `z=0` case for `n=5` is **not** closed: it reduces to H1_0
+`rad(H(H±1))≤CR`, or remains open (note 32).  For `n≥6`, note 33 shows
+that `z=0` with no other nonzero small pair is equivalent to the open
+no-small-pair core; it is not a new phenomenon, but it is not proved.
 
-The data give `C ≥ 306.75` for the universal triple; the
+The data give `C ≥ 306.7479` for the universal triple; the
 `R^{1+ε}` version is not refuted (the family-A examples have exponents
 `≈1.055` and `≈1.185`).  Whether a uniform constant exists is open.
 This is the S-unit/Ramanujan–Nagell wall of notes 25/26.
@@ -125,4 +126,5 @@ are on paper, not yet in Lean.
   numerical evidence, and a Lean development for `n=4` and the
   `n=5` interfaces.
 - The remaining gaps are the uniform radical estimate (H1), the
-  comparison (H2), and the zero-pair case `z=0`.
+  comparison (H2), the zero-pair case `z=0` (H1_0 for `n=5`,
+  no-small-pair core for `n≥6`), and the no-small-pair problem.
