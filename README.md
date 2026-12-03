@@ -102,9 +102,10 @@ This repository records:
     `≤R^{1+ε}`), the weakened `abcd` condition holds for every `n≥5`
     tuple with a nonzero small pair sum
     (`notes/30_conditional_n_ge_5.md`).  The combinatorial part is
-    complete in this regime; the remaining gaps are the radical
-    estimate (data: `C≥306.7479`), the `F(CR)` comparison, and the
-    `z=0` case (note 32 for `n=5`, note 33 for `n≥6`).
+    complete in this regime; the `F(CR)` comparison is proved in note
+    34, and the remaining gaps are the radical estimate
+    (data: `C≥306.7479`) and the `z=0` case (note 32 for `n=5`, note 33
+    for `n≥6`).
 21. A **main-theorem summary** collecting the conditional `n≥5`
     theorem, the unconditional cases, the numerical records and the
     Lean status (`notes/31_main_theorem_summary.md`).
@@ -118,6 +119,9 @@ This repository records:
     in the uncovered case `z=0` with no other nonzero small pair is
     **equivalent** to the open no-small-pair core, not a solution of it
     (`notes/33_zero_pair_descent.md`).
+24. The **`F`-comparison** `F(CR)≤C₁(C)F(R)` is proved by compactness;
+    the former hypothesis (H2) is no longer a gap
+    (`notes/34_F_comparison.md`).
 
 ## Status
 
@@ -181,6 +185,7 @@ This repository records:
       31_main_theorem_summary.md     -- summary: conditional theorem and status
       32_n5_zero_pair.md             -- n=5 zero pair: H1_0 or open
       33_zero_pair_descent.md        -- zero-pair descent to no-small-pair core
+      34_F_comparison.md             -- proof of F(CR)<=C1(C)F(R)
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -234,8 +239,9 @@ This repository records:
       `notes/21_obstruction_map.md`.
 - [ ] Lean formalization of the conditional `n = 5` theorem.  A related
       abstract `(W)`-transfer, the `n = 5` definitions, and Step-5
-      interfaces are done; the `(W)` transfer and the `C₀` comparison
-      remain (`notes/22_lean_n5_plan.md`).
+      interfaces are done; the `(W)` transfer remains, and the `C₀`
+      comparison is now proved on paper (note 34) but not yet in Lean
+      (`notes/22_lean_n5_plan.md`).
 - [x] Lean formalization of the Step-1 reduction of note 04
       (`lean/FourTermABC/Reduction.lean`, no `sorry`).
 - [x] Lean formalization of `rad` and the `R' | R` interface

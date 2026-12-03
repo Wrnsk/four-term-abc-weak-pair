@@ -187,7 +187,7 @@ the same barrier as `H`-on-`I` in note 24, with the division by
 | Case | Status | Missing input |
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
-| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29) covers both orientations; `|J|=2`/`|J|=4` small-pair subcases are stronger (notes 06/28) | `R_bc^+=rad(a(a+z))≤CR`, smallness, `F` comparison; Lean also `(W)`, `H≤c*d` |
+| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29) covers both orientations; `|J|=2`/`|J|=4` small-pair subcases are stronger (notes 06/28) | `R_bc^+=rad(a(a+z))≤CR`, smallness; the `F` comparison is proved (note 34); Lean also `(W)`, `H≤c*d` |
 | `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; naive Theorem 2.2 on the remaining triple bounds only `c/a`, not `H`; valid reduction uses `(1,H,-(H+1))` | auxiliary estimate `rad(H(H±1))≤CR` (H1_0), or open (note 32) |
 | `n ≥ 6`, zero small pair (`z=0`) | remove `{1,-1}` pairs to a zero-pair-free core (note 33); if no other nonzero small pair exists, the core has none, so this is equivalent to the no-small-pair problem | no-small-pair case |
 
@@ -221,6 +221,6 @@ interfaces.  Formally, the only unproved Lean **axiom** is
    Note 30 states the resulting conditional `n≥5` theorem.
 3. A Lean formalization of the conditional `n = 5` theorem, with
    `R_bc ≤ C R` as an explicit hypothesis, is feasible but still needs
-   the `F(C R)` comparison, the `(W)` transfer, and the `H≤c*d` link;
-   these are analytic/compactness and arithmetic inputs, not pure
+   the `(W)` transfer and the `H≤c*d` link; the `F(CR)` comparison is
+   proved (note 34).  These are arithmetic/analytic inputs, not pure
    engineering.

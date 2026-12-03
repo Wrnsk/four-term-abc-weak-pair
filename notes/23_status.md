@@ -33,8 +33,9 @@ The intended conditional `n = 5` theorem with `R_bc ≤ C₀ R` is **not**
 stated in Lean.  (The Lean interfaces use the stronger upper bound
 `rad(a*b*c) ≤ R'`.)  Three inputs are missing:
 
-1. the compactness comparison
-   `F(C₀ R) ≤ C₁(C₀) F(R)`;
+1. the compactness comparison `F(C₀ R) ≤ C₁(C₀) F(R)`: proved on
+   paper in note 34, but not yet formalized; the Lean interface
+   `conditional_n5_log_compare` still takes it as a hypothesis;
 2. the transfer from `|z| ≤ H^{1-η}` to `(W)` for the triple
    (requires a threshold `H ≥ H₀` or an explicit hypothesis);
 3. the link `H ≤ c*d` and `d ≤ H^{1-η}` from the `maxAbs5`/`N5Triple`
@@ -175,11 +176,12 @@ for some larger constant, or whether the ratio is unbounded, is open.
 - The zero-sum triple, the division by `d`, and the radical divisibility
   of the `n = 5` reduction are formalized.
 - The remaining gaps are:
-  - the `C₀` comparison is a compactness statement about `F`;
+  - the `C₀` comparison is proved on paper (note 34), but not yet
+    formalized in Lean;
   - the `(W)` transfer needs `exp((log c)^τ sqrt(log_2^* c)) ≤ H^η`,
     which holds only for large `H` (or under an extra hypothesis);
   - the link `H ≤ c*d`, `d ≤ H^{1-η}` from the max data is not proved.
-- The first two gaps are analytic; the third is arithmetic/combinatorial.
+- The `(W)` gap is analytic; the third is arithmetic/combinatorial.
   None is a missing case split, and none is just Lean engineering.
 - No claim is made that the five-term abc conjecture or the full
   conditional `n`-term theorem is proved.
