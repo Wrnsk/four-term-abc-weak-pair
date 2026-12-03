@@ -113,6 +113,14 @@ has sum at least `(H-1)/2`.  For each fixed `τ < 1` and `H ≥ H₀(τ)`,
 so no repartitioning to `|J| = 2` works.  The `H = 5` member is a
 universal witness for every `τ < 1`.
 
+For `|J| = 4`, note 28 shows that even when a pair containing `H` has
+a small sum (so the complementary pair also has a small sum), the
+natural zero-sum quadruple `(a,b,z,c+d)` is not pairwise coprime: in a
+pairwise-coprime zero-sum sextuple all terms are odd, so `z` and
+`c+d` are even.  Hence the four-term lemma does not apply; a
+non-coprime four-term lemma with small auxiliary terms would be
+needed.  This is a different obstruction from the `|J| = 3` case.
+
 For `|J| = 3`, "choose a pair" and "move one element" are the same
 operation; there is only one repartitioning to test.  The note checks
 all five pairs containing `H` and retracts an earlier averaging
