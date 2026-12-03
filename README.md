@@ -110,7 +110,11 @@ This repository records:
 22. The **`n=5` zero-pair case** is covered separately: the pair is
     `{1,-1}`, the remaining three terms form a coprime abc triple, and
     Theorem 2.2 applies with radical `≤R` (`notes/32_n5_zero_pair.md`).
-    So `n=5` has no `z=0` gap; for `n≥6` the zero-pair case is open.
+    So `n=5` has no `z=0` gap.
+23. **Zero-pair descent**: removing a zero pair `{1,-1}` reduces `n` by
+    two and preserves `H`.  Iterating reaches a zero-pair-free core;
+    the `z=0` case is not a new phenomenon, it reduces to the open
+    no-small-pair core (`notes/33_zero_pair_descent.md`).
 
 ## Status
 
@@ -173,6 +177,7 @@ This repository records:
       30_conditional_n_ge_5.md       -- conditional n>=5 theorem (R_bc<=CR)
       31_main_theorem_summary.md     -- summary: conditional theorem and status
       32_n5_zero_pair.md             -- n=5 zero-pair case via Theorem 2.2
+      33_zero_pair_descent.md        -- zero-pair descent to no-small-pair core
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
