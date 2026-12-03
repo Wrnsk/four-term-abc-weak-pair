@@ -78,8 +78,10 @@ on Theorem 2.2 and on the pair condition.
 - **`z=0`:** if the only small pair has zero sum, the universal
   reduction does not apply.  For `n=5` this case is covered separately:
   the pair is `{1,-1}`, and Theorem 2.2 applies to the remaining
-  coprime triple (note 32).  For `n≥6` it is open (it contains the
-  no-small-pair four-term problem).
+  coprime triple (note 32).  For `n≥6`, note 33 descends by removing
+  `{1,-1}` pairs to a zero-pair-free core; if the core has a small
+  pair, the conditional theorem applies, otherwise the no-small-pair
+  case is open.
 - The Lean interfaces also take `(W)`, `H ≤ c*d`, and
   `d ≤ H^{1-η}` as explicit hypotheses.
 
@@ -91,8 +93,9 @@ and the same estimate `R_bc^+ ≤ C R`.  The only mathematical gap there
 is (H1) (plus (H2) in the constant form).
 
 The `z=0` case for `n=5` is covered by Theorem 2.2 on the remaining
-triple (note 32); for `n≥6` it is open and is not a technicality (see
-note 29, §4).
+triple (note 32); for `n≥6`, note 33 reduces it by descent to the
+open no-small-pair core.  It is not a new phenomenon, but it is not
+proved either.
 
 The data give `C ≥ 306.75` for the universal triple; the
 `R^{1+ε}` version is not refuted (the family-A examples have exponents

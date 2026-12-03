@@ -189,7 +189,7 @@ the same barrier as `H`-on-`I` in note 24, with the division by
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
 | `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29) covers both orientations; `|J|=2`/`|J|=4` small-pair subcases are stronger (notes 06/28) | `R_bc^+=rad(a(a+z))≤CR`, smallness, `F` comparison; Lean also `(W)`, `H≤c*d` |
 | `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; remaining triple; Theorem 2.2 with radical `≤R` (note 32) | none beyond Theorem 2.2 |
-| `n ≥ 6`, zero small pair (`z=0`) | **open**; removing the pair leaves `n-2≥4` terms with no guaranteed small pair (note 29, §4) | new argument |
+| `n ≥ 6`, zero small pair (`z=0`) | descend by removing `{1,-1}` pairs to a zero-pair-free core (note 33); if the core has a small pair, the conditional theorem applies; otherwise the no-small-pair case is open | no-small-pair case |
 
 The Lean development covers `n = 4`, the abstract transfer
 `conditional_triple_bound_rad` (which assumes `(W)`, not note 20's

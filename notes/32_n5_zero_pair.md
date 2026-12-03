@@ -56,10 +56,10 @@ For `n = 5`:
 - zero small pair sum: Theorem 2.2 on the complementary triple, with
   `R_3 ≤ R`; no (H1) needed.
 
-So the `n=5` case has **no `z=0` gap**.  For `n ≥ 6`, removing a zero
-pair leaves `n-2 ≥ 4` terms summing to zero, with no guaranteed small
-pair; that case remains open (it contains the no-small-pair four-term
-problem).
+So the `n=5` case has **no `z=0` gap**.  For `n ≥ 6`, note 33 iterates
+the removal of `{1,-1}` pairs to a zero-pair-free core; the case then
+reduces to the no-small-pair core, which is open (it contains the
+no-small-pair four-term problem).
 
 ## 4. What this does not do
 
