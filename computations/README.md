@@ -106,7 +106,9 @@ Several versions:
   S-smooth `a` and `a+2` (`S <= 47`), `H=2a+3` prime, up to
   `a <= 10^13`;
 - `search_familyB_squares.py` — the square sub-case `a=x^2`,
-  `x^2+2` S-smooth, up to `x <= 10^8`.
+  `x^2+2` S-smooth, up to `x <= 10^8`;
+- `enumerate_x2_plus_2.py` — complete enumeration of
+  `x^2+2 = 2^a·3^b·17^c·41^d ≤ 10^16` (14 solutions).
 
 With `H <= 10^7`, family A has maximum `6.877` at `H=13721` and family
 B has maximum `5.196` at `H=140453`; no larger ratios appear up to

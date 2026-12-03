@@ -85,7 +85,8 @@ The ratio is the family-B ratio of note 19.  The old maximum `5.196`
 at `H=140453` is not the record: a targeted family-B search
 (`S≤53`, `a≤10^12`) finds `R''/R = 153.374` at
 `a = 7 263 025`, `H = 14 526 053`.  So family B also refutes any small
-constant.
+constant.  Both records have `a=x^2`; the structure is the
+Ramanujan–Nagell equation `x^2+2=S-smooth` of note 25.
 
 ## 3. Conditional consequence
 
