@@ -1,22 +1,28 @@
-# A general reduction for every `n ≥ 5`
+# A general reduction for `n ≥ 5` with a nonzero small pair sum
 
 Notes 24/28 treated `|J| = 3` and `|J| = 4` separately.  In fact the
-same small-singleton triple works for **every** `n ≥ 5`, whichever side
-contains `H`.  The only remaining input is the radical estimate, not a
-combinatorial case.
+same small-singleton triple works whenever the small pair has a
+**nonzero** sum, whichever side contains `H`.
+
+The case of a zero small pair sum (`z = 0`, e.g. the pair `{1,−1}`) is
+**not** covered; it is a separate open case (see §4).  The earlier
+notes 05/06/20/24 all exclude `z = 0` for this reason.
 
 ## 1. Setup
 
-Let `H = max_i |x_i|`, attained at an index in one of the two sides.
-Let `L` be the side containing that maximal element and `M` the other
-side; put
+Let `H = max_i |x_i| ≥ 2`, attained at an index in one of the two
+sides.  The weakened condition supplies a small pair; assume its sum
+is **nonzero**.  Choose the partition so that either `M` is that pair
+(if `H` is outside it) or `M` is its complement (if `H` is inside it).
+In both cases
 
 ```
-z := Σ_{i∈M} x_i,        |z| small,
+z := Σ_{i∈M} x_i  ≠ 0
 ```
 
-which is small by the ambient `abcd` condition.  Since the total sum is
-zero,
+is, up to sign, the small pair sum, so `0 < |z| ≤ T(H)`.  Let `L` be
+the other side, containing the maximal element.  Since the total sum
+is zero,
 
 ```
 Σ_{i∈L} x_i = -z.
@@ -39,8 +45,14 @@ The term `z` is small; `a` has size `H`; `w` has size
 
 This covers both orientations:
 
-- `H` on `J`: `L = J`, `M = I`, `z = Σ_I x_i`, `w = Σ(J\{a})`;
-- `H` on `I`: `L = I`, `M = J`, `z = Σ_J x_j`, `w = Σ(I\{a})`.
+- `H` on the complement of the small pair: `L` is the complement,
+  `z` is the small pair sum, `w` is the sum of the other terms in `L`;
+- `H` on the small pair: `L` is the pair, `M` its complement, `z` is
+  the complement sum (the pair sum up to sign), and `w` is the other
+  element of the pair.
+
+In the second orientation `w` is an original term, so `R_bc≤R`; this
+is the note 06/28 small-pair subcase.
 
 ## 2. The divided triple
 
@@ -58,7 +70,9 @@ gcd(z',w')=gcd(z,a+z)/d=gcd(z,a)/d=1,
 gcd(a',w')=gcd(a,a+z)/d=gcd(a,z)/d=1.
 ```
 
-The smallest absolute value is at most `|z'| ≤ |z|`, and the largest is
+For `H ≥ 2|z|` (which holds for large `H`, since `|z|≤T(H)<H/2`;
+small `H` is compact), `|w|=|a+z| ≥ H-|z| > |z|`, so `z'` is the
+smallest of the three terms.  The largest is
 `c' = max(|a'|,|w'|)`, with
 
 ```
@@ -79,34 +93,43 @@ R_bc = rad(a'·w') ≤ rad(a(a+z)).                             (29.3)
 ```
 
 Since `c' ≥ H/d` and `|z'| = |z|/d`, we have `c'/|z'| ≥ H/|z|`; using
-`c' ≤ 2H/d` and the `log_2^*` absorption of note 04, Steps 3–4,
+`c' ≤ 2H/d` and the `log_2^*` absorption of note 14/15 (with the
+standing hypothesis `log D(H) = o(log log H)` or `D ≡ 1`),
 
 ```
 log H ≤ exp(C F(R_bc))                                       (29.4)
 ```
 
-for a constant `C`.
+for a constant `C` depending on `κ, τ, α` and the rate of `D`.
 
 ## 3. Consequence
 
-For every `n ≥ 5`, the case reduces to the single radical estimate
+For every `n ≥ 5` tuple with a **nonzero** small pair sum, the case
+reduces to the single radical estimate
 
 ```
-R_bc = rad(a(a+z)) ≤ C R      (or R_bc ≤ R^{1+o(1)}),        (29.5)
+R_bc^+ := rad(a(a+z)) ≤ C R      (or R_bc^+ ≤ R^{1+ε}),        (29.5)
 ```
 
-plus the `F(C R)` comparison and `|z| ≤ H^{1-η}`.  There is **no**
-separate `|J| = 2`, `|J| = 3`, `|J| = 4`, or `|J| ≥ 5` combinatorial
-case.
+plus the `F(C R)` comparison.  There is no separate `|J|` case in
+this regime.
 
-- `H` on `J`: this is the general form of notes 06/24/28.
-- `H` on `I`: this is the form of note 19, with `z` the complementary
-  sum.
-- If a small pair exists (`|J| = 2`), note 06 gives an **unconditional**
-  bound and is stronger than (29.5); it is a subcase, not a separate
-  combinatorial branch.
+- If `H` is on the small pair, `R_bc = rad(aw) | R`, so `C = 1`
+  suffices; this is the note 06/28 small-pair subcase.
+- If `H` is off the small pair, `a+z = -(sum of the other terms in
+  L)` is auxiliary, and `R_bc^+` may exceed `R`.
 
-The radical `R_bc = rad(a(a+z))` contains the auxiliary sum
-`a+z = -(sum of the other terms on the large side)`; it may exceed `R`,
-and controlling it is the same `S`-unit-type problem as notes 19/26.
-The combinatorial map for `n ≥ 5` is complete.
+## 4. The `z = 0` case is open
+
+If the only small pair has sum `0`, then `z=0`, `d=|a|`, and the
+divided triple has a zero term.  Theorem 2.2 cannot be applied, and the
+reduction gives nothing.  This is not a technicality: every coprime
+triple `a+b=c` embeds as `(1,−1,c,−a,−b)`, a pairwise-coprime
+zero-sum 5-tuple with a zero small pair; the construction would then
+imply an unconditional subexponential abc bound, which is not known
+(note 05, §5).  The `z=0` case is therefore a genuine open case, not
+covered by this note.
+
+The radical `R_bc^+` contains the auxiliary sum
+`a+z = -(sum of the other terms on the large side)`; controlling it is
+the same `S`-unit-type problem as notes 19/26.

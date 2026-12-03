@@ -1,25 +1,27 @@
 # Main results and the conditional `n ≥ 5` theorem
 
-This note collects the main results of the project in one place.  It is
-a summary, not a new proof.
+This note collects the main results of the project.  It is a summary,
+not a new proof.
 
 ## 1. The setting
 
 Let `x_1, ..., x_n` be pairwise coprime nonzero integers with
 
 ```
-x_1 + ... + x_n = 0,        H = max_i |x_i|,
+x_1 + ... + x_n = 0,        H = max_i |x_i| ≥ 2,
 ```
 
-and suppose the weakened pair condition: for every pair `i,j`,
+and suppose the weakened pair condition: there exist `i<j` with
 
 ```
-|x_i + x_j| ≤ T(H),
-T(H) = H / exp( (log H)^τ (log_2^* H)^α / D(H) ).
+0 < |x_i + x_j| ≤ T(H),
+T(H) = H / exp( (log H)^τ (log_2^* H)^α / D(H) ),
 ```
 
-The four-term case `n=4` is the main theorem of note 04; the present
-summary concerns `n ≥ 5`.
+where `log D(H) = o(log log H)` (or `D ≡ 1`).  The zero-sum pair
+`x_i+x_j=0` is **excluded**; the `z=0` case is open (note 29, §4).
+
+The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
 
 ## 2. Conditional theorem
 
@@ -27,13 +29,13 @@ summary concerns `n ≥ 5`.
 
 - Theorem 2.2 of Pasten–Sepúlveda-Manso (the only unproved Lean axiom);
 - **(H1)** there is a constant `C` such that for the universal triple
-  of note 29,
+  of note 29 (chosen nonzero small pair),
   ```
-  R_bc = rad(a(a+z)) ≤ C R,        R = rad(x_1 · ... · x_n),
+  R_bc^+ = rad(a(a+z)) ≤ C R,        R = rad(x_1 · ... · x_n),
   ```
-  or the weaker `R_bc ≤ R^{1+o(1)}`;
+  or: for every `ε>0`, `R_bc^+ ≤ R^{1+ε}`;
 - **(H2)** in the constant form, `F(C R) ≤ C_1(C) F(R)` for `R ≥ 2`
-  (not needed in the `o(1)` form).
+  (not needed in the `R^{1+ε}` form).
 
 Then there is a constant `C_2` such that
 
@@ -41,40 +43,56 @@ Then there is a constant `C_2` such that
 log H ≤ exp(C_2 F(R)).                                       (31.1)
 ```
 
-In particular, the weakened `abcd` condition holds for every `n ≥ 5`.
+This covers every `n ≥ 5` tuple with a **nonzero** small pair sum.
+The partition is chosen using the small pair: `M` is the pair if `H`
+is outside it, and the complement if `H` is inside it.
 
 The proof is in note 30: note 29 gives the universal small-singleton
 triple, Theorem 2.2 bounds `H` in terms of `R_bc`, and (H1)+(H2)
 replace `R_bc` by `R`.
 
-## 3. What is unconditional
+## 3. What is proved without the radical estimate
 
-- **`n = 4`:** the four-term theorem is proved in note 04 and
-  formalized in Lean, conditional only on `theorem_2_2`.
-- **`n = 5`, `|J| = 2`:** note 06, conditional on Theorem 2.2.
-- **`|J| = 4` with a small pair containing `H`:** the theorem applies
-  with `R_bc = rad(ab) ≤ R`; no radical estimate is needed (note 28).
+- **`n = 4`:** note 04, conditional on `theorem_2_2` and the weakened
+  pair condition (the `(W)` hypothesis in Lean).
+- **`n = 5`, `|J| = 2`, `H` on the pair:** note 06; the theorem
+  radical is `rad(ab)≤R`.
+- **`|J| = 4` with a small pair containing `H`:** `R_bc=rad(ab)≤R`
+  (note 28).
 - **Numerical records:** family A `R_bc/R = 3.438 → 8.678 → 29.145`;
-  family B `153.374` (second `19.694` without an `H`-prime filter).
-  These are computations, not proofs.
+  family B `153.374` for the note-24 triple (second `19.694` without
+  an `H`-prime filter).  For the **note-29 universal triple** the
+  family-B record gives `R_bc^+/R ≈ 306.75`, not `153.374`; the latter
+  belongs to the different `z=−1` triple.
 
-## 4. What is conditional
+These are unconditional in the radical estimate, but still conditional
+on Theorem 2.2 and on the pair condition.
+
+## 4. What is conditional / open
 
 - **Theorem 2.2:** an axiom in Lean; a deep theorem in the paper.
-- **(H1):** the uniform radical estimate.  This is the S-unit-type
-  problem of notes 19/26.  Fixed `S` gives `C(S)`, not a uniform `C`.
+- **(H1):** the uniform radical estimate `R_bc^+≤CR`.  This is the
+  S-unit-type problem of notes 19/26.  Fixed `S` gives `C(S)`, not a
+  uniform `C`.  The data give `C≥306.75` for the universal triple.
 - **(H2):** the compactness comparison; a separate analytic input.
+- **`z=0`:** if the only small pair has zero sum, the reduction does
+  not apply.  This case includes embeddings of arbitrary coprime
+  triples `a+b=c` as `(1,−1,c,−a,−b)`, and is open.
 - The Lean interfaces also take `(W)`, `H ≤ c*d`, and
   `d ≤ H^{1-η}` as explicit hypotheses.
 
-## 5. The single remaining wall
+## 5. The remaining walls
 
-The combinatorial part for `n ≥ 5` is complete (note 29): every case
-reduces to the same triple and the same estimate `R_bc ≤ C R`.  The
-only mathematical gap is (H1).
+For the **nonzero** small-pair regime, the combinatorial part for
+`n ≥ 5` is complete (note 29): every case reduces to the same triple
+and the same estimate `R_bc^+ ≤ C R`.  The only mathematical gap there
+is (H1) (plus (H2) in the constant form).
 
-The data give `C ≥ 153.374`; the `o(1)` version
-`R_bc ≤ R^{1+o(1)}` is not refuted (the examples have exponents
+The `z=0` case is a separate open problem; it is not a technicality
+(see note 29, §4).
+
+The data give `C ≥ 306.75` for the universal triple; the
+`R^{1+ε}` version is not refuted (the family-A examples have exponents
 `≈1.055` and `≈1.185`).  Whether a uniform constant exists is open.
 This is the S-unit/Ramanujan–Nagell wall of notes 25/26.
 
@@ -94,10 +112,11 @@ are on paper, not yet in Lean.
 
 ## 7. Honest assessment
 
-- The project does **not** prove the abc conjecture or the full
-  weakened `abcd` condition.
-- It gives a complete combinatorial reduction of `n ≥ 5` to one
-  radical estimate, plus a conditional theorem, numerical evidence,
-  and a Lean development for `n = 4` and the `n = 5` interfaces.
-- The remaining gap is a deep number-theoretic estimate, not a missing
-  case split or a formalization detail.
+- The project does **not** prove abc or the full weakened `abcd`
+  condition.
+- It gives a combinatorial reduction of the nonzero-small-pair
+  `n ≥ 5` regime to one radical estimate, a conditional theorem,
+  numerical evidence, and a Lean development for `n=4` and the
+  `n=5` interfaces.
+- The remaining gaps are the uniform radical estimate (H1), the
+  comparison (H2), and the zero-pair case `z=0`.

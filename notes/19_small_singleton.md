@@ -159,6 +159,12 @@ H      = 14 526 053   (prime, H ≡ 5 mod 12),
 R_bc/R = 153.374004856... .
 ```
 
+This `153.374` is for the note-24 triple with `z=-1` (the sum of the
+three `I`-terms).  For the note-29 universal triple, which uses the
+small pair `(-1,-1)` with sum `-2`, the same tuple gives
+`R_bc^+ = rad(H(H-2))` and
+`R_bc^+/R = (H-2)/47355 ≈ 306.75`; the two triples are different.
+
 **Square structure.**  Both family-B records have `a=x^2` with
 `x≡±1 (mod 6)` (so `a≡1 mod 6`):
 
