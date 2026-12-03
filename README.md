@@ -62,6 +62,9 @@ This repository records:
 14. The `|J| = 3` case reduces to the **same small-singleton barrier**
     as `H`-on-`I`, with the auxiliary radical `R'' = rad(z·a·(z+a))`
     (`notes/24_J_ge_3_reduction.md`).
+15. The family-B square records reduce to the **Ramanujan–Nagell
+    equation** `x²+2 = S-smooth`; a complete list for
+    `S={2,3,17,41}` is in `notes/25_ramanujan_nagell.md`.
 
 ## Status
 
@@ -113,6 +116,7 @@ This repository records:
       22_lean_n5_plan.md             -- Lean plan for conditional n=5
       23_status.md                   -- status after Lean/review cycles
       24_J_ge_3_reduction.md         -- |J|=3 reduces to the same barrier
+      25_ramanujan_nagell.md         -- square examples and x^2+2=S-smooth
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -128,6 +132,7 @@ This repository records:
       search_prime_power_neighbors.py -- prime-power neighbour ratios
       search_familyB_smooth.py       -- family-B smooth-neighbour ratios
       search_familyB_squares.py      -- family-B square sub-case
+      enumerate_x2_plus_2.py         -- complete x^2+2=S-smooth list
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
     lean/

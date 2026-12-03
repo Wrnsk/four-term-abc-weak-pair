@@ -69,7 +69,9 @@ R''/R = 153.374004856... .
 
 Both family-B records are squares (`x=265, 2695`) with `x^2+2` smooth;
 a square search over `x≤10^8` (282 397 smooth `x`, 7 hits) finds no
-larger value.  This is a sparse Ramanujan–Nagell-type structure.
+larger value.  This is a sparse Ramanujan–Nagell-type structure; for
+`S={2,3,17,41}` the complete list of `x^2+2` S-smooth up to `10^16`
+has 14 solutions, with `x=2695` the largest (note 25).
 
 So the earlier constant conjecture `R''/R ≤ 4573/665` is **false**,
 and any common constant would have to be at least `153.374`.  The
