@@ -119,8 +119,8 @@ where `a'` is the smallest of `|z_1|, |a_1|, |w|`.  Assume:
 1. `(W)` holds and `c' > 1`;
 2. `R_bc ≤ C R` (the stronger `R'' ≤ C R` is also sufficient);
 3. there is an integer `R' ≥ C R` with
-   `F(R') ≤ c_1 · F(R)` for some `c_1 > 0` (the compactness comparison
-   of note 20, Step 4);
+   `F(R') ≤ c_1 · F(R)` for some `c_1 > 0` (the comparison is proved
+   in note 34);
 4. `d ≤ H^{1-η}` for some `0 < η < 1`.
 
 Then applying the triple transfer with `R'` gives
