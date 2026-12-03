@@ -115,11 +115,12 @@ universal witness for every `τ < 1`.
 
 For `|J| = 4`, note 28 gives a **positive** reduction when a pair
 containing `H` has a small sum `s`: the triple `(s,-a,-b)` is
-pairwise coprime, and Theorem 2.2 applies directly.  The auxiliary
-radical is `rad(s)·rad(a)·rad(b) ≤ R·|s|`, so only the small pair sum
-`s` is new.  The full quadruple `(a,b,z,c+d)` need not be pairwise
-coprime; that parity issue only affects the complement case, which is
-not used because `H` is on the pair.
+pairwise coprime, and Theorem 2.2 applies directly.  The theorem
+radical is `R_bc = rad(|a|·|b|) ≤ R`; the small sum `s` is **not** in
+the radical, so there is no `rad(s)` or `R·|s|` factor.  The full
+quadruple `(a,b,z,c+d)` need not be pairwise coprime; that parity
+issue only affects the complement case, which is not used because `H`
+is on the pair.
 
 For `|J| = 3`, "choose a pair" and "move one element" are the same
 operation; there is only one repartitioning to test.  The note checks
@@ -186,8 +187,8 @@ the same barrier as `H`-on-`I` in note 24, with the division by
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
 | `n = 5`, `|J| = 2`, `H` on `J` | note 06, conditional | Theorem 2.2 |
-| `n = 5`, `H` on `I` | `2+2+1` regrouping keeps `H`; conditional on `R_bc≤CR` (plus `(W)`, `F` comparison, `H≤c*d`) | radical estimate, `(W)`/smallness, `F` comparison, `H≤c*d` link |
-| `|J| = 3` | same radical barrier as `H`-on-`I` (note 24) | `R_bc≤CR`, `(W)`, `F` comparison, `H≤c*d` |
+| `n = 5`, `H` on `I` | `2+2+1` regrouping keeps `H`; conditional on `R_bc≤CR`, `|z|≤H^{1-η}`, `F` comparison | radical estimate, smallness, `F` comparison; Lean also needs `(W)`, `H≤c*d` |
+| `|J| = 3` | same radical barrier as `H`-on-`I` (note 24) | `R_bc≤CR`, smallness, `F` comparison; Lean also `(W)`, `H≤c*d` |
 | `|J| = 4`, small pair with `H` | **reduced** to Theorem 2.2 with `R_bc=rad(ab)≤R` (note 28) | none beyond Theorem 2.2 |
 | `|J| = 4`, complement / `|J| ≥ 5` | open | new reduction or radical estimate |
 

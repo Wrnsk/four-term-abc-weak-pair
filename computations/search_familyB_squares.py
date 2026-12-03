@@ -2,15 +2,16 @@
 
 For a=x^2, H=2x^2+3,
 
-    R''/R = rad(2(x^2+1)) / (rad(x) * rad(x^2+2)).
+    R_bc/R = rad(2(x^2+1)) / (rad(x) * rad(x^2+2)).
 
 The known records are squares:
   x=265  -> a=70225,   a+2=3^5*17^2,   ratio 5.196;
   x=2695 -> a=7263025, a+2=3^11*41,    ratio 153.374.
 
-This script searches S-smooth x with S-smooth x^2+2, H prime, and
+This script searches S-smooth x with S-smooth x^2+2 (no primality
+condition on H: note 18's family is defined for all H≡5 mod12) and
 factors x^2+1 to compute the exact ratio.  Only x≡±1 mod6 are valid
-family-B tuples (a=x^2≡1 mod6); even x give a≡4 mod6 and a
+family-B tuples (a=x^2≡1 mod6); even x give a≡0 or 4 mod6 and a
 non-coprime six-term tuple.  XMAX=3,037,000,499 is the largest x with
 H=2x^2+3 < 2^64, so the Miller-Rabin bases are deterministic.
 """
@@ -126,8 +127,8 @@ def main():
         if not is_smooth(y):
             continue
         H = 2 * x * x + 3
-        if not is_prime(H):
-            continue
+        # note 18 family is defined for every H = 5 mod 12;
+        # primality of H is not required.
         r1 = rad_factor(2 * (x * x + 1))
         rx = rad_smooth(x)
         ry = rad_smooth(y)

@@ -105,12 +105,13 @@ Several versions:
 - `search_prime_power_neighbors.py` — sub-case `a=p^k`, `k >= 2`
   (including `p^2` up to `p <= sqrt(10^15)`);
 - `search_familyB_smooth.py` — streaming family-B search over
-  S-smooth `a` and `a+2` (`S <= 47`), `H=2a+3` prime, up to
-  `a <= 10^13`;
+  S-smooth `a` and `a+2` (`S <= 47`), no `H`-prime filter (note 18's
+  family is defined for all `H≡5 mod 12`), up to `a <= 10^13`;
+  140 hits, max `153.374`, second `19.694`;
 - `search_familyB_squares.py` — the square sub-case `a=x^2`,
   `x^2+2` S-smooth (`S <= 61`), streaming up to
   `x <= 3,037,000,499` (`H < 2^64`); only `x ≡ ±1 mod 6` are valid
-  family-B tuples; 6 hits, max at `x=2695`;
+  family-B tuples; 15 hits, max at `x=2695`;
 - `enumerate_x2_plus_2.py` — complete enumeration of
   `x^2+2 = 2^a·3^b·17^c·41^d ≤ 10^16` (14 solutions).
 

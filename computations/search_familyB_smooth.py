@@ -2,17 +2,19 @@
 
 With a=(H-3)/2, H=2a+3,
 
-    R''/R = rad(2(a+1)) / (rad(a) * rad(a+2)).
+    R_bc/R = rad(2(a+1)) / (rad(a) * rad(a+2)).
 
 Large ratios require a and a+2 to be S-smooth (small denominators) and
 a+1 to have a large radical.  The old maximum 5.196 at H=140453 has
 a=5^2*53^2, a+2=3^5*17^2, a+1=2*35113.  The search below finds
 a=7,263,025=5^2*7^4*11^2, a+2=3^11*41, H=14,526,053 prime,
-R''/R=153.374.
+R_bc/R=153.374.  Note 18's family is defined for all H≡5 mod12, so no
+primality filter is applied; the second value is 19.694 at
+a=9,447,152,317 (composite H).
 
 The smooth numbers are generated as a stream (no large list), so N can
-be increased without huge memory.  With S<=47 and N=10^13 the maximum
-is still 153.374.
+be increased without huge memory.  With S<=47 and N=10^13 there are
+140 hits and the maximum is still 153.374.
 """
 
 from math import gcd
@@ -128,8 +130,8 @@ def main():
         if not is_smooth(b):
             continue
         H = 2 * a + 3
-        if not is_prime(H):
-            continue
+        # note 18 family is defined for every H = 5 mod 12;
+        # primality of H is not required.
         r1 = rad_factor(2 * (a + 1))
         ra = rad_smooth(a)
         rb = rad_smooth(b)

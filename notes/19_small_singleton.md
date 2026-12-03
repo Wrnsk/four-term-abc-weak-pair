@@ -140,8 +140,12 @@ Since `rad(z)=rad(-1)=1`, the old `R_abc` and `R_bc` coincide; the
 family-B numbers are unaffected by the correction.
 
 The old maximum `5.196` at `H=140453` (`a=5^2·53^2`,
-`a+2=3^5·17^2`) is not the record.  A targeted search
-(`S≤53`, `a≤10^12`, 12 036 382 smooth `a`, 72 hits) finds
+`a+2=3^5·17^2`) is not the record.  Note 18's family is defined for
+**every** `H≡5 (mod 12)`, not only prime `H`; the ratio formula does not
+use primality of `H`.  A targeted search without the `H`-prime filter
+(`S≤47`, `a≤10^13`, 140 hits) finds the same record, with second
+`19.694` at `a=9 447 152 317` (composite `H`); the prime-`H` subset
+(`S≤53`, `a≤10^12`, 72 hits) also gives `153.374`.  The record is
 
 ```
 a      = 7 263 025 = 5^2 · 7^4 · 11^2,        rad(a)   = 385,
@@ -165,11 +169,12 @@ ratios require `x` and `x^2+2` S-smooth; this is a Ramanujan–Nagell /
 S-unit condition (notes 25/26).
 
 A square search with `S≤61` must restrict to `x≡±1 mod6`; even `x`
-give `a≡4 mod6`, not a family-B tuple (the six-term tuple fails
+give `a≡0` or `4 mod6`, not a family-B tuple (the six-term tuple fails
 pairwise coprimality and the printed ratio is off by a factor 2).
-With the correct restriction, `x=1,5,7,23,265,2695` are the hits up to
-`x=3,037,000,499` (the largest `x` with `H<2^64`), and the maximum is
-still `153.374` at `x=2695`; the second is `5.196` at `x=265`.
+With the correct restriction and no `H`-prime filter, there are 15
+hits up to `x=3,037,000,499` (the largest `x` with `H<2^64`); the
+maximum is still `153.374` at `x=2695`, the second `5.196` at
+`x=265`.  The `H`-prime subset is `x=1,5,7,23,265,2695`.
 
 ## 5. What is needed
 

@@ -74,7 +74,7 @@ This repository records:
     no uniform `C` follows; a uniform radical estimate is a sufficient
     deep missing input (`notes/26_sunit_finiteness.md`).
 17. The **`2+2+1` regrouping keeps `H`**: it gives the triple
-    `(z, x_1, x_2+x_3)` with theorem radical
+    `(-z, x_1, x_2+x_3)` with theorem radical
     `R_bc = rad(x_1·(x_1-z))`.  The earlier claim that no regrouping
     keeps `H` was false; the obstruction is the quantitative estimate
     `R_bc ≤ C R` (`notes/27_auxiliary_sum_barrier.md`).
@@ -132,7 +132,7 @@ This repository records:
       17_H_on_I_obstruction.md       -- no-go for repartitioning H-on-I
       18_J_ge_3_recursion.md         -- no-go for |J|>=3 (infinite family)
       19_small_singleton.md          -- new-radical obstruction for singleton route
-      20_conditional_singleton.md    -- conditional lemma: R''<=CR suffices
+      20_conditional_singleton.md    -- conditional lemma: R_bc<=CR suffices
       21_obstruction_map.md          -- map of the n>=5 open cases
       22_lean_n5_plan.md             -- Lean plan for conditional n=5
       23_status.md                   -- status after Lean/review cycles

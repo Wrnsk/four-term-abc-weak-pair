@@ -16,13 +16,13 @@ x₀ + x₁ + x₂ + x₃ + x₄ = 0,
 H = max_i |x_i|,   H attained on I = {0,1,2},
 z = x₀ + x₁ + x₂,   |z| small,
 d = gcd(z, x₀),
-R'' = rad(z · x₀ · (x₀ - z)).
+R_bc = rad(x₀ · (x₀ - z)),      R'' = rad(z) · R_bc (upper bound).
 ```
 
 The target is
 
 ```
-log H ≤ exp(C F R),   assuming R'' ≤ C₀ R.
+log H ≤ exp(C F R),   assuming R_bc ≤ C₀ R.
 ```
 
 ## Stage 1 (done): definitions
@@ -113,10 +113,10 @@ which gives `H ≤ c * d` once `x = X * d` and `H = x.natAbs`.
 
 ## Stage 5b: assembly
 
-Assume the radical hypothesis `R'' ≤ C₀ R` and the smallness hypothesis
-`|z| ≤ H^{1-η}` (or directly `(W)` for the triple).  Let `R'` be an
-integer upper bound for `C₀ R`.  Stage 4 gives
-`rad(a*b*c) ∣ R''`, hence `rad(a*b*c) ≤ R'`.  Apply
+Assume the target radical hypothesis `R_bc ≤ C₀ R`; the current Lean
+interface uses the stronger `R'' ≤ C₀ R` (with `R''=rad(z)R_bc`) and
+`rad(a*b*c) ∣ R''`.  Let `R'` be an integer upper bound for `C₀ R`.
+Stage 4 gives `rad(a*b*c) ∣ R''`, hence `rad(a*b*c) ≤ R'`.  Apply
 `conditional_triple_bound_rad` **with `R'`**, not with `R`:
 
 ```
@@ -215,8 +215,8 @@ triple) is a design choice; the cleanest is to state `(W)` for the triple
 **Current Lean interfaces.**  `conditional_n5_of_abc` and
 `conditional_n5_log` assume `rad(a*b*c) ≤ R`.  This is the **upper
 bound** for the theorem's sharp radical `rad(bc)`; the Lean hypothesis
-is stronger and sufficient, but not the sharp form.  It is also not
-literally `R'' ≤ C₀ R` from notes 19/20.
+is stronger and sufficient, but not the sharp form; in particular it
+is stronger than the target `R_bc ≤ C₀ R` from notes 19/20.
 `conditional_n5_log_compare` closes this gap **logically**: it takes an
 explicit `R'` with `rad(a*b*c) ≤ R'` and the comparison hypothesis
 `F R' ≤ c1 * F R` for an arbitrary `c1 > 0`, and concludes

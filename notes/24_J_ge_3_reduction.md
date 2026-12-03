@@ -62,11 +62,15 @@ c' ≥ H/d,        hence        H ≤ c' · d.               (24.2)
 
 ## 2. The auxiliary radical
 
-The theorem's radical of the divided triple is
+The theorem radical of the divided triple is `rad(a_1 · w)`, which
+divides
 
 ```
 R_bc = rad(a · (z + a)).
 ```
+
+Thus `R_bc` is an upper bound; if `d=gcd(z,a)>1` it can be strictly
+larger than the divided radical.
 
 It is not always `≤ R = rad(x_1 · ... · x_n)`: the factor
 `z + a = -(b+c)` is a sum of two original `J`-terms and can have primes
@@ -143,11 +147,13 @@ statement above is written with the constant form; replacing condition
 
 ## 4. Consequence for the search for a "new reduction"
 
-The remaining obstruction is not the partition combinatorics.  For
-`|J| = 3`, the obvious three-term grouping produces an auxiliary sum
-`b+c` whose radical is not controlled by `R`.  A genuinely new
-combinatorial reduction would have to avoid such a sum; the note 18
-family shows that the obvious repartitionings do not.
+The remaining obstruction is the **radical estimate**, not a missing
+regrouping.  For `|J| = 3`, the three-term grouping produces the
+auxiliary sum `b+c = -(z+a)`; the theorem radical `rad(a(z+a))` may
+exceed `R`, and controlling it is the same radical estimate.
+The note 18 family shows that the obvious repartitioning to `|J|=2`
+does not work, but the small-singleton reduction of §2 does reduce the
+case conditionally.
 
 This is the same conclusion as note 19: the open cases are blocked by
 a radical estimate, not by a missing case split.  For `|J| = 4`, note

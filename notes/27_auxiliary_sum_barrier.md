@@ -32,9 +32,16 @@ They sum to zero:
 x_1 + (x_2+x_3) + (x_4+x_5) = 0.
 ```
 
-The largest block is `x_1` (size `H`); the small block is `x_4+x_5=-z`.
-So the three-term theorem applies to the triple with small term `|z|`
-and the two large terms `x_1` and `x_2+x_3`.  Its radical is
+Assume `z>0` (the prime family has `z=2`); if `z<0`, then
+`|x_2+x_3|=|z-x_1|` can exceed `H`, and one orders the three absolute
+values as in note 20.  The small block is `x_4+x_5=-z`.
+
+The block triple need not be pairwise coprime even when the original
+terms are.  After dividing by `d=gcd(z,x_1)` as in note 20, the
+divided triple is pairwise coprime, and `R_bc` below is an upper bound
+for its theorem radical.  With this division, the three-term theorem
+applies to the triple with small term `|z|` and the two large terms
+`x_1` and `x_2+x_3`.  Its radical is
 
 ```
 R_bc = rad( x_1 · (x_2+x_3) ) = rad( x_1 · (x_1-z) ).          (27.1)

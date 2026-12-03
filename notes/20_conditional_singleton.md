@@ -127,6 +127,12 @@ We claim `a' ≤ (c')^{1-η}`.  Indeed, `a' ≤ |z_1| = |z|/d`
 
 where we used `d ≥ 1` and `|z| ≤ H^{1-η}`.
 
+If `H < 2^{1/η}`, then `c' ≤ H ≤ 2^{1/η}` is bounded, and (20.4) is
+trivial after enlarging `C_1`.  For `H ≥ 2^{1/η}` we have
+`|z| ≤ H^{1-η} ≤ H/2`, hence `a' = |z_1|` is the smallest term and the
+two largest terms are `y_1` and `w` (in some order).  Thus the
+theorem's radical `rad(b'c')` is exactly `R'''_bc = rad(y_1 w)`.
+
 **Step 2: apply Theorem 2.2.**  The theorem gives
 
 ```

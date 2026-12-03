@@ -77,7 +77,7 @@ For the square family-B tuples `a=x²`, `H=2x²+3`, `z=-1`, so the
 theorem radical and `R''` coincide:
 
 ```
-R_bc/R = rad(2(x²+1)) / (rad(x) · rad(x²+2)).                 (26.4)
+R_bc/R = rad(2(x²+1)) / (rad(x) · rad(x²+2)).                 (26.5)
 ```
 
 Assume `x` and `x²+2` are both `S`-smooth.  By the theorem, `x` is
