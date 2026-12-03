@@ -92,6 +92,12 @@ This repository records:
     same radical estimate; there is no separate `|J|=2,3,4,5,...`
     combinatorial case (`notes/29_general_J_reduction.md`).  The
     `|J|=2` small-pair subcase is stronger (note 06).
+20. **Conditional `n ≥ 5` theorem**: assuming Theorem 2.2 and the
+    uniform radical estimate `R_bc≤CR` (or `R_bc≤R^{1+o(1)}`), the
+    weakened `abcd` condition holds for every `n≥5`
+    (`notes/30_conditional_n_ge_5.md`).  The combinatorial part is
+    complete; the remaining gap is the radical estimate (and the
+    `F(CR)` comparison in the constant form).
 
 ## Status
 
@@ -151,6 +157,7 @@ This repository records:
       27_auxiliary_sum_barrier.md    -- 2+2+1 regrouping keeps H; radical needed
       28_J4_small_pair.md            -- |J|=4 small pair: direct triple reduction
       29_general_J_reduction.md      -- every n>=5: one small-singleton triple
+      30_conditional_n_ge_5.md       -- conditional n>=5 theorem (R_bc<=CR)
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I

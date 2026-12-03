@@ -212,7 +212,8 @@ interfaces.  Formally, the only unproved Lean **axiom** is
    version), not through more repartitioning.
 2. Note 29 gives one small-singleton triple for all `n ≥ 5`; there is
    no separate `|J|` combinatorial case.  The `|J|=2` and `|J|=4`
-   small-pair subcases are stronger (`R_bc≤R`, notes 06/28).
+   small-pair subcases are stronger (`R_bc≤R`, notes 06/28).  Note 30
+   states the resulting conditional `n≥5` theorem.
 3. A Lean formalization of the conditional `n = 5` theorem, with
    `R_bc ≤ C R` as an explicit hypothesis, is feasible but still needs
    the `F(C R)` comparison, the `(W)` transfer, and the `H≤c*d` link;
