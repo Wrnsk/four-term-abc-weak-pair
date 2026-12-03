@@ -109,11 +109,9 @@ but it is not proved.
 
 H1 is false: the universal-triple family gives `C ≥ 17 179 869 185.5`
 and grows.  The `R^{1+ε}` version also fails along that family.  The
-family-A `29.145` example has
-exponent `≈1.055`, the note-24 `153.374` example (`R_bc`) `≈1.185`,
-and the universal-triple `306.7479` example (`R_bc^+`) `≈1.210`.
-Whether a uniform constant exists is open.
-This is the S-unit/Ramanujan–Nagell wall of notes 25/26.
+`306.7479` value is only a data point, not a uniform bound.  The
+radical route is dead; the only remaining route is the no-small-pair /
+full abc-type input.
 
 ## 6. Lean status
 
