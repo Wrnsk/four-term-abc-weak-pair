@@ -1,11 +1,13 @@
-"""Check the ratio R''/R for the small-singleton reduction of note 19.
+"""Check the ratio R_bc/R for the small-singleton reduction of note 19.
 
-For the H-on-I families of notes 17/18, the natural three-term
-reduction uses the small term z and the triple (z, x_1, -(x_1+z)).
-The auxiliary term depends on the family:
+Theorem 2.2 uses rad(bc), not rad(abc).  For the H-on-I families of
+notes 17/18, the natural three-term reduction uses the small term z
+and the triple (z, x_1, -(x_1+z)).  The theorem radical is:
 
-    family A (z=2):   R'' = rad(z * x_1 * (x_1-z)) = rad(2*H*(H-2)),
-    family B (z=-1):  R'' = rad(z * x_1 * (x_1+z)) = rad(H*(H-1)),
+    family A (z=2):   R_bc = rad(H*(H-2)),
+    family B (z=-1):  R_bc = rad(H*(H-1)),
+
+(the file name is historical; the old R'' included rad(z)).
 
 with R = rad(x_1 x_2 x_3 x_4 x_5) in both cases.
 
@@ -57,12 +59,12 @@ def main():
         if H % 6 != 5 or not is_p[H]:
             continue
         R = rad(H) * rad((H - 1) // 2) * rad((H - 3) // 2) * 3
-        R2 = rad(2 * H * (H - 2))
+        R2 = rad(H * (H - 2))
         ratio = R2 / R
         best.append((ratio, H, R, R2))
     best.sort(reverse=True)
     for ratio, H, R, R2 in best[:10]:
-        print(f"  H={H:6d} R={R:10d} R''={R2:10d} "
+        print(f"  H={H:6d} R={R:10d} R_bc={R2:10d} "
               f"ratio={ratio:8.3f} logH={log(H):6.3f} "
               f"logratio/logH={log(ratio)/log(H):7.4f}")
     print(f"  count={len(best)}, max ratio={best[0][0]:.3f} at H={best[0][1]}")
@@ -78,7 +80,7 @@ def main():
         best.append((ratio, H, R, R2))
     best.sort(reverse=True)
     for ratio, H, R, R2 in best[:10]:
-        print(f"  H={H:6d} R={R:10d} R''={R2:10d} "
+        print(f"  H={H:6d} R={R:10d} R_bc={R2:10d} "
               f"ratio={ratio:8.3f} logH={log(H):6.3f} "
               f"logratio/logH={log(ratio)/log(H):7.4f}")
     print(f"  count={len(best)}, max ratio={best[0][0]:.3f} at H={best[0][1]}")
