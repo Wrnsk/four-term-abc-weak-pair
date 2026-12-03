@@ -18,11 +18,12 @@ It sums to zero and is pairwise coprime.  `H > A,B` is the maximum.
 The small pair is `(1,-1)` with sum `0`; all other pairs are large:
 
 ```
-H - A = B,   H - B = A,   H ± 1,   A ± 1,   B ± 1.
+H - A = B,   H - B = A,   H ± 1,   A ± 1,   B ± 1,   |A - B|.
 ```
 
-For `τ=1/2` and the table below, `min(A,B) > T(H)`, so `H` is off every
-pair and `(1,-1)` is the only small pair.
+For `τ=1/2` and the table below, all of these exceed `T(H)` (in
+particular `|A-B| > T(H)` for the three table rows), so `H` is off
+every pair and `(1,-1)` is the only small pair.
 
 ## 2. The ratio
 
