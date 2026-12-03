@@ -153,5 +153,7 @@ So for `|J| = 4`:
 2. no such pair: reduced to the same small-singleton radical estimate
    `R_bc = rad(a(a+z)) ≤ C R` as notes 19/24.
 
-In both cases the combinatorics is complete; only the radical estimate
-remains.
+In both cases the combinatorics is complete.  The small-pair case is
+unconditional in the radical estimate; the complement case needs H1,
+which is **false** (note 36), so that route cannot close the case.  The
+`|J|=4` complement remains open.

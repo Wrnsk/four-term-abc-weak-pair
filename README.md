@@ -90,8 +90,8 @@ This repository records:
     `w=Σ(L\{a})=-(a+z)`.  Then `z+a+w=0`; after dividing by
     `d=gcd(z,a)` the triple is pairwise coprime and the theorem radical
     is `R_bc=rad(a(a+z))`.  Thus every `n≥5` tuple with a nonzero
-    small pair sum reduces to the same radical estimate; there is no
-    separate `|J|` case in this regime
+    small pair sum reduces to the same radical estimate, which is
+    **false** (note 36); there is no separate `|J|` case in this regime
     (`notes/29_general_J_reduction.md`).  The `z=0` case is not
     covered by this reduction; for `n=5` the auxiliary estimate H1_0
     is **false** (note 35), so the case is open (note 32), and for
@@ -102,11 +102,10 @@ This repository records:
     Theorem 2.2 and the uniform radical estimate `R_bc^+≤CR` (or
     `≤R^{1+ε}`), the weakened `abcd` condition holds for every `n≥5`
     tuple with a nonzero small pair sum
-    (`notes/30_conditional_n_ge_5.md`).  The combinatorial part is
-    complete in this regime; the `F(CR)` comparison is proved in note
-    34, and the remaining gaps are the radical estimate
-    (data: `C≥306.7479`) and the `z=0` case (note 32 for `n=5`, note 33
-    for `n≥6`).
+    (`notes/30_conditional_n_ge_5.md`).  **But H1 is false** (note 36):
+    the family `(1,1,2^m,-1,-(2^m+1))` gives `rad(2^m+3)/2`, reaching
+    `17 179 869 185.5`.  So the theorem cannot be applied; the radical
+    route is dead.
 21. A **main-theorem summary** collecting the conditional `n≥5`
     theorem, the unconditional cases, the numerical records and the
     Lean status (`notes/31_main_theorem_summary.md`).
@@ -128,6 +127,12 @@ This repository records:
     `R_bc^+/R = rad(2^k+2)/2`, reaching `17 179 869 185` at `k=35`
     and growing.  So the `n=5,z=0` constant-radical route is dead
     (`notes/35_H1_0_failure.md`).
+26. **H1 is also false**: the family `(1,1,2^m,-1,-(2^m+1))` has
+    nonzero small pair `(1,1)` and gives `R_bc^+/R = rad(2^m+3)/2`,
+    reaching `17 179 869 185.5` at `m=35`.  Even the weak
+    `R_bc^+≤R^{1+ε}` fails.  The entire radical route for `n≥5` is
+    dead; only the no-small-pair / full abc-type input remains
+    (`notes/36_H1_failure.md`).
 
 ## Status
 
@@ -193,6 +198,7 @@ This repository records:
       33_zero_pair_descent.md        -- zero-pair descent to no-small-pair core
       34_F_comparison.md             -- proof of F(CR)<=C1(C)F(R)
       35_H1_0_failure.md             -- H1_0 false: growing radical family
+      36_H1_failure.md               -- H1 false: nonzero-pair family
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -234,16 +240,14 @@ This repository records:
 - [ ] Recursion for `|J| ≥ 3` in note 06.  The simple repartitioning to
       `|J| = 2` is ruled out by `notes/18_J_ge_3_recursion.md`; the
       small-singleton route hits a new-radical obstruction
-      (`notes/19_small_singleton.md`); conditionally, `R_bc^+ ≤ C R`
-      would suffice (`notes/20_conditional_singleton.md`), but that
-      radical estimate is a separate number-theoretic input.  For
-      every `n ≥ 5` with a **nonzero** small pair sum, note 29 gives
-      one small-singleton triple and the same barrier; the `|J| = 4`
-      small-pair subcase is stronger (`R_bc≤R`, note 28).  The
-      `z=0` case: for `n=5` H1_0 is false (note 35), so it is open
-      (note 32); for `n≥6` it descends to a subproblem of the open
-      no-small-pair core (note 33).  The consolidated map is
-      `notes/21_obstruction_map.md`.
+      (`notes/19_small_singleton.md`); the conditional estimate
+      `R_bc^+ ≤ C R` is **false** (note 36), so the radical route is
+      dead.  For every `n ≥ 5` with a **nonzero** small pair, note 29
+      gives one triple, but H1 fails; the `|J| = 4` small-pair subcase
+      is stronger (`R_bc≤R`, note 28).  The `z=0` case: for `n=5`
+      H1_0 is false (note 35), so it is open (note 32); for `n≥6` it
+      descends to a subproblem of the open no-small-pair core (note
+      33).  The consolidated map is `notes/21_obstruction_map.md`.
 - [ ] Lean formalization of the conditional `n = 5` theorem.  A related
       abstract `(W)`-transfer, the `n = 5` definitions, and Step-5
       interfaces are done; the `(W)` transfer remains, and the `C₀`

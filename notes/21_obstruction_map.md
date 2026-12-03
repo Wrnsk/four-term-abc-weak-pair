@@ -20,10 +20,13 @@ three-term abc triple and applies Theorem 2.2.
 
 The current reduction (notes 24/28/29) covers all `n ≥ 5` tuples with
 a **nonzero** small pair: they reduce to the single estimate
-`R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  The `z=0` case is separate:
-for `n=5`, H1_0 (`rad(H(H±1))≤CR`) is false (note 35), so the case is
-open (note 32); `n≥6` descends to a subproblem of the no-small-pair
-core (note 33).
+`R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  But **H1 is false** (note 36):
+the family `(1,1,2^m,-1,-(2^m+1))` gives `rad(2^m+3)/2`, reaching
+`17 179 869 185.5`.  The radical route is dead; only the
+no-small-pair / full abc-type input remains.  The `z=0` case is
+separate: for `n=5`, H1_0 is false (note 35), so the case is open
+(note 32); `n≥6` descends to a subproblem of the no-small-pair core
+(note 33).
 
 ## 2. Case `H` on `I`
 
@@ -181,8 +184,8 @@ radicals of differences, related to smooth consecutive numbers.  It is
 not a consequence of Theorem 2.2 or of pairwise coprimality.
 
 For every `|J| ≥ 3` with a nonzero small pair, note 29 gives one
-universal triple and the same estimate `R_bc^+=rad(a(a+z))≤CR`;
-there is no separate `|J|` case.  The `|J| = 4` small-pair subcase is
+universal triple and the same estimate `R_bc^+=rad(a(a+z))≤CR`, which
+is **false** (note 36); there is no separate `|J|` case.  The `|J| = 4` small-pair subcase is
 stronger (`R_bc=rad(ab)≤R`, note 28).  The `z=0` case is separate:
 `n=5` is open (H1_0 false, note 35); `n≥6` descends to a subproblem
 of the no-small-pair core.
@@ -192,7 +195,7 @@ of the no-small-pair core.
 | Case | Status | Missing input |
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
-| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29) covers both orientations; `|J|=2`/`|J|=4` small-pair subcases are stronger (notes 06/28) | `R_bc^+=rad(a(a+z))≤CR`, smallness; the `F` comparison is proved (note 34); Lean also `(W)`, `H≤c*d` |
+| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29); `|J|=2`/`|J|=4` small-pair subcases stronger (notes 06/28).  The radical estimate H1 is **false** (note 36), so this route is dead | no-small-pair / full abc-type input |
 | `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; naive Theorem 2.2 on the remaining triple bounds only `c/a`, not `H`; the auxiliary estimate H1_0 is false (note 35) | **open**; needs a different argument (note 32) |
 | `n ≥ 6`, zero small pair (`z=0`) | remove `{1,-1}` pairs to a zero-pair-free core (note 33); the uncovered case descends to a subproblem of the no-small-pair problem (one-way, not equivalent) | no-small-pair case |
 
@@ -215,12 +218,11 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 
 ## 7. Recommendations
 
-1. Every `n ≥ 5` case with a **nonzero** small pair (both
-   orientations) should be attacked through the radical estimate
-   `R_bc^+ = rad(a(a+z)) ≤ C R` (or a restricted version), not through
-   more repartitioning.  For `n=5` the `z=0` case is open: H1_0 is
-   false (notes 32/35); for `n≥6` it descends to a subproblem of the
-   no-small-pair core (note 33).
+1. The radical route is **dead**: H1 is false (note 36), and H1_0 is
+   false (note 35).  The remaining route is the no-small-pair /
+   full abc-type input.  For `n=5`, `z=0` is open (note 32); for
+   `n≥6`, `z=0` descends to a subproblem of the no-small-pair core
+   (note 33).
 2. Note 29 gives one small-singleton triple for this regime; there is
    no separate `|J|` combinatorial case there.  The `|J|=2` and
    `|J|=4` small-pair subcases are stronger (`R_bc≤R`, notes 06/28).
