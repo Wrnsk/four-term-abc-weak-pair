@@ -6,7 +6,8 @@ With a=(H-3)/2, H=2a+3,
 
 Large ratios require a and a+2 to be S-smooth (small denominators) and
 a+1 to have a large radical.  The old maximum 5.196 at H=140453 has
-a=5^2*53^2, a+2=3^5*17^2, a+1=2*35113.  The search below finds
+a=5^2*53^2, a+2=3^5*17^2, rad(2(a+1))=2*35113
+(35113=13*37*73 is composite but squarefree).  The search below finds
 a=7,263,025=5^2*7^4*11^2, a+2=3^11*41, H=14,526,053 prime,
 R_bc/R=153.374.  Note 18's family is defined for all H≡5 mod12, so no
 primality filter is applied; the second value is 19.694 at

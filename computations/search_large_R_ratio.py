@@ -1,11 +1,11 @@
-"""Search for large R''/R on the H-on-I families (large H).
+"""Search for large R_bc/R on the H-on-I families (large H).
 
 Family A (note 17 prime family, z=2):
     R_bc/R = rad(H-2) / (3 * rad((H-1)/2) * rad((H-3)/2)).
 Family B (note 18 family, z=-1):
-    R''/R = rad(H-1) / (rad((H+1)/2) * rad((H-3)/2)).
+    R_bc/R = rad(H-1) / (rad((H+1)/2) * rad((H-3)/2)).
 
-If the ratio grows, the hypothesis R'' <= C R fails and the
+If the ratio grows, the hypothesis R_bc <= C R fails and the
 small-singleton route is dead.  If it stays bounded, that supports the
 hypothesis (numerically, not a proof).
 

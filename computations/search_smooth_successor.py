@@ -10,9 +10,10 @@ Earlier searches required a itself to be S-smooth or a prime power.  This
 script only requires b=a+1 to be S-smooth; the default set is
 S={2,3,5,7,11,13,17,19,23,29,31} with N=10^15 (the S<=37 run used
 N=10^14).  It covers a=19^3 (b=6860)
-and the counterexamples to the 6.877 conjecture:
-a=13 287 035 238 784 (R''/R=17.356) and
-a=84 397 424 534 527 (R''/R=58.289).
+and the corrected family-A records:
+a=13 287 035 238 784 (R_bc/R=8.678) and
+a=84 397 424 534 527 (R_bc/R=29.145).  (The old R''/R values
+17.356 and 58.289 included rad(z)=2.)
 
 For each b:
   - b = 2 mod 3 (so H=2b+1 = 5 mod 6),
