@@ -20,18 +20,18 @@ T(H) = H / exp( (log H)^τ (log_2^* H)^α / D(H) ),
 
 where `log D(H) = o(log log H)` (or `D ≡ 1`).  The zero-sum pair
 `x_i+x_j=0` is **excluded**; for `n=5` the `z=0` case is open
-(H1_0 is open; the large ratios in note 35 are artifacts of choosing
-the wrong partition), and for `n≥6` it descends to a subproblem of the
-open no-small-pair core (note 33).
+(H1_0 is **false**, note 38: valid zero-pair family), and for `n≥6` it
+descends to a subproblem of the open no-small-pair core (note 33).
 
 The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
 
 ## 2. Conditional theorem
 
-**Theorem (conditional on Theorem 2.2 and (H1)).**  H1 remains
-**open**.  A naive partition of the family `(1,1,2^m,-1,-(2^m+1))`
-gives huge ratios, but `H` is on a small pair there, so it is not a
-counterexample (note 36).  Assume:
+**Theorem (conditional on Theorem 2.2 and (H1)).**  H1 is **false**
+(note 37): the valid family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has
+`H` off every small pair and gives `R_bc^+/R = rad(2^a+3^b)/6`,
+reaching `3.7·10^8` at `a=30,b=19`.  The theorem cannot be applied.
+(Note 36's family was a partition artifact.)  Assume:
 
 - Theorem 2.2 of Pasten–Sepúlveda-Manso (the only unproved Lean axiom);
 - **(H1)** there is a constant `C` such that for the universal triple
@@ -71,9 +71,9 @@ replace `R_bc` by `R`.
   family B `153.374` for the note-24 triple (second `19.694` without
   an `H`-prime filter).  For the **note-29 universal triple** the
   family-B data point gives `R_bc^+/R ≈ 306.7479`, not `153.374`; the latter
-  belongs to the different `z=−1` triple.  H1 remains **open**; the
-  huge ratios in note 36 come from the wrong partition (that family
-  has `H` on a small pair).
+  belongs to the different `z=−1` triple.  H1 is **false** (note 37);
+  the huge ratios in note 36 are a partition artifact, but the valid
+  family `(1,1,H,-2^a,-3^b)` gives `rad(2^a+3^b)/6`.
 - **`F`-comparison:** `F(CR)≤C_1(C)F(R)` is proved in note 34 (paper
   level; not yet Lean-formalized).
 
@@ -83,14 +83,14 @@ on Theorem 2.2 and on the pair condition.
 ## 4. What is conditional / open
 
 - **Theorem 2.2:** an axiom in Lean; a deep theorem in the paper.
-- **(H1):** **open**.  The large ratios in note 36 are artifacts of
-  choosing the pair `(1,1)` even though `H` lies on the small pair
-  `(2^m,-(2^m+1))`; with the correct pair, `R_bc≤R`.
+- **(H1):** **false** (note 37).  The valid family
+  `(1,1,H,-2^a,-3^b)` has `H` off every small pair and gives
+  `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`.
 - **`z=0`:** if the only small pair has zero sum, the universal
   reduction does not apply.  For `n=5` the auxiliary estimate H1_0
-  (`rad(H(H±1))≤CR`) remains **open** (note 35's large ratios are
-  artifacts of the wrong partition), so the case is open (note 32);
-  the naive Theorem 2.2 application to the remaining triple
+  (`rad(H(H±1))≤CR`) is **false** (note 38, valid zero-pair family), so
+  the case is open (note 32); the naive Theorem 2.2 application to the
+  remaining triple
   bounds only `c/a`, not `H`.  For `n≥6`, note 33 shows that `z=0` with no other
   nonzero small pair **descends to a subproblem** of the open
   no-small-pair core (one-way).
@@ -101,22 +101,24 @@ on Theorem 2.2 and on the pair condition.
 
 For the **nonzero** small-pair regime, the combinatorial part for
 `n ≥ 5` is complete (note 29): every case reduces to the same triple
-and the same estimate `R_bc^+ ≤ C R`.  The only mathematical gap there
-is (H1), which remains **open** (note 36's ratios are artifacts of the
-wrong partition); the comparison is proved.
+and the same estimate `R_bc^+ ≤ C R`.  This estimate H1 is **false**
+(note 37); the comparison is proved, but the radical route cannot
+close the nonzero-small-pair case.
 
-The `z=0` case for `n=5` is **not** closed: H1_0 remains open
-(note 35), so the case is open (note 32).  For `n≥6`, note 33 shows
+The `z=0` case for `n=5` is **not** closed: H1_0 is **false**
+(note 38, valid zero-pair family), so the case is open (note 32).
+For `n≥6`, note 33 shows
 that `z=0` with no other nonzero small pair descends to a subproblem
 of the open no-small-pair core (one-way); it is not a new phenomenon,
 but it is not proved.
 
-H1 remains open: the `17 179 869 185.5` ratio came from choosing the
-pair `(1,1)` even though `H` lies on the small pair
-`(2^m,-(2^m+1))`; with the correct partition the ratio is `1`.  The
-`306.7479` data point is not a uniform bound.  The radical route is
-still open, but it requires the estimate H1; the no-small-pair /
-full abc-type input remains the alternative.
+H1 is false: the valid family `(1,1,H,-2^a,-3^b)`,
+`H=2^a+3^b-2`, has `H` off every small pair and gives
+`R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8` at `a=30,b=19`.
+The `306.7479` data point is not a uniform bound.  H1_0 is also false:
+the valid family `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, gives
+`rad(2^a+3^b+1)/6`, reaching `1.86·10^8`.  The entire radical route for
+`n≥5` is dead; only the no-small-pair / full abc-type input remains.
 
 ## 6. Lean status
 
@@ -137,8 +139,9 @@ are on paper, not yet in Lean.
 - The project does **not** prove abc or the full weakened `abcd`
   condition.
 - It gives a combinatorial reduction of the nonzero-small-pair
-  `n ≥ 5` regime to one radical estimate (H1), which remains **open**,
-  plus a Lean development for `n=4` and the `n=5` interfaces.
-- The remaining routes are H1 (or the weaker H1_0 for `n=5,z=0`) and
-  the no-small-pair / full abc-type input.  H1 and H1_0 are **open**;
-  the large ratios in notes 35/36 are artifacts of the wrong partition.
+  `n ≥ 5` regime to one radical estimate (H1), which is **false**
+  (note 37), plus a Lean development for `n=4` and the `n=5`
+  interfaces.
+- H1 and H1_0 are both **false** (notes 37/38); the only remaining
+  route is the no-small-pair / full abc-type input.  Note 36's ratios
+  are a partition artifact, while notes 37/38 are valid families.

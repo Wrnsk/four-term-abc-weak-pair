@@ -60,5 +60,7 @@ case (notes 06/28/29).
 - H1 is the estimate for the case where `H` is **off every small
   pair**.  In this family `H` is on a nonzero small pair, so the case
   does not apply.
-- H1 remains **open**; the huge ratio is an artifact of choosing the
-  wrong partition.
+- H1 is nevertheless **false**, but for a different family: note 37
+  gives `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, with `H` off every small
+  pair.  The ratio above is a warning about choosing the wrong
+  partition, not the refutation.
