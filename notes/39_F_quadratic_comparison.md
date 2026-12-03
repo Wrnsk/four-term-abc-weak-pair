@@ -91,8 +91,11 @@ suffices for the same reduction.
   `Q_max≈793` for H1 and `Q_max≈23.4` for H1_0 (script
   `computations/search_H1_2_exponent.py`).  Extending to `a,b≤50`
   does **not** increase the maximum: it stays at `≈793`
-  (`computations/search_H1_2_large.py`).  This is evidence for
-  bounded `Q` in this family, not a proof.
+  (`computations/search_H1_2_large.py`).  A mixed scan over
+  `(2^a,3^b)`, `(2^a,5^c)`, `(3^a,5^c)` (with `a≤50`, `c≤25`) also
+  stays at `≈793`; the next values are `153`, `30.9`, `23.4`
+  (`computations/search_H1_2_mixed.py`).  This is evidence for
+  bounded `Q`, not a proof.
 - So the quadratic route is **not refuted**; it requires
   `Q` bounded, or a proof of H1_2/H1_0_2.  If a family with unbounded
   `Q` is found, the quadratic route dies.
