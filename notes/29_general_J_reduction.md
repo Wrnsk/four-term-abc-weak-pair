@@ -111,8 +111,8 @@ reduces to the single radical estimate
 R_bc^+ := rad(a(a+z)) ≤ C R      (or R_bc^+ ≤ R^{1+ε}),        (29.5)
 ```
 
-plus the `F(C R)` comparison.  There is no separate `|J|` case in
-this regime.
+the `F(C R)` comparison being proved in note 34.  There is no
+separate `|J|` case in this regime.
 
 - If `H` is on the small pair, `R_bc = rad(aw) | R`, so `C = 1`
   suffices; this is the note 06/28 small-pair subcase.
