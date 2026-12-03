@@ -3,9 +3,9 @@
 Notes 19–29 reduce the `n ≥ 5` case to a single radical estimate,
 **provided the small pair has a nonzero sum**.  This note states the
 resulting conditional theorem.  The `z=0` case is not covered: for
-`n=5` it reduces to the auxiliary estimate `rad(H(H±1))≤CR` (H1_0) or
-is open (note 32); for `n≥6` it descends to a subproblem of the open
-no-small-pair core (note 33).
+`n=5` the auxiliary estimate H1_0 (`rad(H(H±1))≤CR`) is **false**
+(note 35), so the case is open (note 32); for `n≥6` it descends to a
+subproblem of the open no-small-pair core (note 33).
 
 It is a consolidation, not a new proof of the radical estimate.
 
@@ -119,8 +119,9 @@ comparison of note 34 gives
   `153.374` belongs to the different note-24 triple).
 - **Comparison `F(CR)≤C_1(C)F(R)`:** proved in note 34 (no longer a
   hypothesis).
-- **`z=0`:** for `n=5` reduces to the auxiliary estimate
-  `rad(H(H±1))≤CR` (H1_0), or is open (note 32); for `n≥6`, note 33
-  shows it descends to a subproblem of the open no-small-pair core.
+- **`z=0`:** for `n=5` the auxiliary estimate H1_0
+  (`rad(H(H±1))≤CR`) is **false** (note 35); the case is open
+  (note 32).  For `n≥6`, note 33 shows it descends to a subproblem of
+  the open no-small-pair core.
 
 The theorem is conditional; it does not prove `(H1)`.

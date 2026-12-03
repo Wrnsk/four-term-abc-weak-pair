@@ -128,12 +128,12 @@ triple, and the reduction gives nothing.
 For `n=5`, the remaining three terms form a coprime triple, but the
 naive Theorem 2.2 application bounds only the ratio `c/a`, not `H`;
 it is vacuous in the balanced case.  Using the zero pair as the small
-term reduces the case to the auxiliary estimate
-`rad(H(H±1))≤CR` (H1_0), or it remains open (note 32).  For `n≥6`,
+term leads to the auxiliary estimate `rad(H(H±1))≤CR` (H1_0), which
+is **false** (note 35); so the case is open (note 32).  For `n≥6`,
 note 33 shows that `z=0` with no other nonzero small pair descends to
 a **subproblem** of the open no-small-pair core (one-way), not a new
 solved case.
-So `z=0` is an open/H1_0 gap, not a covered case.
+So `z=0` is an open gap, not a covered case.
 
 The radical `R_bc^+` contains the auxiliary sum
 `a+z = -(sum of the other terms on the large side)`; controlling it is

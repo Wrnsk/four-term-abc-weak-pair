@@ -63,9 +63,9 @@ uncovered one.
   need not produce a `z=0` tuple in the uncovered class, because
   adding `{1,-1}` may create a nonzero small pair.
 - In particular, `n=5`, `z=0` is the `m=3` core.  If the core is
-  balanced, the naive Theorem 2.2 application is vacuous (note 32); a
-  valid reduction needs the auxiliary-radical estimate
-  `rad(H(H±1))≤CR` (H1_0), or the case remains open.
+  balanced, the naive Theorem 2.2 application is vacuous (note 32).
+  The auxiliary estimate `rad(H(H±1))≤CR` (H1_0) fails (note 35), so
+  this case is open, not reducible to a constant radical estimate.
 
 ## 5. Consequence
 
@@ -73,5 +73,5 @@ uncovered one.
 - If it has only a zero pair: it descends to a no-small-pair core;
   this is a one-way reduction to a subproblem, not an equivalence.
 - `z=0` is a classification, not a new combinatorial case.
-- `n=5`, `z=0` is not closed by Theorem 2.2 alone; it reduces to
-  `(H1_0)` or is open (note 32).
+- `n=5`, `z=0` is not closed by Theorem 2.2 alone; H1_0 fails
+  (note 35), so the case is open (note 32).

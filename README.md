@@ -93,9 +93,10 @@ This repository records:
     small pair sum reduces to the same radical estimate; there is no
     separate `|J|` case in this regime
     (`notes/29_general_J_reduction.md`).  The `z=0` case is not
-    covered by this reduction; for `n=5` it reduces to the auxiliary
-    estimate `rad(H(H±1))≤CR` (note 32), and for `n≥6` it descends to
-    the open no-small-pair core (note 33).
+    covered by this reduction; for `n=5` the auxiliary estimate H1_0
+    is **false** (note 35), so the case is open (note 32), and for
+    `n≥6` it descends to a subproblem of the open no-small-pair core
+    (note 33).
     The `|J|=2` small-pair subcase is stronger (note 06).
 20. **Conditional `n ≥ 5` theorem (nonzero small pair)**: assuming
     Theorem 2.2 and the uniform radical estimate `R_bc^+≤CR` (or
@@ -112,17 +113,21 @@ This repository records:
 22. The **`n=5` zero-pair case** is **not** closed by Theorem 2.2
     alone: the remaining triple is balanced in general, so the theorem
     only bounds `c/a`, not `H`.  Using the zero pair as the small term
-    reduces it to `rad(H(H±1))≤CR` (H1_0), or it remains open
-    (`notes/32_n5_zero_pair.md`).
+    leads to H1_0 (`rad(H(H±1))≤CR`), which is **false** (note 35);
+    the case is open (`notes/32_n5_zero_pair.md`).
 23. **Zero-pair descent**: removing a zero pair `{1,-1}` reduces `n` by
     two and preserves `H`.  Iterating reaches a zero-pair-free core;
-    in the uncovered case `z=0` with no other nonzero small pair is
+    in the uncovered case `z=0` with no other nonzero small pair
     **descends to a subproblem of** the open no-small-pair core; this
     is a one-way reduction, not an equivalence or a solution
     (`notes/33_zero_pair_descent.md`).
 24. The **`F`-comparison** `F(CR)≤C₁(C)F(R)` is proved by compactness;
     the former hypothesis (H2) is no longer a gap
     (`notes/34_F_comparison.md`).
+25. **H1_0 is false**: the family `(1,-1,2^k+1,-1,-2^k)` gives
+    `R_bc^+/R = rad(2^k+2)/2`, reaching `17 179 869 185` at `k=35`
+    and growing.  So the `n=5,z=0` constant-radical route is dead
+    (`notes/35_H1_0_failure.md`).
 
 ## Status
 
@@ -184,9 +189,10 @@ This repository records:
       29_general_J_reduction.md      -- every n>=5: one small-singleton triple
       30_conditional_n_ge_5.md       -- conditional n>=5 theorem (R_bc<=CR)
       31_main_theorem_summary.md     -- summary: conditional theorem and status
-      32_n5_zero_pair.md             -- n=5 zero pair: H1_0 or open
+      32_n5_zero_pair.md             -- n=5 zero pair: H1_0 false, open
       33_zero_pair_descent.md        -- zero-pair descent to no-small-pair core
       34_F_comparison.md             -- proof of F(CR)<=C1(C)F(R)
+      35_H1_0_failure.md             -- H1_0 false: growing radical family
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -234,9 +240,9 @@ This repository records:
       every `n ≥ 5` with a **nonzero** small pair sum, note 29 gives
       one small-singleton triple and the same barrier; the `|J| = 4`
       small-pair subcase is stronger (`R_bc≤R`, note 28).  The
-      `z=0` case: for `n=5` it reduces to `rad(H(H±1))≤CR` (H1_0) or
-      is open (note 32); for `n≥6` it descends to a subproblem of the
-      open no-small-pair core (note 33).  The consolidated map is
+      `z=0` case: for `n=5` H1_0 is false (note 35), so it is open
+      (note 32); for `n≥6` it descends to a subproblem of the open
+      no-small-pair core (note 33).  The consolidated map is
       `notes/21_obstruction_map.md`.
 - [ ] Lean formalization of the conditional `n = 5` theorem.  A related
       abstract `(W)`-transfer, the `n = 5` definitions, and Step-5
