@@ -84,7 +84,8 @@ log H ≤ exp(C_1 F(R)),      C_1 = C_1(η,C,κ,c_0).
 ```
 
 So the `H`-on-`I` case is reduced to this radical estimate **together
-with** `z ≠ 0`, `|z| ≤ H^{1-η}`, and the `F(C R)` comparison; it is
+with** `z ≠ 0`, `|z| ≤ H^{1-η}`, and the `F(C R)` comparison
+(proved in note 34); it is
 sufficient, not claimed necessary.  Numerically the ratio is not
 bounded by a small constant: family A gives `3.438`, `8.678`, and
 `29.145`, and family B gives `153.374` (note 19).  This refutes a
@@ -199,8 +200,9 @@ power-saving hypothesis), the `n = 5` definitions and reduction
 the comparison `F R' ≤ c1 * F R` for arbitrary `c1 > 0` as an explicit
 hypothesis).
 It does **not** state the intended conditional `n = 5` theorem with
-`R_bc ≤ C₀ R`; the `F(C₀R) ≤ C₁(C₀)F(R)` comparison, the `(W)`
-transfer, and the link `H ≤ c*d`, `d ≤ H^{1-η}` are unproved inputs.
+`R_bc ≤ C₀ R`; the `F(C₀R) ≤ C₁(C₀)F(R)` comparison is proved on
+paper (note 34) but not formalized, while the `(W)` transfer and the
+link `H ≤ c*d`, `d ≤ H^{1-η}` are unproved inputs.
 (The Lean interfaces use the stronger hypothesis `rad(a*b*c) ≤ R`, an
 upper bound for `R_bc`; this is sufficient but not sharp.)
 `(W)`, `H ≤ c*d` and `d ≤ H^{1-η}` are explicit hypotheses in the

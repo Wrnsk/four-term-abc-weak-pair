@@ -106,8 +106,8 @@ not axioms and are not proved there.
 ## Suggested next steps
 
 1. **Theorem 2.2.**  The only remaining gap of the four-term development;
-   research-level.  The `n = 5` case also needs the `(W)` transfer and the
-   `C₀` comparison.
+   research-level.  The `n = 5` case also needs the `(W)` transfer; the
+   `C₀` comparison is proved on paper (note 34) but not yet in Lean.
 
 2. Optional: a final `abc`-type corollary beyond `log H ≪_ε R^ε`, if
    desired.
