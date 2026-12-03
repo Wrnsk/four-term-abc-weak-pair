@@ -89,7 +89,10 @@ suffices for the same reduction.
   But a single finite `Q` does not refute the existential constant
   `C`; one needs `Q` **unbounded**.  A search over `a,b≤40` gives
   `Q_max≈793` for H1 and `Q_max≈23.4` for H1_0 (script
-  `computations/search_H1_2_exponent.py`).
+  `computations/search_H1_2_exponent.py`).  Extending to `a,b≤50`
+  does **not** increase the maximum: it stays at `≈793`
+  (`computations/search_H1_2_large.py`).  This is evidence for
+  bounded `Q` in this family, not a proof.
 - So the quadratic route is **not refuted**; it requires
   `Q` bounded, or a proof of H1_2/H1_0_2.  If a family with unbounded
   `Q` is found, the quadratic route dies.
