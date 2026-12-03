@@ -23,7 +23,7 @@ This repository records:
    abcd bound (`notes/12_alpha_tradeoff.md`).
 2. A **conditional** subexponential bound for `n = 5`
    (`notes/05_five_term_weak_triple.md`).
-3. A **conditional** subexponential bound for all `n ≥ 5`
+3. A **conditional** subexponential bound for all `n ≥ 5` in the `|J|=2` setup with `z≠0`
    (`notes/06_n_term_conditional.md`), which recovers the `n = 5` case and
    generalises it.
 4. Numerical experiments probing the remaining case `H` attained on the
@@ -84,20 +84,24 @@ This repository records:
     If no such pair exists, the triple `(z,a,-(a+z))` reduces the
     complement to the same radical estimate `rad(a(a+z))≤CR`; no
     combinatorial case remains (`notes/28_J4_small_pair.md`).
-19. **General `n ≥ 5` reduction**: let `L` be the side containing a
-    maximal element `a` (`|a|=H`), `M` the other side, `z=Σ_M x_i`
-    (small), and `w=Σ(L\{a})=-(a+z)`.  Then `z+a+w=0`; after dividing
-    by `d=gcd(z,a)` the triple is pairwise coprime and the theorem
-    radical is `R_bc=rad(a(a+z))`.  Thus every `n≥5` reduces to the
-    same radical estimate; there is no separate `|J|=2,3,4,5,...`
-    combinatorial case (`notes/29_general_J_reduction.md`).  The
-    `|J|=2` small-pair subcase is stronger (note 06).
-20. **Conditional `n ≥ 5` theorem**: assuming Theorem 2.2 and the
-    uniform radical estimate `R_bc≤CR` (or `R_bc≤R^{1+o(1)}`), the
-    weakened `abcd` condition holds for every `n≥5`
+19. **General `n ≥ 5` reduction (nonzero small pair)**: let `L` be
+    the side containing a maximal element `a` (`|a|=H`), `M` the other
+    side, `z=Σ_M x_i ≠ 0` (the small pair sum up to sign), and
+    `w=Σ(L\{a})=-(a+z)`.  Then `z+a+w=0`; after dividing by
+    `d=gcd(z,a)` the triple is pairwise coprime and the theorem radical
+    is `R_bc=rad(a(a+z))`.  Thus every `n≥5` tuple with a nonzero
+    small pair sum reduces to the same radical estimate; there is no
+    separate `|J|` case in this regime
+    (`notes/29_general_J_reduction.md`).  The `z=0` case is open.
+    The `|J|=2` small-pair subcase is stronger (note 06).
+20. **Conditional `n ≥ 5` theorem (nonzero small pair)**: assuming
+    Theorem 2.2 and the uniform radical estimate `R_bc^+≤CR` (or
+    `≤R^{1+ε}`), the weakened `abcd` condition holds for every `n≥5`
+    tuple with a nonzero small pair sum
     (`notes/30_conditional_n_ge_5.md`).  The combinatorial part is
-    complete; the remaining gap is the radical estimate (and the
-    `F(CR)` comparison in the constant form).
+    complete in this regime; the remaining gaps are the radical
+    estimate (data: `C≥306.75`), the `F(CR)` comparison, and the
+    `z=0` case.
 21. A **main-theorem summary** collecting the conditional `n≥5`
     theorem, the unconditional cases, the numerical records and the
     Lean status (`notes/31_main_theorem_summary.md`).
@@ -203,12 +207,13 @@ This repository records:
 - [ ] Recursion for `|J| ≥ 3` in note 06.  The simple repartitioning to
       `|J| = 2` is ruled out by `notes/18_J_ge_3_recursion.md`; the
       small-singleton route hits a new-radical obstruction
-      (`notes/19_small_singleton.md`); conditionally, `R_bc ≤ C R`
+      (`notes/19_small_singleton.md`); conditionally, `R_bc^+ ≤ C R`
       would suffice (`notes/20_conditional_singleton.md`), but that
       radical estimate is a separate number-theoretic input.  For
-      every `n ≥ 5` note 29 gives one small-singleton triple and the
-      same barrier; the `|J| = 4` small-pair subcase is stronger
-      (`R_bc≤R`, note 28).  The consolidated map is
+      every `n ≥ 5` with a **nonzero** small pair sum, note 29 gives
+      one small-singleton triple and the same barrier; the `|J| = 4`
+      small-pair subcase is stronger (`R_bc≤R`, note 28).  The
+      `z=0` case is open.  The consolidated map is
       `notes/21_obstruction_map.md`.
 - [ ] Lean formalization of the conditional `n = 5` theorem.  A related
       abstract `(W)`-transfer, the `n = 5` definitions, and Step-5

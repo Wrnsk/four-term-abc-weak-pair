@@ -94,24 +94,29 @@ gives a positive subcase reduction for `|J|=4`: if a pair containing
 so no extra radical input is needed.  If no such pair exists, the
 triple `(z,a,-(a+z))` still has the small term `z` and reduces the
 case to the same radical estimate `R_bc=rad(a(a+z))≤CR`; no new
-combinatorial case remains.  Note 29 generalizes this to **every**
-`n≥5`, both orientations: let `L` be the side containing `a`
-(`|a|=H`), `M` the other side, `z=Σ_M`, and
+combinatorial case remains.  Note 29 generalizes this to every `n≥5`
+**with a nonzero small pair sum**, both orientations: let `L` be the
+side containing `a` (`|a|=H`), `M` the other side, `z=Σ_M ≠ 0`, and
 `w=Σ(L\{a})=-(a+z)`; after dividing by `gcd(z,a)` the triple is
 pairwise coprime and the theorem radical is `rad(a(a+z))`.  Thus
-there is no separate `|J|=2,3,4,5,...` case; only the radical estimate
-remains (`|J|=2` and `|J|=4` small-pair subcases are stronger).
+there is no separate `|J|` case in this regime; only the radical
+estimate remains (`|J|=2` and `|J|=4` small-pair subcases are
+stronger).  The **zero** small-pair case `z=0` is open (note 29, §4).
 Note 30 states the resulting conditional `n≥5` theorem: Theorem 2.2 +
-`R_bc≤CR` (or `R^{1+o(1)}`) imply the weakened `abcd` condition.
+`R_bc^+≤CR` (or `R^{1+ε}`) imply the weakened `abcd` condition.  For
+the universal triple the family-B record gives `C≥306.75`; the value
+`153.374` belongs to the note-24 `z=-1` triple.
 Note 31 is the consolidated summary (conditional theorem, unconditional
 cases, records, Lean status).
 
 So the earlier constant conjecture `R_abc/R ≤ 4573/665` is **false**;
 in the correct normalization the family-A record is `29.145`, and any
-common constant would have to be at least the family-B `153.374`.  The
-weaker `R_bc ≤ R^{1+o(1)}` is **not** refuted: the family-A `29.145`
-example has exponent `≈1.055`, and the family-B `153.374` example has
-`≈1.185`; both are compatible with `o(1)`.  Whether `R_bc ≤ C R` holds
+common constant for the note-24 ratio would have to be at least the
+family-B `153.374`.  For the note-29 universal triple the same family-B
+tuple gives `C≥306.75` (small pair `(-1,-1)`).  The weaker
+`R_bc^+ ≤ R^{1+ε}` is **not** refuted: the family-A `29.145` example
+has exponent `≈1.055`, and the `153.374` example has `≈1.185`; both
+are compatible with `ε→0`.  Whether `R_bc^+ ≤ C R` holds
 for some larger constant, or whether the ratio is unbounded, is open.
 
 ## 3. Review history

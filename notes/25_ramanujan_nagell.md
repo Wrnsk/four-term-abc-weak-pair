@@ -7,11 +7,17 @@ x = 265   -> a = 70 225,    a+2 = 70 227  = 3^5·17^2,   ratio 5.196,
 x = 2695  -> a = 7 263 025, a+2 = 7 263 027 = 3^11·41,    ratio 153.374.
 ```
 
-For `a=x^2`, `z=-1`, so `R_bc=R''` and
+For `a=x^2`, the ratios below use the note-24 `z=-1` triple (the sum
+of the three `I`-terms), so `R_bc=R''` and
 
 ```
 R_bc/R = rad(2(x^2+1)) / (rad(x) · rad(x^2+2)),        H = 2x^2+3.
 ```
+
+For the note-29 universal triple, which uses the small pair `(-1,-1)`
+with sum `-2`, the same `x=2695` tuple gives
+`R_bc^+ = rad(H(H-2))` and `R_bc^+/R ≈ 306.75`; the `153.374` value
+belongs to the `z=-1` triple.
 
 The large family-B ratios come from solutions of the
 **Ramanujan–Nagell-type (S-unit) equation**
