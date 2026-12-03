@@ -148,7 +148,9 @@ three-term abc bound applies.  The natural reductions either:
 This is the same wall in two guises.  The four-term lemma avoids it
 because all three terms of its abc triple are original `x_i`, so their
 radical divides `R` by pairwise coprimality.  A small singleton, or a
-sum of three or more terms, does not have this property.
+sum of three or more terms, does not have this property.  Note 27
+makes this systematic: every regrouping into an abc equation either
+loses `H` or produces an auxiliary sum.
 
 ## 5. What is missing
 
