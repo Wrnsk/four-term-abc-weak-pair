@@ -187,9 +187,7 @@ the same barrier as `H`-on-`I` in note 24, with the division by
 | Case | Status | Missing input |
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
-| `n = 5`, `|J| = 2`, `H` on `J` | note 06, conditional | Theorem 2.2 |
-| `n = 5`, `H` on `I` | `2+2+1` regrouping keeps `H`; conditional on `R_bc≤CR`, `|z|≤H^{1-η}`, `F` comparison | radical estimate, smallness, `F` comparison; Lean also needs `(W)`, `H≤c*d` |
-| `|J| ≥ 3` | general triple `z+a+w=0` (note 29); reduces to one radical estimate; small-pair `|J|=4` subcase is stronger, `R_bc≤R` (note 28) | `R_bc=rad(a(a+z))≤CR`, smallness, `F` comparison; Lean also `(W)`, `H≤c*d` |
+| `n ≥ 5` | general triple `z+a+w=0` (note 29) covers both orientations; `|J|=2` small-pair is stronger (note 06); `|J|=4` small-pair is stronger (note 28) | `R_bc=rad(a(a+z))≤CR`, smallness, `F` comparison; Lean also `(W)`, `H≤c*d` |
 
 The Lean development covers `n = 4`, the abstract transfer
 `conditional_triple_bound_rad` (which assumes `(W)`, not note 20's
@@ -209,12 +207,12 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 
 ## 7. Recommendations
 
-1. The `H`-on-`I` case should be attacked through the radical estimate
-   `R_bc ≤ C R` (or a restricted version), not through more
-   repartitioning.
-2. For every `|J| ≥ 3`, note 29 gives one small-singleton triple and
-   the same radical estimate; there is no separate combinatorial case.
-   The `|J| = 4` small-pair subcase is stronger (`R_bc≤R`, note 28).
+1. Every `n ≥ 5` case (both orientations) should be attacked through
+   the radical estimate `R_bc = rad(a(a+z)) ≤ C R` (or a restricted
+   version), not through more repartitioning.
+2. Note 29 gives one small-singleton triple for all `n ≥ 5`; there is
+   no separate `|J|` combinatorial case.  The `|J|=2` and `|J|=4`
+   small-pair subcases are stronger (`R_bc≤R`, notes 06/28).
 3. A Lean formalization of the conditional `n = 5` theorem, with
    `R_bc ≤ C R` as an explicit hypothesis, is feasible but still needs
    the `F(C R)` comparison, the `(W)` transfer, and the `H≤c*d` link;

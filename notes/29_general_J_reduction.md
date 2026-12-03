@@ -1,23 +1,31 @@
-# A general reduction for every `|J| ≥ 3`
+# A general reduction for every `n ≥ 5`
 
 Notes 24/28 treated `|J| = 3` and `|J| = 4` separately.  In fact the
-same small-singleton triple works for **every** `|J| ≥ 3`; the only
-remaining input is the radical estimate, not a combinatorial case.
+same small-singleton triple works for **every** `n ≥ 5`, whichever side
+contains `H`.  The only remaining input is the radical estimate, not a
+combinatorial case.
 
 ## 1. Setup
 
-Let `J` be the set of large terms, `|J| = m ≥ 3`, `I` its complement,
-and
+Let `H = max_i |x_i|`, attained at an index in one of the two sides.
+Let `L` be the side containing that maximal element and `M` the other
+side; put
 
 ```
-z := Σ_{i∈I} x_i = -Σ_{j∈J} x_j,        |z| small,
-H := max_i |x_i| attained on J.
+z := Σ_{i∈M} x_i,        |z| small,
 ```
 
-Choose `a ∈ J` with `|a| = H` and put
+which is small by the ambient `abcd` condition.  Since the total sum is
+zero,
 
 ```
-w := Σ_{j∈J, j≠a} x_j = -a - z.
+Σ_{i∈L} x_i = -z.
+```
+
+Choose `a ∈ L` with `|a| = H` and put
+
+```
+w := Σ_{i∈L, i≠a} x_i = -a - z.
 ```
 
 Then
@@ -26,12 +34,17 @@ Then
 z + a + w = 0,        w = -(a+z).                            (29.1)
 ```
 
-The term `z` is small; the other two terms are `a` (size `H`) and `w`
-(size `≤ H + |z| ≤ 2H`).
+The term `z` is small; `a` has size `H`; `w` has size
+`|w| ≤ H + |z| ≤ 2H`.
+
+This covers both orientations:
+
+- `H` on `J`: `L = J`, `M = I`, `z = Σ_I x_i`, `w = Σ(J\{a})`;
+- `H` on `I`: `L = I`, `M = J`, `z = Σ_J x_j`, `w = Σ(I\{a})`.
 
 ## 2. The divided triple
 
-Let `d = gcd(z,a)`.  Divide (29.1) by `d`:
+Let `d = gcd(z,a)` and divide (29.1) by `d`:
 
 ```
 z' + a' + w' = 0,     z'=z/d,  a'=a/d,  w'=w/d.
@@ -65,39 +78,35 @@ log(c'/|z'|) / log_2^*(c')  ≤  exp( κ F(R_bc) ),
 R_bc = rad(a'·w') ≤ rad(a(a+z)).                             (29.3)
 ```
 
-Using `H/d ≤ c' ≤ 2H/d` and `|z'| ≤ |z|`, this gives
+Since `c' ≥ H/d` and `|z'| = |z|/d`, we have `c'/|z'| ≥ H/|z|`; using
+`c' ≤ 2H/d` and the `log_2^*` absorption of note 04, Steps 3–4,
 
 ```
-log(H/|z|) ≤ O(1) + log_2^*(H) · exp( κ F(R_bc) ),           (29.4)
-```
-
-and after the `log_2^*` absorption of note 04, Steps 3–4,
-
-```
-log H ≤ exp(C F(R_bc))                                       (29.5)
+log H ≤ exp(C F(R_bc))                                       (29.4)
 ```
 
 for a constant `C`.
 
 ## 3. Consequence
 
-For every `|J| ≥ 3`, the case reduces to the single radical estimate
+For every `n ≥ 5`, the case reduces to the single radical estimate
 
 ```
-R_bc = rad(a(a+z)) ≤ C R        (or R_bc ≤ R^{1+o(1)}),      (29.6)
+R_bc = rad(a(a+z)) ≤ C R      (or R_bc ≤ R^{1+o(1)}),        (29.5)
 ```
 
 plus the `F(C R)` comparison and `|z| ≤ H^{1-η}`.  There is **no**
-separate `|J| = 3`, `|J| = 4`, or `|J| ≥ 5` combinatorial case.
+separate `|J| = 2`, `|J| = 3`, `|J| = 4`, or `|J| ≥ 5` combinatorial
+case.
 
-- `|J| = 3`: `w = b+c`, this is note 24.
-- `|J| = 4`: this is the complement reduction of note 28; if a pair
-  containing `H` has small sum, the stronger `R_bc = rad(ab) ≤ R`
-  applies (note 28).
-- `|J| = 2`: this is note 06, not covered by the triple (the
-  complementary sum has two terms and is the small pair).
+- `H` on `J`: this is the general form of notes 06/24/28.
+- `H` on `I`: this is the form of note 19, with `z` the complementary
+  sum.
+- If a small pair exists (`|J| = 2`), note 06 gives an **unconditional**
+  bound and is stronger than (29.5); it is a subcase, not a separate
+  combinatorial branch.
 
 The radical `R_bc = rad(a(a+z))` contains the auxiliary sum
-`a+z = -(sum of the other J-terms)`; it may exceed `R`, and controlling
-it is the same `S`-unit-type problem as notes 19/26.  The combinatorial
-map for `n ≥ 5` is complete.
+`a+z = -(sum of the other terms on the large side)`; it may exceed `R`,
+and controlling it is the same `S`-unit-type problem as notes 19/26.
+The combinatorial map for `n ≥ 5` is complete.
