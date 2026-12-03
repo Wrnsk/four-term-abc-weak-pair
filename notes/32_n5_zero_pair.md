@@ -71,22 +71,23 @@ After the `log_2^*` absorption,
 log H ≤ exp(C F(rad(H(H+1)))).                               (32.3)
 ```
 
-Thus the `n=5`, `z=0` case reduces to the auxiliary-radical estimate
+Thus the `n=5`, `z=0` case would follow from the auxiliary-radical
+estimate
 
 ```
-(H1_0)   rad(H(H±1)) ≤ C R       (or ≤ R^{1+ε}),             (32.4)
+(H1_0)   rad(H(H±1)) ≤ C R       (or ≤ R^{1+ε}).             (32.4)
 ```
 
-plus the `F`-comparison.  This is **not** the same as note 30's (H1):
-(H1) quantifies over tuples with a nonzero small pair, while (H1_0)
-is the new estimate for the zero-pair triple `(1,H,-(H+1))`.  In
-general `H+1` is an auxiliary sum, and `rad(H(H+1))` may exceed `R`.
+But **H1_0 is false**: the family `(1,-1,2^k+1,-1,-2^k)` gives
+`R_bc^+/R = rad(2^k+2)/2`, which reaches `17 179 869 185` at `k=35`
+and grows (note 35).  So the constant-radical reduction does not close
+the case; it only identifies a false route.
 
 ## 4. Consequence
 
 - `n=5`, `z=0` is **not** closed by Theorem 2.2 alone.
-- It reduces to `(H1_0)`, a new radical estimate of the same S-unit
-  type.
-- Alternatively, it is open.
+- The reduction to H1_0 is not viable: H1_0 fails (note 35).
+- The case is **open**; it requires a different argument (full abc-type
+  or no-small-pair input), not a constant radical estimate.
 - The `n≥6`, `z=0` case descends to the no-small-pair core (note 33)
   and is at least as hard as the no-small-pair problem.

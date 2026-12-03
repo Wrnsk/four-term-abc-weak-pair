@@ -19,9 +19,9 @@ T(H) = H / exp( (log H)^τ (log_2^* H)^α / D(H) ),
 ```
 
 where `log D(H) = o(log log H)` (or `D ≡ 1`).  The zero-sum pair
-`x_i+x_j=0` is **excluded**; for `n=5` the `z=0` case reduces to
-`rad(H(H±1))≤CR` (H1_0) or is open (note 32), and for `n≥6` it is
-descends to a subproblem of the open no-small-pair core (note 33).
+`x_i+x_j=0` is **excluded**; for `n=5` the `z=0` case is open
+(H1_0 is false, note 35; see note 32), and for `n≥6` it descends to
+a subproblem of the open no-small-pair core (note 33).
 
 The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
 
@@ -81,10 +81,10 @@ on Theorem 2.2 and on the pair condition.
   S-unit-type problem of notes 19/26.  Fixed `S` gives `C(S)`, not a
   uniform `C`.  The data give `C≥306.7479` for the universal triple.
 - **`z=0`:** if the only small pair has zero sum, the universal
-  reduction does not apply.  For `n=5` it reduces to the auxiliary
-  estimate `rad(H(H±1))≤CR` (H1_0), or remains open (note 32); the
-  naive Theorem 2.2 application to the remaining triple bounds only
-  `c/a`, not `H`.  For `n≥6`, note 33 shows that `z=0` with no other
+  reduction does not apply.  For `n=5` the auxiliary estimate H1_0
+  (`rad(H(H±1))≤CR`) is **false** (note 35), so the case is open
+  (note 32); the naive Theorem 2.2 application to the remaining triple
+  bounds only `c/a`, not `H`.  For `n≥6`, note 33 shows that `z=0` with no other
   nonzero small pair **descends to a subproblem** of the open
   no-small-pair core (one-way).
 - The Lean interfaces also take `(W)`, `H ≤ c*d`, and
@@ -97,8 +97,8 @@ For the **nonzero** small-pair regime, the combinatorial part for
 and the same estimate `R_bc^+ ≤ C R`.  The only mathematical gap there
 is (H1); the comparison is proved.
 
-The `z=0` case for `n=5` is **not** closed: it reduces to H1_0
-`rad(H(H±1))≤CR`, or remains open (note 32).  For `n≥6`, note 33 shows
+The `z=0` case for `n=5` is **not** closed: H1_0
+(`rad(H(H±1))≤CR`) is false (note 35), so the case is open (note 32).  For `n≥6`, note 33 shows
 that `z=0` with no other nonzero small pair descends to a subproblem
 of the open no-small-pair core (one-way); it is not a new phenomenon,
 but it is not proved.
@@ -133,5 +133,5 @@ are on paper, not yet in Lean.
   numerical evidence, and a Lean development for `n=4` and the
   `n=5` interfaces.
 - The remaining gaps are the uniform radical estimate (H1), the
-  zero-pair case `z=0` (H1_0 for `n=5`,
-  no-small-pair core for `n≥6`), and the no-small-pair problem.
+  zero-pair case `z=0` (`n=5` open; H1_0 is false, note 35), and the
+  no-small-pair problem (to which `n≥6,z=0` descends).

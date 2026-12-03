@@ -105,8 +105,9 @@ there is no separate `|J|` case in this regime; only the radical
 estimate remains (`|J|=2` and `|J|=4` small-pair subcases are
 stronger).  The **zero** small-pair case `z=0` is not closed for
 `n=5`: the naive Theorem 2.2 application to the remaining triple
-bounds only `c/a`; a valid reduction uses `(1,H,-(H+1))` and needs
-`rad(H(H±1))≤CR` (H1_0), or the case is open (note 32).  For `n≥6`,
+bounds only `c/a`; the auxiliary estimate H1_0
+(`rad(H(H±1))≤CR`) is **false** (note 35), so the case is open
+(note 32).  For `n≥6`,
 note 33 shows that `z=0` with no other nonzero small pair is
 a **one-way descent** to a subproblem of the open no-small-pair core,
 not a new phenomenon and not an equivalence.
@@ -168,11 +169,16 @@ for some larger constant, or whether the ratio is unbounded, is open.
 - A third review (2026-12-03) found note 32's `n=5,z=0` step vacuous:
   Theorem 2.2 bounds `c/a`, not `c`, so the balanced remaining triple
   gives no `H` bound.  The case now reduces to the auxiliary estimate
-  `rad(H(H±1))≤CR` (H1_0) or is open; note 33's descent is an
-  one-way descent to a subproblem of the no-small-pair core, not an
+  `rad(H(H±1))≤CR` (H1_0), which is **false** (note 35); the case is
+  open.  Note 33's descent is a one-way descent to a subproblem of the
+  no-small-pair core, not an
   equivalence or a solution.  The
   universal-triple data point is `C≥306.7479`.  Corrected in
   `cd347d6` and subsequent commits.
+- A direct search (note 35) refuted the constant H1_0: the family
+  `(1,-1,2^k+1,-1,-2^k)` gives `R_bc^+/R = rad(2^k+2)/2`, reaching
+  `17 179 869 185` at `k=35` and growing.  So `n=5,z=0` is open, not
+  reducible to a constant radical estimate.
 
 ## 4. Honest assessment
 
