@@ -213,7 +213,10 @@ triple) is a design choice; the cleanest is to state `(W)` for the triple
 `a, b, c`, since that is what `conditional_triple_bound_rad` consumes.
 
 **Current Lean interfaces.**  `conditional_n5_of_abc` and
-`conditional_n5_log` assume `rad(a*b*c) ≤ R`, not `R'' ≤ C₀ R`.
+`conditional_n5_log` assume `rad(a*b*c) ≤ R`.  This is the **upper
+bound** for the theorem's sharp radical `rad(bc)`; the Lean hypothesis
+is stronger and sufficient, but not the sharp form.  It is also not
+literally `R'' ≤ C₀ R` from notes 19/20.
 `conditional_n5_log_compare` closes this gap **logically**: it takes an
 explicit `R'` with `rad(a*b*c) ≤ R'` and the comparison hypothesis
 `F R' ≤ c1 * F R` for an arbitrary `c1 > 0`, and concludes

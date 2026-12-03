@@ -84,20 +84,22 @@ satisfy condition (c) of note 05.
 
 ## `check_R_double_prime_ratio.py`
 
-Supports `notes/19_small_singleton.md`.  For the two `H`-on-`I`
-families it computes `R''/R`, where the auxiliary radical is
-family-dependent:
+Supports `notes/19_small_singleton.md`.  Theorem 2.2 uses `rad(bc)`,
+so the sharp ratio is `R_bc/R`:
 
-    family A (z=2):   R'' = rad(z·x_1·(x_1-z)) = rad(2·H·(H-2)),
-    family B (z=-1):  R'' = rad(z·x_1·(x_1+z)) = rad(H·(H-1)).
+    family A (z=2):   R_bc = rad(H·(H-2)),
+    family B (z=-1):  R_bc = rad(H·(H-1)).
+
+The old `R''` in the first versions included `rad(z)`; for family A
+that is `rad(2H(H-2))`, twice `R_bc`.
 
 Several versions:
 
 - `check_R_double_prime_ratio.py` — trial division, `H <= 2·10^5`;
 - `search_large_R_ratio.py` — radical sieve, `H <= 10^7`;
 - `search_smooth_successor.py` — all `a` with `a+1` S-smooth,
-  `H=2a+3` prime, up to `10^15` (919 814 smooth `b=a+1`, 12 549
-  hits);
+  `H=2a+3` prime; default `S<=31`, `a<=10^15` (13 723 431 smooth
+  `b`, 240 575 hits, max `29.145`);
 - `search_smooth_neighbors.py` — narrower family-A case where both
   `a` and `a+1` are S-smooth;
 - `search_prime_power_neighbors.py` — sub-case `a=p^k`, `k >= 2`
@@ -106,34 +108,38 @@ Several versions:
   S-smooth `a` and `a+2` (`S <= 47`), `H=2a+3` prime, up to
   `a <= 10^13`;
 - `search_familyB_squares.py` — the square sub-case `a=x^2`,
-  `x^2+2` S-smooth (`S <= 61`), streaming up to `x <= 3e9`
-  (`H < 2^64`); 10 hits, max at `x=2695`;
+  `x^2+2` S-smooth (`S <= 61`), streaming up to
+  `x <= 3,037,000,499` (`H < 2^64`); only `x ≡ ±1 mod 6` are valid
+  family-B tuples; 6 hits, max at `x=2695`;
 - `enumerate_x2_plus_2.py` — complete enumeration of
   `x^2+2 = 2^a·3^b·17^c·41^d ≤ 10^16` (14 solutions).
 
-With `H <= 10^7`, family A has maximum `6.877` at `H=13721` and family
+With `H <= 10^7`, family A has maximum `3.438` at `H=13721` and family
 B has maximum `5.196` at `H=140453`; no larger ratios appear up to
 `10^7`.  The broad smooth-successor search with primes `<= 17` finds
-12 549 hits up to `10^15` and maximum `6.877`; with primes `<= 23`
-(4 254 753 smooth `b`, 67 900 hits) it finds `17.356`; with primes
+12 549 hits up to `10^15` and maximum `3.438`; with primes `<= 23`
+(4 254 753 smooth `b`, 67 900 hits) it finds `8.678`; with primes
 `<= 29` (4 633 644 smooth `b`, 86 446 hits, `a <= 10^14`) it finds
 (and `<= 31`/`<= 37` at `a<=10^14`, or `<= 31` at `a<=10^15`, give no
 larger value):
 
     a = 84 397 424 534 527,
     H = 168 794 849 069 057,
-    R''/R = 58.289255932...
+    R_bc/R = 29.145...
 
-So the earlier constant conjecture `R''/R <= 4573/665` is false, and
-any uniform constant would be at least `58.289` (family A).  Family B
+(Here `R_bc = rad(H(H-2))`, the theorem radical; the earlier `58.289`
+was the overestimate `rad(2H(H-2))/R`, twice this.)
+
+So the earlier constant conjecture `R_abc/R <= 4573/665` is false, and
+any uniform constant would be at least `29.145` (family A).  Family B
 gives an even larger value: `search_familyB_smooth.py` finds, among
 12 036 382 smooth `a` and 72 hits up to `10^12`,
 
-    a = 7 263 025, H = 14 526 053, R''/R = 153.374004856...
+    a = 7 263 025, H = 14 526 053, R_bc/R = 153.374004856...
 
 So any common constant is at least `153.374`.  The weaker
-`R'' <= R^{1+o(1)}` is not refuted: the two examples have exponents
-`~1.066` and `~1.185`, compatible with `o(1)`.  Whether `R'' <= C R`
+`R_bc <= R^{1+o(1)}` is not refuted: the two examples have exponents
+`~1.055` and `~1.185`, compatible with `o(1)`.  Whether `R_bc <= C R`
 holds for a larger constant, or the ratio is unbounded, is open; this
 is numerical evidence, not a proof.
 

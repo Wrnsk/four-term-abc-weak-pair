@@ -1,7 +1,7 @@
 """Search for large R''/R on the H-on-I families (large H).
 
 Family A (note 17 prime family, z=2):
-    R''/R = 2 * rad(H-2) / (3 * rad((H-1)/2) * rad((H-3)/2)).
+    R_bc/R = rad(H-2) / (3 * rad((H-1)/2) * rad((H-3)/2)).
 Family B (note 18 family, z=-1):
     R''/R = rad(H-1) / (rad((H+1)/2) * rad((H-3)/2)).
 
@@ -46,7 +46,7 @@ def main():
         if not is_p[H]:
             continue
         denom = 3 * rad[(H - 1) // 2] * rad[(H - 3) // 2]
-        ratio = 2 * rad[H - 2] / denom
+        ratio = rad[H - 2] / denom
         best.append((ratio, H, rad[H - 2],
                      rad[(H - 1) // 2] * rad[(H - 3) // 2]))
     best.sort(reverse=True)

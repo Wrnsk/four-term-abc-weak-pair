@@ -47,9 +47,11 @@ This repository records:
 9. A **structural obstruction** for the small-singleton route: the
    natural three-term reduction introduces the radical of `x_1 - z`,
    which can contain new primes not in `R` (`notes/19_small_singleton.md`).
-10. A **conditional small-singleton lemma**: if the new radical satisfies
-    `R'' ≤ C R`, then `log H ≤ exp(C_1 F(R))`; the missing input is
-    exactly that radical estimate (`notes/20_conditional_singleton.md`).
+10. A **conditional small-singleton lemma**: if the theorem radical
+    `R_bc = rad(x_1·(x_1-z))` satisfies `R_bc ≤ C R`, then
+    `log H ≤ exp(C_1 F(R))` (`notes/20_conditional_singleton.md`).  The
+    older `R''` is the upper bound `rad(z)·R_bc`; the sharp missing
+    input is the weaker `R_bc ≤ C R`.
 11. An **obstruction map** for `n ≥ 5`, consolidating notes 17–20: what
     is proved, what is conditional, and what is missing
     (`notes/21_obstruction_map.md`).
@@ -60,22 +62,27 @@ This repository records:
     formalized, what is not, and the two remaining analytic inputs
     (`notes/23_status.md`).
 14. The `|J| = 3` case reduces to the **same small-singleton barrier**
-    as `H`-on-`I`, with the auxiliary radical `R'' = rad(z·a·(z+a))`
+    as `H`-on-`I`, with the theorem radical `R_bc = rad(a·(z+a))`;
+    the old `R'' = rad(z·a·(z+a))` is `rad(z)·R_bc`, an upper bound
     (`notes/24_J_ge_3_reduction.md`).
-15. The family-B square records reduce to the **Ramanujan–Nagell
-    equation** `x²+2 = S-smooth`; a complete list for
-    `S={2,3,17,41}` is in `notes/25_ramanujan_nagell.md`.
+15. The family-B square records reduce to the **Ramanujan–Nagell-type
+    (S-unit) equation** `x²+2 = S-smooth`; a list for
+    `S={2,3,17,41}` up to `10^16` is in
+    `notes/25_ramanujan_nagell.md`.  This list controls `y` only; a
+    family-B tuple also needs `x` S-smooth.
 16. **S-unit finiteness**: for fixed `S` there is a bound `C(S)`, but
-    no uniform `C` follows; the uniform radical estimate is exactly
-    the deep missing input (`notes/26_sunit_finiteness.md`).
-17. An **auxiliary-sum barrier**: every regrouping of the five terms
-    into an abc equation either loses `H` or creates an auxiliary sum
-    whose radical is not controlled by `R`
-    (`notes/27_auxiliary_sum_barrier.md`).
+    no uniform `C` follows; a uniform radical estimate is a sufficient
+    deep missing input (`notes/26_sunit_finiteness.md`).
+17. The **`2+2+1` regrouping keeps `H`**: it gives the triple
+    `(z, x_1, x_2+x_3)` with theorem radical
+    `R_bc = rad(x_1·(x_1-z))`.  The earlier claim that no regrouping
+    keeps `H` was false; the obstruction is the quantitative estimate
+    `R_bc ≤ C R` (`notes/27_auxiliary_sum_barrier.md`).
 18. For `|J| = 4` with a small pair **containing `H`**, the triple
-    `(s,-a,-b)` is pairwise coprime; Theorem 2.2 applies directly,
-    with auxiliary radical `R·rad(s)`.  This is a positive subcase
-    reduction (`notes/28_J4_small_pair.md`).
+    `(s,-a,-b)` is pairwise coprime; Theorem 2.2 applies directly with
+    radical `R_bc = rad(ab) ≤ R`, so no extra radical input is needed.
+    This is a positive subcase reduction
+    (`notes/28_J4_small_pair.md`).
 
 ## Status
 
@@ -95,9 +102,12 @@ This repository records:
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
   - `notes/06_n_term_conditional.md` — conditional bound for `n ≥ 5`.
-- **Review:** each note has been independently reviewed by AI agents and
-  found sound. The only recurring remark — continuity of `F` at truncation
-  points — is resolved in §1 of note 04 via `log_k^* = max(log_k, 1)`.
+- **Review:** each note has been independently reviewed by AI agents.
+  The reviews found real errors (recorded in `notes/23_status.md`), not
+  only cosmetic remarks; the latest round corrected the
+  `rad(bc)`/`rad(abc)` confusion, note 27's false regrouping claim and
+  note 28's small-pair reduction.  Continuity of `F` at truncation
+  points is resolved in §1 of note 04 via `log_k^* = max(log_k, 1)`.
 - **Referee log (session 2):** `notes/09_referee_log.md` records the checks
   of §1, the end of §3, and the numerical verification that `(W)` is
   strictly weaker than Theorem 1.6 (`computations/check_W_vs_Thm16.py`).
@@ -129,7 +139,7 @@ This repository records:
       24_J_ge_3_reduction.md         -- |J|=3 reduces to the same barrier
       25_ramanujan_nagell.md         -- square examples and x^2+2=S-smooth
       26_sunit_finiteness.md         -- fixed-S finiteness vs uniform C
-      27_auxiliary_sum_barrier.md    -- no regrouping avoids auxiliary sums
+      27_auxiliary_sum_barrier.md    -- 2+2+1 regrouping keeps H; radical needed
       28_J4_small_pair.md            -- |J|=4 small pair: direct triple reduction
     computations/
       README.md                      -- description of numerical experiments
@@ -139,8 +149,8 @@ This repository records:
       search_power_of_two_H_on_I.py  -- H = 2^k obstructions (smooth search)
       verify_H_on_I_family.py        -- explicit H-on-I family check
       verify_J_ge_3_family.py        -- infinite |J|>=3 family check
-      check_R_double_prime_ratio.py  -- R''/R on the H-on-I families
-      search_large_R_ratio.py        -- R''/R up to 10^7 (radical sieve)
+      check_R_double_prime_ratio.py  -- R_bc/R on the H-on-I families
+      search_large_R_ratio.py        -- R_bc/R up to 10^7 (radical sieve)
       search_smooth_successor.py     -- all smooth-successor ratios
       search_smooth_neighbors.py     -- narrow smooth-neighbour ratios
       search_prime_power_neighbors.py -- prime-power neighbour ratios
@@ -172,11 +182,13 @@ This repository records:
 - [ ] Recursion for `|J| ≥ 3` in note 06.  The simple repartitioning to
       `|J| = 2` is ruled out by `notes/18_J_ge_3_recursion.md`; the
       small-singleton route hits a new-radical obstruction
-      (`notes/19_small_singleton.md`); conditionally, `R'' ≤ C R`
+      (`notes/19_small_singleton.md`); conditionally, `R_bc ≤ C R`
       would suffice (`notes/20_conditional_singleton.md`), but that
       radical estimate is a separate number-theoretic input.  For
       `|J| = 3` the reduction to the same barrier is in
-      `notes/24_J_ge_3_reduction.md`; the consolidated map is
+      `notes/24_J_ge_3_reduction.md`; for `|J| = 4` the small-pair
+      subcase is reduced in `notes/28_J4_small_pair.md`; the
+      consolidated map is
       `notes/21_obstruction_map.md`.
 - [ ] Lean formalization of the conditional `n = 5` theorem.  A related
       abstract `(W)`-transfer, the `n = 5` definitions, and Step-5

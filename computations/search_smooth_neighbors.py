@@ -3,7 +3,7 @@
 Family A (note 17 prime family, z=2), with a = (H-3)/2:
 
     H = 2a+3,   H-2 = 2a+1,
-    R''/R = 2 * rad(2a+1) / (3 * rad(a) * rad(a+1)).
+    R_bc/R = rad(2a+1) / (3 * rad(a) * rad(a+1)).
 
 Large ratios require a and a+1 to have small radical (S-smooth) and
 2a+1 to have a large prime factor.  This script:
@@ -137,7 +137,7 @@ def main():
         r1 = rad_factor(p1)
         ra = rad_smooth(a)
         rb = rad_smooth(a + 1)
-        ratio = 2 * r1 / (3 * ra * rb)
+        ratio = r1 / (3 * ra * rb)
         hits.append((ratio, a, r1, ra, rb, p1))
     hits.sort(reverse=True)
     for ratio, a, r1, ra, rb, p1 in hits[:20]:

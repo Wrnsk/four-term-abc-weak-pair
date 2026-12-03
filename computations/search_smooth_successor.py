@@ -2,7 +2,9 @@
 
 Family A: H=2a+3, H-2=2a+1,
 
-    R''/R = 2 * rad(2a+1) / (3 * rad(a) * rad(a+1)).
+    R_bc/R = rad(2a+1) / (3 * rad(a) * rad(a+1)).
+
+(The theorem radical is rad(bc); the factor rad(z)=2 is not included.)
 
 Earlier searches required a itself to be S-smooth or a prime power.  This
 script only requires b=a+1 to be S-smooth; the default set is
@@ -127,7 +129,7 @@ def main():
         r1 = rad_factor(2 * a + 1)
         ra = rad_factor(a)
         rb = rad_smooth(b)
-        ratio = 2 * r1 / (3 * ra * rb)
+        ratio = r1 / (3 * ra * rb)
         hits.append((ratio, a, r1, ra, rb, H))
     hits.sort(reverse=True)
     print(f"# hits: {len(hits)}")

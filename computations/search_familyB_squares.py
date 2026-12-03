@@ -9,15 +9,17 @@ The known records are squares:
   x=2695 -> a=7263025, a+2=3^11*41,    ratio 153.374.
 
 This script searches S-smooth x with S-smooth x^2+2, H prime, and
-factors x^2+1 to compute the exact ratio.  XMAX=3e9 keeps
-H=2x^2+3 below 2^64, so the Miller-Rabin bases are deterministic.
+factors x^2+1 to compute the exact ratio.  Only x≡±1 mod6 are valid
+family-B tuples (a=x^2≡1 mod6); even x give a≡4 mod6 and a
+non-coprime six-term tuple.  XMAX=3,037,000,499 is the largest x with
+H=2x^2+3 < 2^64, so the Miller-Rabin bases are deterministic.
 """
 
 from math import gcd
 
 PRIMES_S = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47,
             53, 59, 61)
-XMAX = 3_000_000_000  # H=2x^2+3 < 2^64; 10 hits, max at x=2695
+XMAX = 3_037_000_499  # largest x with H=2x^2+3 < 2^64
 
 MR_BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
@@ -118,7 +120,7 @@ def main():
     print(f"# streaming smooth x up to {XMAX}")
     hits = []
     for x in smooth_stream(XMAX):
-        if x < 2:
+        if x < 1 or x % 6 not in (1, 5):
             continue
         y = x * x + 2
         if not is_smooth(y):

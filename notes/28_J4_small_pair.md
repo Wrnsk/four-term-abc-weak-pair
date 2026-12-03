@@ -3,18 +3,17 @@
 For `|J| = 3` note 24 reduces to a small-singleton triple.  For
 `|J| = 4` there is a **positive** reduction when a pair containing
 `H` has a small sum: the three-term abc theorem applies directly to
-that pair, and the non-coprimality of the auxiliary pair sums is
-irrelevant.
-
-This corrects an earlier version of this note, which treated the
-non-coprimality of the full quadruple as an obstruction.
+that pair.  With the theorem's radical written correctly as `rad(bc)`
+(not `rad(abc)`), the radical is already at most `R`, so no extra
+radical estimate is needed.
 
 ## 1. Setup
 
 Let `J = {a,b,c,d}`, `|J| = 4`, `H = max |x_i|` attained on `J`, and
 
 ```
-z := Σ_{i∈I} x_i = -(a+b+c+d),        |z| small.
+z := Σ_{i∈I} x_i = -(a+b+c+d),        |z| small,
+R := rad(x_1 · ... · x_n).                                    (28.1)
 ```
 
 Suppose a pair containing `H`, say `(a,b)` with `|a| = H`, has small
@@ -42,42 +41,46 @@ gcd(s,a) = gcd(a+b,a) = gcd(b,a) = 1,
 gcd(s,b) = gcd(a+b,b) = gcd(a,b) = 1.
 ```
 
-The largest absolute value is `H` (since `|s|` is small), and the
-smallest is `|s|`.  So Theorem 2.2 applies to the triple
-`(|s|, |a|, |b|)` and gives
+The largest absolute value is `H`; the term `s` is small.  Theorem 2.2
+applies to the triple with small term `|s|` and gives
 
 ```
-log(H/|s|) / log_2^*(H)  ≤  exp( κ F(R'') ),                 (28.1)
-R'' := rad(s · a · b).
+log(H/|s|) / log_2^*(H)  ≤  exp( κ F(R_bc) ),                 (28.2)
+R_bc := rad(|a| · |b|).                                       (28.3)
 ```
 
-The auxiliary terms `z` and `c+d` do **not** appear.  In particular,
-the full quadruple `(a,b,z,c+d)` does not need to be pairwise
-coprime; the H-on-pair reduction only uses the triple `(s,-a,-b)`.
-
-## 3. The radical
-
-We have
+Here `R_bc` is the theorem's radical `rad(bc)`: the small term `s` is
+**not** included.  Since `a` and `b` are original `J`-terms,
 
 ```
-R'' = rad(s) · rad(a) · rad(b)
+R_bc = rad(a)·rad(b)  divides  R,     so  R_bc ≤ R.           (28.4)
 ```
 
-because `s=a+b` is coprime to `a` and `b`.  Since `a,b` are original
-`J`-terms, `rad(a)·rad(b)` divides `R`.  Hence
+No auxiliary radical and no `F(CR)` comparison appears.
+
+## 3. Absorbing the small term
+
+The theorem gives a bound for `H/|s|`, not directly for `H`.  Since
+`|s| ≤ T(H)` with
+`T(H) = H / exp((log H)^τ (log_2^* H)^α / D(H))`, we have
+`log|s| ≤ log H − (log H)^τ / D(H)`, so for large `H`,
 
 ```
-R'' ≤ R · rad(s) ≤ R · |s|.                                  (28.2)
+log|s| ≤ (1/2) log H.
 ```
 
-The only new factor is the small pair sum `s`:
+Then (28.2) gives `log H ≤ 2 exp(κ F(R_bc))`, and since `R_bc ≤ R`,
 
-- if `s` is bounded (e.g. constant), then `R'' ≤ C R` and the
-  three-term bound gives the desired `exp(C' F(R))`;
-- if `|s| ≤ R^{o(1)}`, then `R'' ≤ R^{1+o(1)}` and the same
-  subpolynomial transfer applies;
-- in the worst case `|s| ≤ T(H)`, so `R'' ≤ R·T(H)`, which is much
-  smaller than the `R·H^2` fallback of note 19.
+```
+log H  ≤  exp(C F(R))                                          (28.5)
+```
+
+for a constant `C` depending only on `κ, τ, α`.  This is the desired
+shape, with no radical hypothesis beyond Theorem 2.2.
+
+If `|b| < |s|`, apply the theorem with `b` as the small term instead.
+Then `H ≤ |s| + |b| ≤ 2|s|`, so `H` is bounded by the small term and
+the reduction is immediate; this is a compact edge case.
 
 ## 4. Example
 
@@ -87,23 +90,33 @@ The only new factor is the small pair sum `s`:
 
 It is pairwise coprime, `H=17`, `J`-sum `= -2`, `z=2`, and the pair
 `(17,-15)` has sum `s=2`.  The triple is `(2,-17,15)`, pairwise
-coprime; `R''=rad(2·17·15)=510`, while
-`R=rad(17·15·7·11)=19635`.  The full quadruple `(17,-15,2,-4)` is not
-pairwise coprime (`gcd(2,-4)=2`), but it is not used.
+coprime; the theorem's radical is
+
+```
+R_bc = rad(17·15) = 255,
+R    = rad(17·15·7·11·1·1) = 19 635,
+```
+
+so `R_bc ≤ R`.  The full quadruple `(17,-15,2,-4)` is not pairwise
+coprime (`gcd(2,-4)=2`), but it is not used.
 
 ## 5. What remains
 
 The reduction requires a pair containing `H` with a **small sum**.  If
 every pair containing `H` has a large sum, this direct triple is not
-available, and one falls back to the auxiliary-sum barrier of note 27.
-The parity observation of the earlier version (all six terms odd,
-`z` and `c+d` even) only affects the **complement** case of the
-four-term lemma; since `H` is on the pair, that case is not needed.
+available.  The regrouping then produces auxiliary sums, but the
+`|J| = 4` complement case is open; it is not covered by note 27.
 
-So `|J| = 4` splits into:
+The parity observation of an earlier version (all six terms odd, `z`
+and `c+d` even) only affects the **complement** case of the four-term
+lemma; since `H` is on the pair, that case is not needed.
 
-1. a small pair containing `H`: direct three-term reduction, with
-   auxiliary radical controlled by the small sum `s`;
-2. no such pair: auxiliary-sum barrier (note 27).
+So for `|J| = 4`:
 
-This is a genuine subcase reduction, not a no-go.
+1. a small pair containing `H`: reduced to Theorem 2.2 with radical
+   `R_bc ≤ R`, no extra input;
+2. no such pair: open.
+
+This is a genuine subcase reduction, and it is stronger than the
+earlier `R·rad(s)` version because the theorem's radical excludes the
+small term `s`.
