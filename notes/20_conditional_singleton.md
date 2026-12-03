@@ -172,11 +172,12 @@ such that
 F(C R)  ≤  C_1(C) · F(R)        (R ≥ 2).                  (20.8)
 ```
 
-This is the compactness/comparison step of note 04, Step 5: for large
-`R` the ratio `F(CR)/F(R)` tends to `1`, and on the compact range it is
-bounded.  Note that note 04 states only `F(R') ≤ C1 F(R)` for
-`R' ≤ R`; the case `CR > R` is the same argument but is not literally
-one of its displayed lemmas, so we cite it as a compactness step rather
+This is the compactness/comparison step of note 04, Step 5; it is
+proved in note 34.  For large `R` the ratio `F(CR)/F(R)` tends to `1`,
+and on the compact range it is bounded.  Note that note 04 states only
+`F(R') ≤ C1 F(R)` for `R' ≤ R`; the case `CR > R` is the same argument
+but is not literally one of its displayed lemmas, so we cite it as a
+compactness step rather
 than as `F(CR)=F(R)+O_C(1)`.
 
 Substituting into (20.7),
@@ -254,10 +255,10 @@ not a consequence of fixed-`S` finiteness.  It remains open.
   **related** transfer: it assumes `(W)` and `rad(a*b*c) ≤ R` and uses
   `step4_log`; it does **not** formalize the power-saving route
   `a' ≤ (c')^{1-η} → (20.4)` of this note, nor the `F(CR)` comparison
-  with its constants.  It is not literally the lemma above.
+  (proved on paper in note 34).  It is not literally the lemma above.
 - The `n = 5` reduction (the division by `d`, the triple, and the
   radical divisibility) **is** formalized in `N5Triple.lean`.  What is
-  missing: the `(W)` transfer, the `C_0` comparison
-  (`F(C_0 R) ≤ C_1(C_0) F(R)`), and the link `H ≤ c*d`,
+  missing: the `(W)` transfer, the Lean formalization of the `C_0`
+  comparison (paper proof in note 34), and the link `H ≤ c*d`,
   `d ≤ H^{1-η}` from the max data.  All three are explicit hypotheses
   in the Lean interfaces.
