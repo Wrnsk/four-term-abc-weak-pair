@@ -140,8 +140,9 @@ coprime.  So `|J| = 3` is not a separate combinatorial problem, but it
 is **not** automatically the coprime case: it reduces to the same
 radical estimate `R_bc ≤ C R`, `(W)`, the `F(C R)` comparison, and the
 return `H ≤ c*d`, `d ≤ H^{1-η}`.  For `|J| = 4`, note 28 gives a
-positive subcase when a pair containing `H` has small sum; the
-complement case is open.
+positive subcase when a pair containing `H` has small sum; if no such
+pair exists, the triple `(z,a,-(a+z))` reduces the complement to the
+same radical estimate `rad(a(a+z))≤CR`.
 
 ## 4. The common pattern
 
@@ -175,9 +176,9 @@ R_bc = rad(x_1 · (x_1 - z)) ≤ C R
 radicals of differences, related to smooth consecutive numbers.  It is
 not a consequence of Theorem 2.2 or of pairwise coprimality.
 
-For `|J| = 4`, the small-pair subcase is reduced (note 28); the
-complement case (no pair containing `H` with small sum) is open.  For
-`|J| ≥ 5`, no reduction is proved.  The `|J| = 3` case is reduced to
+For `|J| = 4`, both subcases are reduced (note 28): the small-pair
+case to `R_bc=rad(ab)≤R`, the complement to
+`R_bc=rad(a(a+z))≤CR`.  For `|J| ≥ 5`, no reduction is proved.  The `|J| = 3` case is reduced to
 the same barrier as `H`-on-`I` in note 24, with the division by
 `d = gcd(z,a)`.
 
@@ -190,7 +191,8 @@ the same barrier as `H`-on-`I` in note 24, with the division by
 | `n = 5`, `H` on `I` | `2+2+1` regrouping keeps `H`; conditional on `R_bc≤CR`, `|z|≤H^{1-η}`, `F` comparison | radical estimate, smallness, `F` comparison; Lean also needs `(W)`, `H≤c*d` |
 | `|J| = 3` | same radical barrier as `H`-on-`I` (note 24) | `R_bc≤CR`, smallness, `F` comparison; Lean also `(W)`, `H≤c*d` |
 | `|J| = 4`, small pair with `H` | **reduced** to Theorem 2.2 with `R_bc=rad(ab)≤R` (note 28) | none beyond Theorem 2.2 |
-| `|J| = 4`, complement / `|J| ≥ 5` | open | new reduction or radical estimate |
+| `|J| = 4`, complement | reduces to the same small-singleton radical estimate `R_bc=rad(a(a+z))≤CR` (note 28) | radical estimate, `F` comparison |
+| `|J| ≥ 5` | open | new reduction |
 
 The Lean development covers `n = 4`, the abstract transfer
 `conditional_triple_bound_rad` (which assumes `(W)`, not note 20's
@@ -213,8 +215,8 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 1. The `H`-on-`I` case should be attacked through the radical estimate
    `R_bc ≤ C R` (or a restricted version), not through more
    repartitioning.
-2. For `|J| = 4`, the small-pair subcase is reduced (note 28); the
-   complement case and `|J| ≥ 5` need a new lemma.  For `|J| = 3` the
+2. For `|J| = 4`, both subcases reduce to a radical estimate (note
+   28); `|J| ≥ 5` needs a new lemma.  For `|J| = 3` the
    reduction of note 24 applies, with the `d`-division.
 3. A Lean formalization of the conditional `n = 5` theorem, with
    `R_bc ≤ C R` as an explicit hypothesis, is feasible but still needs
