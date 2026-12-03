@@ -14,8 +14,9 @@ factors x^2+1 to compute the exact ratio.
 
 from math import gcd
 
-PRIMES_S = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47)
-XMAX = 10 ** 8
+PRIMES_S = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47,
+            53, 59, 61)
+XMAX = 10 ** 8  # 445,081 smooth x; 10 hits, max at x=2695
 
 MR_BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
