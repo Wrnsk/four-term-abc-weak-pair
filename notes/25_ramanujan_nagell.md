@@ -56,10 +56,11 @@ The two family-B records are the last two entries.  In particular,
 `x=2695` is the largest solution for `S={2,3,17,41}` up to `10^16`;
 this explains the numerical plateau at `153.374` for this `S`.
 
-For the larger set `S ≤ 61`, a square search over `x ≤ 10^8`
-(445 081 smooth `x`) gives 10 hits; the maximum is still `x=2695`,
-and the new solutions `x=23,82` have small ratios.  So the record is
-stable for this `S` and range.
+For the larger set `S ≤ 61`, a streaming square search over
+`x ≤ 3·10^9` (the full range with `H=2x^2+3 < 2^64`) gives the same
+10 hits; the maximum is still `x=2695`, and the new solutions
+`x=23,82` have small ratios.  So the record is stable for this `S`
+across the deterministic 64-bit range.
 
 ## 2. Why this is an S-unit problem
 

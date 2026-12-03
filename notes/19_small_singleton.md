@@ -198,11 +198,13 @@ x = 2695  -> a = 7 263 025, a+2 = 7 263 027 = 3^11·41,    ratio 153.374.
 
 For `a=x^2`, `R''/R = rad(2(x^2+1)) / (rad(x) rad(x^2+2))`, so large
 ratios require `x` and `x^2+2` to be S-smooth — a Ramanujan–Nagell-type
-condition.  A targeted search over `S`-smooth `x ≤ 10^8` with
-`S ≤ 61` (445 081 smooth `x`, 10 hits) finds the same maximum
-`153.374` at `x=2695`; the extra solutions (`x=23,82`) have small
-ratios, and no larger square example appears.  This suggests the
-records are sparse S-unit solutions, not a generic construction.
+condition.  A targeted search over `S`-smooth `x` with `S ≤ 61`,
+extended to `x ≤ 3·10^9` (the full range with `H=2x^2+3 < 2^64`,
+so Miller–Rabin is deterministic), again gives **10 hits**; the
+maximum is still `153.374` at `x=2695`, and the other solutions
+(`x=23,82`) have small ratios.  No larger square example appears in
+this range.  This suggests the records are sparse S-unit solutions,
+not a generic construction.
 
 The `o(1)` version is still not refuted: for this example
 `log(R''/R)/log R ≈ 0.185`, i.e. `R'' ≈ R^{1.185}`.
