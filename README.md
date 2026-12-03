@@ -98,6 +98,9 @@ This repository records:
     (`notes/30_conditional_n_ge_5.md`).  The combinatorial part is
     complete; the remaining gap is the radical estimate (and the
     `F(CR)` comparison in the constant form).
+21. A **main-theorem summary** collecting the conditional `n≥5`
+    theorem, the unconditional cases, the numerical records and the
+    Lean status (`notes/31_main_theorem_summary.md`).
 
 ## Status
 
@@ -158,6 +161,7 @@ This repository records:
       28_J4_small_pair.md            -- |J|=4 small pair: direct triple reduction
       29_general_J_reduction.md      -- every n>=5: one small-singleton triple
       30_conditional_n_ge_5.md       -- conditional n>=5 theorem (R_bc<=CR)
+      31_main_theorem_summary.md     -- summary: conditional theorem and status
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
