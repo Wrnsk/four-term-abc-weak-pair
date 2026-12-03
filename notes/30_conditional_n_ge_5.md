@@ -2,10 +2,18 @@
 
 Notes 19–29 reduce the `n ≥ 5` case to a single radical estimate,
 **provided the small pair has a nonzero sum**.  This note states the
-resulting conditional theorem.  The `z=0` case is not covered: for
-`n=5` the auxiliary estimate H1_0 (`rad(H(H±1))≤CR`) is **false**
-(note 35), so the case is open (note 32); for `n≥6` it descends to a
-subproblem of the open no-small-pair core (note 33).
+resulting conditional theorem.
+
+**However, the hypothesis H1 is false**: the family
+`(1,1,2^m,-1,-(2^m+1))` has `R_bc^+/R = rad(2^m+3)/2`, which reaches
+`17 179 869 185.5` at `m=35` and grows (note 36).  So the theorem is
+logically conditional but **cannot be applied** to the intended
+families; the constant/weak radical route is dead.
+
+The `z=0` case is also not covered: for `n=5` the auxiliary estimate
+H1_0 (`rad(H(H±1))≤CR`) is **false** (note 35), so the case is open
+(note 32); for `n≥6` it descends to a subproblem of the open
+no-small-pair core (note 33).
 
 It is a consolidation, not a new proof of the radical estimate.
 
@@ -78,6 +86,10 @@ or the weaker: for every `ε>0`, `R_bc^+ ≤ R^{1+ε}`.  In the orientation
 where `H` is on the small pair, `R_bc = rad(aw) | R`, so `C=1` works;
 (H1) is only needed when `H` is off the small pair.
 
+**H1 is false** (note 36): the family `(1,1,2^m,-1,-(2^m+1))` gives
+`R_bc^+/R = rad(2^m+3)/2`, reaching `17 179 869 185.5` at `m=35`.
+Thus the radical route cannot close the nonzero-small-pair case.
+
 **Comparison (proved).**  Note 34 proves that for every `C ≥ 1` there
 is `C_1 = C_1(C)` with
 
@@ -114,9 +126,9 @@ comparison of note 34 gives
   radical divisibility, the Lean `n=5` reduction, and the universal
   reduction of note 29 on paper (nonzero small pair).
 - **Theorem 2.2:** the only unproved Lean axiom.
-- **(H1):** the uniform radical estimate.  The numerical data give
-  `C ≥ 306.7479` for the universal triple (family B; the value
-  `153.374` belongs to the different note-24 triple).
+- **(H1):** **false** (note 36).  The family
+  `(1,1,2^m,-1,-(2^m+1))` gives `C ≥ 17 179 869 185.5` at `m=35`, with
+  growing values.  The theorem cannot be applied to close the case.
 - **Comparison `F(CR)≤C_1(C)F(R)`:** proved in note 34 (no longer a
   hypothesis).
 - **`z=0`:** for `n=5` the auxiliary estimate H1_0
