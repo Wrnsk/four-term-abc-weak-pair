@@ -4,16 +4,26 @@ Notes 19–29 reduce the `n ≥ 5` case to a single radical estimate,
 **provided the small pair has a nonzero sum**.  This note states the
 resulting conditional theorem.
 
-A naive choice of partition can produce huge ratios, but the examples
-`(1,1,2^m,-1,-(2^m+1))` and `(1,-1,2^k+1,-1,-2^k)` have a **nonzero
-small pair containing `H`**; the reduction uses that pair and gives
-`R_bc≤R` (notes 35/36).  They do **not** refute H1 or H1_0.  Both
-estimates remain **open** for the cases where `H` is off every small
-pair (and, for H1_0, the only small pair is zero).
+The examples of notes 35/36 are partition artifacts, but H1 itself is
+**false**: the valid family
 
-The `z=0` case is not covered: for `n=5` it reduces to H1_0 or is open
-(note 32); for `n≥6` it descends to a subproblem of the open
-no-small-pair core (note 33).
+```
+(1, 1, H, -2^a, -3^b),      H = 2^a+3^b-2,
+```
+
+with `H` off every small pair, gives `R_bc^+/R = rad(2^a+3^b)/6`,
+reaching `3.7·10^8` at `a=30,b=19` and growing (note 37).  So the
+nonzero-small-pair radical route is dead.
+
+H1_0 (`n=5,z=0`) is also **false** (note 38): the valid family
+`(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, has only the zero pair, `H` off all
+pairs, and gives `R_bc^+/R = rad(2^a+3^b+1)/6`, reaching
+`1.86·10^8` at `a=30,b=19`.  So the entire radical route for `n≥5` is
+dead; only the no-small-pair / full abc-type input remains.
+
+The `z=0` case is not covered: for `n=5` H1_0 is **false** (note 38),
+so the case is open (note 32); for `n≥6` it descends to a subproblem
+of the open no-small-pair core (note 33).
 
 It is a consolidation, not a new proof of the radical estimate.
 
@@ -86,10 +96,10 @@ or the weaker: for every `ε>0`, `R_bc^+ ≤ R^{1+ε}`.  In the orientation
 where `H` is on the small pair, `R_bc = rad(aw) | R`, so `C=1` works;
 (H1) is only needed when `H` is off the small pair.
 
-A naive partition of the family `(1,1,2^m,-1,-(2^m+1))` gives
-`rad(2^m+3)/2`, but `H` is on the small pair `(2^m,-(2^m+1))` with sum
-`-1`; the reduction uses that pair and gives `R_bc≤R` (note 36).  So
-this is not a counterexample; H1 remains **open**.
+**H1 is false** (note 37): the valid family
+`(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every small pair and
+gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8` at
+`a=30,b=19` and growing.  The theorem cannot be applied.
 
 **Comparison (proved).**  Note 34 proves that for every `C ≥ 1` there
 is `C_1 = C_1(C)` with
@@ -127,15 +137,19 @@ comparison of note 34 gives
   radical divisibility, the Lean `n=5` reduction, and the universal
   reduction of note 29 on paper (nonzero small pair).
 - **Theorem 2.2:** the only unproved Lean axiom.
-- **(H1):** **open**.  A naive partition of
-  `(1,1,2^m,-1,-(2^m+1))` gives huge ratios, but `H` is on a small pair
-  there, so it is not a counterexample (note 36).
+- **(H1):** **false** (note 37).  The valid family
+  `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every small pair and
+  gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8` at
+  `a=30,b=19`.
 - **Comparison `F(CR)≤C_1(C)F(R)`:** proved in note 34 (no longer a
   hypothesis).
 - **`z=0`:** for `n=5` the auxiliary estimate H1_0
-  (`rad(H(H±1))≤CR`) is **open**; the large ratios in note 35 are
-  artifacts of the wrong partition (that family has `H` on a nonzero
-  small pair).  The case is open (note 32).  For `n≥6`, note 33 shows it
-  descends to a subproblem of the open no-small-pair core.
+  (`rad(H(H±1))≤CR`) is **false** (note 38): the valid family
+  `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, gives
+  `rad(2^a+3^b+1)/6`, reaching `1.86·10^8`.  The case is open
+  (note 32).  For `n≥6`, note 33 shows it descends to a subproblem of
+  the open no-small-pair core.
 
-The theorem is conditional; it does not prove `(H1)`.
+The theorem is conditional; its hypothesis `(H1)` is false (note 37),
+so it cannot be applied.  H1_0 is also false (note 38); the entire
+radical route is dead.

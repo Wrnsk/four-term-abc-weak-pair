@@ -95,9 +95,9 @@ gives a positive subcase reduction for `|J|=4`: if a pair containing
 `H` has small sum, the theorem applies with radical `R_bc=rad(ab)≤R`,
 so no extra radical input is needed.  If no such pair exists, the
 triple `(z,a,-(a+z))` still has the small term `z` and reduces the
-case to the same radical estimate `R_bc=rad(a(a+z))≤CR`, which
-remains **open**; the huge ratios in note 36 are artifacts of the
-wrong partition.  Note 29 generalizes this to every `n≥5`
+case to the same radical estimate `R_bc=rad(a(a+z))≤CR`, which is
+**false** (note 37, valid family `(1,1,H,-2^a,-3^b)`); the huge ratios
+in note 36 are artifacts of the wrong partition.  Note 29 generalizes this to every `n≥5`
 **with a nonzero small pair sum**, both orientations: let `L` be the
 side containing `a` (`|a|=H`), `M` the other side, `z=Σ_M ≠ 0`, and
 `w=Σ(L\{a})=-(a+z)`; after dividing by `gcd(z,a)` the triple is
@@ -107,25 +107,25 @@ estimate remains (`|J|=2` and `|J|=4` small-pair subcases are
 stronger).  The **zero** small-pair case `z=0` is not closed for
 `n=5`: the naive Theorem 2.2 application to the remaining triple
 bounds only `c/a`; the auxiliary estimate H1_0
-(`rad(H(H±1))≤CR`) remains **open**; note 35's large ratios are
-artifacts of the wrong partition, so the case is open (note 32).  For
+(`rad(H(H±1))≤CR`) is **false** (note 38, valid zero-pair family), so
+the case is open (note 32).  For
 `n≥6`, note 33 shows that `z=0` with no other nonzero small pair is
 a **one-way descent** to a subproblem of the open no-small-pair core,
 not a new phenomenon and not an equivalence.
 Note 30 states a conditional `n≥5` theorem for the nonzero-small-pair
-regime; its hypothesis H1 remains **open**.  The family
-`(1,1,2^m,-1,-(2^m+1))` has a small pair containing `H`, so it is not
-a counterexample (note 36).
+regime, but its hypothesis H1 is **false** (note 37): the valid family
+`(1,1,H,-2^a,-3^b)` has `H` off every small pair and gives
+`rad(2^a+3^b)/6`, reaching `3.7·10^8`.  Note 36's family is a
+partition artifact.
 Note 31 is the consolidated summary (conditional theorem, unconditional
 cases, records, Lean status).
 
 The earlier constant conjecture `R_abc/R ≤ 4573/665` is **false**;
 in the correct normalization the family-A record is `29.145`, and the
-note-24 ratio has record `153.374`.  H1 and H1_0 remain **open**; the
-large ratios in notes 35/36 come from choosing a pair that does not
-contain `H` even though another small pair does.  The radical route
-remains open; the no-small-pair / full abc-type input is the
-alternative.
+note-24 ratio has record `153.374`.  H1 is **false** (note 37); H1_0
+is also **false** (note 38, valid zero-pair family, ratio
+`1.86·10^8`).  The entire radical route for `n≥5` is dead; the only
+route is the no-small-pair / full abc-type input.
 
 ## 3. Review history
 
@@ -167,7 +167,8 @@ alternative.
 - A third review (2026-12-03) found note 32's `n=5,z=0` step vacuous:
   Theorem 2.2 bounds `c/a`, not `c`, so the balanced remaining triple
   gives no `H` bound.  The case reduces to the auxiliary estimate
-  `rad(H(H±1))≤CR` (H1_0), which remains **open**; the case is open.
+  `rad(H(H±1))≤CR` (H1_0), which is **false** (note 38); the case is
+  open.
   Note 33's descent is a one-way descent to a subproblem of the
   no-small-pair core, not an equivalence or a solution.  The
   universal-triple data point is `C≥306.7479`.  Corrected in
@@ -176,11 +177,20 @@ alternative.
   family `(1,-1,2^k+1,-1,-2^k)` has the nonzero small pair
   `(2^k+1,-2^k)` containing `H`; the reduction uses that pair and gives
   ratio `1`.  The large `rad(2^k+2)/2` is an artifact of the wrong
-  partition.  H1_0 remains open.
+  partition; H1_0 is refuted by the different family in note 38.
 - The same applies to note 36: the family
   `(1,1,2^m,-1,-(2^m+1))` has the small pair
   `(2^m,-(2^m+1))` containing `H`, so its huge ratio is an artifact.
-  H1 remains open; the radical route is not dead.
+- Note 37 gives a **valid** H1 counterexample:
+  `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, with `H` off every small pair.
+  The ratio is `rad(2^a+3^b)/6`, reaching `3.7·10^8` at
+  `a=30,b=19`.  H1 is false; the nonzero-small-pair radical route is
+  dead.
+- Note 38 gives a **valid** H1_0 counterexample:
+  `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, with only the zero pair and `H`
+  off all pairs.  The ratio is `rad(2^a+3^b+1)/6`, reaching
+  `1.86·10^8` at `a=30,b=19`.  H1_0 is false; the entire radical route
+  for `n≥5` is dead.
 
 ## 4. Honest assessment
 
@@ -194,10 +204,10 @@ alternative.
   - the link `H ≤ c*d`, `d ≤ H^{1-η}` from the max data is not proved.
 - The `(W)` gap is analytic; the third is arithmetic/combinatorial.
   None is a missing case split, and none is just Lean engineering.
-- Beyond Lean, the main radical hypotheses H1 and H1_0 remain **open**;
-  the large ratios in notes 35/36 are artifacts of choosing a pair that
-  does not contain `H`.  The no-small-pair / full abc-type input is the
-  alternative route.
+- Beyond Lean, H1 is **false** (note 37) and H1_0 is **false**
+  (note 38), both via valid families.  The entire radical route for
+  `n≥5` is dead; the no-small-pair / full abc-type input is the only
+  route.
 - No claim is made that the five-term abc conjecture or the full
   conditional `n`-term theorem is proved.
 
@@ -206,6 +216,5 @@ alternative.
 1. Formalize `F(C₀R) ≤ C₁(C₀)F(R)` in Lean (paper proof note 34;
    technical).
 2. Prove the `(W)` transfer with an explicit threshold `H₀`.
-3. The radical estimates H1 and H1_0 remain **open** (the large ratios
-   in notes 35/36 are partition artifacts); the no-small-pair /
-   full abc-type input is the alternative route.
+3. H1 and H1_0 are **false** (notes 37/38); the only remaining route is
+   the no-small-pair / full abc-type input.

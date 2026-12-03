@@ -90,9 +90,10 @@ This repository records:
     `w=Σ(L\{a})=-(a+z)`.  Then `z+a+w=0`; after dividing by
     `d=gcd(z,a)` the triple is pairwise coprime and the theorem radical
     is `R_bc=rad(a(a+z))`.  Thus every `n≥5` tuple with a nonzero
-    small pair sum reduces to the same radical estimate H1, which
-    remains **open**; the huge ratio in note 36 is a wrong-partition
-    artifact.  There is no separate `|J|` case in this regime
+    small pair sum reduces to the same radical estimate H1, which is
+    **false** (note 37, valid H-off-pair family); note 36's huge ratio
+    is a wrong-partition artifact.  There is no separate `|J|` case in
+    this regime
     (`notes/29_general_J_reduction.md`).  The `z=0` case is not
     covered by this reduction; for `n=5` the auxiliary estimate H1_0
     remains **open** (note 35's ratio is also a partition artifact), so
@@ -103,19 +104,19 @@ This repository records:
     Theorem 2.2 and the uniform radical estimate `R_bc^+≤CR` (or
     `≤R^{1+ε}`), the weakened `abcd` condition holds for every `n≥5`
     tuple with a nonzero small pair sum
-    (`notes/30_conditional_n_ge_5.md`).  H1 remains **open**.  The
-    large ratios in note 36 for `(1,1,2^m,-1,-(2^m+1))` are artifacts of
-    choosing the pair `(1,1)` although `H` lies on the small pair
-    `(2^m,-(2^m+1))`; with the correct pair the ratio is `1`.
+    (`notes/30_conditional_n_ge_5.md`).  H1 is **false** (note 37):
+    the valid family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off
+    every small pair and gives `rad(2^a+3^b)/6`, reaching `3.7·10^8`.
+    (Note 36's family is a partition artifact.)
 21. A **main-theorem summary** collecting the conditional `n≥5`
     theorem, the unconditional cases, the numerical records and the
     Lean status (`notes/31_main_theorem_summary.md`).
 22. The **`n=5` zero-pair case** is **not** closed by Theorem 2.2
     alone: the remaining triple is balanced in general, so the theorem
     only bounds `c/a`, not `H`.  Using the zero pair as the small term
-    leads to H1_0 (`rad(H(H±1))≤CR`), which remains **open**; the
-    large ratios in note 35 are partition artifacts, and the case is
-    open (`notes/32_n5_zero_pair.md`).
+    leads to H1_0 (`rad(H(H±1))≤CR`), which is **false** (note 38,
+    valid zero-pair family); note 35's large ratios are partition
+    artifacts, and the case is open (`notes/32_n5_zero_pair.md`).
 23. **Zero-pair descent**: removing a zero pair `{1,-1}` reduces `n` by
     two and preserves `H`.  Iterating reaches a zero-pair-free core;
     in the uncovered case `z=0` with no other nonzero small pair
@@ -128,13 +129,24 @@ This repository records:
 25. **Partition caution for H1_0**: the family
     `(1,-1,2^k+1,-1,-2^k)` gives a huge ratio only when one uses the
     zero pair; it also has the nonzero small pair `(2^k+1,-2^k)`
-    containing `H`, and the reduction uses that pair with ratio `1`.
-    H1_0 remains open (`notes/35_H1_0_failure.md`).
+    containing `H`, and the reduction uses that pair with ratio `1`
+    (`notes/35_H1_0_failure.md`).
 26. **Partition caution for H1**: the family
     `(1,1,2^m,-1,-(2^m+1))` has the small pair `(2^m,-(2^m+1))`
     containing `H`; the huge `rad(2^m+3)/2` is an artifact of using
-    `(1,1)`.  H1 remains open; the radical route is not dead
-    (`notes/36_H1_failure.md`).
+    `(1,1)` (`notes/36_H1_failure.md`).
+27. **H1 is false**: the valid family `(1,1,H,-2^a,-3^b)`,
+    `H=2^a+3^b-2`, has `H` off every small pair and gives
+    `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8` at
+    `a=30,b=19`.  Even `R_bc^+≤R^{1+ε}` fails along such families.  The
+    nonzero-small-pair radical route is dead
+    (`notes/37_H1_valid_failure.md`).
+28. **H1_0 is also false**: the valid family
+    `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, has only the zero pair and `H`
+    off all pairs; it gives `R_bc^+/R = rad(2^a+3^b+1)/6`, reaching
+    `1.86·10^8` at `a=30,b=19`.  The entire radical route for `n≥5` is
+    dead; only the no-small-pair / full abc-type input remains
+    (`notes/38_H1_0_valid_failure.md`).
 
 ## Status
 
@@ -196,11 +208,13 @@ This repository records:
       29_general_J_reduction.md      -- every n>=5: one small-singleton triple
       30_conditional_n_ge_5.md       -- conditional n>=5 theorem (R_bc<=CR)
       31_main_theorem_summary.md     -- summary: conditional theorem and status
-      32_n5_zero_pair.md             -- n=5 zero pair: H1_0 open
+      32_n5_zero_pair.md             -- n=5 zero pair: H1_0 false
       33_zero_pair_descent.md        -- zero-pair descent to no-small-pair core
       34_F_comparison.md             -- proof of F(CR)<=C1(C)F(R)
       35_H1_0_failure.md             -- partition caution for H1_0
       36_H1_failure.md               -- partition caution for H1
+      37_H1_valid_failure.md         -- H1 false: valid H-off-pair family
+      38_H1_0_valid_failure.md       -- H1_0 false: valid zero-pair family
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -216,6 +230,9 @@ This repository records:
       search_prime_power_neighbors.py -- prime-power neighbour ratios
       search_familyB_smooth.py       -- family-B smooth-neighbour ratios
       search_familyB_squares.py      -- family-B square sub-case
+      search_H1_0.py                 -- H1_0 / zero-pair ratio scan
+      search_H1_valid.py             -- valid H1 family (H off all pairs)
+      search_H1_0_valid.py           -- valid H1_0 family (only zero pair)
       enumerate_x2_plus_2.py         -- complete x^2+2=S-smooth list
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
@@ -243,12 +260,13 @@ This repository records:
       `|J| = 2` is ruled out by `notes/18_J_ge_3_recursion.md`; the
       small-singleton route hits a new-radical obstruction
       (`notes/19_small_singleton.md`); the conditional estimate
-      `R_bc^+ ≤ C R` (H1) remains **open**; the huge ratio in note 36
-      is a wrong-partition artifact.  For every `n ≥ 5` with a
-      **nonzero** small pair, note 29 gives one triple; the `|J| = 4`
+      `R_bc^+ ≤ C R` (H1) is **false** (note 37, valid H-off-pair
+      family); note 36's huge ratio is a wrong-partition artifact.  For
+      every `n ≥ 5` with a **nonzero** small pair, note 29 gives one
+      triple; the `|J| = 4`
       small-pair subcase is stronger (`R_bc≤R`, note 28).  The `z=0`
-      case: for `n=5` H1_0 remains open (note 35's ratio is also an
-      artifact), so it is open (note 32); for `n≥6` it descends to a
+      case: for `n=5` H1_0 is **false** (note 38, valid zero-pair
+      family), so it is open (note 32); for `n≥6` it descends to a
       subproblem of the open no-small-pair core (note 33).  The
       consolidated map is `notes/21_obstruction_map.md`.
 - [ ] Lean formalization of the conditional `n = 5` theorem.  A related

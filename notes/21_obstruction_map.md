@@ -20,12 +20,13 @@ three-term abc triple and applies Theorem 2.2.
 
 The current reduction (notes 24/28/29) covers all `n ≥ 5` tuples with
 a **nonzero** small pair: they reduce to the single estimate
-`R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  H1 remains **open**: the large
-ratios in note 36 come from choosing a pair `(1,1)` although `H` lies
-on the small pair `(2^m,-(2^m+1))`; with the correct pair the ratio is
-`1`.  The `z=0` case is separate: for `n=5`, H1_0 also remains open
-(note 35's ratios are artifacts), so the case is open (note 32);
-`n≥6` descends to a subproblem of the no-small-pair core (note 33).
+`R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  **H1 is false** (note 37): the
+valid family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every
+small pair and gives `rad(2^a+3^b)/6`, reaching `3.7·10^8` at
+`a=30,b=19`.  (Note 36's family was a partition artifact.)  The `z=0`
+case is separate: for `n=5`, H1_0 is **false** (note 38, valid
+zero-pair family), so the case is open (note 32); `n≥6` descends to a
+subproblem of the no-small-pair core (note 33).
 
 ## 2. Case `H` on `I`
 
@@ -184,11 +185,11 @@ not a consequence of Theorem 2.2 or of pairwise coprimality.
 
 For every `|J| ≥ 3` with a nonzero small pair, note 29 gives one
 universal triple and the same estimate `R_bc^+=rad(a(a+z))≤CR` (H1),
-which remains **open**; the huge ratio in note 36 is a partition
-artifact.  There is no separate `|J|` case.  The `|J| = 4` small-pair
-subcase is stronger (`R_bc=rad(ab)≤R`, note 28).  The `z=0` case is
-separate: `n=5` is open, H1_0 also remains open (note 35's ratio is a
-partition artifact); `n≥6` descends to a subproblem of the
+which is **false** (note 37, valid family); the huge ratio in note 36
+is a partition artifact.  There is no separate `|J|` case.  The
+`|J| = 4` small-pair subcase is stronger (`R_bc=rad(ab)≤R`, note 28).
+The `z=0` case is separate: `n=5` is open, H1_0 is **false** (note 38,
+valid zero-pair family); `n≥6` descends to a subproblem of the
 no-small-pair core.
 
 ## 6. Status table
@@ -196,8 +197,8 @@ no-small-pair core.
 | Case | Status | Missing input |
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
-| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29); `|J|=2`/`|J|=4` small-pair subcases stronger (notes 06/28).  H1 remains open; the huge ratios in note 36 use the wrong partition | `R_bc^+=rad(a(a+z))≤CR` |
-| `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; naive Theorem 2.2 on the remaining triple bounds only `c/a`, not `H`; H1_0 remains open (note 35's ratios use the wrong partition) | **open**; H1_0 or different argument (note 32) |
+| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29); `|J|=2`/`|J|=4` small-pair subcases stronger (notes 06/28).  H1 is **false** (note 37, valid family) | no-small-pair / full abc-type input |
+| `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; naive Theorem 2.2 on the remaining triple bounds only `c/a`, not `H`; H1_0 is **false** (note 38, valid zero-pair family) | **open**; needs a different argument (note 32) |
 | `n ≥ 6`, zero small pair (`z=0`) | remove `{1,-1}` pairs to a zero-pair-free core (note 33); the uncovered case descends to a subproblem of the no-small-pair problem (one-way, not equivalent) | no-small-pair case |
 
 The Lean development covers `n = 4`, the abstract transfer
@@ -219,13 +220,14 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 
 ## 7. Recommendations
 
-1. The radical route remains **open**: H1 and H1_0 are not refuted;
-   the huge ratios in notes 35/36 are artifacts of choosing a pair
-   that does not contain `H`, while another small pair does.  Any
-   attack must restrict to the case where `H` is off every small pair
-   (and, for H1_0, the only small pair is zero).  For `n=5`, `z=0` is
-   open (note 32); for `n≥6`, `z=0` descends to a subproblem of the
-   no-small-pair core (note 33).
+1. H1 is **false** (note 37): the valid family
+   `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every small pair and
+   gives `rad(2^a+3^b)/6`, reaching `3.7·10^8`.  Note 36's family is a
+   partition artifact.  H1_0 (`n=5,z=0`) is also **false** (note 38,
+   valid zero-pair family, ratio `1.86·10^8`).  The entire radical
+   route for `n≥5` is dead; for `n=5`, `z=0` is open (note 32); for
+   `n≥6`, `z=0` descends to a subproblem of the no-small-pair core
+   (note 33).
 2. Note 29 gives one small-singleton triple for this regime; there is
    no separate `|J|` combinatorial case there.  The `|J|=2` and
    `|J|=4` small-pair subcases are stronger (`R_bc≤R`, notes 06/28).
