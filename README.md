@@ -63,7 +63,7 @@ This repository records:
     (`notes/23_status.md`).
 14. The `|J| = 3` case reduces to the **same small-singleton barrier**
     as `H`-on-`I`, with the theorem radical `R_bc = rad(a·(z+a))`;
-    the old `R'' = rad(z·a·(z+a))` is `rad(z)·R_bc`, an upper bound
+    the old `R'' = rad(z·a·(z+a))` is `≤ rad(z)·R_bc`, an upper bound
     (`notes/24_J_ge_3_reduction.md`).
 15. The family-B square records reduce to the **Ramanujan–Nagell-type
     (S-unit) equation** `x²+2 = S-smooth`; a list for
@@ -117,7 +117,8 @@ This repository records:
 23. **Zero-pair descent**: removing a zero pair `{1,-1}` reduces `n` by
     two and preserves `H`.  Iterating reaches a zero-pair-free core;
     in the uncovered case `z=0` with no other nonzero small pair is
-    **equivalent** to the open no-small-pair core, not a solution of it
+    **descends to a subproblem of** the open no-small-pair core; this
+    is a one-way reduction, not an equivalence or a solution
     (`notes/33_zero_pair_descent.md`).
 24. The **`F`-comparison** `F(CR)≤C₁(C)F(R)` is proved by compactness;
     the former hypothesis (H2) is no longer a gap
@@ -234,8 +235,8 @@ This repository records:
       one small-singleton triple and the same barrier; the `|J| = 4`
       small-pair subcase is stronger (`R_bc≤R`, note 28).  The
       `z=0` case: for `n=5` it reduces to `rad(H(H±1))≤CR` (H1_0) or
-      is open (note 32); for `n≥6` it is equivalent to the open
-      no-small-pair core (note 33).  The consolidated map is
+      is open (note 32); for `n≥6` it descends to a subproblem of the
+      open no-small-pair core (note 33).  The consolidated map is
       `notes/21_obstruction_map.md`.
 - [ ] Lean formalization of the conditional `n = 5` theorem.  A related
       abstract `(W)`-transfer, the `n = 5` definitions, and Step-5

@@ -16,7 +16,7 @@ x₀ + x₁ + x₂ + x₃ + x₄ = 0,
 H = max_i |x_i|,   H attained on I = {0,1,2},
 z = x₀ + x₁ + x₂,   |z| small,
 d = gcd(z, x₀),
-R_bc = rad(x₀ · (x₀ - z)),      R'' = rad(z) · R_bc (upper bound).
+R_bc = rad(x₀ · (x₀ - z)),      R'' ≤ rad(z) · R_bc (upper bound).
 ```
 
 The target is
@@ -114,7 +114,7 @@ which gives `H ≤ c * d` once `x = X * d` and `H = x.natAbs`.
 ## Stage 5b: assembly
 
 Assume the target radical hypothesis `R_bc ≤ C₀ R`; the current Lean
-interface uses the stronger `R'' ≤ C₀ R` (with `R''=rad(z)R_bc`) and
+interface uses the stronger `R'' ≤ C₀ R` (with `R''≤rad(z)R_bc`) and
 `rad(a*b*c) ∣ R''`.  Let `R'` be an integer upper bound for `C₀ R`.
 Stage 4 gives `rad(a*b*c) ∣ R''`, hence `rad(a*b*c) ≤ R'`.  Apply
 `conditional_triple_bound_rad` **with `R'`**, not with `R`:

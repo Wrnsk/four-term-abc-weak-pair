@@ -18,10 +18,11 @@ For `n ≥ 5`, note 06 proves a conditional bound under a partition
 complementary sum `z = Σ_{i∈I} x_i` small.  The proof reduces to a
 three-term abc triple and applies Theorem 2.2.
 
-The remaining cases are:
-
-1. `n = 5`, `|J| = 2`, but `H` attained on `I` (the triple side);
-2. `|J| ≥ 3`.
+The current reduction (notes 24/28/29) covers all `n ≥ 5` tuples with
+a **nonzero** small pair: they reduce to the single estimate
+`R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  The `z=0` case is separate:
+`n=5` reduces to `H1_0` or is open (note 32); `n≥6` descends to a
+subproblem of the no-small-pair core (note 33).
 
 ## 2. Case `H` on `I`
 
@@ -47,8 +48,8 @@ found by a restricted smooth search:
 (1024, -289, -729, -5, -1),  z = 6,  R = 510.
 ```
 
-At `τ = 1/2` the smallest pairs with `H` are `5, 13, 295`, all above
-`T(H)`.  At `τ = 3/4`, the tuple `(32768, -32761, -5, -1, -1)` is a
+At `τ = 1/2`, for `H=32,256,1024` the smallest pairs with `H` are
+`5,13,295`, all above `T(H)`.  At `τ = 3/4`, the tuple `(32768, -32761, -5, -1, -1)` is a
 **non-smooth** `R < H` obstruction (`T ≈ 4.65`, `z = 2`, smallest pair
 `7`, `R = 1810`).
 
@@ -178,11 +179,11 @@ R_bc = rad(x_1 · (x_1 - z)) ≤ C R
 radicals of differences, related to smooth consecutive numbers.  It is
 not a consequence of Theorem 2.2 or of pairwise coprimality.
 
-For `|J| = 4`, both subcases are reduced (note 28): the small-pair
-case to `R_bc=rad(ab)≤R`, the complement to
-`R_bc=rad(a(a+z))≤CR`.  For `|J| ≥ 5`, no reduction is proved.  The `|J| = 3` case is reduced to
-the same barrier as `H`-on-`I` in note 24, with the division by
-`d = gcd(z,a)`.
+For every `|J| ≥ 3` with a nonzero small pair, note 29 gives one
+universal triple and the same estimate `R_bc^+=rad(a(a+z))≤CR`;
+there is no separate `|J|` case.  The `|J| = 4` small-pair subcase is
+stronger (`R_bc=rad(ab)≤R`, note 28).  The `z=0` case is separate
+(`H1_0` for `n=5`, no-small-pair subproblem for `n≥6`).
 
 ## 6. Status table
 
@@ -191,7 +192,7 @@ the same barrier as `H`-on-`I` in note 24, with the division by
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
 | `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29) covers both orientations; `|J|=2`/`|J|=4` small-pair subcases are stronger (notes 06/28) | `R_bc^+=rad(a(a+z))≤CR`, smallness; the `F` comparison is proved (note 34); Lean also `(W)`, `H≤c*d` |
 | `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; naive Theorem 2.2 on the remaining triple bounds only `c/a`, not `H`; valid reduction uses `(1,H,-(H+1))` | auxiliary estimate `rad(H(H±1))≤CR` (H1_0), or open (note 32) |
-| `n ≥ 6`, zero small pair (`z=0`) | remove `{1,-1}` pairs to a zero-pair-free core (note 33); if no other nonzero small pair exists, the core has none, so this is equivalent to the no-small-pair problem | no-small-pair case |
+| `n ≥ 6`, zero small pair (`z=0`) | remove `{1,-1}` pairs to a zero-pair-free core (note 33); the uncovered case descends to a subproblem of the no-small-pair problem (one-way, not equivalent) | no-small-pair case |
 
 The Lean development covers `n = 4`, the abstract transfer
 `conditional_triple_bound_rad` (which assumes `(W)`, not note 20's
@@ -217,7 +218,8 @@ interfaces.  Formally, the only unproved Lean **axiom** is
    `R_bc^+ = rad(a(a+z)) ≤ C R` (or a restricted version), not through
    more repartitioning.  For `n=5` the `z=0` case reduces to the
    auxiliary estimate `rad(H(H±1))≤CR` (H1_0) or is open (note 32);
-   for `n≥6` it is equivalent to the no-small-pair core (note 33).
+   for `n≥6` it descends to a subproblem of the no-small-pair core
+   (note 33).
 2. Note 29 gives one small-singleton triple for this regime; there is
    no separate `|J|` combinatorial case there.  The `|J|=2` and
    `|J|=4` small-pair subcases are stronger (`R_bc≤R`, notes 06/28).

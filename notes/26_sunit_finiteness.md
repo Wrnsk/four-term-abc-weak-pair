@@ -134,5 +134,6 @@ effective `S`-unit bound and a larger computation.
 - A uniform `R_bc ≤ C R`, or the weaker `R_bc ≤ R^{1+o(1)}`, is a
   separate deep problem about uniform `S`-unit bounds.
 - The small-singleton route is conditional on this number-theoretic
-  input.  The combinatorial reductions are **not** complete: the
-  `|J|=4` complement (note 28) and the general `|J|≥4` case are open.
+  input.  The combinatorial reductions are complete for `n≥5` with a
+  **nonzero** small pair (notes 28/29); the remaining inputs are the
+  radical estimate and the `z=0` case (notes 32/33).
