@@ -37,10 +37,10 @@ Take `S = {2,3,17,41}`.  Enumerating all S-smooth `y ≤ 10^16`
 | 5 | 27 | `3^3` | 1.733 |
 | 7 | 51 | `3·17` | 0.028 |
 | 10 | 102 | `2·3·17` | — (even `x`) |
-| 11 | 123 | `3·41` | — (H not prime) |
+| 11 | 123 | `3·41` | 0.090 |
 | 22 | 486 | `2·3^5` | — (even `x`) |
 | 24 | 578 | `2·17^2` | — (even `x`) |
-| 71 | 5043 | `3·41^2` | — (H not prime) |
+| 71 | 5043 | `3·41^2` | 0.577 |
 | 112 | 12546 | `2·3^2·17·41` | — (even `x`) |
 | 194 | 37638 | `2·3^3·17·41` | — (even `x`) |
 | 265 | 70227 | `3^5·17^2` | 5.196 |
@@ -58,26 +58,30 @@ S-smooth for `S={2,3,17,41}`; the `153.374` record corresponds to an
 `S` containing `5,7,11,41`, not to this list.  The list explains the
 shape of the equation, not the family-B record for this particular `S`.
 
-Among the valid family-B rows (`x≡±1 mod6` and `H` prime), the ratios
-are `x=1:0.667`, `x=5:1.733`, `x=7:0.028`, `x=265:5.196`,
-`x=2695:153.374`.  The two records are `x=265` and `x=2695`; `x=22`
-has a formal ratio `7.348` but is **not** a family-B tuple (even `x`,
-and the six-term tuple fails pairwise coprimality).
+Among the valid rows `x≡±1 mod6` (no primality of `H` is needed; note
+18's family is defined for all `H≡5 mod12`), the ratios are
+`x=1:0.667`, `x=5:1.733`, `x=7:0.028`, `x=11:0.090`, `x=71:0.577`,
+`x=265:5.196`, `x=2695:153.374`.  The two records are `x=265` and
+`x=2695`; `x=22` has a formal ratio `7.348` but is **not** a family-B
+tuple (even `x`, and the six-term tuple fails pairwise coprimality).
 
 ## 2. The larger square search
 
 For `S ≤ 61`, a streaming square search over `x ≤ 3,037,000,499` (the
-full range with `H=2x^2+3 < 2^64`) must restrict to `x≡±1 mod6`.  The valid
+full range with `H=2x^2+3 < 2^64`) must restrict to `x≡±1 mod6`.
+There is no `H`-prime filter: note 18's family is defined for every
+`H≡5 (mod 12)`, and the ratio formula does not use primality.  The 15
 hits are
 
 ```
-x = 1, 5, 7, 23, 265, 2695,
+x = 1, 5, 7, 11, 13, 19, 23, 25, 41, 59, 95,
+    265, 481, 2695, 4991,
 ```
 
-with maximum `153.374` at `x=2695`; the extra `x=23` has ratio
-`0.130`.  (Without the `x≡±1 mod6` filter the script prints 10 hits,
-including even `x` whose tuples are not pairwise coprime; those rows
-are not family-B data.)
+with maximum `153.374` at `x=2695` and second `5.196` at `x=265`.
+The composite-`H` hits (`x=11,13,19,25,41,59,95,481,4991`) have
+ratios `<0.6`; the record is unaffected.  The `H`-prime subset is
+`x=1,5,7,23,265,2695`.
 
 ## 3. Why this is an S-unit problem
 

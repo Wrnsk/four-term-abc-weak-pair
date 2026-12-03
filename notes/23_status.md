@@ -61,20 +61,23 @@ H = 168 794 849 069 057,
 R_bc/R = 29.145... .
 ```
 
-Family B has `z=-1`, so `R_bc=R''` and its values are unchanged.  A
-targeted search (`S≤53`, `a≤10^12`, 12 036 382 smooth `a`, 72 hits;
-`S≤47`, `a≤10^13` gives 57 hits, no larger) finds
+Family B has `z=-1`, so `R_bc=R''` and its values are unchanged.
+Note 18's family is defined for **every** `H≡5 (mod 12)`, not only
+prime `H`; the ratio formula does not use primality.  A targeted search
+without an `H`-prime filter (`S≤47`, `a≤10^13`, 140 hits) finds
 
 ```
 a = 7 263 025 = 2695^2,
 H = 14 526 053,
-R_bc/R = 153.374004856... .
+R_bc/R = 153.374004856...,
 ```
 
-Both family-B records are squares (`x=265, 2695`) with `x^2+2`
-smooth; the valid square search must restrict to `x≡±1 mod6`, giving
-`x=1,5,7,23,265,2695` and maximum `x=2695`.  (The "10 hits" count
-includes even `x`, which are not family-B tuples.)  For
+with second `19.694` at `a=9 447 152 317` (composite `H`).  The
+prime-`H` subset (`S≤53`, `a≤10^12`, 72 hits) gives the same record.
+Both family-B records are squares (`x=265, 2695`) with `x^2+2` smooth;
+the valid square search restricts to `x≡±1 mod6` and gives 15 hits
+(without an `H`-prime filter), maximum `x=2695`, second `5.196` at
+`x=265`; the `H`-prime subset is `x=1,5,7,23,265,2695`.  For
 `S={2,3,17,41}` the list of `x^2+2` S-smooth up to `10^16` has 14
 solutions, but it only controls `y`, not `x`; it does not by itself
 explain the `153.374` family-B record (note 25).  Fixed-`S` finiteness

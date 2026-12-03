@@ -23,7 +23,9 @@ sum
 s := a + b,        |s| small.
 ```
 
-(If `H` is on `b`, interchange `a` and `b`.)
+If `s=0`, then `a=-b` and `gcd(a,b)=|a|=H`, so pairwise coprimality
+forces `H=1`; this is trivial.  Assume `s≠0`.  (If `H` is on `b`,
+interchange `a` and `b`.)
 
 ## 2. The direct triple
 
@@ -69,18 +71,33 @@ The theorem gives a bound for `H/|s|`, not directly for `H`.  Since
 log|s| ≤ (1/2) log H.
 ```
 
-Then (28.2) gives `log H ≤ 2 exp(κ F(R_bc))`, and since `R_bc ≤ R`,
+From (28.2),
 
 ```
-log H  ≤  exp(C F(R))                                          (28.5)
+log(H/|s|) ≤ log_2^*(H) · exp(κ F(R_bc)).
 ```
 
-for a constant `C` depending only on `κ, τ, α`.  This is the desired
-shape, with no radical hypothesis beyond Theorem 2.2.
+With `log|s| ≤ (1/2) log H`, this gives
 
-If `|b| < |s|`, apply the theorem with `b` as the small term instead.
-Then `H ≤ |s| + |b| ≤ 2|s|`, so `H` is bounded by the small term and
-the reduction is immediate; this is a compact edge case.
+```
+log H ≤ 2 log_2^*(H) · exp(κ F(R_bc)).
+```
+
+The factor `log_2^*(H)` is absorbed by the elementary absorption of
+note 04, Steps 3–4: for every `ε > 0`,
+`log_2^*(H) ≤ exp(ε F(R) + O(1))` for large `R`.  Hence
+
+```
+log H  ≤  exp((κ+ε) F(R) + O(1))                               (28.5)
+```
+
+for every `ε > 0`, and since `R_bc ≤ R`, this is the desired shape
+with no radical hypothesis beyond Theorem 2.2.
+
+If `|b| < |s|`, then `H = |a| ≤ |s| + |b| ≤ 2|s| ≤ 2T(H)`, which
+forces `H` to be bounded (for large `H`, `2T(H)<H`); this compact case
+is absorbed into the constant.  No separate theorem application is
+needed.
 
 ## 4. Example
 
