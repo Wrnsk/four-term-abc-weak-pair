@@ -106,8 +106,8 @@ Several versions:
   S-smooth `a` and `a+2` (`S <= 47`), `H=2a+3` prime, up to
   `a <= 10^13`;
 - `search_familyB_squares.py` — the square sub-case `a=x^2`,
-  `x^2+2` S-smooth (`S <= 61`), up to `x <= 10^8` (10 hits, max at
-  `x=2695`);
+  `x^2+2` S-smooth (`S <= 61`), streaming up to `x <= 3e9`
+  (`H < 2^64`); 10 hits, max at `x=2695`;
 - `enumerate_x2_plus_2.py` — complete enumeration of
   `x^2+2 = 2^a·3^b·17^c·41^d ≤ 10^16` (14 solutions).
 

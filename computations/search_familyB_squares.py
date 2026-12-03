@@ -1,22 +1,23 @@
-"""Family B with a = x^2 (square pattern).
+"""Family B with a = x^2 (square pattern), streaming up to XMAX.
 
 For a=x^2, H=2x^2+3,
 
     R''/R = rad(2(x^2+1)) / (rad(x) * rad(x^2+2)).
 
 The known records are squares:
-  x=265  -> a=70225,   a+2=70227=3^5*17^2,   ratio 5.196;
-  x=2695 -> a=7263025, a+2=7263027=3^11*41,  ratio 153.374.
+  x=265  -> a=70225,   a+2=3^5*17^2,   ratio 5.196;
+  x=2695 -> a=7263025, a+2=3^11*41,    ratio 153.374.
 
 This script searches S-smooth x with S-smooth x^2+2, H prime, and
-factors x^2+1 to compute the exact ratio.
+factors x^2+1 to compute the exact ratio.  XMAX=3e9 keeps
+H=2x^2+3 below 2^64, so the Miller-Rabin bases are deterministic.
 """
 
 from math import gcd
 
 PRIMES_S = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47,
             53, 59, 61)
-XMAX = 10 ** 8  # 445,081 smooth x; 10 hits, max at x=2695
+XMAX = 3_000_000_000  # H=2x^2+3 < 2^64; 10 hits, max at x=2695
 
 MR_BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
@@ -102,24 +103,21 @@ def rad_smooth(n: int) -> int:
     return r
 
 
-def smooth_numbers(limit: int):
-    out = [1]
-    for p in PRIMES_S:
-        new = []
-        for x in out:
-            y = x
-            while y <= limit:
-                new.append(y)
-                y *= p
-        out = new
-    return out
+def smooth_stream(limit: int, idx: int = 0, current: int = 1):
+    if idx == len(PRIMES_S):
+        yield current
+        return
+    p = PRIMES_S[idx]
+    y = current
+    while y <= limit:
+        yield from smooth_stream(limit, idx + 1, y)
+        y *= p
 
 
 def main():
-    smooth = smooth_numbers(XMAX)
-    print(f"# {len(smooth)} smooth x up to {XMAX}")
+    print(f"# streaming smooth x up to {XMAX}")
     hits = []
-    for x in smooth:
+    for x in smooth_stream(XMAX):
         if x < 2:
             continue
         y = x * x + 2
@@ -136,7 +134,7 @@ def main():
     hits.sort(reverse=True)
     print(f"# hits: {len(hits)}")
     for ratio, x, r1, rx, ry, H in hits[:20]:
-        print(f"  x={x:12d} a={x*x:16d} H={H:16d} "
+        print(f"  x={x:12d} a={x*x:20d} H={H:20d} "
               f"rad(2x^2+2)={r1:16d} rad(x)={rx:8d} "
               f"rad(x^2+2)={ry:8d} ratio={ratio:10.3f}")
 
