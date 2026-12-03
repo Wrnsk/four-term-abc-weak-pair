@@ -57,12 +57,15 @@ For `a=30`, `H` is off all small pairs and the H1 quotient is
 
 ## 4. Consequence
 
-- H1 is **false** for any constant `C < 3.7·10^8`; the sequence grows.
+- Linear H1 is **false** for any constant `C < 3.7·10^8`; the sequence
+  grows.
 - Even `R_bc^+ ≤ R^{1+ε}` fails along such families when `rad(H)` and
   `rad(A+B)` are of size `H`: then `R_bc^+ ≈ H²` while `R ≈ 6H`.
-- The nonzero-small-pair radical route is dead.
-- H1_0 (`n=5,z=0`) is **also false**, but for a different family:
-  note 38 gives `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, with only the zero
-  pair and `H` off all pairs.  This family refutes H1 only.
+- But the **quadratic** H1_2 (`≤C R^2`) is not refuted: the exponent is
+  `K=log(R_bc)/log(R)≈1.85<2` (note 39).  So the linear route is dead,
+  while the quadratic route remains open.
+- H1_0 (`n=5,z=0`) is **also linearly false**, but for a different
+  family: note 38 gives `(1,-1,H,-2^a,-3^b)` with only the zero pair;
+  its quadratic H1_0_2 is open.
 
 This is the valid counterpart of note 36's caution.

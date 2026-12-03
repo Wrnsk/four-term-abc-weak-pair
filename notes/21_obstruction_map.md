@@ -20,13 +20,14 @@ three-term abc triple and applies Theorem 2.2.
 
 The current reduction (notes 24/28/29) covers all `n ≥ 5` tuples with
 a **nonzero** small pair: they reduce to the single estimate
-`R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  **H1 is false** (note 37): the
-valid family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every
-small pair and gives `rad(2^a+3^b)/6`, reaching `3.7·10^8` at
-`a=30,b=19`.  (Note 36's family was a partition artifact.)  The `z=0`
-case is separate: for `n=5`, H1_0 is **false** (note 38, valid
-zero-pair family), so the case is open (note 32); `n≥6` descends to a
-subproblem of the no-small-pair core (note 33).
+`R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  The **linear** H1 is false
+(note 37): the valid family `(1,1,H,-2^a,-3^b)` gives
+`rad(2^a+3^b)/6`, reaching `3.7·10^8`.  But the **quadratic** H1_2
+(`≤C R^2`) is open, sufficient (note 39), and not refuted (`K≈1.85<2`).
+The `z=0` case is separate: for `n=5`, linear H1_0 is false (note 38),
+but quadratic H1_0_2 is open and sufficient, so the case is open
+(note 32); `n≥6` descends to a subproblem of the no-small-pair core
+(note 33).
 
 ## 2. Case `H` on `I`
 
@@ -184,21 +185,20 @@ radicals of differences, related to smooth consecutive numbers.  It is
 not a consequence of Theorem 2.2 or of pairwise coprimality.
 
 For every `|J| ≥ 3` with a nonzero small pair, note 29 gives one
-universal triple and the same estimate `R_bc^+=rad(a(a+z))≤CR` (H1),
-which is **false** (note 37, valid family); the huge ratio in note 36
-is a partition artifact.  There is no separate `|J|` case.  The
-`|J| = 4` small-pair subcase is stronger (`R_bc=rad(ab)≤R`, note 28).
-The `z=0` case is separate: `n=5` is open, H1_0 is **false** (note 38,
-valid zero-pair family); `n≥6` descends to a subproblem of the
-no-small-pair core.
+universal triple and the same estimate H1.  Linear H1 is **false**
+(note 37); quadratic H1_2 (`≤C R^2`) is **open** and sufficient
+(note 39).  There is no separate `|J|` case.  The `|J| = 4` small-pair
+subcase is stronger (`R_bc=rad(ab)≤R`, note 28).  The `z=0` case is
+separate: `n=5` is open, linear H1_0 false but quadratic H1_0_2 open
+(note 38); `n≥6` descends to a subproblem of the no-small-pair core.
 
 ## 6. Status table
 
 | Case | Status | Missing input |
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
-| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29); `|J|=2`/`|J|=4` small-pair subcases stronger (notes 06/28).  H1 is **false** (note 37, valid family) | no-small-pair / full abc-type input |
-| `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; naive Theorem 2.2 on the remaining triple bounds only `c/a`, not `H`; H1_0 is **false** (note 38, valid zero-pair family) | **open**; needs a different argument (note 32) |
+| `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29); `|J|=2`/`|J|=4` small-pair subcases stronger (notes 06/28).  Linear H1 false; quadratic H1_2 open and sufficient (note 39) | `R_bc^+≤C R^2` (H1_2) |
+| `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; naive Theorem 2.2 on the remaining triple bounds only `c/a`, not `H`; linear H1_0 false, quadratic H1_0_2 open and sufficient | **open**; H1_0_2 or different argument (note 32) |
 | `n ≥ 6`, zero small pair (`z=0`) | remove `{1,-1}` pairs to a zero-pair-free core (note 33); the uncovered case descends to a subproblem of the no-small-pair problem (one-way, not equivalent) | no-small-pair case |
 
 The Lean development covers `n = 4`, the abstract transfer
@@ -220,14 +220,14 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 
 ## 7. Recommendations
 
-1. H1 is **false** (note 37): the valid family
-   `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every small pair and
-   gives `rad(2^a+3^b)/6`, reaching `3.7·10^8`.  Note 36's family is a
-   partition artifact.  H1_0 (`n=5,z=0`) is also **false** (note 38,
-   valid zero-pair family, ratio `1.86·10^8`).  The entire radical
-   route for `n≥5` is dead; for `n=5`, `z=0` is open (note 32); for
-   `n≥6`, `z=0` descends to a subproblem of the no-small-pair core
-   (note 33).
+1. Linear H1 is **false** (note 37): the valid family
+   `(1,1,H,-2^a,-3^b)` gives `rad(2^a+3^b)/6`, reaching `3.7·10^8`.
+   But the quadratic H1_2 (`≤C R^2`) is **open**, sufficient (note 39),
+   and not refuted (`K≈1.85<2`).  Linear H1_0 is also false (note 38,
+   ratio `1.86·10^8`), while quadratic H1_0_2 is open and sufficient.
+   The radical route survives in quadratic form; for `n=5`, `z=0` is
+   open (note 32); for `n≥6`, `z=0` descends to a subproblem of the
+   no-small-pair core (note 33).
 2. Note 29 gives one small-singleton triple for this regime; there is
    no separate `|J|` combinatorial case there.  The `|J|=2` and
    `|J|=4` small-pair subcases are stronger (`R_bc≤R`, notes 06/28).

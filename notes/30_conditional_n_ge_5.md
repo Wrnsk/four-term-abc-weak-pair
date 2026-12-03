@@ -4,26 +4,23 @@ Notes 19–29 reduce the `n ≥ 5` case to a single radical estimate,
 **provided the small pair has a nonzero sum**.  This note states the
 resulting conditional theorem.
 
-The examples of notes 35/36 are partition artifacts, but H1 itself is
-**false**: the valid family
+The **linear** radical estimates H1 (nonzero small pair) and H1_0
+(`n=5,z=0`) are **false**: notes 37/38 give valid families with
+`R_bc^+/R` growing like `H/6`.  However, the theorem only needs an
+`F`-comparison, and the **quadratic** estimates
 
 ```
-(1, 1, H, -2^a, -3^b),      H = 2^a+3^b-2,
+(H1_2)    R_bc^+ ≤ C R^2,
+(H1_0_2)  rad(H(H±1)) ≤ C R^2
 ```
 
-with `H` off every small pair, gives `R_bc^+/R = rad(2^a+3^b)/6`,
-reaching `3.7·10^8` at `a=30,b=19` and growing (note 37).  So the
-nonzero-small-pair radical route is dead.
+are sufficient (note 39) and are **not refuted**: the counterexample
+families have exponent `K=log(R_bc)/log(R) ≈ 1.63–1.86 < 2`.  So the
+radical route survives in quadratic form.
 
-H1_0 (`n=5,z=0`) is also **false** (note 38): the valid family
-`(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, has only the zero pair, `H` off all
-pairs, and gives `R_bc^+/R = rad(2^a+3^b+1)/6`, reaching
-`1.86·10^8` at `a=30,b=19`.  So the entire radical route for `n≥5` is
-dead; only the no-small-pair / full abc-type input remains.
-
-The `z=0` case is not covered: for `n=5` H1_0 is **false** (note 38),
-so the case is open (note 32); for `n≥6` it descends to a subproblem
-of the open no-small-pair core (note 33).
+The `z=0` case is not covered by the linear reduction: for `n=5` it
+reduces to H1_0_2 (or is open, note 32); for `n≥6` it descends to a
+subproblem of the open no-small-pair core (note 33).
 
 It is a consolidation, not a new proof of the radical estimate.
 
@@ -85,51 +82,46 @@ for a constant `C_0` depending on `κ, τ, α` and the rate of `D`.
 
 ## 3. The remaining hypothesis
 
-**(H1) Uniform radical estimate.**  There is a constant `C` such that
-for every tuple as above (with a chosen nonzero small pair),
+**(H1_2) Quadratic radical estimate.**  There is a constant `C` such
+that for every tuple as above (with a chosen nonzero small pair),
 
 ```
-R_bc^+ = rad(a(a+z)) ≤ C R,        R = rad(x_1 · ... · x_n),  (30.3)
+R_bc^+ = rad(a(a+z)) ≤ C R^2,      R = rad(x_1 · ... · x_n).  (30.3)
 ```
 
-or the weaker: for every `ε>0`, `R_bc^+ ≤ R^{1+ε}`.  In the orientation
-where `H` is on the small pair, `R_bc = rad(aw) | R`, so `C=1` works;
-(H1) is only needed when `H` is off the small pair.
+In the orientation where `H` is on the small pair,
+`R_bc = rad(aw) | R`, so the linear bound holds with `C=1`; `H1_2` is
+only needed when `H` is off the small pair.
 
-**H1 is false** (note 37): the valid family
-`(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every small pair and
-gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8` at
-`a=30,b=19` and growing.  The theorem cannot be applied.
+The **linear** estimate `R_bc^+≤C R` is false (note 37): the valid
+family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every small
+pair and gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`.
+The quadratic `H1_2` is not refuted by this family: its exponent is
+`K≈1.85<2` (note 39).
 
-**Comparison (proved).**  Note 34 proves that for every `C ≥ 1` there
-is `C_1 = C_1(C)` with
+**Comparison (proved).**  Note 34 proves `F(C R)≤C_1(C)F(R)`; note 39
+proves the quadratic version
 
 ```
-F(C R) ≤ C_1 F(R)        (R ≥ 2).                             (30.4)
+F(C R^2) ≤ C_2(C) F(R)        (R ≥ 2).                        (30.4)
 ```
 
-So the former (H2) is no longer a hypothesis.  For the `R^{1+ε}`
-form, for `R ≥ R_0(ε)` one has `F(R^{1+ε}) ≤ (1+ε)F(R)`; the compact
-range `R < R_0(ε)` is absorbed into the constant.  Thus (30.4) is not
-needed in this form.
+Both are unconditional.
 
 ## 4. Conditional theorem
 
-**Theorem (conditional on Theorem 2.2 and (H1)).**  Under the
-hypotheses of §1 (in particular a **nonzero** small pair sum), there is
-a constant `C_2` such that
+**Theorem (conditional on Theorem 2.2 and (H1_2)).**  Under the
+hypotheses of §1 (in particular a **nonzero** small pair sum) and
+`H1_2`, there is a constant `C_2` such that
 
 ```
 log H ≤ exp( C_2 F(R) ).                                      (30.5)
 ```
 
 **Proof.**  By (30.2), `log H ≤ exp(C_0 F(R_bc))`.  Under (30.3),
-`R_bc≤R_bc^+≤CR`; `F` is nondecreasing (note 34, §1.1), and the
-comparison of note 34 gives
-`F(R_bc)≤F(CR)≤C_1F(R)`, hence
-(30.5) with `C_2=C_0C_1`.  Under the `R^{1+ε}` form,
-`F(R_bc)≤(1+ε+o(1))F(R)`, and (30.5) follows with
-`C_2=C_0(1+ε+o(1))`.  ∎
+`R_bc≤R_bc^+≤C R^2`; `F` is nondecreasing (note 34, §1.1), and the
+quadratic comparison of note 39 gives
+`F(R_bc)≤F(C R^2)≤C_2F(R)`, hence (30.5) with `C_2=C_0C_1(C)`.  ∎
 
 ## 5. What is proved and what is not
 
@@ -137,19 +129,20 @@ comparison of note 34 gives
   radical divisibility, the Lean `n=5` reduction, and the universal
   reduction of note 29 on paper (nonzero small pair).
 - **Theorem 2.2:** the only unproved Lean axiom.
-- **(H1):** **false** (note 37).  The valid family
-  `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every small pair and
-  gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8` at
-  `a=30,b=19`.
-- **Comparison `F(CR)≤C_1(C)F(R)`:** proved in note 34 (no longer a
-  hypothesis).
-- **`z=0`:** for `n=5` the auxiliary estimate H1_0
+- **Linear H1:** **false** (note 37).  The valid family
+  `(1,1,H,-2^a,-3^b)` gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching
+  `3.7·10^8` at `a=30,b=19`.
+- **Quadratic H1_2:** **open** and sufficient (note 39); the family's
+  exponent is `K≈1.85<2`, so it does not refute H1_2.
+- **Comparisons:** `F(CR)≤C_1(C)F(R)` (note 34) and
+  `F(CR^2)≤C_2(C)F(R)` (note 39) are proved.
+- **`z=0`:** for `n=5` the linear H1_0
   (`rad(H(H±1))≤CR`) is **false** (note 38): the valid family
-  `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, gives
-  `rad(2^a+3^b+1)/6`, reaching `1.86·10^8`.  The case is open
-  (note 32).  For `n≥6`, note 33 shows it descends to a subproblem of
-  the open no-small-pair core.
+  `(1,-1,H,-2^a,-3^b)` gives `rad(2^a+3^b+1)/6`, reaching
+  `1.86·10^8`.  The quadratic H1_0_2 (`≤C R^2`) is **open** and
+  sufficient.  For `n≥6`, note 33 shows `z=0` descends to a subproblem
+  of the open no-small-pair core.
 
-The theorem is conditional; its hypothesis `(H1)` is false (note 37),
-so it cannot be applied.  H1_0 is also false (note 38); the entire
-radical route is dead.
+The theorem is conditional on the quadratic `H1_2`; the linear H1/H1_0
+are false, but the quadratic versions are not refuted.  The radical
+route survives in quadratic form.

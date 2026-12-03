@@ -1,0 +1,93 @@
+# The quadratic `F`-comparison
+
+Note 34 proved `F(C R) ≤ C_1(C) F(R)`.  For the quadratic radical
+hypothesis we need the same with `C R^2`:
+
+```
+(Q)   F(C R^2) ≤ C_2(C) F(R)        (R ≥ 2, C ≥ 1).
+```
+
+This note proves (Q) on paper.
+
+## 1. Asymptotic
+
+For `u → ∞`,
+
+```
+log_2^* u = log log u,   log_3^* u = log log log u,
+F(u) = (log log log u / log log u) · log u ~ log u.
+```
+
+Hence
+
+```
+F(C R^2) / F(R) ~ (log C + 2 log R) / log R → 2.
+```
+
+## 2. Compact range
+
+`F` is continuous and positive on `[2,∞)` (note 34).  Therefore
+
+```
+G_C(R) := F(C R^2)/F(R)
+```
+
+is continuous and positive on `[2,∞)`, and on every compact interval
+`[2,U]` it has a finite maximum.
+
+## 3. Global bound
+
+Choose `U` so large that `G_C(R) ≤ 3` for `R ≥ U` (possible by §1).
+On `[2,U]`, `G_C` is continuous, hence bounded by some `M_C`.  Set
+
+```
+C_2(C) := max(1, 3, M_C) < ∞.
+```
+
+Then (Q) holds for all `R ≥ 2`.
+
+The same argument gives, for every fixed `K ≥ 1`,
+
+```
+F(C R^K) ≤ C_K(C) F(R),        C_K(C) < ∞,
+```
+
+with `C_K(C) ≥ 1` (the asymptotic ratio is `K`).
+
+## 4. Consequence for the conditional theorem
+
+If the **quadratic radical hypothesis**
+
+```
+(H1_2)   R_bc^+ = rad(a(a+z)) ≤ C R^2
+```
+
+holds, then, using monotonicity of `F` (note 34) and (Q),
+
+```
+F(R_bc^+) ≤ F(C R^2) ≤ C_2(C) F(R).
+```
+
+So the proof of note 30 goes through with `H1_2` in place of the
+linear `H1`.  The constants change (`C_1` becomes `C_2(C)`), but no
+new number-theoretic input is needed.
+
+Analogously, for `n=5,z=0` the quadratic auxiliary hypothesis
+
+```
+(H1_0_2)   rad(H(H±1)) ≤ C R^2
+```
+
+suffices for the same reduction.
+
+## 5. Status
+
+- Linear `H1`/`H1_0` are **false** (notes 37/38).
+- Quadratic `H1_2`/`H1_0_2` are **open** and **not refuted** by the
+  counterexample families: their exponents are
+  `K = log(R_bc)/log(R) ≈ 1.63–1.86 < 2` (notes 37/38).
+- If `H1_2` or `H1_0_2` holds, the corresponding conditional theorem
+  survives; if a family with `K>2` is found, even the quadratic route
+  dies.
+
+This is the correct weakening of the radical route.
