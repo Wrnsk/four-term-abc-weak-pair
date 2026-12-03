@@ -75,10 +75,11 @@ has 14 solutions, with `x=2695` the largest (note 25).  Fixed-`S`
 finiteness gives a constant `C(S)`, but no uniform `C`; this is the
 precise missing input (note 26).  Note 27 records the structural
 auxiliary-sum barrier: no regrouping into an abc equation avoids the
-new radical or the loss of `H`.  Note 28 shows that for `|J|=4` with a
-small pair, the natural quadruple fails pairwise coprimality (all six
-terms are odd, so `z` and `c+d` are even); a non-coprime four-term
-lemma would be needed.
+new radical or the loss of `H`.  Note 28 gives a positive
+subcase reduction for `|J|=4`: if a pair containing `H` has small sum
+`s`, the triple `(s,-a,-b)` is pairwise coprime and Theorem 2.2
+applies with auxiliary radical `R·rad(s)`.  The parity issue for the
+full quadruple is irrelevant for this case.
 
 So the earlier constant conjecture `R''/R ≤ 4573/665` is **false**,
 and any common constant would have to be at least `153.374`.  The
