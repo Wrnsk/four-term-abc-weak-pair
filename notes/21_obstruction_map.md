@@ -139,8 +139,9 @@ with `a` the maximal `J`-term (after relabelling) and `b+c = -(z+a)`.
 After dividing by `d = gcd(z,a)` as in note 20, the divided triple is
 coprime.  So `|J| = 3` is not a separate combinatorial problem, but it
 is **not** automatically the coprime case: it reduces to the same
-radical estimate `R_bc ≤ C R`, `(W)`, the `F(C R)` comparison, and the
-return `H ≤ c*d`, `d ≤ H^{1-η}`.  For `|J| = 4`, note 28 gives a
+radical estimate `R_bc ≤ C R`, `(W)`, and the return
+`H ≤ c*d`, `d ≤ H^{1-η}`; the `F(C R)` comparison is proved
+(note 34).  For `|J| = 4`, note 28 gives a
 positive subcase when a pair containing `H` has small sum; if no such
 pair exists, the triple `(z,a,-(a+z))` reduces the complement to the
 same radical estimate `rad(a(a+z))≤CR`.
