@@ -129,8 +129,15 @@ for some larger constant, or whether the ratio is unbounded, is open.
   stronger than stated (`R_bc≤R`, no `F(CR)`); (iv) several
   factorizations in notes 19/25 were radical lists, not full
   factorizations; (v) the square search mixed valid and invalid
-  (even `x`) family-B tuples.  These are corrected in the current
-  revision.
+  (even `x`) family-B tuples.  These are corrected.
+- A second post-fix review (2026-12-03) found: (i) family B is defined
+  for all `H≡5 mod12`, so the `H`-prime filter was unjustified (removed;
+  square search 15 hits, smooth search 140 hits, max `153.374`, second
+  `19.694`); (ii) note 27's block triple need not be pairwise coprime
+  (division by `d=gcd(z,x_1)` added); (iii) note 20's smallest-term
+  identification needs `H≥2^{1/η}` (small `H` compact); (iv) note 28
+  dropped the `log_2^*` factor; (v) count provenance (`140/57` vs
+  `72/178`).  Fixes in `2a87647` and `3f62d1e`.
 
 ## 4. Honest assessment
 
