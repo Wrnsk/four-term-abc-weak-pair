@@ -81,8 +81,9 @@ This repository records:
 18. For `|J| = 4` with a small pair **containing `H`**, the triple
     `(s,-a,-b)` is pairwise coprime; Theorem 2.2 applies directly with
     radical `R_bc = rad(ab) ≤ R`, so no extra radical input is needed.
-    This is a positive subcase reduction
-    (`notes/28_J4_small_pair.md`).
+    If no such pair exists, the triple `(z,a,-(a+z))` reduces the
+    complement to the same radical estimate `rad(a(a+z))≤CR`; no
+    combinatorial case remains (`notes/28_J4_small_pair.md`).
 
 ## Status
 

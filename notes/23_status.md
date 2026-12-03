@@ -91,7 +91,10 @@ Note 27's earlier "no regrouping keeps `H`" claim was **false**: the
 the quantitative estimate `R_bc≤CR`, not the loss of `H`.  Note 28
 gives a positive subcase reduction for `|J|=4`: if a pair containing
 `H` has small sum, the theorem applies with radical `R_bc=rad(ab)≤R`,
-so no extra radical input is needed.
+so no extra radical input is needed.  If no such pair exists, the
+triple `(z,a,-(a+z))` still has the small term `z` and reduces the
+case to the same radical estimate `R_bc=rad(a(a+z))≤CR`; no new
+combinatorial case remains.
 
 So the earlier constant conjecture `R_abc/R ≤ 4573/665` is **false**;
 in the correct normalization the family-A record is `29.145`, and any

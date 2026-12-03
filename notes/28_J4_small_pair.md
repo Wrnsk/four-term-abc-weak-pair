@@ -119,21 +119,39 @@ coprime (`gcd(2,-4)=2`), but it is not used.
 
 ## 5. What remains
 
-The reduction requires a pair containing `H` with a **small sum**.  If
-every pair containing `H` has a large sum, this direct triple is not
-available.  The regrouping then produces auxiliary sums, but the
-`|J| = 4` complement case is open; it is not covered by note 27.
+The small-pair reduction requires a pair containing `H` with a
+**small sum**.  If every pair containing `H` has a large sum, this
+direct triple is not available.  But the case is still not a new
+combinatorial problem: choose `a` with `|a|=H` and use the triple
+
+```
+z,  a,  -(a+z),        z + a - (a+z) = 0.
+```
+
+The small term is `z` (the complementary sum), and the theorem radical
+is
+
+```
+R_bc = rad(a · (a+z)) = rad(a · (b+c+d)).
+```
+
+This is the same shape as the `|J| = 3` reduction of note 24 and the
+`H`-on-`I` reduction of note 19: a small singleton, with the auxiliary
+sum `a+z = b+c+d`.  After dividing by `d=gcd(z,a)` as in note 20, the
+divided triple is pairwise coprime.  The case therefore reduces to the
+radical estimate `R_bc ≤ C R` (or `R_bc ≤ R^{1+o(1)}`), not to a
+missing regrouping.
 
 The parity observation of an earlier version (all six terms odd, `z`
-and `c+d` even) only affects the **complement** case of the four-term
-lemma; since `H` is on the pair, that case is not needed.
+and `c+d` even) only affects the four-term-lemma complement case; it
+is not needed for this triple.
 
 So for `|J| = 4`:
 
 1. a small pair containing `H`: reduced to Theorem 2.2 with radical
-   `R_bc ≤ R`, no extra input;
-2. no such pair: open.
+   `R_bc = rad(ab) ≤ R`, no extra radical input;
+2. no such pair: reduced to the same small-singleton radical estimate
+   `R_bc = rad(a(a+z)) ≤ C R` as notes 19/24.
 
-This is a genuine subcase reduction, and it is stronger than the
-earlier `R·rad(s)` version because the theorem's radical excludes the
-small term `s`.
+In both cases the combinatorics is complete; only the radical estimate
+remains.
