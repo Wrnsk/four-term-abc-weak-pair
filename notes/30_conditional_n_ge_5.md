@@ -14,9 +14,11 @@ The **linear** radical estimates H1 (nonzero small pair) and H1_0
 (H1_0_2)  rad(H(H±1)) ≤ C R^2
 ```
 
-are sufficient (note 39) and are **not refuted**: the counterexample
-families have exponent `K=log(R_bc)/log(R) ≈ 1.63–1.86 < 2`.  So the
-radical route survives in quadratic form.
+are sufficient (note 39) and are **not refuted**: the exponent
+`K=log(R_bc)/log(R)` can exceed `2` (e.g. `3.12` for
+`(1,1,H,-2^18,-3^13)`), but `Q=R_bc/R²` reaches only `≈793` in the
+search.  A finite `Q` does not refute an existential constant, so the
+quadratic route survives.
 
 The `z=0` case is not covered by the linear reduction: for `n=5` it
 reduces to H1_0_2 (or is open, note 32); for `n≥6` it descends to a
@@ -96,8 +98,10 @@ only needed when `H` is off the small pair.
 The **linear** estimate `R_bc^+≤C R` is false (note 37): the valid
 family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every small
 pair and gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`.
-The quadratic `H1_2` is not refuted by this family: its exponent is
-`K≈1.85<2` (note 39).
+The quadratic `H1_2` is not refuted by this family: `Q=R_bc/R²`
+reaches `≈793`, and a finite `Q` does not refute an existential
+constant (note 39).  The exponent `K` can exceed `2`, but that alone is
+not a refutation.
 
 **Comparison (proved).**  Note 34 proves `F(C R)≤C_1(C)F(R)`; note 39
 proves the quadratic version
@@ -132,8 +136,9 @@ quadratic comparison of note 39 gives
 - **Linear H1:** **false** (note 37).  The valid family
   `(1,1,H,-2^a,-3^b)` gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching
   `3.7·10^8` at `a=30,b=19`.
-- **Quadratic H1_2:** **open** and sufficient (note 39); the family's
-  exponent is `K≈1.85<2`, so it does not refute H1_2.
+- **Quadratic H1_2:** **open** and sufficient (note 39); `Q=R_bc/R²`
+  reaches only `≈793`, so the family does not refute H1_2 (`K` can
+  exceed `2`, but a finite `Q` does not refute an existential constant).
 - **Comparisons:** `F(CR)≤C_1(C)F(R)` (note 34) and
   `F(CR^2)≤C_2(C)F(R)` (note 39) are proved.
 - **`z=0`:** for `n=5` the linear H1_0

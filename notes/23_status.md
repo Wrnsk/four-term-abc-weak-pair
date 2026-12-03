@@ -115,8 +115,10 @@ not a new phenomenon and not an equivalence.
 Note 30 states a conditional `n≥5` theorem for the nonzero-small-pair
 regime with the **quadratic** hypothesis H1_2.  The linear H1 is
 **false** (note 37): the valid family `(1,1,H,-2^a,-3^b)` gives
-`rad(2^a+3^b)/6`, reaching `3.7·10^8`; but its exponent is
-`K≈1.85<2`, so H1_2 is not refuted and is sufficient (note 39).
+`rad(2^a+3^b)/6`, reaching `3.7·10^8`; but `Q=R_bc/R²` is only
+`≈793`, so a finite constant may cover it.  H1_2 is not refuted and is
+sufficient (note 39); `K` can exceed `2`, but that alone does not
+refute an existential `C`.
 Note 31 is the consolidated summary (conditional theorem, unconditional
 cases, records, Lean status).
 
@@ -185,7 +187,8 @@ form; the no-small-pair / full abc-type input is the alternative.
   `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, with `H` off every small pair.
   The ratio is `rad(2^a+3^b)/6`, reaching `3.7·10^8` at
   `a=30,b=19`.  Linear H1 is false; quadratic H1_2 is open
-  (`K≈1.85<2`).
+  (`Q=R_bc/R²≈793`; `K` can exceed `2`, but a finite `Q` does not
+  refute an existential constant).
 - Note 38 gives a **valid** H1_0 counterexample:
   `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, with only the zero pair and `H`
   off all pairs.  The ratio is `rad(2^a+3^b+1)/6`, reaching
@@ -207,10 +210,12 @@ form; the no-small-pair / full abc-type input is the alternative.
 - The `(W)` gap is analytic; the third is arithmetic/combinatorial.
   None is a missing case split, and none is just Lean engineering.
 - Beyond Lean, linear H1 is **false** (note 37) and linear H1_0 is
-  **false** (note 38), both via valid families.  But their exponents
-  are `K≈1.63–1.86<2`, so the **quadratic** H1_2/H1_0_2 are open and
-  sufficient (note 39).  The radical route survives in quadratic form;
-  the no-small-pair / full abc-type input is the alternative.
+  **false** (note 38), both via valid families.  But `Q=R_bc/R²`
+  reaches only `≈793` (H1) and `≈23` (H1_0); a finite `Q` does not
+  refute an existential constant, so the **quadratic** H1_2/H1_0_2
+  remain open and sufficient (note 39).  The radical route survives in
+  quadratic form; the no-small-pair / full abc-type input is the
+  alternative.
 - No claim is made that the five-term abc conjecture or the full
   conditional `n`-term theorem is proved.
 
