@@ -55,13 +55,15 @@ The ratio grows with `a` (with dips when `H+1` has repeated factors).
 
 ## 4. Consequence
 
-- H1_0 is **false** for any constant `C < 1.86·10^8`; the sequence
-  grows.
+- Linear H1_0 is **false** for any constant `C < 1.86·10^8`; the
+  sequence grows.
 - Even `R_bc^+ ≤ R^{1+ε}` fails along such families when `rad(H)` and
   `rad(H+1)` are of size `H`.
-- The `n=5`, `z=0` constant-radical route is dead; the case remains
-  **open** and requires a different argument.
-- Together with note 37 (H1 false), the entire radical route for
-  `n≥5` is dead: only the no-small-pair / full abc-type input remains.
+- But the **quadratic** H1_0_2 (`≤C R^2`) is not refuted: the exponent
+  is `K≈1.82<2` (note 39).  The linear `z=0` route is dead, while the
+  quadratic route remains open.
+- Together with note 37 (linear H1 false, quadratic H1_2 open), the
+  radical route survives in **quadratic** form; the no-small-pair /
+  full abc-type input is the alternative.
 
 This is the valid counterpart of note 35's caution.

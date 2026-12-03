@@ -20,29 +20,32 @@ T(H) = H / exp( (log H)^τ (log_2^* H)^α / D(H) ),
 
 where `log D(H) = o(log log H)` (or `D ≡ 1`).  The zero-sum pair
 `x_i+x_j=0` is **excluded**; for `n=5` the `z=0` case is open
-(H1_0 is **false**, note 38: valid zero-pair family), and for `n≥6` it
-descends to a subproblem of the open no-small-pair core (note 33).
+(linear H1_0 is false, but quadratic H1_0_2 is open; note 38), and for
+`n≥6` it descends to a subproblem of the open no-small-pair core
+(note 33).
 
 The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
 
 ## 2. Conditional theorem
 
-**Theorem (conditional on Theorem 2.2 and (H1)).**  H1 is **false**
-(note 37): the valid family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has
-`H` off every small pair and gives `R_bc^+/R = rad(2^a+3^b)/6`,
-reaching `3.7·10^8` at `a=30,b=19`.  The theorem cannot be applied.
-(Note 36's family was a partition artifact.)  Assume:
+**Theorem (conditional on Theorem 2.2 and (H1_2)).**  The linear H1
+is **false** (note 37): the valid family `(1,1,H,-2^a,-3^b)` gives
+`R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`.  The theorem is
+therefore stated with the **quadratic** hypothesis
+
+```
+(H1_2)   R_bc^+ = rad(a(a+z)) ≤ C R^2,      R = rad(x_1 · ... · x_n),
+```
+
+which is **open** and not refuted by that family (`K≈1.85<2`).
+Assume:
 
 - Theorem 2.2 of Pasten–Sepúlveda-Manso (the only unproved Lean axiom);
-- **(H1)** there is a constant `C` such that for the universal triple
-  of note 29 (chosen nonzero small pair),
-  ```
-  R_bc^+ = rad(a(a+z)) ≤ C R,        R = rad(x_1 · ... · x_n),
-  ```
-  or: for every `ε>0`, `R_bc^+ ≤ R^{1+ε}`.
+- **(H1_2)** as above.
 
-The comparison `F(CR) ≤ C_1(C) F(R)` (formerly (H2)) is **proved** in
-note 34; it is not a hypothesis.
+The comparisons `F(CR) ≤ C_1(C) F(R)` (note 34) and
+`F(CR^2) ≤ C_2(C) F(R)` (note 39) are **proved**; they are not
+hypotheses.
 
 Then there is a constant `C_2` such that
 
@@ -71,11 +74,11 @@ replace `R_bc` by `R`.
   family B `153.374` for the note-24 triple (second `19.694` without
   an `H`-prime filter).  For the **note-29 universal triple** the
   family-B data point gives `R_bc^+/R ≈ 306.7479`, not `153.374`; the latter
-  belongs to the different `z=−1` triple.  H1 is **false** (note 37);
-  the huge ratios in note 36 are a partition artifact, but the valid
-  family `(1,1,H,-2^a,-3^b)` gives `rad(2^a+3^b)/6`.
-- **`F`-comparison:** `F(CR)≤C_1(C)F(R)` is proved in note 34 (paper
-  level; not yet Lean-formalized).
+  belongs to the different `z=−1` triple.  Linear H1 is **false**
+  (note 37), but quadratic H1_2 is open (`K≈1.85<2`).
+- **`F`-comparisons:** `F(CR)≤C_1(C)F(R)` (note 34) and
+  `F(CR^2)≤C_2(C)F(R)` (note 39) are proved on paper; not yet
+  Lean-formalized.
 
 These are unconditional in the radical estimate, but still conditional
 on Theorem 2.2 and on the pair condition.
@@ -83,16 +86,17 @@ on Theorem 2.2 and on the pair condition.
 ## 4. What is conditional / open
 
 - **Theorem 2.2:** an axiom in Lean; a deep theorem in the paper.
-- **(H1):** **false** (note 37).  The valid family
-  `(1,1,H,-2^a,-3^b)` has `H` off every small pair and gives
-  `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`.
+- **Linear H1:** **false** (note 37).  The valid family
+  `(1,1,H,-2^a,-3^b)` gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching
+  `3.7·10^8`.
+- **Quadratic H1_2:** **open** and sufficient (note 39); the family's
+  exponent is `K≈1.85<2`, so it does not refute H1_2.
 - **`z=0`:** if the only small pair has zero sum, the universal
-  reduction does not apply.  For `n=5` the auxiliary estimate H1_0
-  (`rad(H(H±1))≤CR`) is **false** (note 38, valid zero-pair family), so
-  the case is open (note 32); the naive Theorem 2.2 application to the
-  remaining triple
-  bounds only `c/a`, not `H`.  For `n≥6`, note 33 shows that `z=0` with no other
-  nonzero small pair **descends to a subproblem** of the open
+  reduction does not apply.  For `n=5` the linear H1_0
+  (`rad(H(H±1))≤CR`) is **false** (note 38, valid zero-pair family);
+  the quadratic H1_0_2 (`≤C R^2`) is **open** and sufficient, so the
+  case is open (note 32).  For `n≥6`, note 33 shows that `z=0` with no
+  other nonzero small pair **descends to a subproblem** of the open
   no-small-pair core (one-way).
 - The Lean interfaces also take `(W)`, `H ≤ c*d`, and
   `d ≤ H^{1-η}` as explicit hypotheses.
@@ -101,24 +105,22 @@ on Theorem 2.2 and on the pair condition.
 
 For the **nonzero** small-pair regime, the combinatorial part for
 `n ≥ 5` is complete (note 29): every case reduces to the same triple
-and the same estimate `R_bc^+ ≤ C R`.  This estimate H1 is **false**
-(note 37); the comparison is proved, but the radical route cannot
-close the nonzero-small-pair case.
+and the same estimate `R_bc^+ ≤ C R`.  The linear H1 is **false**
+(note 37), but the quadratic H1_2 is **open** and sufficient (note 39);
+the radical route survives in quadratic form.
 
-The `z=0` case for `n=5` is **not** closed: H1_0 is **false**
-(note 38, valid zero-pair family), so the case is open (note 32).
-For `n≥6`, note 33 shows
+The `z=0` case for `n=5` is **not** closed: linear H1_0 is **false**
+(note 38), but quadratic H1_0_2 is open; the case remains open
+(note 32).  For `n≥6`, note 33 shows
 that `z=0` with no other nonzero small pair descends to a subproblem
 of the open no-small-pair core (one-way); it is not a new phenomenon,
 but it is not proved.
 
-H1 is false: the valid family `(1,1,H,-2^a,-3^b)`,
-`H=2^a+3^b-2`, has `H` off every small pair and gives
-`R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8` at `a=30,b=19`.
-The `306.7479` data point is not a uniform bound.  H1_0 is also false:
-the valid family `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, gives
-`rad(2^a+3^b+1)/6`, reaching `1.86·10^8`.  The entire radical route for
-`n≥5` is dead; only the no-small-pair / full abc-type input remains.
+Linear H1/H1_0 are false (notes 37/38), with ratios `3.7·10^8` and
+`1.86·10^8`.  But their exponents are `K≈1.63–1.86<2`, so the
+quadratic H1_2/H1_0_2 are not refuted.  The `306.7479` data point is
+not a uniform linear bound.  The radical route survives in quadratic
+form; the no-small-pair / full abc-type input is the alternative.
 
 ## 6. Lean status
 
@@ -139,9 +141,11 @@ are on paper, not yet in Lean.
 - The project does **not** prove abc or the full weakened `abcd`
   condition.
 - It gives a combinatorial reduction of the nonzero-small-pair
-  `n ≥ 5` regime to one radical estimate (H1), which is **false**
-  (note 37), plus a Lean development for `n=4` and the `n=5`
+  `n ≥ 5` regime to one radical estimate; the **linear** H1 is false
+  (note 37), but the **quadratic** H1_2 is open and sufficient
+  (note 39).  The Lean development covers `n=4` and the `n=5`
   interfaces.
-- H1 and H1_0 are both **false** (notes 37/38); the only remaining
-  route is the no-small-pair / full abc-type input.  Note 36's ratios
-  are a partition artifact, while notes 37/38 are valid families.
+- Linear H1/H1_0 are both **false** (notes 37/38); quadratic
+  H1_2/H1_0_2 are **open** and not refuted (`K<2`).  The radical route
+  survives in quadratic form; the no-small-pair / full abc-type input
+  is the alternative.

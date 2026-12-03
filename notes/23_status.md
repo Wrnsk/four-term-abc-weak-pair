@@ -113,19 +113,19 @@ the case is open (note 32).  For
 a **one-way descent** to a subproblem of the open no-small-pair core,
 not a new phenomenon and not an equivalence.
 Note 30 states a conditional `n≥5` theorem for the nonzero-small-pair
-regime, but its hypothesis H1 is **false** (note 37): the valid family
-`(1,1,H,-2^a,-3^b)` has `H` off every small pair and gives
-`rad(2^a+3^b)/6`, reaching `3.7·10^8`.  Note 36's family is a
-partition artifact.
+regime with the **quadratic** hypothesis H1_2.  The linear H1 is
+**false** (note 37): the valid family `(1,1,H,-2^a,-3^b)` gives
+`rad(2^a+3^b)/6`, reaching `3.7·10^8`; but its exponent is
+`K≈1.85<2`, so H1_2 is not refuted and is sufficient (note 39).
 Note 31 is the consolidated summary (conditional theorem, unconditional
 cases, records, Lean status).
 
 The earlier constant conjecture `R_abc/R ≤ 4573/665` is **false**;
 in the correct normalization the family-A record is `29.145`, and the
-note-24 ratio has record `153.374`.  H1 is **false** (note 37); H1_0
-is also **false** (note 38, valid zero-pair family, ratio
-`1.86·10^8`).  The entire radical route for `n≥5` is dead; the only
-route is the no-small-pair / full abc-type input.
+note-24 ratio has record `153.374`.  Linear H1 and H1_0 are **false**
+(note 37; note 38, ratio `1.86·10^8`), but quadratic H1_2/H1_0_2 are
+**open** and sufficient.  The radical route survives in quadratic
+form; the no-small-pair / full abc-type input is the alternative.
 
 ## 3. Review history
 
@@ -184,13 +184,15 @@ route is the no-small-pair / full abc-type input.
 - Note 37 gives a **valid** H1 counterexample:
   `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, with `H` off every small pair.
   The ratio is `rad(2^a+3^b)/6`, reaching `3.7·10^8` at
-  `a=30,b=19`.  H1 is false; the nonzero-small-pair radical route is
-  dead.
+  `a=30,b=19`.  Linear H1 is false; quadratic H1_2 is open
+  (`K≈1.85<2`).
 - Note 38 gives a **valid** H1_0 counterexample:
   `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, with only the zero pair and `H`
   off all pairs.  The ratio is `rad(2^a+3^b+1)/6`, reaching
-  `1.86·10^8` at `a=30,b=19`.  H1_0 is false; the entire radical route
-  for `n≥5` is dead.
+  `1.86·10^8` at `a=30,b=19`.  Linear H1_0 is false; quadratic H1_0_2
+  is open (`K≈1.82<2`).
+- Note 39 proves `F(CR^2)≤C_2(C)F(R)`; this is what makes H1_2/H1_0_2
+  sufficient.  The radical route survives in quadratic form.
 
 ## 4. Honest assessment
 
@@ -204,10 +206,11 @@ route is the no-small-pair / full abc-type input.
   - the link `H ≤ c*d`, `d ≤ H^{1-η}` from the max data is not proved.
 - The `(W)` gap is analytic; the third is arithmetic/combinatorial.
   None is a missing case split, and none is just Lean engineering.
-- Beyond Lean, H1 is **false** (note 37) and H1_0 is **false**
-  (note 38), both via valid families.  The entire radical route for
-  `n≥5` is dead; the no-small-pair / full abc-type input is the only
-  route.
+- Beyond Lean, linear H1 is **false** (note 37) and linear H1_0 is
+  **false** (note 38), both via valid families.  But their exponents
+  are `K≈1.63–1.86<2`, so the **quadratic** H1_2/H1_0_2 are open and
+  sufficient (note 39).  The radical route survives in quadratic form;
+  the no-small-pair / full abc-type input is the alternative.
 - No claim is made that the five-term abc conjecture or the full
   conditional `n`-term theorem is proved.
 
@@ -216,5 +219,6 @@ route is the no-small-pair / full abc-type input.
 1. Formalize `F(C₀R) ≤ C₁(C₀)F(R)` in Lean (paper proof note 34;
    technical).
 2. Prove the `(W)` transfer with an explicit threshold `H₀`.
-3. H1 and H1_0 are **false** (notes 37/38); the only remaining route is
-   the no-small-pair / full abc-type input.
+3. Prove the quadratic H1_2/H1_0_2 (notes 30/39), or find a family
+   with exponent `K>2` to refute them; the linear versions are false.
+   The no-small-pair / full abc-type input is the alternative.

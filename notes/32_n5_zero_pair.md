@@ -75,23 +75,25 @@ Thus the `n=5`, `z=0` case would follow from the auxiliary-radical
 estimate
 
 ```
-(H1_0)   rad(H(H±1)) ≤ C R       (or ≤ R^{1+ε}).             (32.4)
+(H1_0)    rad(H(H±1)) ≤ C R       (linear, false),
+(H1_0_2)  rad(H(H±1)) ≤ C R^2     (quadratic, open).
 ```
 
 Note 35's family `(1,-1,2^k+1,-1,-2^k)` is a partition artifact: it
 has the nonzero small pair `(2^k+1,-2^k)` containing `H`, so the
-reduction uses that pair and the ratio is `1`.  But H1_0 is **false**
-for a different, valid family: `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, has
-**only** the zero pair and `H` off all pairs; it gives
+reduction uses that pair and the ratio is `1`.  Linear H1_0 is
+**false** for a different, valid family: `(1,-1,H,-2^a,-3^b)`,
+`H=2^a+3^b`, has **only** the zero pair and `H` off all pairs; it gives
 `R_bc^+/R = rad(2^a+3^b+1)/6`, reaching `1.86·10^8` at `a=30,b=19`
-(note 38).
+(note 38).  But its exponent is `<2`, so the quadratic H1_0_2 is not
+refuted and is sufficient (note 39).
 
 ## 4. Consequence
 
 - `n=5`, `z=0` is **not** closed by Theorem 2.2 alone.
-- H1_0 is **false** (note 38); the `z=0` constant-radical route is
-  dead.
-- The case remains **open**; it requires a different argument
-  (no-small-pair / full abc-type input).
+- Linear H1_0 is **false** (note 38); the quadratic H1_0_2 is **open**
+  and sufficient (note 39).
+- The case remains **open**; it reduces to H1_0_2 or requires a
+  different argument (no-small-pair / full abc-type input).
 - The `n≥6`, `z=0` case descends to the no-small-pair core (note 33)
   and is at least as hard as the no-small-pair problem.
