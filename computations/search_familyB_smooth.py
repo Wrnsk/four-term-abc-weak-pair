@@ -121,6 +121,8 @@ def main():
     hits = []
     for a in smooth_stream(N):
         if a < 2 or a % 6 != 1:
+            # note 18 subfamily H ≡ 5 mod 12 (a ≡ 1 mod 6);
+            # a ≡ 5 mod 6 is a different valid family and is not searched
             continue
         b = a + 2
         if not is_smooth(b):

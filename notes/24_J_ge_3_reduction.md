@@ -6,6 +6,13 @@ complementary equation itself is a three-term equation with a small
 singleton.  It is not a new combinatorial reduction; it identifies the
 same radical barrier as in note 19.
 
+> **Correction (the theorem's radical).**  Theorem 2.2 uses `rad(bc)`,
+> not `rad(abc)`.  The theorem radical here is
+> `R_bc = rad(a·(z+a))`; the `R'' = rad(z·a·(z+a))` below is
+> `rad(z)·R_bc`, an upper bound.  For the note 18 family `z=-1`, so
+> `R''=R_bc` and the family-B numbers are unchanged.  For general `z`,
+> the correct hypothesis is `R_bc ≤ C R`, weaker than `R'' ≤ C R`.
+
 ## 1. Setup
 
 Let `J = {a,b,c}` with `|J| = 3`, let `H` be the global maximum of the
@@ -55,16 +62,23 @@ c' ≥ H/d,        hence        H ≤ c' · d.               (24.2)
 
 ## 2. The auxiliary radical
 
-The radical of the divided triple divides
+The theorem's radical of the divided triple is
 
 ```
-R'' = rad(z · a · (z + a)).
+R_bc = rad(a · (z + a)).
 ```
 
-It is not always `≤ R = rad(x_1 · ... · x_n)`.  The auxiliary factor is
-`z + a = -(b+c)`, a sum of two original `J`-terms; it can have primes
-not in `R`.  Also `rad(z)` can be new: the example
-`(5,11,-19,1,1,1)` has `z = 3` and `R = 5·11·19`, so `3 ∤ R`.
+It is not always `≤ R = rad(x_1 · ... · x_n)`: the factor
+`z + a = -(b+c)` is a sum of two original `J`-terms and can have primes
+not in `R`.  The quantity
+
+```
+R'' = rad(z · a · (z + a)) = rad(z) · R_bc
+```
+
+is an upper bound; `rad(z)` can be new, e.g. `(5,11,-19,1,1,1)` has
+`z=3`, `R=5·11·19`, and `3∤R`.  For `z=-1` (the note 18 family) the
+two radicals coincide.
 
 **Example with `R'' > R`.**  The note 18 family
 
@@ -83,7 +97,7 @@ For `H = 17`: `R = 357`, `R'' = 34` (the prime `2` is new, but
 `R'' < R`).  For `H = 53`: `R = 795`, `R'' = 1378`, so `R'' > R`.
 The ratio is the family-B ratio of note 19.  The old maximum `5.196`
 at `H=140453` is not the record: a targeted family-B search
-(`S≤53`, `a≤10^12`) finds `R''/R = 153.374` at
+(`S≤53`, `a≤10^12`) finds `R_bc/R = 153.374` at
 `a = 7 263 025`, `H = 14 526 053`.  So family B also refutes any small
 constant.  Both records have `a=x^2`; the structure is the
 Ramanujan–Nagell equation `x^2+2=S-smooth` of note 25.
@@ -99,7 +113,7 @@ a' ≤ c' / exp( (log c')^τ · sqrt(log_2^* c') ),
 where `a'` is the smallest of `|z_1|, |a_1|, |w|`.  Assume:
 
 1. `(W)` holds and `c' > 1`;
-2. `R'' ≤ C R`;
+2. `R_bc ≤ C R` (the stronger `R'' ≤ C R` is also sufficient);
 3. there is an integer `R' ≥ C R` with
    `F(R') ≤ c_1 · F(R)` for some `c_1 > 0` (the compactness comparison
    of note 20, Step 4);
@@ -120,12 +134,12 @@ log H ≤ exp(C_1 F(R)).
 This is the same conditional shape as the `H`-on-`I` case.  The general
 `|J| = 3` case needs the division by `d` and the return; it is **not**
 automatically the coprime case, and the note does not claim that
-`d = 1` is WLOG.  The constant hypothesis `R'' ≤ C R` is numerically
-challenged (note 19: `R''/R` reaches `17.356` and `58.289` for larger
-smooth sets), but the weaker `R'' ≤ R^{1+o(1)}` is not refuted (the
-`58.289` example has exponent `≈ 1.066`).  The conditional statement
-above is written with the constant form; replacing condition 2 by
-`R'' ≤ R^{1+o(1)}` gives the weak form, which is not refuted.
+`d = 1` is WLOG.  The constant hypothesis is numerically challenged
+(note 19: family-A `R_bc/R` reaches `3.438`, `8.678`, `29.145`; family
+B reaches `153.374`), but the weaker `R_bc ≤ R^{1+o(1)}` is not
+refuted (the `29.145` example has exponent `≈ 1.055`).  The conditional
+statement above is written with the constant form; replacing condition
+2 by `R_bc ≤ R^{1+o(1)}` gives the weak form, which is not refuted.
 
 ## 4. Consequence for the search for a "new reduction"
 
@@ -136,7 +150,8 @@ combinatorial reduction would have to avoid such a sum; the note 18
 family shows that the obvious repartitionings do not.
 
 This is the same conclusion as note 19: the open cases are blocked by
-a radical estimate, not by a missing case split.  For `|J| ≥ 4` one
-can group the `J`-terms into sums of two or three terms; each grouping
-introduces an auxiliary sum whose radical is not controlled by `R`.
-No reduction is proved for `|J| ≥ 4`.
+a radical estimate, not by a missing case split.  For `|J| = 4`, note
+28 gives a positive subcase: if a pair containing `H` has small sum,
+the theorem applies with radical `R_bc = rad(ab) ≤ R`, so no extra
+radical estimate is needed.  The complement case (no such small pair)
+remains open; it is not covered by note 27.

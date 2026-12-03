@@ -2,7 +2,7 @@
 
 Family A: H = 2a+3, H-2 = 2a+1,
 
-    R''/R = 2 * rad(2a+1) / (3 * rad(a) * rad(a+1)).
+    R_bc/R = rad(2a+1) / (3 * rad(a) * rad(a+1)).
 
 The record H=13721 has a=6859=19^3 and a+1=6860=2^2*5*7^3, so rad(a)
 is small but a is not S-smooth for S={2,...,17}.  This script searches
@@ -133,7 +133,7 @@ def main():
         r1 = rad_factor(2 * a + 1)
         ra = rad_factor(a)
         rb = rad_smooth(b)
-        ratio = 2 * r1 / (3 * ra * rb)
+        ratio = r1 / (3 * ra * rb)
         hits.append((ratio, a, r1, ra, rb, H))
     hits.sort(reverse=True)
     print(f"# hits: {len(hits)}")

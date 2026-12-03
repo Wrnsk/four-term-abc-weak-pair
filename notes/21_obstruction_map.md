@@ -59,22 +59,22 @@ Note 19 analyses the natural small-singleton reduction: the triple
 ```
 
 has a small term `-z`, but Theorem 2.2 then involves the radical
+`rad(bc)`, i.e.
 
 ```
-R'' = rad(z · x_1 · (x_1 - z)),
+R_bc = rad(x_1 · (x_1 - z)),
 ```
 
-and `x_1 - z` can contain primes not in `R`.  Two of the first three
-`R < H` examples have `R'' > R` (`254 > 66`, `3054 > 510`); the first,
-`H = 32`, has `R'' = 14 < R = 30`.  In those three examples the triple
-also fails coprimality (`gcd(z,x_1) > 1`).
+not `rad(z·x_1·(x_1-z))`.  The old `R'' = rad(z·x_1·(x_1-z))` is the
+upper bound `rad(z)·R_bc`.  The auxiliary `x_1-z` can contain primes
+not in `R`; the question is whether `R_bc ≤ C R`.
 
 Note 20 turns this into a conditional lemma.  After dividing by
 `d = gcd(z,x_1)` (which handles the `gcd > 1` examples) and normalising
 `x_1 = H > 0`, if `z ≠ 0`, `|z| ≤ H^{1-η}` (`0 < η < 1`), and
 
 ```
-R'' ≤ C R          (or   R'' ≤ R^{1+o(1)}),
+R_bc ≤ C R          (or   R_bc ≤ R^{1+o(1)}),
 ```
 
 then
@@ -86,11 +86,11 @@ log H ≤ exp(C_1 F(R)),      C_1 = C_1(η,C,κ,c_0).
 So the `H`-on-`I` case is reduced to this radical estimate **together
 with** `z ≠ 0`, `|z| ≤ H^{1-η}`, and the `F(C R)` comparison; it is
 sufficient, not claimed necessary.  Numerically the ratio is not
-bounded by a small constant: family A gives `6.877`, `17.356`, and
-`58.289`, and family B gives `153.374` (note 19).  This refutes a
-uniform **constant** `C`, but not the weaker `R'' ≤ R^{1+o(1)}`: the
-examples have exponents `≈ 1.066` and `≈ 1.185`, compatible with
-`o(1)`.
+bounded by a small constant: family A gives `3.438`, `8.678`, and
+`29.145`, and family B gives `153.374` (note 19).  This refutes a
+uniform **constant** `C` below `153.374`, but not the weaker
+`R_bc ≤ R^{1+o(1)}`: the examples have exponents `≈ 1.055` and
+`≈ 1.185`, compatible with `o(1)`.
 Whether the ratio is unbounded is open; a uniform bound would be a
 number-theoretic statement about smooth consecutive numbers (an
 `S`-unit-type condition), not a combinatorial one.
@@ -130,53 +130,55 @@ Note 24 observes that the complementary equation is already a
 three-term equation:
 
 ```
-z + a - (z+a) = 0,        R'' = rad(z · a · (z+a)),
+z + a - (z+a) = 0,        R_bc = rad(a · (z+a)),
 ```
 
 with `a` the maximal `J`-term (after relabelling) and `b+c = -(z+a)`.
 After dividing by `d = gcd(z,a)` as in note 20, the divided triple is
 coprime.  So `|J| = 3` is not a separate combinatorial problem, but it
 is **not** automatically the coprime case: it reduces to the same
-radical estimate `R'' ≤ C R`, `(W)`, the `F(C R)` comparison, and the
-return `H ≤ c*d`, `d ≤ H^{1-η}`.  For `|J| ≥ 4` such a three-term
-grouping needs a sum of three or more `J`-terms, and the new-radical
-problem returns.
+radical estimate `R_bc ≤ C R`, `(W)`, the `F(C R)` comparison, and the
+return `H ≤ c*d`, `d ≤ H^{1-η}`.  For `|J| = 4`, note 28 gives a
+positive subcase when a pair containing `H` has small sum; the
+complement case is open.
 
 ## 4. The common pattern
 
-In both cases, a **small sum** (a triple sum `z`, or a complementary sum
-`z`) does not produce a **small pair** to which the four-term or
-three-term abc bound applies.  The natural reductions either:
+In both cases a **small sum** (a triple sum `z`, or a complementary sum
+`z`) can serve as the **small term** of a three-term abc equation.
+The issue is not the absence of a small term, but the radical of the
+two large terms:
 
-- lose the condition `H` on the small side (note 17 repartitioning), or
-- introduce an auxiliary term whose radical is not controlled by `R`
-  (note 19: `x_1 - z` and `rad(z)`; note 17 §5, item 1: the
-  non-coprime four-term route, a different attempt).
+- in `H`-on-`I`, the large terms are `x_1` and `x_1-z`, so the theorem
+  radical is `R_bc=rad(x_1(x_1-z))`; it may exceed `R`;
+- in `|J|=3`, the large terms are `a` and `z+a`, so
+  `R_bc=rad(a(z+a))`; again an auxiliary sum appears;
+- in `|J|=4` with a small pair containing `H`, the theorem radical is
+  `rad(ab)≤R`, so this subcase is **reduced** (note 28).
 
-This is the same wall in two guises.  The four-term lemma avoids it
-because all three terms of its abc triple are original `x_i`, so their
-radical divides `R` by pairwise coprimality.  A small singleton, or a
-sum of three or more terms, does not have this property.  Note 27
-makes this systematic: every regrouping into an abc equation either
-loses `H` or produces an auxiliary sum.
+The four-term lemma avoids the issue in its small-pair case because
+the theorem radical `rad(bc)` excludes the small pair sum; it does not
+require all four terms to be original in the abc triple.  Note 27's
+earlier claim that every regrouping loses `H` was false: the `2+2+1`
+regrouping keeps `H` and gives `R_bc=rad(x_1(x_1-z))`.
 
 ## 5. What is missing
 
 For `H` on `I`, the missing input is the radical estimate
 
 ```
-R'' = rad(z · x_1 · (x_1 - z)) ≤ C R
+R_bc = rad(x_1 · (x_1 - z)) ≤ C R
 ```
 
-(or `R'' ≤ R^{1+o(1)}`).  This is a number-theoretic estimate about
+(or `R_bc ≤ R^{1+o(1)}`).  This is a number-theoretic estimate about
 radicals of differences, related to smooth consecutive numbers.  It is
 not a consequence of Theorem 2.2 or of pairwise coprimality.
 
-For `|J| ≥ 4`, the missing input is a genuinely new reduction: a bound
-for `(|J|+1)`-term equations with a small **single term** and controlled
-auxiliary radicals, or an induction that avoids the repartitioning.
-The `|J| = 3` case is reduced to the same barrier as `H`-on-`I` in
-note 24, with the division by `d = gcd(z,a)`.
+For `|J| = 4`, the small-pair subcase is reduced (note 28); the
+complement case (no pair containing `H` with small sum) is open.  For
+`|J| ≥ 5`, no reduction is proved.  The `|J| = 3` case is reduced to
+the same barrier as `H`-on-`I` in note 24, with the division by
+`d = gcd(z,a)`.
 
 ## 6. Status table
 
@@ -184,9 +186,10 @@ note 24, with the division by `d = gcd(z,a)`.
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
 | `n = 5`, `|J| = 2`, `H` on `J` | note 06, conditional | Theorem 2.2 |
-| `n = 5`, `H` on `I` | no-go for repartitioning; conditional on `R''≤CR` (plus `z≠0`, `|z|≤H^{1-η}` or `(W)`, `F(CR)` comparison) | radical estimate, `(W)`/smallness, `F` comparison, and the `H≤c*d` link |
-| `|J| = 3` | no-go for repartitioning; same radical barrier as `H`-on-`I` (note 24) | radical estimate, `(W)`, `F` comparison, `H≤c*d` |
-| `|J| ≥ 4` | no-go for simple repartitioning | new reduction |
+| `n = 5`, `H` on `I` | `2+2+1` regrouping keeps `H`; conditional on `R_bc≤CR` (plus `(W)`, `F` comparison, `H≤c*d`) | radical estimate, `(W)`/smallness, `F` comparison, `H≤c*d` link |
+| `|J| = 3` | same radical barrier as `H`-on-`I` (note 24) | `R_bc≤CR`, `(W)`, `F` comparison, `H≤c*d` |
+| `|J| = 4`, small pair with `H` | **reduced** to Theorem 2.2 with `R_bc=rad(ab)≤R` (note 28) | none beyond Theorem 2.2 |
+| `|J| = 4`, complement / `|J| ≥ 5` | open | new reduction or radical estimate |
 
 The Lean development covers `n = 4`, the abstract transfer
 `conditional_triple_bound_rad` (which assumes `(W)`, not note 20's
@@ -196,8 +199,10 @@ power-saving hypothesis), the `n = 5` definitions and reduction
 the comparison `F R' ≤ c1 * F R` for arbitrary `c1 > 0` as an explicit
 hypothesis).
 It does **not** state the intended conditional `n = 5` theorem with
-`R'' ≤ C₀ R`; the `F(C₀R) ≤ C₁(C₀)F(R)` comparison, the `(W)`
+`R_bc ≤ C₀ R`; the `F(C₀R) ≤ C₁(C₀)F(R)` comparison, the `(W)`
 transfer, and the link `H ≤ c*d`, `d ≤ H^{1-η}` are unproved inputs.
+(The Lean interfaces use the stronger hypothesis `rad(a*b*c) ≤ R`, an
+upper bound for `R_bc`; this is sufficient but not sharp.)
 `(W)`, `H ≤ c*d` and `d ≤ H^{1-η}` are explicit hypotheses in the
 interfaces.  Formally, the only unproved Lean **axiom** is
 `theorem_2_2`; these inputs are unproved hypotheses, not axioms.
@@ -205,13 +210,13 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 ## 7. Recommendations
 
 1. The `H`-on-`I` case should be attacked through the radical estimate
-   `R'' ≤ C R` (or a restricted version), not through more
+   `R_bc ≤ C R` (or a restricted version), not through more
    repartitioning.
-2. The `|J| ≥ 4` case needs a new lemma, not a case split; the infinite
-   family of note 18 shows that the obvious reductions are unavailable.
-   For `|J| = 3` the reduction of note 24 applies, with the `d`-division.
+2. For `|J| = 4`, the small-pair subcase is reduced (note 28); the
+   complement case and `|J| ≥ 5` need a new lemma.  For `|J| = 3` the
+   reduction of note 24 applies, with the `d`-division.
 3. A Lean formalization of the conditional `n = 5` theorem, with
-   `R'' ≤ C R` as an explicit hypothesis, is feasible but still needs
+   `R_bc ≤ C R` as an explicit hypothesis, is feasible but still needs
    the `F(C R)` comparison, the `(W)` transfer, and the `H≤c*d` link;
    these are analytic/compactness and arithmetic inputs, not pure
    engineering.

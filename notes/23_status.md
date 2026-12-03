@@ -29,8 +29,9 @@ Lean 4.37.0-rc1, `lake build` succeeds with **6671 jobs**, no `sorry`.
 
 ## 2. What is not formalized
 
-The intended conditional `n = 5` theorem with `R'' ≤ C₀ R` is **not**
-stated in Lean.  Three inputs are missing:
+The intended conditional `n = 5` theorem with `R_bc ≤ C₀ R` is **not**
+stated in Lean.  (The Lean interfaces use the stronger upper bound
+`rad(a*b*c) ≤ R'`.)  Three inputs are missing:
 
 1. the compactness comparison
    `F(C₀ R) ≤ C₁(C₀) F(R)`;
@@ -45,47 +46,54 @@ explicit hypotheses; it does not prove them.  The only unproved Lean
 **axiom** is `theorem_2_2`; the three inputs above are unproved
 hypotheses, not axioms.
 
-Numerically, up to `10^7` family A has `R''/R ≤ 6.877` and family B
-has `≤ 5.196`, but these are not the records.  The smooth-successor
-search for family A finds `6.877` (`S≤17`), `17.356` (`S≤23`), and
-`58.289` (`S≤29`, `a≤10^14`; adding `31`/`37` or `N=10^15` does not
-increase it):
+Theorem 2.2 uses the radical `rad(bc)`, not `rad(abc)`.  In the
+prime-family small-singleton triple the correct radical is
+`R_bc = rad(H(H-2))`; the earlier notes used
+`R'' = rad(z·H·(H-2)) = rad(z)·R_bc`, which is an upper bound.  In the
+prime family `z=2`, this doubled all family-A ratios.  The corrected
+family-A values are `3.438` (`S≤17`), `8.678` (`S≤23`), and `29.145`
+(`S≤29`, `a≤10^14`; adding `31`/`37` or `N=10^15` does not increase
+it):
 
 ```
 a = 84 397 424 534 527,
 H = 168 794 849 069 057,
-R''/R = 58.289255932... .
+R_bc/R = 29.145... .
 ```
 
-A targeted family-B search (`S≤53`, `a≤10^12`, 12 036 382 smooth `a`,
-72 hits; `S≤47`, `a≤10^13` gives 57 hits, no larger) finds a larger
-value:
+Family B has `z=-1`, so `R_bc=R''` and its values are unchanged.  A
+targeted search (`S≤53`, `a≤10^12`, 12 036 382 smooth `a`, 72 hits;
+`S≤47`, `a≤10^13` gives 57 hits, no larger) finds
 
 ```
 a = 7 263 025 = 2695^2,
 H = 14 526 053,
-R''/R = 153.374004856... .
+R_bc/R = 153.374004856... .
 ```
 
-Both family-B records are squares (`x=265, 2695`) with `x^2+2` smooth;
-a square search over `x≤10^8` (282 397 smooth `x`, 7 hits) finds no
-larger value.  This is a sparse Ramanujan–Nagell-type structure; for
-`S={2,3,17,41}` the complete list of `x^2+2` S-smooth up to `10^16`
-has 14 solutions, with `x=2695` the largest (note 25).  Fixed-`S`
-finiteness gives a constant `C(S)`, but no uniform `C`; this is the
-precise missing input (note 26).  Note 27 records the structural
-auxiliary-sum barrier: no regrouping into an abc equation avoids the
-new radical or the loss of `H`.  Note 28 gives a positive
-subcase reduction for `|J|=4`: if a pair containing `H` has small sum
-`s`, the triple `(s,-a,-b)` is pairwise coprime and Theorem 2.2
-applies with auxiliary radical `R·rad(s)`.  The parity issue for the
-full quadruple is irrelevant for this case.
+Both family-B records are squares (`x=265, 2695`) with `x^2+2`
+smooth; the valid square search must restrict to `x≡±1 mod6`, giving
+`x=1,5,7,23,265,2695` and maximum `x=2695`.  (The "10 hits" count
+includes even `x`, which are not family-B tuples.)  For
+`S={2,3,17,41}` the list of `x^2+2` S-smooth up to `10^16` has 14
+solutions, but it only controls `y`, not `x`; it does not by itself
+explain the `153.374` family-B record (note 25).  Fixed-`S` finiteness
+gives `C(S)`, not a uniform `C` (note 26).
 
-So the earlier constant conjecture `R''/R ≤ 4573/665` is **false**,
-and any common constant would have to be at least `153.374`.  The
-weaker `R'' ≤ R^{1+o(1)}` is **not** refuted: the family-A `58.289`
-example has exponent `≈1.066`, and the family-B `153.374` example has
-`≈1.185`; both are compatible with `o(1)`.  Whether `R'' ≤ C R` holds
+Note 27's earlier "no regrouping keeps `H`" claim was **false**: the
+`2+2+1` regrouping keeps `H` and gives the theorem radical
+`R_bc=rad(H(H-z))`; for `H=17`, `R_bc=255≤R=714`.  The obstruction is
+the quantitative estimate `R_bc≤CR`, not the loss of `H`.  Note 28
+gives a positive subcase reduction for `|J|=4`: if a pair containing
+`H` has small sum, the theorem applies with radical `R_bc=rad(ab)≤R`,
+so no extra radical input is needed.
+
+So the earlier constant conjecture `R_abc/R ≤ 4573/665` is **false**;
+in the correct normalization the family-A record is `29.145`, and any
+common constant would have to be at least the family-B `153.374`.  The
+weaker `R_bc ≤ R^{1+o(1)}` is **not** refuted: the family-A `29.145`
+example has exponent `≈1.055`, and the family-B `153.374` example has
+`≈1.185`; both are compatible with `o(1)`.  Whether `R_bc ≤ C R` holds
 for some larger constant, or whether the ratio is unbounded, is open.
 
 ## 3. Review history
@@ -107,7 +115,17 @@ for some larger constant, or whether the ratio is unbounded, is open.
   conflation, the incomplete prime-power domain, and the fixed-`C1`
   comparison interface; these were fixed in `8898a72` and `ae7d17b`.
   The final pass confirmed the arithmetic and the script counts
-  (1 962 689 prime powers, 6 hits, max `6.877`).
+  (1 962 689 prime powers, 6 hits, max `3.438` in the corrected
+  normalization).
+- A later adversarial review (2026-12-03) found: (i) a systematic
+  `rad(abc)` vs `rad(bc)` confusion, inflating family A by `rad(z)`;
+  (ii) note 27's "no regrouping keeps `H`" was false (the `2+2+1`
+  regrouping keeps `H`); (iii) note 28's small-pair reduction is
+  stronger than stated (`R_bc≤R`, no `F(CR)`); (iv) several
+  factorizations in notes 19/25 were radical lists, not full
+  factorizations; (v) the square search mixed valid and invalid
+  (even `x`) family-B tuples.  These are corrected in the current
+  revision.
 
 ## 4. Honest assessment
 
