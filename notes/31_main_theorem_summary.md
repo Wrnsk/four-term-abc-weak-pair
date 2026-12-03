@@ -37,7 +37,8 @@ therefore stated with the **quadratic** hypothesis
 (H1_2)   R_bc^+ = rad(a(a+z)) ≤ C R^2,      R = rad(x_1 · ... · x_n),
 ```
 
-which is **open** and not refuted by that family (`K≈1.85<2`).
+which is **open** and not refuted by that family (`Q=R_bc/R²` is
+`≈793`; a finite `Q` does not refute an existential constant).
 Assume:
 
 - Theorem 2.2 of Pasten–Sepúlveda-Manso (the only unproved Lean axiom);
@@ -75,7 +76,8 @@ replace `R_bc` by `R`.
   an `H`-prime filter).  For the **note-29 universal triple** the
   family-B data point gives `R_bc^+/R ≈ 306.7479`, not `153.374`; the latter
   belongs to the different `z=−1` triple.  Linear H1 is **false**
-  (note 37), but quadratic H1_2 is open (`K≈1.85<2`).
+  (note 37), but quadratic H1_2 is open (`Q≈793` observed; `K` can
+  exceed `2`).
 - **`F`-comparisons:** `F(CR)≤C_1(C)F(R)` (note 34) and
   `F(CR^2)≤C_2(C)F(R)` (note 39) are proved on paper; not yet
   Lean-formalized.
@@ -90,7 +92,7 @@ on Theorem 2.2 and on the pair condition.
   `(1,1,H,-2^a,-3^b)` gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching
   `3.7·10^8`.
 - **Quadratic H1_2:** **open** and sufficient (note 39); the family's
-  exponent is `K≈1.85<2`, so it does not refute H1_2.
+  quotient `Q=R_bc/R²` is `≈793`; a finite `Q` does not refute H1_2.
 - **`z=0`:** if the only small pair has zero sum, the universal
   reduction does not apply.  For `n=5` the linear H1_0
   (`rad(H(H±1))≤CR`) is **false** (note 38, valid zero-pair family);
@@ -117,7 +119,8 @@ of the open no-small-pair core (one-way); it is not a new phenomenon,
 but it is not proved.
 
 Linear H1/H1_0 are false (notes 37/38), with ratios `3.7·10^8` and
-`1.86·10^8`.  But their exponents are `K≈1.63–1.86<2`, so the
+`1.86·10^8`.  But `Q=R_bc/R²` reaches only `≈793` (H1) and `≈23`
+(H1_0); a finite `Q` does not refute an existential constant, so the
 quadratic H1_2/H1_0_2 are not refuted.  The `306.7479` data point is
 not a uniform linear bound.  The radical route survives in quadratic
 form; the no-small-pair / full abc-type input is the alternative.
@@ -146,6 +149,6 @@ are on paper, not yet in Lean.
   (note 39).  The Lean development covers `n=4` and the `n=5`
   interfaces.
 - Linear H1/H1_0 are both **false** (notes 37/38); quadratic
-  H1_2/H1_0_2 are **open** and not refuted (`K<2`).  The radical route
+  H1_2/H1_0_2 are **open** and not refuted (`Q≤793` observed).  The radical route
   survives in quadratic form; the no-small-pair / full abc-type input
   is the alternative.

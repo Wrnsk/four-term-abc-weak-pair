@@ -23,7 +23,7 @@ a **nonzero** small pair: they reduce to the single estimate
 `R_bc^+ = rad(a(a+z)) ≤ C R` (H1).  The **linear** H1 is false
 (note 37): the valid family `(1,1,H,-2^a,-3^b)` gives
 `rad(2^a+3^b)/6`, reaching `3.7·10^8`.  But the **quadratic** H1_2
-(`≤C R^2`) is open, sufficient (note 39), and not refuted (`K≈1.85<2`).
+(`≤C R^2`) is open, sufficient (note 39), and not refuted (`Q≈793` observed; a finite `Q` does not refute an existential constant).
 The `z=0` case is separate: for `n=5`, linear H1_0 is false (note 38),
 but quadratic H1_0_2 is open and sufficient, so the case is open
 (note 32); `n≥6` descends to a subproblem of the no-small-pair core
@@ -223,7 +223,7 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 1. Linear H1 is **false** (note 37): the valid family
    `(1,1,H,-2^a,-3^b)` gives `rad(2^a+3^b)/6`, reaching `3.7·10^8`.
    But the quadratic H1_2 (`≤C R^2`) is **open**, sufficient (note 39),
-   and not refuted (`K≈1.85<2`).  Linear H1_0 is also false (note 38,
+   and not refuted (`Q≈793` observed; a finite `Q` does not refute an existential constant).  Linear H1_0 is also false (note 38,
    ratio `1.86·10^8`), while quadratic H1_0_2 is open and sufficient.
    The radical route survives in quadratic form; for `n=5`, `z=0` is
    open (note 32); for `n≥6`, `z=0` descends to a subproblem of the

@@ -106,7 +106,8 @@ This repository records:
     nonzero small pair sum (`notes/30_conditional_n_ge_5.md`,
     `notes/39_F_quadratic_comparison.md`).  The linear H1 is **false**
     (note 37, ratio `3.7·10^8`), but the quadratic H1_2 is open and
-    not refuted (`K≈1.85<2`).
+    not refuted: `Q=R_bc/R²` reaches only `≈793` in the search, and a
+    finite `Q` does not refute an existential constant.
 21. A **main-theorem summary** collecting the conditional `n≥5`
     theorem, the unconditional cases, the numerical records and the
     Lean status (`notes/31_main_theorem_summary.md`).
@@ -138,13 +139,16 @@ This repository records:
 27. **Linear H1 is false**: the valid family
     `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, gives
     `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`.  The
-    **quadratic** H1_2 is not refuted (`K≈1.85<2`) and is sufficient
+    **quadratic** H1_2 is not refuted: `Q=R_bc/R²` reaches only
+    `≈793` (the exponent can exceed `2`, e.g. `3.12`, but a finite `Q`
+    does not refute an existential constant); it is sufficient
     (`notes/37_H1_valid_failure.md`, `notes/39_F_quadratic_comparison.md`).
 28. **Linear H1_0 is also false**: the valid family
     `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, has only the zero pair and `H`
     off all pairs; it gives `rad(2^a+3^b+1)/6`, reaching `1.86·10^8`.
-    The **quadratic** H1_0_2 is open and sufficient
-    (`notes/38_H1_0_valid_failure.md`).
+    The **quadratic** H1_0_2 is open and sufficient; the search gives
+    `Q=R_bc/R²≤23.4` (`notes/38_H1_0_valid_failure.md`,
+    `notes/39_F_quadratic_comparison.md`).
 29. **Quadratic `F`-comparison**: `F(CR^2)≤C₂(C)F(R)` is proved by the
     same compactness/asymptotic argument as note 34; this is what lets
     the conditional theorem use H1_2/H1_0_2
@@ -236,6 +240,7 @@ This repository records:
       search_H1_0.py                 -- H1_0 / zero-pair ratio scan
       search_H1_valid.py             -- valid H1 family (H off all pairs)
       search_H1_0_valid.py           -- valid H1_0 family (only zero pair)
+      search_H1_2_exponent.py        -- Q=R_bc/R^2 scan; K>2 examples
       enumerate_x2_plus_2.py         -- complete x^2+2=S-smooth list
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
@@ -265,7 +270,9 @@ This repository records:
       (`notes/19_small_singleton.md`); the linear estimate
       `R_bc^+ ≤ C R` (H1) is **false** (note 37), but the quadratic
       H1_2 (`≤C R^2`) is open, sufficient (note 39), and not refuted
-      (`K≈1.85<2`).  For every `n ≥ 5` with a **nonzero** small pair,
+      (`Q=R_bc/R²` reaches only `≈793`; `K` can exceed `2`, but a
+      finite `Q` does not refute an existential constant).  For every
+      `n ≥ 5` with a **nonzero** small pair,
       note 29 gives one triple; the `|J| = 4` small-pair subcase is
       stronger (`R_bc≤R`, note 28).  The `z=0` case: for `n=5` linear
       H1_0 is false but quadratic H1_0_2 is open (note 38), so it is

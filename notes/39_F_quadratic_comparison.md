@@ -83,11 +83,17 @@ suffices for the same reduction.
 ## 5. Status
 
 - Linear `H1`/`H1_0` are **false** (notes 37/38).
-- Quadratic `H1_2`/`H1_0_2` are **open** and **not refuted** by the
-  counterexample families: their exponents are
-  `K = log(R_bc)/log(R) ≈ 1.63–1.86 < 2` (notes 37/38).
+- Quadratic `H1_2`/`H1_0_2` are **open**.  The exponent
+  `K=log(R_bc)/log(R)` can exceed `2`: the H1 family
+  `(1,1,H,-2^18,-3^13)` has `K≈3.12` and `Q=R_bc/R²≈793`.
+  But a single finite `Q` does not refute the existential constant
+  `C`; one needs `Q` **unbounded**.  A search over `a,b≤40` gives
+  `Q_max≈793` for H1 and `Q_max≈23.4` for H1_0 (script
+  `computations/search_H1_2_exponent.py`).
+- So the quadratic route is **not refuted**; it requires
+  `Q` bounded, or a proof of H1_2/H1_0_2.  If a family with unbounded
+  `Q` is found, the quadratic route dies.
 - If `H1_2` or `H1_0_2` holds, the corresponding conditional theorem
-  survives; if a family with `K>2` is found, even the quadratic route
-  dies.
+  survives.
 
 This is the correct weakening of the radical route.
