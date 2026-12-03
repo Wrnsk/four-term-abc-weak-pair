@@ -101,7 +101,9 @@ side containing `a` (`|a|=H`), `M` the other side, `z=Σ_M ≠ 0`, and
 pairwise coprime and the theorem radical is `rad(a(a+z))`.  Thus
 there is no separate `|J|` case in this regime; only the radical
 estimate remains (`|J|=2` and `|J|=4` small-pair subcases are
-stronger).  The **zero** small-pair case `z=0` is open (note 29, §4).
+stronger).  The **zero** small-pair case `z=0` is covered for `n=5`
+by Theorem 2.2 on the remaining triple (note 32); for `n≥6` it is open
+(note 29, §4).
 Note 30 states the resulting conditional `n≥5` theorem: Theorem 2.2 +
 `R_bc^+≤CR` (or `R^{1+ε}`) imply the weakened `abcd` condition.  For
 the universal triple the family-B record gives `C≥306.75`; the value

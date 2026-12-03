@@ -75,9 +75,11 @@ on Theorem 2.2 and on the pair condition.
   S-unit-type problem of notes 19/26.  Fixed `S` gives `C(S)`, not a
   uniform `C`.  The data give `C≥306.75` for the universal triple.
 - **(H2):** the compactness comparison; a separate analytic input.
-- **`z=0`:** if the only small pair has zero sum, the reduction does
-  not apply.  This case includes embeddings of arbitrary coprime
-  triples `a+b=c` as `(1,−1,c,−a,−b)`, and is open.
+- **`z=0`:** if the only small pair has zero sum, the universal
+  reduction does not apply.  For `n=5` this case is covered separately:
+  the pair is `{1,-1}`, and Theorem 2.2 applies to the remaining
+  coprime triple (note 32).  For `n≥6` it is open (it contains the
+  no-small-pair four-term problem).
 - The Lean interfaces also take `(W)`, `H ≤ c*d`, and
   `d ≤ H^{1-η}` as explicit hypotheses.
 
@@ -88,8 +90,9 @@ For the **nonzero** small-pair regime, the combinatorial part for
 and the same estimate `R_bc^+ ≤ C R`.  The only mathematical gap there
 is (H1) (plus (H2) in the constant form).
 
-The `z=0` case is a separate open problem; it is not a technicality
-(see note 29, §4).
+The `z=0` case for `n=5` is covered by Theorem 2.2 on the remaining
+triple (note 32); for `n≥6` it is open and is not a technicality (see
+note 29, §4).
 
 The data give `C ≥ 306.75` for the universal triple; the
 `R^{1+ε}` version is not refuted (the family-A examples have exponents

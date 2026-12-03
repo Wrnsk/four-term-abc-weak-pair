@@ -122,13 +122,15 @@ this regime.
 ## 4. The `z = 0` case is open
 
 If the only small pair has sum `0`, then `z=0`, `d=|a|`, and the
-divided triple has a zero term.  Theorem 2.2 cannot be applied, and the
-reduction gives nothing.  This is not a technicality: every coprime
-triple `a+b=c` embeds as `(1,−1,c,−a,−b)`, a pairwise-coprime
-zero-sum 5-tuple with a zero small pair; the construction would then
-imply an unconditional subexponential abc bound, which is not known
-(note 05, §5).  The `z=0` case is therefore a genuine open case, not
-covered by this note.
+divided triple has a zero term.  Theorem 2.2 cannot be applied to this
+triple, and the reduction gives nothing.
+
+For `n=5`, the zero-pair case is nevertheless covered separately: the
+pair is `{1,−1}`, and the remaining three terms form a coprime triple
+to which Theorem 2.2 applies directly (note 32).  For `n≥6`, removing
+the zero pair leaves `n−2≥4` terms with no guaranteed small pair; that
+case remains open (it contains the no-small-pair four-term problem).
+So the `z=0` gap is an `n≥6` gap, not an `n=5` gap.
 
 The radical `R_bc^+` contains the auxiliary sum
 `a+z = -(sum of the other terms on the large side)`; controlling it is

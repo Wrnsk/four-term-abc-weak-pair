@@ -188,7 +188,8 @@ the same barrier as `H`-on-`I` in note 24, with the division by
 |---|---|---|
 | `n = 4` | Lean-proved, conditional on `theorem_2_2` | Matveev (Theorem 2.2) |
 | `n ≥ 5`, nonzero small pair | general triple `z+a+w=0` (note 29) covers both orientations; `|J|=2`/`|J|=4` small-pair subcases are stronger (notes 06/28) | `R_bc^+=rad(a(a+z))≤CR`, smallness, `F` comparison; Lean also `(W)`, `H≤c*d` |
-| `n ≥ 5`, zero small pair (`z=0`) | **open**; the triple degenerates and the reduction gives nothing (note 29, §4) | new argument |
+| `n = 5`, zero small pair (`z=0`) | pair `{1,-1}`; remaining triple; Theorem 2.2 with radical `≤R` (note 32) | none beyond Theorem 2.2 |
+| `n ≥ 6`, zero small pair (`z=0`) | **open**; removing the pair leaves `n-2≥4` terms with no guaranteed small pair (note 29, §4) | new argument |
 
 The Lean development covers `n = 4`, the abstract transfer
 `conditional_triple_bound_rad` (which assumes `(W)`, not note 20's
@@ -211,7 +212,8 @@ interfaces.  Formally, the only unproved Lean **axiom** is
 1. Every `n ≥ 5` case with a **nonzero** small pair (both
    orientations) should be attacked through the radical estimate
    `R_bc^+ = rad(a(a+z)) ≤ C R` (or a restricted version), not through
-   more repartitioning.  The `z=0` case is open.
+   more repartitioning.  For `n=5` the `z=0` case is covered by
+   Theorem 2.2 on the remaining triple (note 32); for `n≥6` it is open.
 2. Note 29 gives one small-singleton triple for this regime; there is
    no separate `|J|` combinatorial case there.  The `|J|=2` and
    `|J|=4` small-pair subcases are stronger (`R_bc≤R`, notes 06/28).
