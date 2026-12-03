@@ -51,7 +51,7 @@ def main():
         H = A + B
         if gcd(H, A) != 1 or gcd(H, B) != 1 or gcd(A, B) != 1:
             continue
-        minpair = min(B, A, H + 1, A - 1, B - 1)
+        minpair = min(B, A, H + 1, A - 1, B - 1, abs(A - B))
         if minpair <= T(H):
             continue
         r = rad(H + 1)
