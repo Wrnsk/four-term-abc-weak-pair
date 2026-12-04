@@ -12,7 +12,7 @@ lake build
 ```
 
 Lean 4.37.0-rc1, Mathlib pinned in `lake-manifest.json`.  At the time of
-writing: **6671 jobs**, no `sorry`, no `admit` (fresh build).
+writing: **6673 jobs**, no `sorry`, no `admit` (fresh build).
 
 ## Module map
 
@@ -27,6 +27,7 @@ writing: **6671 jobs**, no `sorry`, no `admit` (fresh build).
 | `FourTermABC/Absorption.lean` | `logStar 3 c / log log c → 0`; `∃ C, ∀ c ≥ C, logStar 3 c ≤ τ log log c` |
 | `FourTermABC/Step5.lean` | `C0`, `F`, `F = g(log u)` on `[C0,∞)`, `strictMonoOn_F` |
 | `FourTermABC/Comparison.lean` | `F_lower`, `F_upper`, `C1`, `F_comparison` |
+| `FourTermABC/QuadraticComparison.lean` | `F_le_log`, `g_three_mul_le_hundred`, `F_quadratic_comparison` with explicit crude `C2` |
 | `FourTermABC/Assembly.lean` | `rad_pos`, `two_le_rad_of_two_le`, `logStar_three_eq_log_of_C0_le` |
 | `FourTermABC/Main.lean` | `main_bound`, i.e. `(★)` |
 | `FourTermABC/ConditionalSingleton.lean` | `conditional_triple_bound`, `conditional_triple_bound_rad` (related abstract `(W)`-transfer, not note 20's power-saving lemma) |

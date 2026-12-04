@@ -6,12 +6,14 @@ mathematical result.
 
 ## 1. What is formalized
 
-Lean 4.37.0-rc1, `lake build` succeeds with **6671 jobs**, no `sorry`.
+Lean 4.37.0-rc1, `lake build` succeeds with **6673 jobs**, no `sorry`.
 
 - The full four-term chain (`notes/04`): reduction, radical interface,
   `log_k^*`, the Theorem 2.2 axiom, Steps 3–4, absorption, Step 5,
   comparison, `main_bound` `(★)`, Corollary 2, and the uniform,
   `D`-general, `α`-general and `(α,D)`-general variants.
+- `QuadraticComparison.lean`: `F(C R²) ≤ C₂(C)F(R)` with a crude
+  explicit constant, formalizing the paper comparison of note 39.
 - `ConditionalSingleton.lean`: an abstract `(W)`-transfer.  For a
   pairwise coprime triple `a + b = c` with `(W)` and
   `rad(b*c) ≤ R` (or `rad(a*b*c) ≤ R`), it proves

@@ -155,8 +155,10 @@ This repository records:
     is open and sufficient; the search gives
     `Q=R_bc/R²≤23.4` (`notes/38_H1_0_valid_failure.md`,
     `notes/39_F_quadratic_comparison.md`).
-29. **Quadratic `F`-comparison**: `F(CR^2)≤C₂(C)F(R)` is proved by the
-    same compactness/asymptotic argument as note 34; this is what lets
+29. **Quadratic `F`-comparison**: `F(CR^2)≤C₂(C)F(R)` is proved on
+    paper in note 39 and **formalized in Lean** with a crude explicit
+    constant `C₂(C)=100+log(max(C³,C·C0²))/log 2`
+    (`lean/FourTermABC/QuadraticComparison.lean`).  This is what lets
     the conditional theorem use H1_2/H1_0_2
     (`notes/39_F_quadratic_comparison.md`).
 30. **H1_2 is not a combinatorial lemma**: it contains the uniform
