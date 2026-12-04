@@ -77,10 +77,12 @@ A finite `Q`, a finite ratio, or `K>2` does **not** count.
 
 ## 7. Next steps, ranked by expected value
 
-1. **B (quick, falsifiable):** extend the `Q` scan to more bases/forms
-   (`a^n+b^m`, larger `a,b`) and look for `Q>4335.13`.  Success would
-   not refute H1_2 (existential `C`) but would break the record; an
-   unbounded family is needed for a refutation.
+1. **B (attempted, negative):** a CRT construction forces
+   `p^m | H` for every `m`, but does not control `rad(H+2)`; the
+   computed `Q` lower bounds are negligible (note 43).  To refute
+   H1_2 one needs a squarefree-values lower bound for `2^a+3^b` on the
+   CRT sequence, which is the same wall.  Further scans can still
+   break the `4335` record, but not settle H1_2.
 2. **A (completed):** note 39's `F(C R²)≤C₂(C)F(R)` is formalized in
    `QuadraticComparison.lean` (crude constant); the H1_2 wrapper is
    `ConditionalN5Quadratic.lean`.

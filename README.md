@@ -235,6 +235,7 @@ This repository records:
       40_H1_2_obstruction.md         -- H1_2 is a uniform S-unit/radical problem
       41_status_and_next.md          -- decision-oriented status/map
       42_linear_H1_false_Q_record.md -- linear H1 false; Q >= 4335 at (300,180)
+      43_S_unit_CRT_obstruction.md   -- CRT p^m|H does not control rad(H+2)
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
