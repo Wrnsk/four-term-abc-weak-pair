@@ -57,21 +57,21 @@ finitely many solutions.  Hence **linear H1_0 is false** as well.
 
 This supersedes the "lower bound only" wording of notes 37/38.
 
-## 2. A new Q record: 4335.14 at (300,180)
+## 2. A new Q record: 4335.138... at (300,180)
 
 Take `a=300`, `b=180`, and the H1 family.  Then
 
 ```
 H = 2^300 + 3^180 - 2        (91 digits),
 H + 2 = 2^300 + 3^180
-      = 41·89·433·829131432448793655391681
-        ·2017·4801·149521·408867073·7628564401
-        ·313954418873521·1096726782231121.
+      = 41·89·433·2017·4801·149521·408867073·7628564401
+        ·313954418873521·1096726782231121
+        ·829131432448793655391681.
 ```
 
-The displayed factors are distinct **probable** primes (Miller–Rabin
-and Pollard rho; no ECPP certificate is claimed).  Conditional on their
-primality, `rad(H+2)=H+2` and `Z(H+2)=1`.  For `H` one has
+The displayed factors are distinct primes.  The largest is below the
+deterministic 12-base Miller–Rabin bound `3.317·10^24`, so
+`rad(H+2)=H+2` and `Z(H+2)=1` unconditionally.  For `H` one has
 
 ```
 5² | H,  7⁵ | H,  11 | H,  13² | H,  31 | H,  61 | H,
@@ -83,7 +83,7 @@ so
 Z(H) = H/rad(H) ≥ 5·7⁴·13 = 156065.
 ```
 
-Conditional on the squarefreeness of `H+2`,
+Since `H+2` is squarefree,
 
 ```
 Q = R_bc^+/R²
@@ -93,15 +93,15 @@ Q = R_bc^+/R²
   = 4335.138...
 ```
 
-A full primality certificate for the displayed factors would make this
-unconditional; the computation is reproducible from the factorization.
+The computation is reproducible from the factorization; the primality
+check is deterministic (12-base Miller–Rabin below `3.317·10^24`).
 
 The tuple is valid: `gcd` conditions hold, `H` is the maximum, and the
 minimum pair containing `H` is `~7.6·10^85`, far above
 `T(H) ~ 1.1·10^84` at `τ=1/2`.
 
 So the previous `Q_max = 793.36` is **not** the record; the new
-certified lower bound is `Q ≥ 4335.13`.
+computed lower bound is `Q ≥ 4335.13` (unconditional).
 
 This does **not** refute H1_2: H1_2 is existential in `C`, and the
 record only forces `C ≥ 4335.13`.  It does, however, destroy the

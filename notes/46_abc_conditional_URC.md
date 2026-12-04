@@ -45,7 +45,8 @@ Suppose there is an infinite family of pairs `(a,b)` with
 rad(2^a+3^b-2) = (2^a+3^b-2)^{o(1)}.
 ```
 
-Then abc implies that URC is **false**.
+Then abc **plus the existence of this family** implies that URC_valid
+is false.
 
 Indeed, (46.1) says `rad(H) ≥ c' N^{1/2-ε}` for every `ε>0`, while the
 family has `rad(H)=N^{o(1)}`; for large members and `ε<1/2` this is a
@@ -61,10 +62,11 @@ with
 rad(H) ≤ N^{1/2-δ}        (δ>0).
 ```
 
-For example, a family with a cube divisor `p^3 | H` and
-`p ≥ H^{1/4}` has `rad(H) ≤ H/p^2 ≤ H^{1/2}`, so it is already in the
-refuting range (up to the fixed `N^{1/2-δ}`).  This is weaker than
-`rad(H)=N^{o(1)}` but still not known.
+For example, a family with a fourth-power divisor `p^4 | H` and
+`p ≥ H^{1/4}` has `rad(H) ≤ H/p^3 ≤ H^{1/4}`, which is in the
+refuting range.  A cube divisor `p^3|H` with `p≥H^{1/4}` gives only
+`rad(H)≤H^{1/2}`, not `H^{1/2-δ}`, so it is insufficient.  Both are
+weaker than `rad(H)=N^{o(1)}` but still not known.
 
 ## 3b. An unconditional weak consequence
 
