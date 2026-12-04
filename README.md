@@ -240,6 +240,7 @@ This repository records:
       45_squarefree_values_primer.md -- squarefree values: primer and URC link
       46_abc_conditional_URC.md      -- abc + powerful H would refute URC
       47_bounded_radH_impossible.md  -- bounded rad(H) infinite family impossible
+      48_CRT_cannot_reach_threshold.md -- CRT size mismatch blocks rad(H)<=N^{1/2-d}
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
