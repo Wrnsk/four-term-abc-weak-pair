@@ -103,7 +103,10 @@ suffices for the same reduction.
   (`computations/search_H1_2_mixed.py`).  Adding bases `7` and `11`
   gives new secondary peaks `101` (`3^24,11^12`) and `51.6`
   (`3^28,7^14`), but still no value above `793`
-  (`computations/search_H1_2_primes.py`).  This is evidence for
+  (`computations/search_H1_2_primes.py`).  A targeted smooth-`H`
+  filter (only candidates with small partial radical, `a,b≤60`) still
+  gives `Q_max=793.36`; the next value is `153.14`
+  (`computations/search_Q_smooth_filter.py`).  This is evidence for
   bounded `Q`, not a proof.
 - So the quadratic route is **not refuted**; it requires
   `Q` bounded, or a proof of H1_2/H1_0_2.  If a family with unbounded
