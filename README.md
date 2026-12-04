@@ -237,6 +237,7 @@ This repository records:
       42_linear_H1_false_Q_record.md -- linear H1 false; Q >= 4335 at (300,180)
       43_S_unit_CRT_obstruction.md   -- CRT p^m|H does not control rad(H+2)
       44_URC_anti_squarefree.md      -- URC is anti-squarefree; open
+      45_squarefree_values_primer.md -- squarefree values: primer and URC link
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
