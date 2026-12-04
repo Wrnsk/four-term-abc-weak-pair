@@ -1,19 +1,24 @@
-# URC is an anti-squarefree conjecture
+# URC_valid is an anti-squarefree conjecture
 
-The uniform radical-ratio conjecture (URC) is
+The working conjecture URC_valid is
 
 ```
-(URC)   rad(2^a+3^b) ≤ C · rad(2^a+3^b-2)      for all a,b.
+(URC_valid)   rad(2^a+3^b) ≤ C · rad(2^a+3^b-2)
 ```
 
-For the family `H=2^a+3^b-2`, `N=H+2`, this is exactly H1_2:
+for valid H1_2 pairs (`a` even, `b≥2`, `H` off every small pair).
+The unrestricted all-`a,b` inequality is false: at `a=1`,
+`H=3^b`, `rad(H)=3`, and `rad(3^b+2)` is unbounded.
+
+For the family `H=2^a+3^b-2`, `N=H+2` with `a` even, this is the H1_2
+instance
 
 ```
 Q := rad(N)/(36 rad(H)) ≤ C/36.
 ```
 
-This note records what URC is and why the standard tools do not reach
-it.
+H1_2 implies URC_valid, not conversely.  This note records why the
+standard tools do not reach URC_valid.
 
 ## 1. Anti-squarefree form
 
