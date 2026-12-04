@@ -11,9 +11,15 @@ import Mathlib.Tactic
   `conditional_n5_of_abc` is the simplified case `H ≤ c`.
   `conditional_n5_log` is the actual log return from `H ≤ c*d` and
   `d ≤ H^{1-η}`.  Both assume `(W)` and `rad(a*b*c) ≤ R`; neither
-  states the intended `R'' ≤ C₀ R` theorem, nor the `C₀` comparison
-  `F(C₀R) ≤ C₁(C₀)F(R)`, nor the `(W)` transfer from the five-term
-  data.  See `notes/22_lean_n5_plan.md`, Stage 5b.
+  states the intended `R'' ≤ C₀ R` theorem, nor the comparison with
+  the five-term data.
+
+  `conditional_n5_log_compare` accepts an *arbitrary* comparison
+  `F R' ≤ c1 * F R`.  For the current quadratic hypothesis H1_2
+  (`R_bc^+ ≤ C R²`) one takes `R'` with `rad(a*b*c) ≤ R'` and
+  `c1 = C₂(C)` from `notes/39_F_quadratic_comparison.md`.  The paper
+  proof of `F(C R²) ≤ C₂(C)F(R)` is not yet formalized; this file only
+  provides the conditional interface.
 -/
 
 namespace FourTermABC
