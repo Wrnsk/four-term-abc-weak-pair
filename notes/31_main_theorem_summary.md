@@ -132,7 +132,7 @@ form; the no-small-pair / full abc-type input is the alternative.
 ## 6. Lean status
 
 ```
-lake build: 6673 jobs, no sorry.
+lake build: 6675 jobs, no sorry.
 Only axiom: FourTermABC.theorem_2_2.
 #print axioms: [propext, Classical.choice, theorem_2_2, Quot.sound].
 ```
@@ -141,7 +141,9 @@ The formalized part covers `n = 4`, the abstract triple transfer, the
 `n = 5` reduction (`N5Basic`, `N5Triple`), and the Step-5 interfaces
 `conditional_n5_log` and `conditional_n5_log_compare`.  The quadratic
 comparison `F(C R²)≤C₂(C)F(R)` is formalized in
-`QuadraticComparison.lean` with a crude explicit constant.  The general
+`QuadraticComparison.lean` with a crude explicit constant, and
+`ConditionalN5Quadratic.lean` wraps it as
+`conditional_n5_log_quadratic` for `R'=C R²`.  The general
 `n ≥ 5` reduction of note 29 and the conditional theorem of note 30
 are on paper, not yet in Lean.
 

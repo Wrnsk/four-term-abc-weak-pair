@@ -158,7 +158,9 @@ This repository records:
 29. **Quadratic `F`-comparison**: `F(CR^2)≤C₂(C)F(R)` is proved on
     paper in note 39 and **formalized in Lean** with a crude explicit
     constant `C₂(C)=100+log(max(C³,C·C0²))/log 2`
-    (`lean/FourTermABC/QuadraticComparison.lean`).  This is what lets
+    (`lean/FourTermABC/QuadraticComparison.lean`), and wrapped as
+    `conditional_n5_log_quadratic` for `R'=C R²`
+    (`lean/FourTermABC/ConditionalN5Quadratic.lean`).  This is what lets
     the conditional theorem use H1_2/H1_0_2
     (`notes/39_F_quadratic_comparison.md`).
 30. **H1_2 is not a combinatorial lemma**: it contains the uniform

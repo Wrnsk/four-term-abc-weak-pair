@@ -108,6 +108,10 @@ builds are fast.
   `log H ≤ exp(C' F R)`), and `conditional_n5_log_compare` (the same
   with an explicit comparison hypothesis `F R' ≤ c1 * F R` for an
   arbitrary `c1 > 0`, and `rad(a*b*c) ≤ R'`).
+- `FourTermABC/ConditionalN5Quadratic.lean` — the H1_2 wrapper
+  `conditional_n5_log_quadratic`: it takes `R' = C R²`, obtains
+  `F R' ≤ C₂(C) F R` from `F_quadratic_comparison`, and calls
+  `conditional_n5_log_compare`.  It does **not** prove H1_2.
 - `FourTermABC/N5Basic.lean` — definitions for the `n = 5` case:
   `PairwiseCoprime5`, `maxAbs5`, `maxAbs5_eq`, `natAbs_le_maxAbs5`.
 - `FourTermABC/N5Triple.lean` — the zero-sum triple lemma
@@ -121,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6673 jobs) with Lean
+The project compiles: `lake build` succeeds (6675 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
