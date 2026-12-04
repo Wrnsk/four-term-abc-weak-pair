@@ -1,5 +1,10 @@
 # Lean plan: the conditional `n = 5` theorem
 
+> **Status note.**  This plan predates the quadratic reversal.  The
+> current intended Lean target is `R_bc ≤ C₀ R²` (H1_2) with the
+> comparison `F(C₀R²)≤C₂(C₀)F(R)` from note 39; the linear
+> `R_bc≤C₀R`/`F(C₀R)` lines below are historical.
+
 A **related abstract `(W)`-transfer** (not note 20's power-saving lemma)
 is formalized in `lean/FourTermABC/ConditionalSingleton.lean`:
 

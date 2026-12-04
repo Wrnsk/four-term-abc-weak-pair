@@ -182,7 +182,8 @@ form; the no-small-pair / full abc-type input is the alternative.
   family `(1,-1,2^k+1,-1,-2^k)` has the nonzero small pair
   `(2^k+1,-2^k)` containing `H`; the reduction uses that pair and gives
   ratio `1`.  The large `rad(2^k+2)/2` is an artifact of the wrong
-  partition; H1_0 is refuted by the different family in note 38.
+  partition.  H1_0 is **not refuted**: note 38 gives only the lower
+  bound `1.86·10^8`, and H1_0_2 is open.
 - The same applies to note 36: the family
   `(1,1,2^m,-1,-(2^m+1))` has the small pair
   `(2^m,-(2^m+1))` containing `H`, so its huge ratio is an artifact.

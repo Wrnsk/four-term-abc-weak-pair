@@ -49,10 +49,10 @@ The comparisons `F(CR) ≤ C_1(C) F(R)` (note 34) and
 `F(CR^2) ≤ C_2(C) F(R)` (note 39) are **proved**; they are not
 hypotheses.
 
-Then there is a constant `C_2` such that
+Then there is a constant `C_final` such that
 
 ```
-log H ≤ exp(C_2 F(R)).                                       (31.1)
+log H ≤ exp(C_final F(R)).                                   (31.1)
 ```
 
 This covers every `n ≥ 5` tuple with a **nonzero** small pair sum.

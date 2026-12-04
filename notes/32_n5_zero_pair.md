@@ -75,17 +75,17 @@ Thus the `n=5`, `z=0` case would follow from the auxiliary-radical
 estimate
 
 ```
-(H1_0)    rad(H(H±1)) ≤ C R       (linear, false),
+(H1_0)    rad(H(H±1)) ≤ C R       (linear; only a lower bound),
 (H1_0_2)  rad(H(H±1)) ≤ C R^2     (quadratic, open).
 ```
 
 Note 35's family `(1,-1,2^k+1,-1,-2^k)` is a partition artifact: it
 has the nonzero small pair `(2^k+1,-2^k)` containing `H`, so the
 reduction uses that pair and the ratio is `1`.  Linear H1_0 is
-**false** for a different, valid family: `(1,-1,H,-2^a,-3^b)`,
-`H=2^a+3^b`, has **only** the zero pair and `H` off all pairs; it gives
-`R_bc^+/R = rad(2^a+3^b+1)/6`, reaching `1.86·10^8` at `a=30,b=19`
-(note 38).  But `Q=R_bc/R²` is `≈23.4`; a finite `Q` does not refute
+**not refuted** for a different, valid family:
+`(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, has **only** the zero pair and `H`
+off all pairs; it gives `R_bc^+/R = rad(2^a+3^b+1)/6`, reaching
+`1.86·10^8` at `a=30,b=19` (note 38), which is a lower bound on `C`.  But `Q=R_bc/R²` is `≈23.4`; a finite `Q` does not refute
 the existential constant, and `K` can exceed `2` (it is `2.14` at the
 H1_0 record).  So quadratic H1_0_2 is not refuted and is sufficient
 (note 39).

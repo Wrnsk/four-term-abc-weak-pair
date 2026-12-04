@@ -11,7 +11,9 @@ same radical barrier as in note 19.
 > `R_bc = rad(a·(z+a))`; the `R'' = rad(z·a·(z+a))` below is
 > `rad(z)·R_bc`, an upper bound.  For the note 18 family `z=-1`, so
 > `R''=R_bc` and the family-B numbers are unchanged.  For general `z`,
-> the correct hypothesis is `R_bc ≤ C R`, weaker than `R'' ≤ C R`.
+> the current hypothesis is the quadratic `R_bc ≤ C R²` (H1_2,
+> note 39); the linear `R_bc ≤ C R` is historical and only has a lower
+> bound (note 37).
 
 ## 1. Setup
 
@@ -140,12 +142,12 @@ log H ≤ exp(C_1 F(R)).
 This is the same conditional shape as the `H`-on-`I` case.  The general
 `|J| = 3` case needs the division by `d` and the return; it is **not**
 automatically the coprime case, and the note does not claim that
-`d = 1` is WLOG.  The constant hypothesis is numerically challenged
-(note 19: family-A `R_bc/R` reaches `3.438`, `8.678`, `29.145`; family
-B reaches `153.374`), but the weaker `R_bc ≤ R^{1+o(1)}` is not
-refuted (the `29.145` example has exponent `≈ 1.055`).  The conditional
-statement above is written with the constant form; replacing condition
-2 by `R_bc ≤ R^{1+o(1)}` gives the weak form, which is not refuted.
+`d = 1` is WLOG.  The linear constant hypothesis is not refuted; it
+only has large lower bounds (note 19: family-A `R_bc/R` reaches
+`3.438`, `8.678`, `29.145`; family B reaches `153.374`; note 37 gives
+`3.7·10^8`).  The current hypothesis is the quadratic
+`R_bc ≤ C R²` (H1_2, note 39); the weak linear form
+`R_bc ≤ R^{1+o(1)}` is historical.
 
 ## 4. Consequence for the search for a "new reduction"
 
