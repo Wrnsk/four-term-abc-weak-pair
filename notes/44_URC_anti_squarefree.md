@@ -79,6 +79,17 @@ with slow growth; the old `793` plateau is not evidence for URC.
 - Linear H1/H1_0 are false (note 42); URC is strictly weaker than
   linear H1 and is not refuted by the Evertse argument.
 
+## 5b. Attempted disproof
+
+A disproof of URC needs an infinite family with `Q→∞`, i.e. `H`
+powerful while `rad(N)` stays large.  The CRT construction of note 43
+forces `p^m | H`, but gives no lower bound for `rad(N)`.  Algebraic
+factorizations of `2^a+3^b` when `a,b` share a divisor control the
+product of the factors but not the radical of the quotient.  No
+construction producing an infinite squarefree (or bounded-powerful)
+`N` on a CRT sequence was found.  Thus URC was **not** disproved; the
+attempt reduces to the same squarefree-values wall.
+
 ## 6. Conclusion
 
 URC is an anti-squarefree uniform radical-ratio conjecture.  It is not
