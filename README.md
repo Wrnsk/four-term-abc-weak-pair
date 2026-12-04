@@ -159,6 +159,11 @@ This repository records:
     same compactness/asymptotic argument as note 34; this is what lets
     the conditional theorem use H1_2/H1_0_2
     (`notes/39_F_quadratic_comparison.md`).
+30. **H1_2 is not a combinatorial lemma**: it contains the uniform
+    bound `rad(2^a+3^b)/rad(2^a+3^b-2)≤36C`, a uniform
+    S-unit/radical problem.  Trivial size bounds, one-sided abc
+    estimates, and fixed-`S` finiteness do not suffice; a proof would
+    be research-level (`notes/40_H1_2_obstruction.md`).
 
 ## Status
 

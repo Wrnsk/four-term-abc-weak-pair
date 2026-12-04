@@ -154,6 +154,7 @@ are on paper, not yet in Lean.
   `n=4` and the `n=5` interfaces.
 - Linear H1/H1_0 are not refuted; they only have the lower bounds
   `3.7·10^8`/`1.86·10^8` (notes 37/38).  Quadratic H1_2/H1_0_2 are
-  **open** and not refuted (`Q≤793` observed).  The radical route
-  survives in quadratic form; the no-small-pair / full abc-type input
-  is the alternative.
+  **open** and not refuted (`Q≤793` observed).  A proof of H1_2 would
+  be a research-level uniform S-unit/radical result (note 40).  The
+  radical route survives in quadratic form; the no-small-pair / full
+  abc-type input is the alternative.
