@@ -119,10 +119,10 @@ a' ≤ c' / exp( (log c')^τ · sqrt(log_2^* c') ),
 where `a'` is the smallest of `|z_1|, |a_1|, |w|`.  Assume:
 
 1. `(W)` holds and `c' > 1`;
-2. `R_bc ≤ C R` (the stronger `R'' ≤ C R` is also sufficient);
-3. there is an integer `R' ≥ C R` with
-   `F(R') ≤ c_1 · F(R)` for some `c_1 > 0` (the comparison is proved
-   in note 34);
+2. `R_bc ≤ C R²` (H1_2; the linear form is historical and only has a
+   large lower bound);
+3. there is an integer `R' ≥ C R²` with `F(R') ≤ c_1 · F(R)` for some
+   `c_1 > 0` (the comparison is proved in note 39);
 4. `d ≤ H^{1-η}` for some `0 < η < 1`.
 
 Then applying the triple transfer with `R'` gives

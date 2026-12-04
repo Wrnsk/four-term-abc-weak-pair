@@ -82,7 +82,8 @@ Note 20 turns this into a conditional lemma.  After dividing by
 `x_1 = H > 0`, if `z ≠ 0`, `|z| ≤ H^{1-η}` (`0 < η < 1`), and
 
 ```
-R_bc ≤ C R          (or   R_bc ≤ R^{1+o(1)}),
+R_bc ≤ C R          (historical linear form;
+                     the current quadratic form is R_bc ≤ C R², note 39),
 ```
 
 then
@@ -93,7 +94,8 @@ log H ≤ exp(C_1 F(R)),      C_1 = C_1(η,C,κ,c_0).
 
 So the `H`-on-`I` case is reduced to this radical estimate **together
 with** `z ≠ 0`, `|z| ≤ H^{1-η}`, and the `F(C R)` comparison
-(proved in note 34); it is
+(historical; the current quadratic comparison `F(C R²)` is note 39);
+it is
 sufficient, not claimed necessary.  Numerically the ratio is not
 bounded by a small constant: family A gives `3.438`, `8.678`, and
 `29.145`, and family B gives `153.374` (note 19).  This refutes a
@@ -147,9 +149,9 @@ with `a` the maximal `J`-term (after relabelling) and `b+c = -(z+a)`.
 After dividing by `d = gcd(z,a)` as in note 20, the divided triple is
 coprime.  So `|J| = 3` is not a separate combinatorial problem, but it
 is **not** automatically the coprime case: it reduces to the same
-radical estimate `R_bc ≤ C R`, `(W)`, and the return
-`H ≤ c*d`, `d ≤ H^{1-η}`; the `F(C R)` comparison is proved
-(note 34).  For `|J| = 4`, note 28 gives a
+**quadratic** radical estimate `R_bc ≤ C R²` (H1_2, note 39), `(W)`,
+and the return `H ≤ c*d`, `d ≤ H^{1-η}`.  The linear form is
+historical; it only has a large lower bound (note 37).  For `|J| = 4`, note 28 gives a
 positive subcase when a pair containing `H` has small sum; if no such
 pair exists, the triple `(z,a,-(a+z))` reduces the complement to the
 same radical estimate `rad(a(a+z))≤CR`.
@@ -239,7 +241,7 @@ interfaces.  Formally, the only unproved Lean **axiom** is
    `|J|=4` small-pair subcases are stronger (`R_bc≤R`, notes 06/28).
    Note 30 states the resulting conditional `n≥5` theorem.
 3. A Lean formalization of the conditional `n = 5` theorem, with
-   `R_bc ≤ C R` as an explicit hypothesis, is feasible but still needs
-   the `(W)` transfer and the `H≤c*d` link; the `F(CR)` comparison is
-   proved (note 34).  These are arithmetic/analytic inputs, not pure
+   `R_bc ≤ C R²` (H1_2) as an explicit hypothesis, is feasible but
+   still needs the `(W)` transfer and the `H≤c*d` link; the `F(CR²)`
+   comparison is proved (note 39).  These are arithmetic/analytic inputs, not pure
    engineering.
