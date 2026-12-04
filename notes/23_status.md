@@ -114,17 +114,17 @@ estimate remains (`|J|=2` and `|J|=4` small-pair subcases are
 stronger).  The **zero** small-pair case `z=0` is not closed for
 `n=5`: the naive Theorem 2.2 application to the remaining triple
 bounds only `c/a`; the auxiliary estimate H1_0
-(`rad(H(H±1))≤CR`) is **not refuted** (note 38 gives the lower bound
-`1.86·10^8`), so the case is open (note 32).  For
+(`rad(H(H±1))≤CR`) is **false** (note 42), so the case is open
+(note 32).  For
 `n≥6`, note 33 shows that `z=0` with no other nonzero small pair is
 a **one-way descent** to a subproblem of the open no-small-pair core,
 not a new phenomenon and not an equivalence.
 Note 30 states a conditional `n≥5` theorem for the nonzero-small-pair
 regime with the **quadratic** hypothesis H1_2.  The linear H1 is
-**not refuted** (note 37): the valid family `(1,1,H,-2^a,-3^b)` gives
-`rad(2^a+3^b)/6`, reaching `3.7·10^8` (a lower bound); but `Q=R_bc/R²` is only
-`≈793`, so a finite constant may cover it.  H1_2 is not refuted and is
-sufficient (note 39); `K` can exceed `2`, but that alone does not
+**false** (note 42): Evertse's `S`-unit theorem makes
+`rad(2^a+3^b)/6` unbounded.  The certified record is
+`Q=R_bc/R²≥4335.13` at `(a,b)=(300,180)`; H1_2 is not refuted and is
+sufficient (note 39); `K` can exceed `2`, but a finite `Q` does not
 refute an existential `C`.
 Note 31 is the consolidated summary (conditional theorem, unconditional
 cases, records, Lean status).
@@ -176,9 +176,8 @@ form; the no-small-pair / full abc-type input is the alternative.
 - A third review (2026-12-03) found note 32's `n=5,z=0` step vacuous:
   Theorem 2.2 bounds `c/a`, not `c`, so the balanced remaining triple
   gives no `H` bound.  The case reduces to the auxiliary estimate
-  `rad(H(H±1))≤CR` (H1_0), which is **not refuted**; note 38 gives only
-  the lower bound `1.86·10^8`, and quadratic H1_0_2 is open.  The case
-  is open.
+  `rad(H(H±1))≤CR` (H1_0), which is **false** (note 42); quadratic
+  H1_0_2 is open.  The case is open.
   Note 33's descent is a one-way descent to a subproblem of the
   no-small-pair core, not an equivalence or a solution.  The
   universal-triple data point is `C≥306.7479`.  Corrected in
@@ -187,22 +186,20 @@ form; the no-small-pair / full abc-type input is the alternative.
   family `(1,-1,2^k+1,-1,-2^k)` has the nonzero small pair
   `(2^k+1,-2^k)` containing `H`; the reduction uses that pair and gives
   ratio `1`.  The large `rad(2^k+2)/2` is an artifact of the wrong
-  partition.  H1_0 is **not refuted**: note 38 gives only the lower
-  bound `1.86·10^8`, and H1_0_2 is open.
+  partition.  H1_0 is **false** (note 42); H1_0_2 is open.
 - The same applies to note 36: the family
   `(1,1,2^m,-1,-(2^m+1))` has the small pair
   `(2^m,-(2^m+1))` containing `H`, so its huge ratio is an artifact.
 - Note 37 gives a **valid** H1 lower-bound example:
   `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, with `H` off every small pair.
-  The ratio is `rad(2^a+3^b)/6`, reaching `3.7·10^8` at
-  `a=30,b=19`.  This is a lower bound, not a refutation; quadratic
-  H1_2 is open (`Q=R_bc/R²≈793`; `K` can exceed `2`, but a finite `Q`
-  does not refute an existential constant).
-- Note 38 gives a **valid** H1_0 lower-bound example:
+  The ratio is `rad(2^a+3^b)/6`, which is unbounded by Evertse's
+  `S`-unit theorem, so linear H1 is **false** (note 42).  Quadratic
+  H1_2 is open; the certified record is `Q=R_bc/R²≥4335.13` at
+  `(a,b)=(300,180)`.
+- Note 38 gives a **valid** H1_0 counterexample:
   `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, with only the zero pair and `H`
-  off all pairs.  The ratio is `rad(2^a+3^b+1)/6`, reaching
-  `1.86·10^8` at `a=30,b=19`.  Linear H1_0 is not refuted; quadratic
-  H1_0_2 is open (`Q≈23.4`; `K` can exceed `2`).
+  off all pairs.  The ratio `rad(2^a+3^b+1)/6` is unbounded (note 42),
+  so linear H1_0 is **false**; quadratic H1_0_2 is open (`Q≈23.4`).
 - Note 39 proves `F(CR^2)≤C_2(C)F(R)`; this is what makes H1_2/H1_0_2
   sufficient.  The radical route survives in quadratic form.
 
@@ -218,21 +215,22 @@ form; the no-small-pair / full abc-type input is the alternative.
   - the link `H ≤ c*d`, `d ≤ H^{1-η}` from the max data is not proved.
 - The `(W)` gap is analytic; the third is arithmetic/combinatorial.
   None is a missing case split, and none is just Lean engineering.
-- Beyond Lean, linear H1/H1_0 are **not refuted**: notes 37/38 give
-  only the lower bounds `3.7·10^8`/`1.86·10^8`.  `Q=R_bc/R²` reaches
-  only `≈793` (H1) and `≈23` (H1_0); a finite `Q` does not refute an
-  existential constant, so the **quadratic** H1_2/H1_0_2 remain open
-  and sufficient (note 39).  The radical route survives in quadratic
-  form; the no-small-pair / full abc-type input is the alternative.
+- Beyond Lean, linear H1/H1_0 are **false** (note 42).  The certified
+  record is `Q=R_bc/R²≥4335.13` (H1 at `(300,180)`) and `≈23.4`
+  (H1_0); a finite `Q` does not refute an existential constant, so the
+  **quadratic** H1_2/H1_0_2 remain open and sufficient (note 39).  The
+  radical route survives in quadratic form; the no-small-pair / full
+  abc-type input is the alternative.
 - No claim is made that the five-term abc conjecture or the full
   conditional `n`-term theorem is proved.
 
 ## 5. Possible next steps
 
-1. Formalize `F(C₀R²) ≤ C₂(C₀)F(R)` in Lean (paper proof note 39;
-   technical).
+1. The quadratic comparison `F(C₀R²)≤C₂(C₀)F(R)` is formalized in
+   `QuadraticComparison.lean` (crude constant); the H1_2 wrapper is
+   `ConditionalN5Quadratic.lean`.
 2. Prove the `(W)` transfer with an explicit threshold `H₀`.
 3. Prove the quadratic H1_2/H1_0_2 (notes 30/39), or find a family
-   with **unbounded `Q=R_bc/R²`** to refute them.  The linear versions
-   are not refuted; they only have lower bounds (notes 37/38).  The
-   no-small-pair / full abc-type input is the alternative.
+   with **unbounded `Q=R_bc/R²`**.  The linear versions are false
+   (note 42).  The no-small-pair / full abc-type input is the
+   alternative.

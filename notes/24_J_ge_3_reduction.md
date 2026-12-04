@@ -142,10 +142,10 @@ log H ≤ exp(C_1 F(R)).
 This is the same conditional shape as the `H`-on-`I` case.  The general
 `|J| = 3` case needs the division by `d` and the return; it is **not**
 automatically the coprime case, and the note does not claim that
-`d = 1` is WLOG.  The linear constant hypothesis is not refuted; it
-only has large lower bounds (note 19: family-A `R_bc/R` reaches
-`3.438`, `8.678`, `29.145`; family B reaches `153.374`; note 37 gives
-`3.7·10^8`).  The current hypothesis is the quadratic
+`d = 1` is WLOG.  The linear constant hypothesis is **false**
+(note 42); the older records were family-A `3.438, 8.678, 29.145`,
+family B `153.374`, then `3.7·10^8`.  The current hypothesis is the
+quadratic
 `R_bc ≤ C R²` (H1_2, note 39); the weak linear form
 `R_bc ≤ R^{1+o(1)}` is historical.
 
@@ -165,5 +165,5 @@ a radical estimate, not by a missing case split.  For `|J| = 4`, note
 the theorem applies with radical `R_bc = rad(ab) ≤ R`, so no extra
 radical estimate is needed.  The complement case reduces to the same
 small-singleton **quadratic** estimate `rad(a(a+z))≤C R²` (H1_2,
-note 39); the linear form is not refuted, but only has a large lower
-bound (note 37), so the complement remains open.
+note 39); the linear form is false (note 42), so the complement remains
+open.

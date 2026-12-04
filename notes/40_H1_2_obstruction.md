@@ -65,8 +65,9 @@ sum of two prime powers.  This is a uniform S-unit / radical problem of
 the same class as the walls in notes 25/26; no elementary argument is
 visible.
 
-The numerical data `Q_max≈793` (note 39) make H1_2 plausible, but they
-are not a proof.
+The certified record is `Q≥4335.13` at `(a,b)=(300,180)` (note 42).
+The earlier `793` plateau was a sampling artifact; the data are now
+consistent with slow growth and are not evidence for H1_2.
 
 ## 4. Conclusion
 

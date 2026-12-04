@@ -112,9 +112,8 @@ project.  The conditional theorem of note 30 therefore depends only on
 - Theorem 2.2 (the axiom), and
 - the **quadratic** hypothesis (H1_2) `R_bc^+ ≤ C R²` (note 39).
 
-The linear (H1) is not refuted, but it is not the hypothesis used in
-note 30; it only has a large lower bound (note 37).  The
-`F`-comparison itself is no longer a gap.
+The linear (H1) is **false** (note 42); it is not the hypothesis used
+in note 30.  The `F`-comparison itself is no longer a gap.
 
 ## 4. Remarks
 

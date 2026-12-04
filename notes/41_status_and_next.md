@@ -26,31 +26,33 @@ retracted.
   Theorem 2.2 + `H1_2: R_bc^+ ≤ C R²` imply
   `log H ≤ exp(C F(R))` (note 30).
 - `n = 5`, `z = 0`: the same with `H1_0_2: rad(H(H±1)) ≤ C R²`.
-- The linear `H1`/`H1_0` are **not refuted**; they only have the lower
-  bounds `3.7·10^8`/`1.86·10^8` (notes 37/38).  A finite ratio is a
-  lower bound on `C`, not a proof of unboundedness.
+- The linear `H1`/`H1_0` are **false**: Evertse's `S`-unit theorem
+  makes the ratios unbounded (note 42).  The numerical lower bounds
+  `3.7·10^8`/`1.86·10^8` are only the first records.
 
 ## 3. Open / numerical evidence
 
 - `H1_2`/`H1_0_2` are open and sufficient.
-- The observed maximum of `Q = R_bc/R²` is `793.36` at
-  `(1,1,H,-2^18,-3^13)`, `H=1 856 465 = 5·13^5`, `R=390`,
-  `R_bc=120 670 355`; `K=log(R_bc)/log(R)=3.119`.
+- The certified record is `Q = R_bc/R² ≥ 4335.13` at
+  `(a,b)=(300,180)` (note 42).  The older `Q=793.36` at
+  `(1,1,H,-2^18,-3^13)`, `H=1 856 465 = 5·13^5`, is now only a
+  secondary record; `K=3.119` there.
 - `K > 2` does **not** refute `H1_2`: the hypothesis is existential in
   `C`; only **unbounded `Q`** would refute it.
-- Scans over `(2^a,3^b)`, `(2^a,5^c)`, `(3^a,5^c)`, and bases `7,11`
-  stay at `Q≈793`; a smooth-`H` filter up to `a,b≤60` also stays at
-  `793.36`.
+- Scans up to `a,b≤60` stayed at `Q≈793`; the `(300,180)` tuple
+  breaks that plateau.  The data are consistent with slow growth, not
+  with a certified bound.
 
 ## 4. Retracted / failed routes
 
-- The old claim "H1/H1_0 are false" was an overclaim from finite
-  ratios; corrected to lower bounds (notes 35/36 retractions).
 - The note 35/36 families are partition artifacts: `H` lies on another
-  small pair.  The valid lower-bound families are notes 37/38.
+  small pair.  The valid linear counterexamples are notes 37/38, and
+  the unboundedness proof is note 42.
+- The earlier "linear H1/H1_0 are not refuted" correction was itself
+  superseded: Evertse's theorem makes them false.
 - `K > 2` is not a counterexample to `H1_2`.
-- The linear radical route cannot be closed by the current data; the
-  quadratic route is the surviving conditional line.
+- The linear radical route is dead; the quadratic route is the
+  surviving conditional line, with `Q≥4335.13`.
 
 ## 5. The obstruction to proving H1_2
 
@@ -76,10 +78,12 @@ A finite `Q`, a finite ratio, or `K>2` does **not** count.
 ## 7. Next steps, ranked by expected value
 
 1. **B (quick, falsifiable):** extend the `Q` scan to more bases/forms
-   (`13,17,19`, `a^n+b^m`) and look for `Q>793`.  Success kills
-   `H1_2`; failure is more evidence, not proof.
-2. **A (concrete, bounded):** formalize note 39's
-   `F(C R²)≤C₂(C)F(R)` in Lean.  No new number theory.
+   (`a^n+b^m`, larger `a,b`) and look for `Q>4335.13`.  Success would
+   not refute H1_2 (existential `C`) but would break the record; an
+   unbounded family is needed for a refutation.
+2. **A (completed):** note 39's `F(C R²)≤C₂(C)F(R)` is formalized in
+   `QuadraticComparison.lean` (crude constant); the H1_2 wrapper is
+   `ConditionalN5Quadratic.lean`.
 3. **C (mathematical, risky; likely abc-hard):** a weak polynomial
    bound `R_bc≤C R^K` for fixed `K`.  Unconditional radical lower
    bounds are only logarithmic (Stewart–Tijdeman), so this is not a
