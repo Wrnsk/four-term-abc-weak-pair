@@ -54,6 +54,18 @@ contradiction.
 Equivalently: **URC + abc forbid an infinite family of very powerful
 `H=2^a+3^b-2`.**
 
+More generally, (46.1) shows that abc + URC refute any infinite family
+with
+
+```
+rad(H) ≤ N^{1/2-δ}        (δ>0).
+```
+
+For example, a family with a cube divisor `p^3 | H` and
+`p ≥ H^{1/4}` has `rad(H) ≤ H/p^2 ≤ H^{1/2}`, so it is already in the
+refuting range (up to the fixed `N^{1/2-δ}`).  This is weaker than
+`rad(H)=N^{o(1)}` but still not known.
+
 ## 3b. An unconditional weak consequence
 
 Stewart–Tijdeman (unconditional) gives, for coprime `x+y=z`,
