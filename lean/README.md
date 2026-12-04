@@ -60,6 +60,12 @@ builds are fast.
   `2 ≤ R' ≤ R`, with explicit constants instead of compactness:
   `F(u) ≥ log 2` for `u ≥ 2`, `F(u) ≤ exp(exp 1)` for `2 ≤ u ≤ C0`,
   and `C1 = exp(exp 1) / log 2`.
+  The **quadratic** comparison `F(C R²) ≤ C₂(C) F(R)` is proved on
+  paper in `../notes/39_F_quadratic_comparison.md` but is **not**
+  formalized.  `conditional_n5_log_compare` already accepts an
+  arbitrary comparison `F R' ≤ c1 F R`, so the conditional interface
+  needs no change; formalizing note 39 would require continuity,
+  asymptotics `h(CR²)/h(R)→1`, and a compactness bound.
 - `FourTermABC/Assembly.lean` — helper lemmas for the final assembly:
   `0 < rad z`, `2 ≤ rad (m : ℤ)` when `2 ≤ m`, and
   `log (log_2^* c) = log_3^* c` on `c ≥ C0`.
