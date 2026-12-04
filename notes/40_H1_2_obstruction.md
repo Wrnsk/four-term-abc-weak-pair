@@ -47,6 +47,15 @@ for all `a,b` for which the tuple is valid.
    `2^a+3^b` and `2^a+3^b-2` being `S`-smooth has finitely many
    solutions (note 26), so `C(S)` exists.  But H1_2 needs a constant
    **uniform in `S` and in `H`**, which is exactly the hard part.
+4. **Unconditional radical lower bounds are logarithmic, not
+   polynomial.**  Stewart–Tijdeman gives
+   `c < exp(K·rad(abc)^15)`, i.e. `rad(abc) ≥ (log c)^{1/15}`
+   (see the [abc conjecture survey](https://en.wikipedia.org/wiki/Abc_conjecture)
+   and [Waldschmidt's lecture notes](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PuneIECM2026abc.pdf)).
+   This does **not** give `R_bc ≤ C R^K` for a fixed `K`; the
+   polynomial radical bound is exactly the abc-type statement, not a
+   known theorem.  So replacing H1_2 by a weaker fixed-power `H1_K`
+   does not bypass the wall.
 
 ## 3. What a proof would need
 
