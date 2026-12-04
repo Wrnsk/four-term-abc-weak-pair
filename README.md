@@ -3,6 +3,13 @@
 Research notes on **weakened conditions** for the `n`-term abc conjecture,
 for `n = 4` and `n ≥ 5`.
 
+**Companion repository:** the URC_valid radical-ratio dossier is
+[`Wrnsk/radical-ratio-2-3`](https://github.com/Wrnsk/radical-ratio-2-3),
+tag [`v0.1.0`](https://github.com/Wrnsk/radical-ratio-2-3/tree/v0.1.0).
+It records the corrected valid-pair statement, the Evertse linear
+failure, abc/Stewart conditional results, the CRT obstruction, and the
+`Q≥4335.13` record.
+
 ## What is this?
 
 Pasten and Sepúlveda-Manso (arXiv:2406.05083) proved the first unconditional
