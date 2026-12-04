@@ -236,6 +236,7 @@ This repository records:
       41_status_and_next.md          -- decision-oriented status/map
       42_linear_H1_false_Q_record.md -- linear H1 false; Q >= 4335 at (300,180)
       43_S_unit_CRT_obstruction.md   -- CRT p^m|H does not control rad(H+2)
+      44_URC_anti_squarefree.md      -- URC is anti-squarefree; open
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
