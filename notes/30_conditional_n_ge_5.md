@@ -5,10 +5,9 @@ Notes 19–29 reduce the `n ≥ 5` case to a single radical estimate,
 resulting conditional theorem.
 
 The **linear** radical estimates H1 (nonzero small pair) and H1_0
-(`n=5,z=0`) are **not refuted**: notes 37/38 give valid families whose
-ratios reach `3.7·10^8`/`1.86·10^8`, but a finite ratio does not prove
-unboundedness.  The theorem only needs an `F`-comparison, and the
-**quadratic** estimates
+(`n=5,z=0`) are **false**: Evertse's `S`-unit theorem shows that the
+ratios are unbounded (note 42).  The theorem only needs an
+`F`-comparison, and the **quadratic** estimates
 
 ```
 (H1_2)    R_bc^+ ≤ C R^2,
@@ -17,9 +16,10 @@ unboundedness.  The theorem only needs an `F`-comparison, and the
 
 are sufficient (note 39) and are **not refuted**: the exponent
 `K=log(R_bc)/log(R)` can exceed `2` (e.g. `3.12` for
-`(1,1,H,-2^18,-3^13)`), but `Q=R_bc/R²` reaches only `≈793` in the
-search.  A finite `Q` does not refute an existential constant, so the
-quadratic route survives.
+`(1,1,H,-2^18,-3^13)`), and the certified record is
+`Q=R_bc/R²≥4335.13` at `(a,b)=(300,180)` (note 42).  A finite `Q`
+does not refute an existential constant, so the quadratic route
+survives, but the constant is at least `4335`.
 
 The `z=0` case is not covered by the reduction: for `n=5` it
 reduces to H1_0_2 (or is open, note 32); for `n≥6` it descends to a
@@ -96,13 +96,13 @@ In the orientation where `H` is on the small pair,
 `R_bc = rad(aw) | R`, so the linear bound holds with `C=1`; `H1_2` is
 only needed when `H` is off the small pair.
 
-The **linear** estimate `R_bc^+≤C R` is not refuted (note 37): the
+The **linear** estimate `R_bc^+≤C R` is **false** (note 42): the
 valid family `(1,1,H,-2^a,-3^b)`, `H=2^a+3^b-2`, has `H` off every
-small pair and gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching `3.7·10^8`
-(a lower bound on `C`).  The quadratic `H1_2` is not refuted by this
-family: `Q=R_bc/R²`
-reaches `≈793`, and a finite `Q` does not refute an existential
-constant (note 39).  The exponent `K` can exceed `2`, but that alone is
+small pair and `R_bc^+/R = rad(2^a+3^b)/6` is unbounded by Evertse's
+`S`-unit theorem.  The quadratic `H1_2` is not refuted: the certified
+record is `Q=R_bc/R²≥4335.13` at `(a,b)=(300,180)` (note 42), and a
+finite `Q` does not refute an existential constant (note 39).  The
+exponent `K` can exceed `2`, but that alone is
 not a refutation.
 
 **Comparison (proved).**  Note 34 proves `F(C R)≤C_1(C)F(R)`; note 39
@@ -136,21 +136,20 @@ quadratic comparison of note 39 gives
   radical divisibility, the Lean `n=5` reduction, and the universal
   reduction of note 29 on paper (nonzero small pair).
 - **Theorem 2.2:** the only unproved Lean axiom.
-- **Linear H1:** **not refuted** (note 37).  The valid family
-  `(1,1,H,-2^a,-3^b)` gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching
-  `3.7·10^8` at `a=30,b=19`; this is a lower bound on `C`.
-- **Quadratic H1_2:** **open** and sufficient (note 39); `Q=R_bc/R²`
-  reaches only `≈793`, so the family does not refute H1_2 (`K` can
-  exceed `2`, but a finite `Q` does not refute an existential constant).
+- **Linear H1:** **false** (note 42):
+  `rad(2^a+3^b)/6` is unbounded by Evertse's `S`-unit theorem.
+- **Quadratic H1_2:** **open** and sufficient (note 39); the record is
+  `Q=R_bc/R²≥4335.13` at `(a,b)=(300,180)`, so the family does not
+  refute H1_2 (`K` can exceed `2`, but a finite `Q` does not refute an
+  existential constant).
 - **Comparisons:** `F(CR)≤C_1(C)F(R)` (note 34) and
   `F(CR^2)≤C_2(C)F(R)` (note 39) are proved.
 - **`z=0`:** for `n=5` the linear H1_0
-  (`rad(H(H±1))≤CR`) is **not refuted** (note 38): the valid family
-  `(1,-1,H,-2^a,-3^b)` gives `rad(2^a+3^b+1)/6`, reaching
-  `1.86·10^8` (a lower bound).  The quadratic H1_0_2 (`≤C R^2`) is
-  **open** and sufficient.  For `n≥6`, note 33 shows `z=0` descends to a subproblem
+  (`rad(H(H±1))≤CR`) is **false** (note 42): the valid family
+  `(1,-1,H,-2^a,-3^b)` has `rad(2^a+3^b+1)/6` unbounded.  The
+  quadratic H1_0_2 (`≤C R^2`) is **open** and sufficient.  For `n≥6`, note 33 shows `z=0` descends to a subproblem
   of the open no-small-pair core.
 
 The theorem is conditional on the quadratic `H1_2`; the linear H1/H1_0
-are not refuted (they only have large lower bounds), and the quadratic
-versions are open.  The radical route survives in quadratic form.
+are false (note 42), and the quadratic versions are open.  The radical
+route survives in quadratic form.

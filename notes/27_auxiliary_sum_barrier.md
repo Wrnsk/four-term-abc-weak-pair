@@ -55,8 +55,8 @@ The small term `z` is **not** in `R_bc`.
   `log(H/|z|)/log_2^*(H) ≤ exp(κF(R_bc))`.
 - The missing input is the **quadratic** radical estimate
   `R_bc ≤ C R²` (H1_2, note 39), where `R = rad(x_1...x_5)`.  The
-  linear `R_bc≤C R` is not refuted but only has a large lower bound
-  (note 37).  The quadratic form is **weaker** than the old estimate
+  linear `R_bc≤C R` is false (note 42).  The quadratic form is
+  **weaker** than the old estimate
   `rad(z·x_1·(x_1-z)) ≤ C R`, because `R_bc` excludes the factor
   `rad(z)` and the bound is quadratic.
 - In the prime family `z=2`, `R_bc = rad(H(H-2))`, and

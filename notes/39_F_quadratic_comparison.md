@@ -87,29 +87,16 @@ suffices for the same reduction.
 
 ## 5. Status
 
-- Linear `H1`/`H1_0` are **not refuted**: notes 37/38 give only the
-  lower bounds `3.7·10^8`/`1.86·10^8`.
-- Quadratic `H1_2`/`H1_0_2` are **open**.  The exponent
-  `K=log(R_bc)/log(R)` can exceed `2`: the H1 family
-  `(1,1,H,-2^18,-3^13)` has `K≈3.12` and `Q=R_bc/R²≈793`.
-  But a single finite `Q` does not refute the existential constant
-  `C`; one needs `Q` **unbounded**.  A search over `a,b≤40` gives
-  `Q_max≈793` for H1 and `Q_max≈23.4` for H1_0 (script
-  `computations/search_H1_2_exponent.py`).  Extending to `a,b≤50`
-  does **not** increase the maximum: it stays at `≈793`
-  (`computations/search_H1_2_large.py`).  A mixed scan over
-  `(2^a,3^b)`, `(2^a,5^c)`, `(3^a,5^c)` (with `a≤50`, `c≤25`) also
-  stays at `≈793`; the next values are `153`, `30.9`, `23.4`
-  (`computations/search_H1_2_mixed.py`).  Adding bases `7` and `11`
-  gives new secondary peaks `101` (`3^24,11^12`) and `51.6`
-  (`3^28,7^14`), but still no value above `793`
-  (`computations/search_H1_2_primes.py`).  A targeted smooth-`H`
-  filter (only candidates with small partial radical, `a,b≤60`) still
-  gives `Q_max=793.36`; the next value is `153.14`
-  (`computations/search_Q_smooth_filter.py`).  Adding bases
-  `13,17,19` gives a secondary peak `222.22` at `(3^12,13^4)` but no
-  value above `793` (`computations/search_H1_2_extra.py`).  This is
-  evidence for bounded `Q`, not a proof.
+- Linear `H1`/`H1_0` are **false**: Evertse's `S`-unit theorem makes
+  the ratios unbounded (note 42).
+- Quadratic `H1_2`/`H1_0_2` are **open**.  The certified record is
+  `Q=R_bc/R²≥4335.13` at `(a,b)=(300,180)` (note 42), and the older
+  `793.36` at `(18,13)` is only a secondary record; `K` can exceed `2`.
+  A finite `Q` does not refute the existential constant `C`; one needs
+  `Q` **unbounded**.
+- The scans up to `a,b≤60` stayed at `Q≈793`, but the 91-digit
+  `(300,180)` tuple breaks that plateau.  The data are consistent with
+  slow growth; they are **not** evidence for a bounded `Q`.
 - So the quadratic route is **not refuted**; it requires
   `Q` bounded, or a proof of H1_2/H1_0_2.  If a family with unbounded
   `Q` is found, the quadratic route dies.

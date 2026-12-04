@@ -64,9 +64,8 @@ uncovered one.
   adding `{1,-1}` may create a nonzero small pair.
 - In particular, `n=5`, `z=0` is the `m=3` core.  If the core is
   balanced, the naive Theorem 2.2 application is vacuous (note 32).
-  The linear estimate `rad(H(H±1))≤CR` (H1_0) is not refuted, but only
-  has a large lower bound (note 38); the quadratic H1_0_2 is open
-  (note 39), so this case is open.
+  The linear estimate `rad(H(H±1))≤CR` (H1_0) is **false** (note 42);
+  the quadratic H1_0_2 is open (note 39), so this case is open.
 
 ## 5. Consequence
 

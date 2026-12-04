@@ -112,8 +112,7 @@ R_bc^+ := rad(a(a+z)) ≤ C R²,                                  (29.5)
 ```
 
 the `F(C R²)` comparison being proved in note 39.  The linear form
-`R_bc^+≤C R` is not refuted, but it only has a large lower bound
-(note 37), so note 30 uses (29.5).  There is no separate `|J|` case in
+`R_bc^+≤C R` is false (note 42), so note 30 uses (29.5).  There is no separate `|J|` case in
 this regime.
 
 - If `H` is on the small pair, `R_bc = rad(aw) | R`, so `C = 1`
@@ -131,9 +130,8 @@ For `n=5`, the remaining three terms form a coprime triple, but the
 naive Theorem 2.2 application bounds only the ratio `c/a`, not `H`;
 it is vacuous in the balanced case.  Using the zero pair as the small
 term leads to the auxiliary estimate `rad(H(H±1))≤CR` (H1_0), which
-is **not refuted** (note 38 gives only the lower bound
-`1.86·10^8`); the quadratic H1_0_2 is open and sufficient (note 39),
-so the case is open (note 32).  For `n≥6`,
+is **false** (note 42); the quadratic H1_0_2 is open and sufficient
+(note 39), so the case is open (note 32).  For `n≥6`,
 note 33 shows that `z=0` with no other nonzero small pair descends to
 a **subproblem** of the open no-small-pair core (one-way), not a new
 solved case.

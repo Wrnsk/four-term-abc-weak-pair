@@ -226,5 +226,6 @@ These scripts support notes 35–39:
 - `search_H1_2_primes.py` — bases `7,11`.
 - `results_H1_2_large.txt` — saved output of the large scan.
 
-The observed maximum is `Q≈793.36` at `(2^18,3^13)`; this is evidence
-for bounded `Q`, not a proof.
+The certified record is now `Q≥4335.13` at `(a,b)=(300,180)`
+(note 42); the older `793.36` at `(2^18,3^13)` was a sampling
+plateau, not evidence for bounded `Q`.  H1_2 remains open.

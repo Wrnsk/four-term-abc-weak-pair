@@ -29,17 +29,18 @@ The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
 ## 2. Conditional theorem
 
 **Theorem (conditional on Theorem 2.2 and (H1_2)).**  The linear H1
-is **not refuted** (note 37): the valid family
-`(1,1,H,-2^a,-3^b)` gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching
-`3.7·10^8` (a lower bound on `C`).  The theorem is stated with the
-**quadratic** hypothesis
+is **false** (note 42): Evertse's `S`-unit theorem makes
+`rad(2^a+3^b)/6` unbounded along the valid family
+`(1,1,H,-2^a,-3^b)`.  The theorem is stated with the **quadratic**
+hypothesis
 
 ```
 (H1_2)   R_bc^+ = rad(a(a+z)) ≤ C R^2,      R = rad(x_1 · ... · x_n),
 ```
 
-which is **open** and not refuted by that family (`Q=R_bc/R²` is
-`≈793`; a finite `Q` does not refute an existential constant).
+which is **open** and not refuted by that family: the certified record
+is `Q=R_bc/R²≥4335.13` at `(a,b)=(300,180)` (note 42); a finite `Q`
+does not refute an existential constant.
 Assume:
 
 - Theorem 2.2 of Pasten–Sepúlveda-Manso (the only unproved Lean axiom);
@@ -76,12 +77,12 @@ triple, Theorem 2.2 bounds `H` in terms of `R_bc`, and (H1_2) gives
   family B `153.374` for the note-24 triple (second `19.694` without
   an `H`-prime filter).  For the **note-29 universal triple** the
   family-B data point gives `R_bc^+/R ≈ 306.7479`, not `153.374`; the latter
-  belongs to the different `z=−1` triple.  Linear H1 is **not
-  refuted**: note 37 gives the lower bound `3.7·10^8`.  Quadratic H1_2
-  is open (`Q≈793` observed; `K` can exceed `2`).
-- **`F`-comparisons:** `F(CR)≤C_1(C)F(R)` (note 34) and
-  `F(CR^2)≤C_2(C)F(R)` (note 39) are proved on paper; not yet
-  Lean-formalized.
+  belongs to the different `z=−1` triple.  Linear H1 is **false**
+  (note 42).  Quadratic H1_2 is open; the certified record is
+  `Q≥4335.13` at `(300,180)` (`K` can exceed `2`).
+- **`F`-comparisons:** `F(CR)≤C_1(C)F(R)` (note 34) is formalized;
+  `F(CR^2)≤C_2(C)F(R)` (note 39) is formalized with a crude explicit
+  constant in `QuadraticComparison.lean`.
 
 These are unconditional in the radical estimate, but still conditional
 on Theorem 2.2 and on the pair condition.
@@ -89,17 +90,17 @@ on Theorem 2.2 and on the pair condition.
 ## 4. What is conditional / open
 
 - **Theorem 2.2:** an axiom in Lean; a deep theorem in the paper.
-- **Linear H1:** **not refuted** (note 37).  The valid family
-  `(1,1,H,-2^a,-3^b)` gives `R_bc^+/R = rad(2^a+3^b)/6`, reaching
-  `3.7·10^8`; this is a lower bound on `C`.
-- **Quadratic H1_2:** **open** and sufficient (note 39); the family's
-  quotient `Q=R_bc/R²` is `≈793`; a finite `Q` does not refute H1_2.
+- **Linear H1:** **false** (note 42): Evertse's `S`-unit theorem makes
+  `rad(2^a+3^b)/6` unbounded along the valid family
+  `(1,1,H,-2^a,-3^b)`.
+- **Quadratic H1_2:** **open** and sufficient (note 39); the certified
+  record is `Q=R_bc/R²≥4335.13` at `(a,b)=(300,180)`; a finite `Q`
+  does not refute H1_2.
 - **`z=0`:** if the only small pair has zero sum, the universal
-  reduction does not apply.  For `n=5` the linear H1_0
-  (`rad(H(H±1))≤CR`) is **not refuted** (note 38 gives the lower bound
-  `1.86·10^8`); the quadratic H1_0_2 (`≤C R^2`) is **open** and
-  sufficient, so the
-  case is open (note 32).  For `n≥6`, note 33 shows that `z=0` with no
+  reduction does not apply.  For `n=5` linear H1_0
+  (`rad(H(H±1))≤CR`) is **false** (note 42); the quadratic H1_0_2
+  (`≤C R^2`) is **open** and sufficient, so the case is open
+  (note 32).  For `n≥6`, note 33 shows that `z=0` with no
   other nonzero small pair **descends to a subproblem** of the open
   no-small-pair core (one-way).
 - The Lean interfaces also take `(W)`, `H ≤ c*d`, and
@@ -110,22 +111,20 @@ on Theorem 2.2 and on the pair condition.
 For the **nonzero** small-pair regime, the combinatorial part for
 `n ≥ 5` is complete (note 29): every case reduces to the same triple
 and the same **quadratic** estimate `R_bc^+ ≤ C R²`.  The linear H1 is
-**not refuted** (lower bound `3.7·10^8`, note 37); the quadratic H1_2
-is **open** and sufficient (note 39).  The radical route survives in
-quadratic form.
+**false** (note 42); the quadratic H1_2 is **open** and sufficient
+(note 39).  The radical route survives in quadratic form.
 
-The `z=0` case for `n=5` is **not** closed: linear H1_0 has the lower
-bound `1.86·10^8` (note 38), and quadratic H1_0_2 is open; the case
-remains open (note 32).  For `n≥6`, note 33 shows
+The `z=0` case for `n=5` is **not** closed: linear H1_0 is **false**
+(note 42), and quadratic H1_0_2 is open; the case remains open
+(note 32).  For `n≥6`, note 33 shows
 that `z=0` with no other nonzero small pair descends to a subproblem
 of the open no-small-pair core (one-way); it is not a new phenomenon,
 but it is not proved.
 
-Linear H1/H1_0 are **not refuted**; notes 37/38 give only the lower
-bounds `3.7·10^8` and `1.86·10^8`.  `Q=R_bc/R²` reaches only `≈793`
-(H1) and `≈23`
-(H1_0); a finite `Q` does not refute an existential constant, so the
-quadratic H1_2/H1_0_2 are not refuted.  The `306.7479` data point is
+Linear H1/H1_0 are **false** (note 42).  The certified record is
+`Q=R_bc/R²≥4335.13` (H1, at `(300,180)`) and `≈23.4` (H1_0); a finite
+`Q` does not refute an existential constant, so the quadratic
+H1_2/H1_0_2 are not refuted.  The `306.7479` data point is
 not a uniform linear bound.  The radical route survives in quadratic
 form; the no-small-pair / full abc-type input is the alternative.
 
@@ -152,13 +151,12 @@ are on paper, not yet in Lean.
 - The project does **not** prove abc or the full weakened `abcd`
   condition.
 - It gives a combinatorial reduction of the nonzero-small-pair
-  `n ≥ 5` regime to one radical estimate; the **linear** H1 is not
-  refuted (lower bound `3.7·10^8`, note 37), while the **quadratic**
-  H1_2 is open and sufficient (note 39).  The Lean development covers
-  `n=4` and the `n=5` interfaces.
-- Linear H1/H1_0 are not refuted; they only have the lower bounds
-  `3.7·10^8`/`1.86·10^8` (notes 37/38).  Quadratic H1_2/H1_0_2 are
-  **open** and not refuted (`Q≤793` observed).  A proof of H1_2 would
+  `n ≥ 5` regime to one radical estimate; the **linear** H1 is
+  **false** (note 42), while the **quadratic** H1_2 is open and
+  sufficient (note 39).  The Lean development covers `n=4` and the
+  `n=5` interfaces.
+- Linear H1/H1_0 are **false** (note 42).  Quadratic H1_2/H1_0_2 are
+  **open**; the certified record is `Q≥4335.13`.  A proof of H1_2 would
   be a research-level uniform S-unit/radical result (note 40).  The
   radical route survives in quadratic form; the no-small-pair / full
   abc-type input is the alternative.

@@ -1,11 +1,14 @@
-# H1_0 lower bound: a valid zero-pair family with `H` off all pairs
+# H1_0 is false: a valid zero-pair family with `H` off all pairs
+
+> **Update (note 42).**  Evertse's multi-term `S`-unit theorem shows
+> that `rad(2^a+3^b+1)` is unbounded along this family, so linear H1_0
+> is **false**, not merely "not refuted".  See
+> `notes/42_linear_H1_false_Q_record.md` §1.
 
 Note 35's zero-pair family had a nonzero small pair containing `H`,
 so it was a partition artifact.  This note gives a different family
 where the **only** small pair is the zero pair and `H` is off every
-pair; the H1_0 ratio is large.  This is a **lower bound** for the
-constant, not a proof that H1_0 is false: a finite ratio only forces
-`C` to be large.
+pair; the H1_0 ratio is unbounded.
 
 ## 1. The family
 
@@ -57,16 +60,14 @@ The ratio grows with `a` (with dips when `H+1` has repeated factors).
 
 ## 4. Consequence
 
-- Linear H1_0 is **not refuted**: it fails for every
-  `C < 1.86·10^8`, but a finite ratio does not prove unboundedness.
-  H1_0 may still hold with a larger constant.
-- The weak form `R_bc^+ ≤ R^{1+ε}` is likewise not refuted by a finite
-  value.
+- Linear H1_0 is **false**: `rad(2^a+3^b+1)` is unbounded along this
+  family by Evertse's multi-term `S`-unit theorem (note 42).
+- The weak form `R_bc^+ ≤ R^{1+ε}` is a separate question.
 - The **quadratic** H1_0_2 (`≤C R^2`) is open.  The H1_0 search record
   `(a,b)=(40,22)` has `Q=R_bc/R²=23.36`; a finite `Q` does not refute
   an existential constant (note 39).
-- Together with note 37 (linear H1 not refuted, quadratic H1_2 open),
-  the radical route survives in **quadratic** form; the no-small-pair
-  / full abc-type input is the alternative.
+- Together with note 37 (linear H1 false, quadratic H1_2 open), the
+  radical route survives in **quadratic** form; the no-small-pair /
+  full abc-type input is the alternative.
 
 This is the valid counterpart of note 35's caution.

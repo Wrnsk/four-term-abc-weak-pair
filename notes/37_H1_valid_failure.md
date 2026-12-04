@@ -1,11 +1,15 @@
-# H1 lower bound: a valid family with `H` off all small pairs
+# H1 is false: a valid family with `H` off all small pairs
+
+> **Update (note 42).**  The finite lower bound below is not the end of
+> the story: Evertse's `S`-unit theorem shows that
+> `rad(2^a+3^b)` is unbounded along this family, so the linear H1 is
+> **false**, not merely "not refuted".  See
+> `notes/42_linear_H1_false_Q_record.md` §1.
 
 Note 36 recorded a family where the huge ratio came from choosing a
 pair not containing `H`.  This note gives a different family where `H`
-is genuinely off **every** small pair and the H1 ratio is large.  This
-is a **lower bound** for the constant, not a proof that H1 is false:
-H1 is existential in `C`, and a finite ratio only forces `C` to be
-large.
+is genuinely off **every** small pair; the H1 ratio is unbounded (and
+already reaches `3.7·10^8` at `a=30,b=19`).
 
 ## 1. The family
 
@@ -60,17 +64,16 @@ For `a=30`, `H` is off all small pairs and the H1 quotient is
 
 ## 4. Consequence
 
-- Linear H1 is **not refuted**: it fails for every `C < 3.7·10^8`, but
-  a finite ratio does not prove that the ratio is unbounded.  H1 may
-  still hold with a larger constant.
-- The weak form `R_bc^+ ≤ R^{1+ε}` is likewise not refuted by a finite
-  value.  If one had a sequence with `rad(H)` and `rad(A+B)` both of
-  size `H`, then `R_bc^+ ≈ H²` and `R ≈ 6H`, so the exponent would
-  approach `2`; no such infinite sequence is proved here.
-- The **quadratic** H1_2 (`≤C R^2`) is open.  The valid example
-  `(1,1,H,-2^18,-3^13)` has `Q=R_bc/R²=793.36`; a finite `Q` does not
-  refute an existential constant, and `K=3.12>2` alone is not a
-  refutation (note 39).
+- Linear H1 is **false**: `rad(2^a+3^b)` is unbounded along this
+  family by Evertse's `S`-unit theorem (note 42).  The lower bound
+  `3.7·10^8` is only the first numerical record.
+- The weak form `R_bc^+ ≤ R^{1+ε}` is a separate question; the
+  Evertse argument gives unbounded `rad(H+2)` but does not by itself
+  decide `R_bc^+/R^{1+ε}`.
+- The **quadratic** H1_2 (`≤C R^2`) is open.  The record is now
+  `Q≥4335.13` at `(a,b)=(300,180)` (note 42); a finite `Q` does not
+  refute an existential constant, and `K>2` alone is not a refutation
+  (note 39).
 - H1_0 (`n=5,z=0`) has a similar large lower bound from note 38; it is
   not refuted, and its quadratic H1_0_2 is open.
 
