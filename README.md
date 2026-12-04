@@ -239,6 +239,7 @@ This repository records:
       44_URC_anti_squarefree.md      -- URC is anti-squarefree; open
       45_squarefree_values_primer.md -- squarefree values: primer and URC link
       46_abc_conditional_URC.md      -- abc + powerful H would refute URC
+      47_bounded_radH_impossible.md  -- bounded rad(H) infinite family impossible
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
