@@ -109,9 +109,9 @@ on Theorem 2.2 and on the pair condition.
 
 For the **nonzero** small-pair regime, the combinatorial part for
 `n ≥ 5` is complete (note 29): every case reduces to the same triple
-and the same estimate `R_bc^+ ≤ C R`.  The linear H1 is **not
-refuted** (lower bound `3.7·10^8`, note 37); the quadratic H1_2 is
-**open** and sufficient (note 39).  The radical route survives in
+and the same **quadratic** estimate `R_bc^+ ≤ C R²`.  The linear H1 is
+**not refuted** (lower bound `3.7·10^8`, note 37); the quadratic H1_2
+is **open** and sufficient (note 39).  The radical route survives in
 quadratic form.
 
 The `z=0` case for `n=5` is **not** closed: linear H1_0 has the lower

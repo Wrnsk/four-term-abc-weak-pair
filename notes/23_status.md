@@ -96,9 +96,10 @@ gives a positive subcase reduction for `|J|=4`: if a pair containing
 `H` has small sum, the theorem applies with radical `R_bc=rad(ab)≤R`,
 so no extra radical input is needed.  If no such pair exists, the
 triple `(z,a,-(a+z))` still has the small term `z` and reduces the
-case to the same radical estimate `R_bc=rad(a(a+z))≤CR`, which is
-**not refuted**: note 37 gives only the lower bound `3.7·10^8`; the
-huge ratios in note 36 are artifacts of the wrong partition.  Note 29 generalizes this to every `n≥5`
+case to the same **quadratic** estimate
+`R_bc=rad(a(a+z))≤C R²` (H1_2, note 39); the linear form is not
+refuted, but only has the lower bound `3.7·10^8` (note 37).  The huge
+ratios in note 36 are artifacts of the wrong partition.  Note 29 generalizes this to every `n≥5`
 **with a nonzero small pair sum**, both orientations: let `L` be the
 side containing `a` (`|a|=H`), `M` the other side, `z=Σ_M ≠ 0`, and
 `w=Σ(L\{a})=-(a+z)`; after dividing by `gcd(z,a)` the triple is
