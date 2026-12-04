@@ -69,8 +69,9 @@ H + 2 = 2^300 + 3^180
         ·313954418873521·1096726782231121.
 ```
 
-All displayed factors are distinct primes, so `rad(H+2)=H+2` and
-`Z(H+2)=1`.  For `H` one has
+The displayed factors are distinct **probable** primes (Miller–Rabin
+and Pollard rho; no ECPP certificate is claimed).  Conditional on their
+primality, `rad(H+2)=H+2` and `Z(H+2)=1`.  For `H` one has
 
 ```
 5² | H,  7⁵ | H,  11 | H,  13² | H,  31 | H,  61 | H,
@@ -82,7 +83,7 @@ so
 Z(H) = H/rad(H) ≥ 5·7⁴·13 = 156065.
 ```
 
-Therefore
+Conditional on the squarefreeness of `H+2`,
 
 ```
 Q = R_bc^+/R²
@@ -91,6 +92,9 @@ Q = R_bc^+/R²
   ≥ 156065/36 · (1 + 2/H)
   = 4335.138...
 ```
+
+A full primality certificate for the displayed factors would make this
+unconditional; the computation is reproducible from the factorization.
 
 The tuple is valid: `gcd` conditions hold, `H` is the maximum, and the
 minimum pair containing `H` is `~7.6·10^85`, far above

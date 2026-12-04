@@ -156,6 +156,5 @@ So for `|J| = 4`:
 
 In both cases the combinatorics is complete.  The small-pair case is
 unconditional in the radical estimate; the complement case needs the
-quadratic H1_2 (note 39), which is open.  The linear H1 is not
-refuted, but only has a large lower bound (note 37); the `|J|=4`
-complement remains open.
+quadratic H1_2 (note 39), which is open.  The linear H1 is **false**
+(note 42); the `|J|=4` complement remains open.
