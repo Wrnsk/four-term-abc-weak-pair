@@ -64,7 +64,9 @@ with a fixed `δ>0`.
 not an instance of the CRT construction with large `p^m`.
 
 A direct scan of `H=5^u·13^v` (`u,v≤25`) found only this solution
-(note 44).
+(note 44).  A broader exact scan of `H=2^a+3^b-2` for `a,b≤40`
+(the valid, `H`-off-pairs cases) found **only** `(a,b)=(18,13)` with
+`rad(H)≤√H`; the powerful case is isolated in this range.
 
 ## 4. What this means for URC
 
