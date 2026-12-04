@@ -234,6 +234,7 @@ This repository records:
       38_H1_0_valid_failure.md       -- H1_0 lower bound: valid zero-pair family
       39_F_quadratic_comparison.md   -- F(CR^2)<=C2(C)F(R); H1_2 sufficient
       40_H1_2_obstruction.md         -- H1_2 is a uniform S-unit/radical problem
+      41_status_and_next.md          -- decision-oriented status/map
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -257,6 +258,7 @@ This repository records:
       search_H1_2_mixed.py           -- Q scan for 2^a,3^b / 2^a,5^c / 3^a,5^c
       search_H1_2_primes.py          -- Q scan with bases 7 and 11
       search_Q_smooth_filter.py      -- targeted smooth-H Q>793 search
+      search_H1_2_extra.py           -- Q scan with bases 13,17,19
       enumerate_x2_plus_2.py         -- complete x^2+2=S-smooth list
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
