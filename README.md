@@ -238,6 +238,7 @@ This repository records:
       43_S_unit_CRT_obstruction.md   -- CRT p^m|H does not control rad(H+2)
       44_URC_anti_squarefree.md      -- URC is anti-squarefree; open
       45_squarefree_values_primer.md -- squarefree values: primer and URC link
+      46_abc_conditional_URC.md      -- abc + powerful H would refute URC
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
