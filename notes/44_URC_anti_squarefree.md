@@ -87,8 +87,11 @@ forces `p^m | H`, but gives no lower bound for `rad(N)`.  Algebraic
 factorizations of `2^a+3^b` when `a,b` share a divisor control the
 product of the factors but not the radical of the quotient.  No
 construction producing an infinite squarefree (or bounded-powerful)
-`N` on a CRT sequence was found.  Thus URC was **not** disproved; the
-attempt reduces to the same squarefree-values wall.
+`N` on a CRT sequence was found.  A direct scan of the natural powerful
+family `H=5^u·13^v` (`u,v≤25`) found only the known solution
+`(u,v)=(1,5)`, i.e. `H=5·13^5`, `H+2=2^18+3^13`; no infinite
+subfamily.  Thus URC was **not** disproved; the attempt reduces to the
+same squarefree-values wall.
 
 ## 6. Conclusion
 
