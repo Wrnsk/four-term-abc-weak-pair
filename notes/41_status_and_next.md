@@ -79,9 +79,10 @@ A finite `Q`, a finite ratio, or `K>2` does **not** count.
    `H1_2`; failure is more evidence, not proof.
 2. **A (concrete, bounded):** formalize note 39's
    `F(C R²)≤C₂(C)F(R)` in Lean.  No new number theory.
-3. **C (mathematical, risky):** try a weak polynomial bound
-   `R_bc≤C R^K` for explicit `K` under `H` off small pairs; first test
-   it on the `Q` data.
+3. **C (mathematical, risky; likely abc-hard):** a weak polynomial
+   bound `R_bc≤C R^K` for fixed `K`.  Unconditional radical lower
+   bounds are only logarithmic (Stewart–Tijdeman), so this is not a
+   shortcut; test it only as a conjecture against `Q` data.
 4. **D (speculative):** study the extremal family `2^a+3^b-2` for
    parametric smooth `H`; only with a concrete identity.
 
