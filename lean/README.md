@@ -60,12 +60,16 @@ builds are fast.
   `2 ≤ R' ≤ R`, with explicit constants instead of compactness:
   `F(u) ≥ log 2` for `u ≥ 2`, `F(u) ≤ exp(exp 1)` for `2 ≤ u ≤ C0`,
   and `C1 = exp(exp 1) / log 2`.
-  The **quadratic** comparison `F(C R²) ≤ C₂(C) F(R)` is proved on
-  paper in `../notes/39_F_quadratic_comparison.md` but is **not**
-  formalized.  `conditional_n5_log_compare` already accepts an
-  arbitrary comparison `F R' ≤ c1 F R`, so the conditional interface
-  needs no change; formalizing note 39 would require continuity,
-  asymptotics `h(CR²)/h(R)→1`, and a compactness bound.
+- `FourTermABC/QuadraticComparison.lean` — the **quadratic**
+  comparison `F(C R²) ≤ C₂(C) F(R)` for `C ≥ 1`, `R ≥ 2`, with an
+  explicit (deliberately crude) constant
+  `C₂(C) = 100 + log(max(C³, C·C0²))/log 2`.  The proof uses
+  `F u ≤ log u` and the elementary bound `g(3t) ≤ 100 g(t)` for
+  `t ≥ e^e`; no compactness/asymptotic argument is needed.  This is a
+  formalized, weaker-constant version of note 39.
+  `conditional_n5_log_compare` accepts an arbitrary comparison
+  `F R' ≤ c1 F R`, so the conditional interface already supports
+  `H1_2` with this constant.
 - `FourTermABC/Assembly.lean` — helper lemmas for the final assembly:
   `0 < rad z`, `2 ≤ rad (m : ℤ)` when `2 ≤ m`, and
   `log (log_2^* c) = log_3^* c` on `c ≥ C0`.
@@ -117,12 +121,13 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6671 jobs) with Lean
+The project compiles: `lake build` succeeds (6673 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
 Steps 3–4 (logarithmic form), the absorption step, the monotonicity of
-`F`, the comparison `F(R') ≤ C1 F(R)`, the auxiliary assembly lemmas, the
+`F`, the comparisons `F(R') ≤ C1 F(R)` and
+`F(C R²) ≤ C₂(C) F(R)`, the auxiliary assembly lemmas, the
 final theorem `(★)`, Corollary 2 (`log H ≪_ε rad^ε`), and the **uniform**
 forms of both are formalized.  The analytic `D`-chain of note 14
 (`step3_div_D`, `step4_log_of_step3_D`, `step4_log_budget`) and the full

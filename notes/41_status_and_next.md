@@ -1,8 +1,9 @@
 # Status and next steps (decision-oriented)
 
-Snapshot: 2026-12-04, commit `3f5c826` (before the note 41 commit).
-Lean: `lake build` 6671 jobs, no `sorry`; only axiom
-`FourTermABC.theorem_2_2`.
+Snapshot: 2026-12-04.  Lean: `lake build` 6673 jobs, no `sorry`; only
+axiom `FourTermABC.theorem_2_2`.  The quadratic comparison
+`F(C R²)≤C₂(C)F(R)` is formalized with a crude explicit constant in
+`QuadraticComparison.lean`.
 
 This note is a map, not a proof.  It records what is unconditional,
 what is conditional, what is only a lower bound, and what has been

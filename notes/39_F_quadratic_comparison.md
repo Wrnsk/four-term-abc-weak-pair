@@ -117,3 +117,17 @@ suffices for the same reduction.
   survives.
 
 This is the correct weakening of the radical route.
+
+## 6. Lean status
+
+`lean/FourTermABC/QuadraticComparison.lean` formalizes
+`F(C R²) ≤ C₂(C)F(R)` with the explicit crude constant
+
+```
+C₂(C) = 100 + log(max(C³, C·C0²))/log 2.
+```
+
+It uses `F u ≤ log u` and the elementary bound `g(3t) ≤ 100 g(t)` for
+`t ≥ e^e`, so no compactness/asymptotic argument is needed.  This is a
+formalized weaker-constant version of the paper comparison; the exact
+paper constant is not claimed.
