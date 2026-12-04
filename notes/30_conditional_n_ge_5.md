@@ -21,7 +21,7 @@ are sufficient (note 39) and are **not refuted**: the exponent
 search.  A finite `Q` does not refute an existential constant, so the
 quadratic route survives.
 
-The `z=0` case is not covered by the linear reduction: for `n=5` it
+The `z=0` case is not covered by the reduction: for `n=5` it
 reduces to H1_0_2 (or is open, note 32); for `n≥6` it descends to a
 subproblem of the open no-small-pair core (note 33).
 

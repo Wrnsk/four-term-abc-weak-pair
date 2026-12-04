@@ -1,6 +1,6 @@
 # The `F`-comparison is unconditional
 
-The conditional theorem of note 30 assumed
+The earlier **linear** form of the conditional theorem assumed
 
 ```
 (H2)   F(C R) ≤ C_1(C) F(R)        (R ≥ 2),
@@ -8,7 +8,8 @@ F(u) = (log_3^* u / log_2^* u) · log u.
 ```
 
 This note proves (H2) for every `C ≥ 1`; it is a compactness
-statement, not a number-theoretic hypothesis.
+statement, not a number-theoretic hypothesis.  The current theorem
+uses the quadratic comparison `F(C R²) ≤ C_2(C)F(R)` from note 39.
 
 ## 1. Definitions
 

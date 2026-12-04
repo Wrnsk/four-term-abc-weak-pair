@@ -11,17 +11,22 @@ This note proves (Q) on paper.
 
 ## 1. Asymptotic
 
-For `u → ∞`,
+For `u → ∞`, write
 
 ```
-log_2^* u = log log u,   log_3^* u = log log log u,
-F(u) = (log log log u / log log u) · log u ~ log u.
+h(u) := log_3^*(u) / log_2^*(u) = log log log u / log log u,
+F(u) = h(u) · log u.
 ```
 
-Hence
+The prefactor `h(u) → 0`, so `F(u) = o(log u)`; it is **not** true
+that `F(u) ~ log u`.  What is true is that `h(CR²)/h(R) → 1`, because
+`log log(CR²) = log log R + o(1)` and hence the triple logarithm
+changes by `o(1)`.  Therefore
 
 ```
-F(C R^2) / F(R) ~ (log C + 2 log R) / log R → 2.
+F(C R^2)/F(R)
+  = [log(C R^2)/log R] · [h(CR^2)/h(R)]
+  → 2 · 1 = 2.
 ```
 
 ## 2. Compact range

@@ -47,11 +47,11 @@ This repository records:
 9. A **structural obstruction** for the small-singleton route: the
    natural three-term reduction introduces the radical of `x_1 - z`,
    which can contain new primes not in `R` (`notes/19_small_singleton.md`).
-10. A **conditional small-singleton lemma**: if the theorem radical
-    `R_bc = rad(x_1·(x_1-z))` satisfies `R_bc ≤ C R`, then
+10. A **conditional small-singleton lemma** (historical linear form):
+    if `R_bc = rad(x_1·(x_1-z))` satisfies `R_bc ≤ C R`, then
     `log H ≤ exp(C_1 F(R))` (`notes/20_conditional_singleton.md`).  The
-    older `R''` is the upper bound `rad(z)·R_bc`; the sharp missing
-    input is the weaker `R_bc ≤ C R`.
+    older `R''` is the upper bound `rad(z)·R_bc`; the current theorem
+    uses the quadratic `R_bc ≤ C R²` (H1_2, note 39).
 11. An **obstruction map** for `n ≥ 5`, consolidating notes 17–20: what
     is proved, what is conditional, and what is missing
     (`notes/21_obstruction_map.md`).
@@ -76,14 +76,16 @@ This repository records:
 17. The **`2+2+1` regrouping keeps `H`**: it gives the triple
     `(-z, x_1, x_2+x_3)` with theorem radical
     `R_bc = rad(x_1·(x_1-z))`.  The earlier claim that no regrouping
-    keeps `H` was false; the obstruction is the quantitative estimate
-    `R_bc ≤ C R` (`notes/27_auxiliary_sum_barrier.md`).
+    keeps `H` was false; the obstruction is the quadratic estimate
+    `R_bc ≤ C R²` (H1_2, note 39), while the linear form only has a
+    lower bound (`notes/27_auxiliary_sum_barrier.md`).
 18. For `|J| = 4` with a small pair **containing `H`**, the triple
     `(s,-a,-b)` is pairwise coprime; Theorem 2.2 applies directly with
     radical `R_bc = rad(ab) ≤ R`, so no extra radical input is needed.
     If no such pair exists, the triple `(z,a,-(a+z))` reduces the
-    complement to the same radical estimate `rad(a(a+z))≤CR`; no
-    combinatorial case remains (`notes/28_J4_small_pair.md`).
+    complement to the same quadratic estimate
+    `rad(a(a+z))≤C R²` (H1_2, note 39); no combinatorial case remains
+    (`notes/28_J4_small_pair.md`).
 19. **General `n ≥ 5` reduction (nonzero small pair)**: let `L` be
     the side containing a maximal element `a` (`|a|=H`), `M` the other
     side, `z=Σ_M x_i ≠ 0` (the small pair sum up to sign), and

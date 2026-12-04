@@ -212,3 +212,19 @@ The saved output is in `results_W_vs_Thm16.txt`.
   those quadruples. (For small `H`, `(★)` is trivially true.)
 - The script checks the hypothesis-side comparison only; it does not
   numerically evaluate the bound `(★)` itself.
+
+## H1/H1_0/H1_2 scans
+
+These scripts support notes 35–39:
+
+- `search_H1_0.py` — zero-pair ratio scan.
+- `search_H1_valid.py` — valid H1 family `(1,1,H,-2^a,-3^b)`.
+- `search_H1_0_valid.py` — valid H1_0 family `(1,-1,H,-2^a,-3^b)`.
+- `search_H1_2_exponent.py` — `Q=R_bc/R²` and `K` for `(2^a,3^b)`.
+- `search_H1_2_large.py` — the same for `a,b≤50`.
+- `search_H1_2_mixed.py` — mixed bases `2,3,5`.
+- `search_H1_2_primes.py` — bases `7,11`.
+- `results_H1_2_large.txt` — saved output of the large scan.
+
+The observed maximum is `Q≈793.36` at `(2^18,3^13)`; this is evidence
+for bounded `Q`, not a proof.

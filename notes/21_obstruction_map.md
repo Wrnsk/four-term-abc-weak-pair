@@ -154,7 +154,7 @@ and the return `H ≤ c*d`, `d ≤ H^{1-η}`.  The linear form is
 historical; it only has a large lower bound (note 37).  For `|J| = 4`, note 28 gives a
 positive subcase when a pair containing `H` has small sum; if no such
 pair exists, the triple `(z,a,-(a+z))` reduces the complement to the
-same radical estimate `rad(a(a+z))≤CR`.
+same **quadratic** estimate `rad(a(a+z))≤C R²` (H1_2, note 39).
 
 ## 4. The common pattern
 
@@ -178,15 +178,17 @@ regrouping keeps `H` and gives `R_bc=rad(x_1(x_1-z))`.
 
 ## 5. What is missing
 
-For `H` on `I`, the missing input is the radical estimate
+For `H` on `I`, the missing input is the **quadratic** radical
+estimate
 
 ```
-R_bc = rad(x_1 · (x_1 - z)) ≤ C R
+R_bc = rad(x_1 · (x_1 - z)) ≤ C R²
 ```
 
-(or `R_bc ≤ R^{1+o(1)}`).  This is a number-theoretic estimate about
-radicals of differences, related to smooth consecutive numbers.  It is
-not a consequence of Theorem 2.2 or of pairwise coprimality.
+(H1_2, note 39).  The linear form `≤C R` is not refuted, but only has
+a large lower bound (note 37).  This is a number-theoretic estimate
+about radicals of differences, related to smooth consecutive numbers.
+It is not a consequence of Theorem 2.2 or of pairwise coprimality.
 
 For every `|J| ≥ 3` with a nonzero small pair, note 29 gives one
 universal triple and the same estimate H1.  Linear H1 is **not
@@ -215,9 +217,9 @@ power-saving hypothesis), the `n = 5` definitions and reduction
 the comparison `F R' ≤ c1 * F R` for arbitrary `c1 > 0` as an explicit
 hypothesis).
 It does **not** state the intended conditional `n = 5` theorem with
-`R_bc ≤ C₀ R`; the `F(C₀R) ≤ C₁(C₀)F(R)` comparison is proved on
-paper (note 34) but not formalized, while the `(W)` transfer and the
-link `H ≤ c*d`, `d ≤ H^{1-η}` are unproved inputs.
+`R_bc ≤ C₀ R²` (H1_2); the `F(C₀R²) ≤ C₂(C₀)F(R)` comparison is
+proved on paper (note 39) but not formalized, while the `(W)` transfer
+and the link `H ≤ c*d`, `d ≤ H^{1-η}` are unproved inputs.
 (The Lean interfaces use the stronger hypothesis `rad(a*b*c) ≤ R`, an
 upper bound for `R_bc`; this is sufficient but not sharp.)
 `(W)`, `H ≤ c*d` and `d ≤ H^{1-η}` are explicit hypotheses in the
