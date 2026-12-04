@@ -12,7 +12,7 @@ lake build
 ```
 
 Lean 4.37.0-rc1, Mathlib pinned in `lake-manifest.json`.  At the time of
-writing: **6673 jobs**, no `sorry`, no `admit` (fresh build).
+writing: **6675 jobs**, no `sorry`, no `admit` (fresh build).
 
 ## Module map
 
@@ -34,6 +34,7 @@ writing: **6673 jobs**, no `sorry`, no `admit` (fresh build).
 | `FourTermABC/N5Basic.lean` | `PairwiseCoprime5`, `maxAbs5`, `maxAbs5_eq`, `natAbs_le_maxAbs5` (n=5 definitions) |
 | `FourTermABC/N5Triple.lean` | `natAbs_eq_add_of_add_eq_zero`, `exists_abc_of_add_eq_zero`, `exists_coprime_triple`, `exists_abc_rad_dvd`, `exists_abc_rad_dvd_coprime` |
 | `FourTermABC/ConditionalN5.lean` | `conditional_n5_of_abc` (simplified), `conditional_n5_log` (full log return with `d`, `η`), `conditional_n5_log_compare` (explicit `C₀`-comparison hypothesis) |
+| `FourTermABC/ConditionalN5Quadratic.lean` | `conditional_n5_log_quadratic` (H1_2 wrapper, `R' = C R²`, uses `F_quadratic_comparison`) |
 | `FourTermABC/Corollary2.lean` | `corollary2`, i.e. `log H ≪_ε rad^ε` |
 | `FourTermABC/Uniform.lean` | `main_bound_uniform`, `corollary2_uniform` |
 | `FourTermABC/Budget.lean` | `step4_log_budget` (note 14) |

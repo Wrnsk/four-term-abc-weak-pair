@@ -130,4 +130,6 @@ C₂(C) = 100 + log(max(C³, C·C0²))/log 2.
 It uses `F u ≤ log u` and the elementary bound `g(3t) ≤ 100 g(t)` for
 `t ≥ e^e`, so no compactness/asymptotic argument is needed.  This is a
 formalized weaker-constant version of the paper comparison; the exact
-paper constant is not claimed.
+paper constant is not claimed.  `ConditionalN5Quadratic.lean` wraps it
+as `conditional_n5_log_quadratic` for `R' = C R²`; H1_2 itself remains
+a hypothesis.

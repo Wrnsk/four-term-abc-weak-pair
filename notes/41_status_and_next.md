@@ -1,6 +1,6 @@
 # Status and next steps (decision-oriented)
 
-Snapshot: 2026-12-04.  Lean: `lake build` 6673 jobs, no `sorry`; only
+Snapshot: 2026-12-04.  Lean: `lake build` 6675 jobs, no `sorry`; only
 axiom `FourTermABC.theorem_2_2`.  The quadratic comparison
 `F(C R²)≤C₂(C)F(R)` is formalized with a crude explicit constant in
 `QuadraticComparison.lean`.
