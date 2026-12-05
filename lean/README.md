@@ -167,7 +167,9 @@ The direct `(W)` transfer is reduced to the monotonicity of
 `a ≤ Wscale τ H / g`, and `H ≤ c` plus `Wscale τ` monotonicity gives
 `a ≤ Wscale τ c`, which is exactly `(W)`.  The remaining analytic goal
 is `MonotoneOn (Wscale τ) (Ici C)` for large `C`; this is plausible
-because `u * d/du (Wexp τ u) → 0` for `τ < 1`.  The only unproved
+because `u * d/du (Wexp τ u) → 0` for `τ < 1`.
+`Wscale_monotone_of_deriv_pos` reduces it to continuity and
+`0 < deriv (Wscale τ) u` on `(C,∞)`.  The only unproved
 **axiom** is `theorem_2_2`; there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
