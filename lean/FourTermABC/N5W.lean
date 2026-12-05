@@ -201,11 +201,11 @@ public theorem exists_logStar_two_sqrt_threshold
     exact hsqrt
 
 /-- The exponent appearing in `(W)`. -/
-public noncomputable def Wexp (τ u : ℝ) : ℝ :=
+@[expose] public noncomputable def Wexp (τ u : ℝ) : ℝ :=
   (Real.log u) ^ τ * Real.sqrt (logStar 2 u)
 
 /-- The `(W)` scale `u / exp(Wexp τ u)`. -/
-public noncomputable def Wscale (τ u : ℝ) : ℝ :=
+@[expose] public noncomputable def Wscale (τ u : ℝ) : ℝ :=
   u / Real.exp (Wexp τ u)
 
 /-- Direct `(W)` transfer from the weak pair condition, assuming only

@@ -125,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6677 jobs) with Lean
+The project compiles: `lake build` succeeds (6711 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -169,7 +169,11 @@ The direct `(W)` transfer is reduced to the monotonicity of
 is `MonotoneOn (Wscale τ) (Ici C)` for large `C`; this is plausible
 because `u * d/du (Wexp τ u) → 0` for `τ < 1`.
 `Wscale_monotone_of_deriv_pos` reduces it to continuity and
-`0 < deriv (Wscale τ) u` on `(C,∞)`.  The only unproved
+`0 < deriv (Wscale τ) u` on `(C,∞)`.
+`N5WDeriv.lean` computes `WexpDeriv = d/du Wexp` and proves
+`hasDerivAt_Wscale`:
+`deriv (Wscale τ) u = exp(-Wexp τ u) * (1 - u * WexpDeriv τ u)`.
+The remaining scalar input is `u * WexpDeriv τ u < 1` for large `u`.  The only unproved
 **axiom** is `theorem_2_2`; there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
@@ -218,7 +222,10 @@ for what closing the last axiom (Theorem 2.2) would require.
 - [x] Direct `(W)` reduction from `|z| ≤ T(H)` to monotonicity of
       `Wscale τ`: `FourTermABC/N5W.lean`
       (`W_of_small_pair_of_monotone`).
-- [ ] Eventual monotonicity `MonotoneOn (Wscale τ) (Ici C)`
+- [x] Derivative `WexpDeriv` and `hasDerivAt_Wscale`:
+      `FourTermABC/N5WDeriv.lean`.
+- [ ] Scalar bound `u * WexpDeriv τ u < 1` for large `u`
       (remaining `(W)` analytic input).
+- [ ] Eventual monotonicity `MonotoneOn (Wscale τ) (Ici C)`.
 - [ ] Assemble the `n=5` theorem from the tuple data and H1_2
       (radical bridge `rad(a*b*c) | R_bc^+` plus the comparison).
