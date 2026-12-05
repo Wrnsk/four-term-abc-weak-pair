@@ -125,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6713 jobs) with Lean
+The project compiles: `lake build` succeeds (6715 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -152,6 +152,14 @@ in `ConditionalN5.lean` is *not* implied by the weak pair condition
 Step-5 return for `T(H)` is `ConditionalN5T.conditional_n5_log_T`:
 from `H ≤ c*d` and `d ≤ H/exp(Wexp τ H)` it derives
 `Wexp τ H ≤ log c`, hence `log H ≤ exp((C/τ)F R)`.
+
+`N5Assembly.conditional_n5_triple` now assembles the divided triple:
+from `-Z + X + Y = 0`, pairwise coprimality, `Z.natAbs < X.natAbs`,
+the weak pair condition on `Z`, H1_2 in the form
+`rad(Z*X*Y) ≤ R' = C₀R²`, and `MonotoneOn (Wscale τ)`, it derives
+`log X.natAbs ≤ exp(C F R)`.  The remaining smallness input
+`1 ≤ X.natAbs / exp(Wexp τ X.natAbs)` is the statement `T(X.natAbs) ≥ 1`
+(for large `X`).
 
 The first two arithmetic inputs are now formalized:
 `N5Triple.exists_abc_rad_dvd_coprime_H_le` gives `H ≤ c*d` and
@@ -245,5 +253,7 @@ for what closing the last axiom (Theorem 2.2) would require.
 - [ ] Eventual monotonicity `MonotoneOn (Wscale τ) (Ici C)`.
 - [x] Correct weak-pair return `d ≤ T(H)`:
       `FourTermABC/ConditionalN5T.lean` (`conditional_n5_log_T`).
-- [ ] Assemble the `n=5` theorem from the tuple data and H1_2
-      (radical bridge `rad(a*b*c) | R_bc^+` plus the comparison).
+- [x] Divided-triple assembly with H1_2 and `Wscale` monotonicity:
+      `FourTermABC/N5Assembly.lean` (`conditional_n5_triple`).
+- [ ] Five-term tuple wrapper: define `H`, `z`, `d = gcd(z,x₀)` and
+      connect the divided triple to `N5Basic`.
