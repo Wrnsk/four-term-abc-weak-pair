@@ -26,9 +26,10 @@ MonotoneOn (Wscale τ) (Ici C₀)
 ```
 
 The two large-`H` thresholds `C₀,C0 ≤ exp(Wexp τ H)` are explicit.
-This is **conditional** on H1_2 and on the monotonicity of
-`Wscale τ`; the latter is a paper-provable calculus lemma, frozen in
-Lean.  The `z=0` case is **not** covered.
+This is **conditional** on H1_2.  The required monotonicity of
+`Wscale τ` is now proved on paper with explicit constants in
+`notes/49_W_monotonicity_proof.md`; it remains an explicit hypothesis
+in Lean.  The `z=0` case is **not** covered.
 
 Lean status: `lake build` succeeds (6719 jobs), no `sorry`.  The chain
 is `N5Tuple` → `N5Five` → `N5Assembly` → `ConditionalN5T` →
@@ -275,6 +276,7 @@ This repository records:
       46_abc_conditional_URC.md      -- abc + powerful H would refute URC
       47_bounded_radH_impossible.md  -- bounded rad(H) infinite family impossible
       48_CRT_cannot_reach_threshold.md -- CRT size mismatch blocks rad(H)<=N^{1/2-d}
+      49_W_monotonicity_proof.md     -- paper proof of the (W) monotonicity
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
