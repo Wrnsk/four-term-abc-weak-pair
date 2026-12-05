@@ -21,7 +21,7 @@ actual shape is:
 x₀+x₁+x₂+x₃+x₄ = 0,   pairwise coprime,
 H = maxAbs5 = |x₀|,   z = x₀+x₁+x₂,   z ≠ 0,   |z| < H,
 |z| ≤ T(H) = H/exp((log H)^τ sqrt(log_2^* H)),
-rad(z·x₀·(z-x₀)) ≤ R' = C₀ R²,       -- stronger than H1_2
+rad(x₀·(z-x₀)) ≤ R' = C₀ R²,       -- two-factor radical
 MonotoneOn (Wscale τ) (Ici C₀),
 C₀,C0 ≤ exp(Wexp τ H)
 ⇒ ∃ C', log H ≤ exp(C' F(R)).
@@ -29,9 +29,9 @@ C₀,C0 ≤ exp(Wexp τ H)
 
 Important caveats, confirmed by the hostile review:
 
-- `rad(z·x₀·(z-x₀))` is the **three-factor** radical.  The paper's
-  H1_2 is the two-factor `rad(a(a+z))`; H1_2 does **not** imply the
-  displayed hypothesis.
+- The radical hypothesis is now the two-factor `rad(x₀(z-x₀))`, which
+  matches H1_2 after dividing by `g = gcd(z,x₀)`; the earlier
+  three-factor `rad(z·x₀·(z-x₀))` form has been removed.
 - `C'` is quantified **after** the tuple, so the Lean statement is a
   per-instance schema, not the paper's uniform constant.  It carries
   no uniform content as written.

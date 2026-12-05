@@ -18,23 +18,28 @@ conclusion is automatic for any `H` by taking `C'` large.  The paper's
 constant is uniform.  Fix: quantify `C'` before the tuple, or make the
 constant explicit.
 
-## FATAL: three-factor radical vs H1_2
+## FIXED: three-factor radical vs H1_2
 
-The formal hypothesis is
+The old formal hypothesis was
 
 ```
 rad(z·x₀·(z-x₀)) ≤ R' = C₀ R²,
 ```
 
-which is `rad(z)·R_bc` (up to gcd), not the paper's
+which is `rad(z)·R_bc` (up to gcd), not the paper's two-factor
 
 ```
 R_bc^+ = rad(a(a+z)) ≤ C R².
 ```
 
-H1_2 does not imply the three-factor bound.  Fix: use
-`conditional_triple_bound` (two-factor `rad(bc)`) and the divisibility
-`rad(X·Y) | rad(x₀·(z-x₀))`.
+This was repaired: `conditional_n5_triple` now takes
+`rad(X·Y) ≤ R'`, `exists_abc_small_Z` returns
+`b*c = X.natAbs*Y.natAbs`, and the assembly uses
+`conditional_triple_bound` (two-factor) instead of
+`conditional_triple_bound_rad`.  The wrapper now assumes the
+corresponding `rad(x₀·(z-x₀)) ≤ R'` and derives the divided
+two-factor bound.  The statement is still a per-instance schema
+(next item).
 
 ## MAJOR: `R` is free; five-term data unused
 
@@ -78,7 +83,7 @@ prove the scalar bound or state the paper threshold explicitly.
 ## Repair order
 
 1. Make the constant uniform (or explicitly state per-instance).
-2. Replace the three-factor radical by two-factor H1_2.
+2. ~~Replace the three-factor radical by two-factor H1_2.~~ Done.
 3. Add `R = rad(tuple)` and use the five-term data.
 4. Add the missing cases (`z=0`, `H` on the pair).
 5. Formalize or state the W threshold.
