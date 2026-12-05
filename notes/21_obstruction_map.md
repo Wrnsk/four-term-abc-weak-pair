@@ -195,8 +195,7 @@ universal triple and the same estimate H1.  Linear H1 is **false**
 (note 39).  There is no separate `|J|`
 case.  The `|J| = 4` small-pair subcase is stronger
 (`R_bc=rad(ab)≤R`, note 28).  The `z=0` case is separate: `n=5` is
-open; linear H1_0 has the lower bound `1.86·10^8`, quadratic H1_0_2 is
-open
+open; linear H1_0 is **false** (note 42), quadratic H1_0_2 is open
 (note 38); `n≥6` descends to a subproblem of the no-small-pair core.
 
 ## 6. Status table

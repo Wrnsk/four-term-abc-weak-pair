@@ -20,9 +20,9 @@ T(H) = H / exp( (log H)^τ (log_2^* H)^α / D(H) ),
 
 where `log D(H) = o(log log H)` (or `D ≡ 1`).  The zero-sum pair
 `x_i+x_j=0` is **excluded**; for `n=5` the `z=0` case is open
-(linear H1_0 has the lower bound `1.86·10^8`; quadratic H1_0_2 is
-open; note 38), and for `n≥6` it descends to a subproblem of the open
-no-small-pair core (note 33).
+(linear H1_0 is **false**; quadratic H1_0_2 is open; note 42), and for
+`n≥6` it descends to a subproblem of the open no-small-pair core
+(note 33).
 
 The four-term case `n=4` is note 04; the summary concerns `n ≥ 5`.
 

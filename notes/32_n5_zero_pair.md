@@ -75,7 +75,7 @@ Thus the `n=5`, `z=0` case would follow from the auxiliary-radical
 estimate
 
 ```
-(H1_0)    rad(H(H±1)) ≤ C R       (linear; only a lower bound),
+(H1_0)    rad(H(H±1)) ≤ C R       (linear; false, note 42),
 (H1_0_2)  rad(H(H±1)) ≤ C R^2     (quadratic, open).
 ```
 
