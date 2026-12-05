@@ -79,6 +79,12 @@ estimate
 (H1_0_2)  rad(H(H±1)) ≤ C R^2     (quadratic, open).
 ```
 
+On the extremal family `(1,-1,H,-2^a,-3^b)` with
+`|2^a-3^b|>T(H)`, one has `R=6 rad(H)` and
+`Q_0=rad(H+1)/(36 rad(H))`; so `H1_0_2` is another uniform
+radical-ratio (URC-type) bound, not a routine auxiliary estimate.
+See `notes/50_z0_is_another_URC.md`.
+
 Note 35's family `(1,-1,2^k+1,-1,-2^k)` is a partition artifact: it
 has the nonzero small pair `(2^k+1,-2^k)` containing `H`, so the
 reduction uses that pair and the ratio is `1`.  Linear H1_0 is

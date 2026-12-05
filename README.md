@@ -277,6 +277,7 @@ This repository records:
       47_bounded_radH_impossible.md  -- bounded rad(H) infinite family impossible
       48_CRT_cannot_reach_threshold.md -- CRT size mismatch blocks rad(H)<=N^{1/2-d}
       49_W_monotonicity_proof.md     -- paper proof of the (W) monotonicity
+      50_z0_is_another_URC.md        -- z=0 H1_0_2 is another radical-ratio wall
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
