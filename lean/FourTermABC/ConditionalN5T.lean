@@ -19,7 +19,7 @@ namespace FourTermABC
 
 /-- Step-5 return from `c` to `H` for the weak pair condition. -/
 public theorem conditional_n5_log_T
-    {_a _b c H d R : ℕ} {τ C : ℝ}
+    {c H d R : ℕ} {τ C : ℝ}
     (hτ : 0 < τ) (hH : 1 < H) (hc : 0 < c) (hd : 0 < d) (hC : 0 < C)
     (hHcd : H ≤ c * d)
     (hdsmall : (d : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)))
