@@ -10,6 +10,31 @@ It records the corrected valid-pair statement, the Evertse linear
 failure, abc/Stewart conditional results, the CRT obstruction, and the
 `Q≥4335.13` record.
 
+## Formal conditional `n = 5` theorem
+
+The Lean development now contains a complete conditional `n = 5`
+theorem for the case `H` off the small pair
+(`lean/FourTermABC/N5Tuple.lean`, `conditional_n5_tuple`):
+
+```
+x₀+x₁+x₂+x₃+x₄ = 0,   pairwise coprime,
+H = maxAbs5 = |x₀|,   z = x₀+x₁+x₂,   z ≠ 0,   |z| < H,
+|z| ≤ T(H) = H/exp((log H)^τ sqrt(log_2^* H)),
+rad(z·x₀·(z-x₀)) ≤ R' = C₀ R²,
+MonotoneOn (Wscale τ) (Ici C₀)
+⇒ log H ≤ exp(C' F(R)).
+```
+
+The two large-`H` thresholds `C₀,C0 ≤ exp(Wexp τ H)` are explicit.
+This is **conditional** on H1_2 and on the monotonicity of
+`Wscale τ`; the latter is a paper-provable calculus lemma, frozen in
+Lean.  The `z=0` case is **not** covered.
+
+Lean status: `lake build` succeeds (6719 jobs), no `sorry`.  The chain
+is `N5Tuple` → `N5Five` → `N5Assembly` → `ConditionalN5T` →
+`ConditionalN5`/`ConditionalSingleton`; the only unproved axiom is
+`theorem_2_2`.
+
 ## What is this?
 
 Pasten and Sepúlveda-Manso (arXiv:2406.05083) proved the first unconditional
@@ -116,6 +141,8 @@ This repository records:
     (note 42).  The quadratic H1_2 is open and not refuted: the
     certified record is `Q≥4335.13` at `(a,b)=(300,180)` (note 42),
     and a finite `Q` does not refute an existential constant.
+    The case `H` off the small pair is formalized modulo H1_2 and the
+    `Wscale` monotonicity input (`N5Tuple.conditional_n5_tuple`).
 21. A **main-theorem summary** collecting the conditional `n≥5`
     theorem, the unconditional cases, the numerical records and the
     Lean status (`notes/31_main_theorem_summary.md`).
