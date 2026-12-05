@@ -176,7 +176,12 @@ because `u * d/du (Wexp τ u) → 0` for `τ < 1`.
 It also proves the simplification
 `u * WexpDeriv τ u = (log u)^(τ-1) *
 (τ sqrt(log log u) + 1/(2 sqrt(log log u)))`.
-The remaining scalar input is `u * WexpDeriv τ u < 1` for large `u`.  The only unproved
+
+**Frozen input (2026-12-06).**  The remaining scalar bound
+`u * WexpDeriv τ u < 1` for large `u` is not formalized.  The `n=5`
+assembly therefore keeps
+`MonotoneOn (Wscale τ) (Ici C)` (equivalently this scalar bound) as an
+explicit analytic hypothesis, alongside H1_2.  The only unproved
 **axiom** is `theorem_2_2`; there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
