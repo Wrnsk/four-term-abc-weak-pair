@@ -159,10 +159,16 @@ The analytic threshold `exists_logStar_two_sqrt_threshold` is now
 formalized with an explicit constant.  However, the power-saving route
 is **stronger** than the project's weak pair condition: for `τ < 1`,
 `T(H)=H/exp((log H)^τ sqrt(logStar H))` is much larger than
-`H^{1-η}`, so `|z| ≤ T(H)` does **not** imply `|z| ≤ H^{1-η}`.  The
-direct `(W)` transfer from `|z| ≤ T(H)` (with the two cases `c ≤ H`
-and `c > H`) remains open.  The only unproved **axiom** is
-`theorem_2_2`; there is no `sorry`.
+`H^{1-η}`, so `|z| ≤ T(H)` does **not** imply `|z| ≤ H^{1-η}`.
+
+The direct `(W)` transfer is reduced to the monotonicity of
+`Wscale τ u = u/exp(Wexp τ u)`:
+`W_of_small_pair_of_monotone` shows that the weak pair gives
+`a ≤ Wscale τ H / g`, and `H ≤ c` plus `Wscale τ` monotonicity gives
+`a ≤ Wscale τ c`, which is exactly `(W)`.  The remaining analytic goal
+is `MonotoneOn (Wscale τ) (Ici C)` for large `C`; this is plausible
+because `u * d/du (Wexp τ u) → 0` for `τ < 1`.  The only unproved
+**axiom** is `theorem_2_2`; there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
@@ -207,7 +213,10 @@ for what closing the last axiom (Theorem 2.2) would require.
 - [x] Analytic threshold `sqrt(log_2^* c) ≤ η (log c)^{1-τ}` for
       large `c`: `FourTermABC/N5W.lean`
       (`exists_logStar_two_sqrt_threshold`).
-- [ ] Direct `(W)` transfer from the weak pair condition `|z| ≤ T(H)`
-      (the power-saving route is a stronger, different hypothesis).
+- [x] Direct `(W)` reduction from `|z| ≤ T(H)` to monotonicity of
+      `Wscale τ`: `FourTermABC/N5W.lean`
+      (`W_of_small_pair_of_monotone`).
+- [ ] Eventual monotonicity `MonotoneOn (Wscale τ) (Ici C)`
+      (remaining `(W)` analytic input).
 - [ ] Assemble the `n=5` theorem from the tuple data and H1_2
       (radical bridge `rad(a*b*c) | R_bc^+` plus the comparison).

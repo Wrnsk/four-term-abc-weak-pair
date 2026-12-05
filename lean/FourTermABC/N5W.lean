@@ -198,4 +198,51 @@ public theorem exists_logStar_two_sqrt_threshold
     rw [hlogStar]
     exact hsqrt
 
+/-- The exponent appearing in `(W)`. -/
+public noncomputable def Wexp (τ u : ℝ) : ℝ :=
+  (Real.log u) ^ τ * Real.sqrt (logStar 2 u)
+
+/-- The `(W)` scale `u / exp(Wexp τ u)`. -/
+public noncomputable def Wscale (τ u : ℝ) : ℝ :=
+  u / Real.exp (Wexp τ u)
+
+/-- Direct `(W)` transfer from the weak pair condition, assuming only
+that `Wscale τ` is monotone beyond `C`.  The small pair gives
+`a ≤ Wscale τ H / g`, and `H ≤ c` plus monotonicity gives
+`Wscale τ H ≤ Wscale τ c`. -/
+public theorem W_of_small_pair_of_monotone
+    {a c g H z : ℕ} {τ C : ℝ}
+    (hg : 0 < g) (hHpos : 0 < H) (hHc : H ≤ c)
+    (hag : a * g ≤ z) (_hHcg : H ≤ c * g)
+    (hz : (z : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)))
+    (hC : C ≤ (H : ℝ))
+    (hmono : MonotoneOn (Wscale τ) (Set.Ici C)) :
+    (a : ℝ) ≤ (c : ℝ) / Real.exp (Wexp τ (c : ℝ)) := by
+  have hHposR : (0 : ℝ) < (H : ℝ) := by exact_mod_cast hHpos
+  have hgpos : (0 : ℝ) < (g : ℝ) := by exact_mod_cast hg
+  have hg1 : (1 : ℝ) ≤ (g : ℝ) := by exact_mod_cast hg
+  have hagR : (a : ℝ) * (g : ℝ) ≤ (z : ℝ) := by exact_mod_cast hag
+  have hz' : (z : ℝ) ≤ Wscale τ (H : ℝ) := by
+    dsimp [Wscale]
+    exact hz
+  have ha_le : (a : ℝ) ≤ Wscale τ (H : ℝ) / (g : ℝ) := by
+    rw [le_div_iff₀ hgpos]
+    calc
+      (a : ℝ) * (g : ℝ) ≤ (z : ℝ) := hagR
+      _ ≤ Wscale τ (H : ℝ) := hz'
+  have hWnonneg : 0 ≤ Wscale τ (H : ℝ) := by
+    dsimp [Wscale]
+    positivity
+  have hdiv_le : Wscale τ (H : ℝ) / (g : ℝ) ≤ Wscale τ (H : ℝ) := by
+    rw [div_le_iff₀ hgpos]
+    nlinarith [hWnonneg, hg1]
+  have hHc' : (H : ℝ) ≤ (c : ℝ) := by exact_mod_cast hHc
+  have hmono' : Wscale τ (H : ℝ) ≤ Wscale τ (c : ℝ) :=
+    hmono (by exact hC) (by exact le_trans hC hHc') hHc'
+  calc
+    (a : ℝ) ≤ Wscale τ (H : ℝ) / (g : ℝ) := ha_le
+    _ ≤ Wscale τ (H : ℝ) := hdiv_le
+    _ ≤ Wscale τ (c : ℝ) := hmono'
+    _ = (c : ℝ) / Real.exp (Wexp τ (c : ℝ)) := rfl
+
 end FourTermABC
