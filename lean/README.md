@@ -206,10 +206,11 @@ It also proves the simplification
 (τ sqrt(log log u) + 1/(2 sqrt(log log u)))`.
 
 **Frozen input (2026-12-06).**  The remaining scalar bound
-`u * WexpDeriv τ u < 1` for large `u` is not formalized.  The `n=5`
-assembly therefore keeps
-`MonotoneOn (Wscale τ) (Ici C)` (equivalently this scalar bound) as an
-explicit analytic hypothesis, alongside H1_2.  The only unproved
+`u * WexpDeriv τ u < 1` for large `u` is not formalized.  It is,
+however, **proved on paper** with explicit constants in
+`../notes/49_W_monotonicity_proof.md`.  The `n=5` assembly therefore
+keeps `MonotoneOn (Wscale τ) (Ici C)` as an explicit analytic
+hypothesis in Lean, alongside H1_2.  The only unproved
 **axiom** is `theorem_2_2`; there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
