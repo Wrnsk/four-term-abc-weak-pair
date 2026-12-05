@@ -5,7 +5,7 @@ for `n = 4` and `n ≥ 5`.
 
 **Companion repository:** the URC_valid radical-ratio dossier is
 [`Wrnsk/radical-ratio-2-3`](https://github.com/Wrnsk/radical-ratio-2-3),
-tag [`v0.1.4`](https://github.com/Wrnsk/radical-ratio-2-3/tree/v0.1.4).
+tag [`v0.1.5`](https://github.com/Wrnsk/radical-ratio-2-3/tree/v0.1.5).
 It records the corrected valid-pair statement, the Evertse linear
 failure, abc/Stewart conditional results, the CRT obstruction, and the
 `Q≥4335.13` record.
