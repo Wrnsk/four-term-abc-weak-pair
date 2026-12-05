@@ -116,4 +116,86 @@ public lemma power_saving_of_small_z
     exact hHpow_le'
   exact le_trans ha_le hHdiv
 
+/-- For `τ < 1` and `η > 0`, the threshold
+`sqrt(log_2^* c) ≤ η (log c)^{1-τ}` holds for all sufficiently large
+`c`.  The constant is explicit. -/
+public theorem exists_logStar_two_sqrt_threshold
+    {η τ : ℝ} (hη : 0 < η) (_hτ : 0 < τ) (hτ1 : τ < 1) :
+    ∃ C : ℝ, 1 < C ∧ ∀ c : ℝ, C ≤ c →
+      Real.sqrt (logStar 2 c) ≤ η * (Real.log c) ^ (1 - τ) := by
+  let δ : ℝ := 1 - τ
+  have hδ : 0 < δ := by dsimp [δ]; linarith
+  let D : ℝ := 1 / (η ^ 2 * δ)
+  have hD : 0 < D := by
+    dsimp [D]
+    positivity
+  let L0 : ℝ := max (Real.exp 1) (D ^ (1 / δ))
+  let C : ℝ := Real.exp L0
+  have hC1 : 1 < C := by
+    dsimp [C]
+    rw [Real.one_lt_exp_iff]
+    dsimp [L0]
+    exact lt_of_lt_of_le (Real.exp_pos 1) (le_max_left _ _)
+  refine ⟨C, hC1, ?_⟩
+  · intro c hc
+    have hcpos : 0 < c := lt_of_lt_of_le (lt_trans zero_lt_one hC1) hc
+    have hL0le : L0 ≤ Real.log c := by
+      have h := Real.log_le_log (Real.exp_pos L0) hc
+      simpa [C, Real.log_exp] using h
+    have hLge_e : Real.exp 1 ≤ Real.log c :=
+      le_trans (le_max_left _ _) hL0le
+    have hLge_D : D ^ (1 / δ) ≤ Real.log c :=
+      le_trans (le_max_right _ _) hL0le
+    have hLpos : 0 < Real.log c :=
+      lt_of_lt_of_le (Real.exp_pos 1) hLge_e
+    have hlogL_ge1 : 1 ≤ Real.log (Real.log c) := by
+      have h := Real.log_le_log (Real.exp_pos 1) hLge_e
+      simpa [Real.log_exp] using h
+    have hlogStar : logStar 2 c = Real.log (Real.log c) := by
+      rw [logStar_two]
+      exact max_eq_left hlogL_ge1
+    have hlog_bound : Real.log (Real.log c) ≤
+        (Real.log c) ^ δ / δ :=
+      Real.log_le_rpow_div hLpos.le hδ
+    have hDpow : D ≤ (Real.log c) ^ δ := by
+      have h1 : (D ^ (1 / δ)) ^ δ ≤ (Real.log c) ^ δ :=
+        Real.rpow_le_rpow (Real.rpow_nonneg hD.le _) hLge_D hδ.le
+      have h2 : (D ^ (δ⁻¹)) ^ δ = D :=
+        Real.rpow_inv_rpow hD.le hδ.ne'
+      have h1' : (D ^ (δ⁻¹)) ^ δ ≤ (Real.log c) ^ δ := by
+        simpa [one_div] using h1
+      simpa [h2] using h1'
+    have hcoef : 1 / δ ≤ η ^ 2 * (Real.log c) ^ δ := by
+      have hD' : D = 1 / (η ^ 2 * δ) := rfl
+      have hη2 : 0 < η ^ 2 := by positivity
+      have hden : 0 < η ^ 2 * δ := mul_pos hη2 hδ
+      have h1 : 1 / δ = η ^ 2 * D := by
+        rw [hD']
+        field_simp [hden.ne', hδ.ne']
+      rw [h1]
+      exact mul_le_mul_of_nonneg_left hDpow hη2.le
+    have hmain : Real.log (Real.log c) ≤
+        η ^ 2 * (Real.log c) ^ (2 * δ) := by
+      calc
+        Real.log (Real.log c) ≤ (Real.log c) ^ δ / δ := hlog_bound
+        _ = (1 / δ) * (Real.log c) ^ δ := by ring
+        _ ≤ (η ^ 2 * (Real.log c) ^ δ) * (Real.log c) ^ δ :=
+              mul_le_mul_of_nonneg_right hcoef
+                (Real.rpow_nonneg hLpos.le _)
+        _ = η ^ 2 * ((Real.log c) ^ δ * (Real.log c) ^ δ) := by ring
+        _ = η ^ 2 * (Real.log c) ^ (δ + δ) := by
+              rw [← Real.rpow_add hLpos]
+        _ = η ^ 2 * (Real.log c) ^ (2 * δ) := by ring_nf
+    have hsq : Real.log (Real.log c) ≤
+        (η * (Real.log c) ^ δ) ^ 2 := by
+      calc
+        Real.log (Real.log c) ≤ η ^ 2 * (Real.log c) ^ (2 * δ) := hmain
+        _ = (η * (Real.log c) ^ δ) ^ 2 := by
+              rw [show 2 * δ = δ + δ by ring, Real.rpow_add hLpos]
+              ring
+    have hsqrt := (Real.sqrt_le_left (by positivity :
+      (0 : ℝ) ≤ η * (Real.log c) ^ δ)).mpr hsq
+    rw [hlogStar]
+    exact hsqrt
+
 end FourTermABC

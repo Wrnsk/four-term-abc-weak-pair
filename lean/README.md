@@ -155,10 +155,14 @@ returns the small term `a = Z.natAbs` when `Z` is smaller than `X`.
 converts that power saving into the `(W)` hypothesis once
 `sqrt(log_2^* c) ≤ η (log c)^{1-τ}`.
 
-The remaining `(W)` input is the analytic threshold above (it holds
-for large `c` when `τ < 1`); this is the only unproved analytic
-hypothesis in the `n=5` chain besides the radical estimate H1_2.
-The only unproved **axiom** is `theorem_2_2`; there is no `sorry`.
+The analytic threshold `exists_logStar_two_sqrt_threshold` is now
+formalized with an explicit constant.  However, the power-saving route
+is **stronger** than the project's weak pair condition: for `τ < 1`,
+`T(H)=H/exp((log H)^τ sqrt(logStar H))` is much larger than
+`H^{1-η}`, so `|z| ≤ T(H)` does **not** imply `|z| ≤ H^{1-η}`.  The
+direct `(W)` transfer from `|z| ≤ T(H)` (with the two cases `c ≤ H`
+and `c > H`) remains open.  The only unproved **axiom** is
+`theorem_2_2`; there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
@@ -200,7 +204,10 @@ for what closing the last axiom (Theorem 2.2) would require.
       `FourTermABC/N5W.lean` (`power_saving_of_small_z`).
 - [x] Power saving implies `(W)` under the explicit threshold:
       `FourTermABC/N5W.lean` (`W_of_power_saving`).
-- [ ] Analytic threshold `sqrt(log_2^* c) ≤ η (log c)^{1-τ}` for
-      large `c` (remaining `(W)` input).
+- [x] Analytic threshold `sqrt(log_2^* c) ≤ η (log c)^{1-τ}` for
+      large `c`: `FourTermABC/N5W.lean`
+      (`exists_logStar_two_sqrt_threshold`).
+- [ ] Direct `(W)` transfer from the weak pair condition `|z| ≤ T(H)`
+      (the power-saving route is a stronger, different hypothesis).
 - [ ] Assemble the `n=5` theorem from the tuple data and H1_2
       (radical bridge `rad(a*b*c) | R_bc^+` plus the comparison).
