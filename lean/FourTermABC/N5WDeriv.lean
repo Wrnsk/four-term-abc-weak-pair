@@ -124,4 +124,28 @@ public lemma u_mul_WexpDeriv {τ u : ℝ} (hu : 0 < u)
   rw [← hpow]
   field_simp [hu.ne', hL.ne', hsqrt]
 
+/-- `Wexp τ` is monotone on `[C0,∞)` for `τ > 0`. -/
+public theorem Wexp_monotoneOn {τ : ℝ} (hτ : 0 < τ) :
+    MonotoneOn (Wexp τ) (Set.Ici C0) := by
+  intro u hu v hv huv
+  have hu0 : 0 < u := lt_of_lt_of_le zero_lt_one
+    (le_trans (le_of_lt one_lt_C0) hu)
+  have hv0 : 0 < v := lt_of_lt_of_le zero_lt_one
+    (le_trans (le_of_lt one_lt_C0) hv)
+  have hlog : Real.log u ≤ Real.log v := Real.log_le_log hu0 huv
+  have hlogu_pos : 0 < Real.log u :=
+    lt_trans zero_lt_one (one_lt_log_of_C0_le hu)
+  have hlogu_nonneg : 0 ≤ Real.log u := le_of_lt hlogu_pos
+  have hpow : (Real.log u) ^ τ ≤ (Real.log v) ^ τ :=
+    Real.rpow_le_rpow hlogu_nonneg hlog hτ.le
+  have hloglog : Real.log (Real.log u) ≤ Real.log (Real.log v) :=
+    Real.log_le_log hlogu_pos hlog
+  have hsqrt : Real.sqrt (Real.log (Real.log u)) ≤
+      Real.sqrt (Real.log (Real.log v)) :=
+    Real.sqrt_le_sqrt hloglog
+  rw [Wexp_eq_simple hu, Wexp_eq_simple hv]
+  have hlogv_nonneg : 0 ≤ Real.log v := le_trans hlogu_nonneg hlog
+  exact mul_le_mul hpow hsqrt (Real.sqrt_nonneg _)
+    (Real.rpow_nonneg hlogv_nonneg τ)
+
 end FourTermABC

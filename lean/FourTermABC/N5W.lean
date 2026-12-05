@@ -208,21 +208,21 @@ public theorem exists_logStar_two_sqrt_threshold
 @[expose] public noncomputable def Wscale (τ u : ℝ) : ℝ :=
   u / Real.exp (Wexp τ u)
 
-/-- Direct `(W)` transfer from the weak pair condition, assuming only
-that `Wscale τ` is monotone beyond `C`.  The small pair gives
-`a ≤ Wscale τ H / g`, and `H ≤ c` plus monotonicity gives
-`Wscale τ H ≤ Wscale τ c`. -/
+/-- Direct `(W)` transfer from the weak pair condition, with the
+correct `g > 1` handling.  The small pair gives
+`a ≤ Wscale τ H / g`; `H ≤ c*g` gives `H/g ≤ c`, and monotonicity of
+`Wscale τ` plus `Wexp τ (H/g) ≤ Wexp τ H` gives the result. -/
 public theorem W_of_small_pair_of_monotone
     {a c g H z : ℕ} {τ C : ℝ}
-    (hg : 0 < g) (hHpos : 0 < H) (hHc : H ≤ c)
-    (hag : a * g ≤ z) (_hHcg : H ≤ c * g)
+    (hg : 0 < g) (hHpos : 0 < H) (hHcg : H ≤ c * g)
+    (hag : a * g ≤ z)
     (hz : (z : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)))
-    (hC : C ≤ (H : ℝ))
+    (hE : Wexp τ ((H : ℝ) / (g : ℝ)) ≤ Wexp τ (H : ℝ))
+    (hC : C ≤ (H : ℝ) / (g : ℝ))
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C)) :
     (a : ℝ) ≤ (c : ℝ) / Real.exp (Wexp τ (c : ℝ)) := by
   have hHposR : (0 : ℝ) < (H : ℝ) := by exact_mod_cast hHpos
   have hgpos : (0 : ℝ) < (g : ℝ) := by exact_mod_cast hg
-  have hg1 : (1 : ℝ) ≤ (g : ℝ) := by exact_mod_cast hg
   have hagR : (a : ℝ) * (g : ℝ) ≤ (z : ℝ) := by exact_mod_cast hag
   have hz' : (z : ℝ) ≤ Wscale τ (H : ℝ) := by
     dsimp [Wscale]
@@ -232,18 +232,26 @@ public theorem W_of_small_pair_of_monotone
     calc
       (a : ℝ) * (g : ℝ) ≤ (z : ℝ) := hagR
       _ ≤ Wscale τ (H : ℝ) := hz'
-  have hWnonneg : 0 ≤ Wscale τ (H : ℝ) := by
-    dsimp [Wscale]
-    positivity
-  have hdiv_le : Wscale τ (H : ℝ) / (g : ℝ) ≤ Wscale τ (H : ℝ) := by
+  have hHcgR : (H : ℝ) ≤ (c : ℝ) * (g : ℝ) := by exact_mod_cast hHcg
+  have hHdivc : (H : ℝ) / (g : ℝ) ≤ (c : ℝ) := by
     rw [div_le_iff₀ hgpos]
-    nlinarith [hWnonneg, hg1]
-  have hHc' : (H : ℝ) ≤ (c : ℝ) := by exact_mod_cast hHc
-  have hmono' : Wscale τ (H : ℝ) ≤ Wscale τ (c : ℝ) :=
-    hmono (by exact hC) (by exact le_trans hC hHc') hHc'
+    exact hHcgR
+  have hWdiv : Wscale τ (H : ℝ) / (g : ℝ) ≤
+      Wscale τ ((H : ℝ) / (g : ℝ)) := by
+    have hnum : Wscale τ (H : ℝ) / (g : ℝ) =
+        ((H : ℝ) / (g : ℝ)) / Real.exp (Wexp τ (H : ℝ)) := by
+      unfold Wscale
+      field_simp [hgpos.ne']
+    rw [hnum]
+    dsimp [Wscale]
+    have hexp : Real.exp (Wexp τ ((H : ℝ) / (g : ℝ))) ≤
+        Real.exp (Wexp τ (H : ℝ)) := Real.exp_le_exp.mpr hE
+    gcongr
+  have hmono' : Wscale τ ((H : ℝ) / (g : ℝ)) ≤ Wscale τ (c : ℝ) :=
+    hmono (by exact hC) (by exact le_trans hC hHdivc) hHdivc
   calc
     (a : ℝ) ≤ Wscale τ (H : ℝ) / (g : ℝ) := ha_le
-    _ ≤ Wscale τ (H : ℝ) := hdiv_le
+    _ ≤ Wscale τ ((H : ℝ) / (g : ℝ)) := hWdiv
     _ ≤ Wscale τ (c : ℝ) := hmono'
     _ = (c : ℝ) / Real.exp (Wexp τ (c : ℝ)) := rfl
 
