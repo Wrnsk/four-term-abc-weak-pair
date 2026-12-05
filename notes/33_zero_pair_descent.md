@@ -73,6 +73,6 @@ uncovered one.
 - If it has only a zero pair: it descends to a no-small-pair core;
   this is a one-way reduction to a subproblem, not an equivalence.
 - `z=0` is a classification, not a new combinatorial case.
-- `n=5`, `z=0` is not closed by Theorem 2.2 alone; linear H1_0 only has
-  a lower bound (note 38), and quadratic H1_0_2 is open (note 39), so
-  the case is open (note 32).
+- `n=5`, `z=0` is not closed by Theorem 2.2 alone; linear H1_0 is
+  **false** (note 42), and quadratic H1_0_2 is open (note 39), so the
+  case is open (note 32).

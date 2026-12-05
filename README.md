@@ -231,13 +231,13 @@ This repository records:
       29_general_J_reduction.md      -- every n>=5: one small-singleton triple
       30_conditional_n_ge_5.md       -- conditional n>=5 theorem (H1_2: R_bc<=C R^2)
       31_main_theorem_summary.md     -- summary: conditional theorem and status
-      32_n5_zero_pair.md             -- n=5 zero pair: H1_0 lower bound
+      32_n5_zero_pair.md             -- n=5 zero pair: H1_0 false; H1_0_2 open
       33_zero_pair_descent.md        -- zero-pair descent to no-small-pair core
       34_F_comparison.md             -- proof of F(CR)<=C1(C)F(R)
       35_H1_0_failure.md             -- partition caution for H1_0
       36_H1_failure.md               -- partition caution for H1
-      37_H1_valid_failure.md         -- H1 lower bound: valid H-off-pair family
-      38_H1_0_valid_failure.md       -- H1_0 lower bound: valid zero-pair family
+      37_H1_valid_failure.md         -- H1 false: valid H-off-pair family
+      38_H1_0_valid_failure.md       -- H1_0 false: valid zero-pair family
       39_F_quadratic_comparison.md   -- F(CR^2)<=C2(C)F(R); H1_2 sufficient
       40_H1_2_obstruction.md         -- H1_2 is a uniform S-unit/radical problem
       41_status_and_next.md          -- decision-oriented status/map

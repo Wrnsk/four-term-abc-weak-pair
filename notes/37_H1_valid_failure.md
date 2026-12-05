@@ -74,7 +74,7 @@ For `a=30`, `H` is off all small pairs and the H1 quotient is
   `Q≥4335.13` at `(a,b)=(300,180)` (note 42); a finite `Q` does not
   refute an existential constant, and `K>2` alone is not a refutation
   (note 39).
-- H1_0 (`n=5,z=0`) has a similar large lower bound from note 38; it is
-  not refuted, and its quadratic H1_0_2 is open.
+- H1_0 (`n=5,z=0`) is also **false** (note 42); its quadratic H1_0_2
+  is open.
 
 This is the valid counterpart of note 36's caution.
