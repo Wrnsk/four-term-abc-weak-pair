@@ -18,6 +18,7 @@ public import FourTermABC.N5Triple
 public import FourTermABC.N5W
 public import FourTermABC.N5WDeriv
 public import FourTermABC.N5Assembly
+public import FourTermABC.N5Five
 public import FourTermABC.ConditionalN5
 public import FourTermABC.ConditionalN5T
 public import FourTermABC.ConditionalN5Quadratic
