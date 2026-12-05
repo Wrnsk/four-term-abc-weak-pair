@@ -125,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6675 jobs) with Lean
+The project compiles: `lake build` succeeds (6677 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -144,9 +144,21 @@ the combined `(α, D)` `main_bound_uniform_alpha_D` /
 note 20's power-saving lemma.  The `n = 5` interfaces
 (`ConditionalN5.lean`) make the `(W)` transfer, the comparison
 `F R' ≤ c1 * F R`, and the link `H ≤ c*d`, `d ≤ H^{1-η}` explicit
-hypotheses.  The only unproved **axiom** is `theorem_2_2` (Theorem 2.2
-of Pasten–Sepúlveda-Manso); these three inputs are unproved hypotheses,
-not axioms.  There is no `sorry`.
+hypotheses.
+
+The first two arithmetic inputs are now formalized:
+`N5Triple.exists_abc_rad_dvd_coprime_H_le` gives `H ≤ c*d` and
+`d ≤ |z|` for the divided triple, and `N5Triple.exists_abc_small_Z`
+returns the small term `a = Z.natAbs` when `Z` is smaller than `X`.
+`N5W.power_saving_of_small_z` derives `a ≤ c^{1-η}` from
+`a*g ≤ z`, `H ≤ c*g`, `z ≤ H^{1-η}`, and `N5W.W_of_power_saving`
+converts that power saving into the `(W)` hypothesis once
+`sqrt(log_2^* c) ≤ η (log c)^{1-τ}`.
+
+The remaining `(W)` input is the analytic threshold above (it holds
+for large `c` when `τ < 1`); this is the only unproved analytic
+hypothesis in the `n=5` chain besides the radical estimate H1_2.
+The only unproved **axiom** is `theorem_2_2`; there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so
@@ -181,3 +193,14 @@ for what closing the last axiom (Theorem 2.2) would require.
       `FourTermABC/Corollary2.lean` (`corollary2`).
 - [x] Uniform forms: `FourTermABC/Uniform.lean`
       (`main_bound_uniform`, `corollary2_uniform`).
+- [x] `H ≤ c*d` and `d ≤ |z|` for the divided `n=5` triple:
+      `FourTermABC/N5Triple.lean`
+      (`exists_abc_rad_dvd_coprime_H_le`, `exists_abc_small_Z`).
+- [x] Power saving `a ≤ c^{1-η}` from `z ≤ H^{1-η}`:
+      `FourTermABC/N5W.lean` (`power_saving_of_small_z`).
+- [x] Power saving implies `(W)` under the explicit threshold:
+      `FourTermABC/N5W.lean` (`W_of_power_saving`).
+- [ ] Analytic threshold `sqrt(log_2^* c) ≤ η (log c)^{1-τ}` for
+      large `c` (remaining `(W)` input).
+- [ ] Assemble the `n=5` theorem from the tuple data and H1_2
+      (radical bridge `rad(a*b*c) | R_bc^+` plus the comparison).

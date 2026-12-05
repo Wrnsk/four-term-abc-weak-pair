@@ -15,6 +15,7 @@ public import FourTermABC.Main
 public import FourTermABC.ConditionalSingleton
 public import FourTermABC.N5Basic
 public import FourTermABC.N5Triple
+public import FourTermABC.N5W
 public import FourTermABC.ConditionalN5
 public import FourTermABC.ConditionalN5Quadratic
 public import FourTermABC.Corollary2

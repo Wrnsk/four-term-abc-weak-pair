@@ -206,4 +206,88 @@ public theorem exists_abc_rad_dvd_coprime
     · apply rad_dvd_of_natAbs_prod
       rw [Int.natAbs_mul, Int.natAbs_mul]
 
+/-- Stage 5a with the missing `H ≤ c * d` arithmetic: for a zero-sum
+triple `z + x + w = 0` (represented as `-Z + X + Y = 0` after dividing
+by `d = gcd(z,x)`), the absolute value of the distinguished term `x` is
+at most `c * d`, where `c` is the maximum of the divided triple. -/
+public theorem exists_abc_rad_dvd_coprime_H_le
+    (z x : ℤ) (hz : z ≠ 0) (hx : x ≠ 0) (hne : z ≠ x) :
+    ∃ a b c g : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b = c ∧
+      Nat.Coprime a b ∧ Nat.Coprime a c ∧ Nat.Coprime b c ∧
+      rad ((a * b * c : ℕ) : ℤ) ∣ rad (z * x * (z - x)) ∧
+      x.natAbs ≤ c * g ∧ g ≤ z.natAbs := by
+  obtain ⟨Z, X, Y, hZ, hX, hY, hsum, hZX, hZY, hXY,
+    g, hg, hz_eq, hx_eq, hzx_eq⟩ :=
+    exists_coprime_triple z x hz hx hne
+  obtain ⟨a, b, c, ha, hb, hc, hab, hc_eq, hcop_ab, hcop_ac, hcop_bc,
+    hrad⟩ :=
+    exists_abc_rad_dvd_coprime Z X Y hsum hZ hX hY hXY hZY hZX
+  have hdvd_int : (Z * X * Y) ∣ (z * x * (z - x)) := by
+    refine ⟨(g : ℤ) ^ 3, ?_⟩
+    rw [hzx_eq, hz_eq, hx_eq]
+    ring
+  have hdvd_nat : (Z * X * Y).natAbs ∣ (z * x * (z - x)).natAbs :=
+    Int.natAbs_dvd_natAbs.mpr hdvd_int
+  have hne_nat : (z * x * (z - x)).natAbs ≠ 0 := by
+    apply Int.natAbs_ne_zero.mpr
+    exact mul_ne_zero (mul_ne_zero hz hx) (sub_ne_zero.mpr hne)
+  have hrad_dvd : rad (((Z * X * Y).natAbs : ℕ) : ℤ) ∣
+      rad (((z * x * (z - x)).natAbs : ℕ) : ℤ) :=
+    rad_nat_dvd_rad_nat hdvd_nat hne_nat
+  rw [rad_natAbs, rad_natAbs] at hrad_dvd
+  have hxabs : x.natAbs = X.natAbs * g := by
+    rw [hx_eq, Int.natAbs_mul, Int.natAbs_natCast]
+  have hXle : X.natAbs ≤ c := by
+    rw [hc_eq]
+    omega
+  have hgle : g ≤ z.natAbs := by
+    rw [hz_eq, Int.natAbs_mul, Int.natAbs_natCast]
+    exact Nat.le_mul_of_pos_left g (Int.natAbs_pos.mpr hZ)
+  refine ⟨a, b, c, g, ha, hb, hc, hab, hcop_ab, hcop_ac, hcop_bc,
+    dvd_trans hrad hrad_dvd, ?_, hgle⟩
+  rw [hxabs]
+  exact Nat.mul_le_mul_right g hXle
+
+/-- Variant of `exists_abc_rad_dvd_coprime` where the distinguished
+term `Z` is known to be smaller than `X`; then the returned small term
+`a` is exactly `Z.natAbs`.  This is the form needed for the
+power-saving/W transfer. -/
+public theorem exists_abc_small_Z
+    (Z X Y : ℤ) (hsum : -Z + X + Y = 0)
+    (hZ : Z ≠ 0) (hX : X ≠ 0) (hY : Y ≠ 0)
+    (hXY : IsCoprime X Y) (hZY : IsCoprime Z Y) (hZX : IsCoprime Z X)
+    (hZXlt : Z.natAbs < X.natAbs) :
+    ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a + b = c ∧
+      c = max (max Z.natAbs X.natAbs) Y.natAbs ∧
+      Nat.Coprime a b ∧ Nat.Coprime a c ∧ Nat.Coprime b c ∧
+      rad ((a * b * c : ℕ) : ℤ) ∣ rad (Z * X * Y) ∧
+      a = Z.natAbs := by
+  have hXYn : Nat.Coprime X.natAbs Y.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp hXY
+  have hZYn : Nat.Coprime Z.natAbs Y.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp hZY
+  have hZXn : Nat.Coprime Z.natAbs X.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp hZX
+  rcases natAbs_eq_add_of_add_eq_zero hsum with h | h | h
+  · omega
+  · refine ⟨Z.natAbs, Y.natAbs, X.natAbs, ?_, ?_, ?_, ?_, ?_,
+      hZYn, hZXn, hXYn.symm, ?_, rfl⟩
+    · exact Int.natAbs_pos.mpr hZ
+    · exact Int.natAbs_pos.mpr hY
+    · exact Int.natAbs_pos.mpr hX
+    · omega
+    · omega
+    · apply rad_dvd_of_natAbs_prod
+      rw [Int.natAbs_mul, Int.natAbs_mul]
+      ring
+  · refine ⟨Z.natAbs, X.natAbs, Y.natAbs, ?_, ?_, ?_, ?_, ?_,
+      hZXn, hZYn, hXYn, ?_, rfl⟩
+    · exact Int.natAbs_pos.mpr hZ
+    · exact Int.natAbs_pos.mpr hX
+    · exact Int.natAbs_pos.mpr hY
+    · omega
+    · omega
+    · apply rad_dvd_of_natAbs_prod
+      rw [Int.natAbs_mul, Int.natAbs_mul]
+
 end FourTermABC
