@@ -125,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6717 jobs) with Lean
+The project compiles: `lake build` succeeds (6719 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -165,7 +165,13 @@ the weak pair condition on `Z`, H1_2 in the form
 `g = gcd(z,x₀)`, uses `small_after_division`,
 `exp_Wexp_le_of_g_small`, and `logH_bound_of_X_lower` to derive
 `log H ≤ exp(C F R)` from the pair data.  The five-term tuple only
-enters through `z = x₀+x₁+x₂`; the wrapper is at the pair level.
+enters through `z = x₀+x₁+x₂`.
+
+`N5Tuple.conditional_n5_tuple` is the final five-term wrapper:
+`H = maxAbs5`, `z = x₀+x₁+x₂`, and it calls
+`conditional_n5_pair`.  This completes the formal conditional `n=5`
+case with `H` off the small pair, modulo the explicit inputs H1_2,
+`MonotoneOn (Wscale τ)`, and the two large-`H` thresholds.
 
 The first two arithmetic inputs are now formalized:
 `N5Triple.exists_abc_rad_dvd_coprime_H_le` gives `H ≤ c*d` and
@@ -263,5 +269,5 @@ for what closing the last axiom (Theorem 2.2) would require.
       `FourTermABC/N5Assembly.lean` (`conditional_n5_triple`).
 - [x] Small-pair wrapper (division by `g = gcd(z,x₀)`):
       `FourTermABC/N5Five.lean` (`conditional_n5_pair`).
-- [ ] Five-term tuple wrapper: define `H = maxAbs5`, `z = x₀+x₁+x₂`
-      and instantiate `conditional_n5_pair`.
+- [x] Five-term tuple wrapper: `FourTermABC/N5Tuple.lean`
+      (`conditional_n5_tuple`).
