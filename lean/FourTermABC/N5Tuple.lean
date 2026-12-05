@@ -13,9 +13,13 @@ public import FourTermABC.N5Basic
 
 namespace FourTermABC
 
-/-- Conditional `n = 5` bound for a five-term tuple with a small
-nonzero pair sum `z = x₀+x₁+x₂`. -/
-public theorem conditional_n5_tuple
+/-- **Per-instance** conditional `n = 5` bound for a five-term tuple
+with a small nonzero pair sum `z = x₀+x₁+x₂`.
+
+This is *not* the paper's uniform theorem: the constant `C'` is
+quantified after the tuple, and `R` is a free parameter.  See
+`notes/51_lean_audit_findings.md`. -/
+public theorem conditional_n5_tuple_per_instance
     (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H R R' : ℕ) {τ C₀ : ℝ}
     (hτ0 : 0 < τ)
     (_hsum : x₀ + x₁ + x₂ + x₃ + x₄ = 0)

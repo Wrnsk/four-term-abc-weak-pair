@@ -13,7 +13,8 @@ failure, abc/Stewart conditional results, the CRT obstruction, and the
 ## Formal conditional wrapper (`H` off the small pair)
 
 The Lean development contains a verified wrapper
-(`lean/FourTermABC/N5Tuple.lean`, `conditional_n5_tuple`), but it is
+(`lean/FourTermABC/N5Tuple.lean`,
+`conditional_n5_tuple_per_instance`), but it is
 **not yet the paper's conditional `n=5` theorem under H1_2**.  Its
 actual shape is:
 
@@ -160,7 +161,8 @@ This repository records:
     certified record is `Q≥4335.13` at `(a,b)=(300,180)` (note 42),
     and a finite `Q` does not refute an existential constant.
     The case `H` off the small pair is formalized modulo H1_2 and the
-    `Wscale` monotonicity input (`N5Tuple.conditional_n5_tuple`).
+    `Wscale` monotonicity input
+    (`N5Tuple.conditional_n5_tuple_per_instance`).
 21. A **main-theorem summary** collecting the conditional `n≥5`
     theorem, the unconditional cases, the numerical records and the
     Lean status (`notes/31_main_theorem_summary.md`).
