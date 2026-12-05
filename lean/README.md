@@ -173,12 +173,13 @@ enters through `z = x₀+x₁+x₂`.
 
 **Audit caveat (note 51).**  The formal statement is a per-instance
 wrapper, not the paper's uniform conditional theorem: `C'` is
-quantified after the tuple, the radical hypothesis is the stronger
-three-factor `rad(z·x₀·(z-x₀))` rather than H1_2, `R` is not tied to
-the tuple radical, and the five-term hypotheses are unused.  Only the
-`H`-off-pair, `z≠0` case is covered.  The proof term is sound (no
-`sorry`, only `theorem_2_2`), but the statement needs the repairs
-listed in `../notes/51_lean_audit_findings.md`.
+quantified after the tuple, `R` is not tied to the tuple radical, and
+the five-term hypotheses are unused.  Only the `H`-off-pair, `z≠0`
+case is covered.  The radical hypothesis is now the two-factor
+`rad(x₀·(z-x₀))` (the earlier three-factor form was repaired).  The
+proof term is sound (no `sorry`, only `theorem_2_2`), but the uniform
+constant and the remaining statement repairs are listed in
+`../notes/51_lean_audit_findings.md`.
 
 The first two arithmetic inputs are now formalized:
 `N5Triple.exists_abc_rad_dvd_coprime_H_le` gives `H ≤ c*d` and

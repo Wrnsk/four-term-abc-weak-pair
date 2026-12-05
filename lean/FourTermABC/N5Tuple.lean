@@ -30,7 +30,7 @@ public theorem conditional_n5_tuple
     (hsmall_lt : z.natAbs < H)
     (hR2 : 2 ≤ R) (hC₀ : 1 ≤ C₀)
     (hR'eq : (R' : ℝ) = C₀ * (R : ℝ) ^ 2)
-    (hH1 : rad (z * x₀ * (z - x₀)) ≤ R')
+    (hH1 : rad (x₀ * (z - x₀)) ≤ R')
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))
     (hC₀exp : C₀ ≤ Real.exp (Wexp τ (H : ℝ)))
     (hC0exp : C0 ≤ Real.exp (Wexp τ (H : ℝ))) :

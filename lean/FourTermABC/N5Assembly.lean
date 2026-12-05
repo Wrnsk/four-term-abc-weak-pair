@@ -36,7 +36,7 @@ public theorem conditional_n5_triple
       (X.natAbs : ℝ) / Real.exp (Wexp τ (X.natAbs : ℝ)))
     (hR2 : 2 ≤ R) (hC₀ : 1 ≤ C₀)
     (hR'eq : (R' : ℝ) = C₀ * (R : ℝ) ^ 2)
-    (hH1 : rad (Z * X * Y) ≤ R')
+    (hH1 : rad (X * Y) ≤ R')
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))
     (hC₀H : C₀ ≤ (X.natAbs : ℝ))
     (hd1 : (1 : ℝ) ≤ (X.natAbs : ℝ) /
@@ -44,7 +44,7 @@ public theorem conditional_n5_triple
     ∃ C' : ℝ, 0 < C' ∧
       Real.log (X.natAbs : ℝ) ≤ Real.exp (C' * F (R : ℝ)) := by
   obtain ⟨a, b, c, ha, hb, hc, hab, hc_max,
-    hcop_ab, hcop_ac, hcop_bc, hrad_dvd, ha_eq⟩ :=
+    hcop_ab, hcop_ac, hcop_bc, hrad_dvd, hbc_eq, ha_eq⟩ :=
     exists_abc_small_Z Z X Y hsum hZ hX hY hXY hZY hZX hZXlt
   have hXle_c : X.natAbs ≤ c := by
     rw [hc_max]
@@ -69,16 +69,21 @@ public theorem conditional_n5_triple
       Real.exp ((Real.log (c : ℝ)) ^ τ *
         Real.sqrt (logStar 2 (c : ℝ))) := by
     simpa [Wexp] using hW
-  have hrad_abc : rad ((a * b * c : ℕ) : ℤ) ≤ R' :=
-    le_trans (Nat.le_of_dvd (rad_pos (Z * X * Y)) hrad_dvd) hH1
+  have hbc_rad : rad ((b * c : ℕ) : ℤ) = rad (X * Y) := by
+    have h1 : ((b * c : ℕ) : ℤ) = (((X * Y).natAbs : ℕ) : ℤ) := by
+      rw [hbc_eq, Int.natAbs_mul]
+    rw [h1, rad_natAbs]
+  have hrad_bc : rad ((b * c : ℕ) : ℤ) ≤ R' := by
+    rw [hbc_rad]
+    exact hH1
   have hR2real : (2 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR2
   have hR'2real : (2 : ℝ) ≤ (R' : ℝ) := by
     rw [hR'eq]
     nlinarith [hC₀, hR2real, sq_nonneg ((R : ℝ) - 1)]
   have hR'2 : 2 ≤ R' := by exact_mod_cast hR'2real
   obtain ⟨C₁, hC₁, hlogc⟩ :=
-    conditional_triple_bound_rad a b c R' hτ0 hR'2 ha hb hc hc1
-      hcop_ab hcop_ac hcop_bc hab hW' hrad_abc
+    conditional_triple_bound a b c R' hτ0 hR'2 ha hb hc hc1
+      hcop_ab hcop_ac hcop_bc hab hW' hrad_bc
   have hF : F (R' : ℝ) ≤ C2 C₀ * F (R : ℝ) := by
     rw [hR'eq]
     exact F_quadratic_comparison hC₀ hR2real

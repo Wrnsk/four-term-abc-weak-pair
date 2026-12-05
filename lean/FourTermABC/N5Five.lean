@@ -69,7 +69,7 @@ public theorem conditional_n5_pair
     (hsmall_lt : z.natAbs < H)
     (hR2 : 2 ≤ R) (hC₀ : 1 ≤ C₀)
     (hR'eq : (R' : ℝ) = C₀ * (R : ℝ) ^ 2)
-    (hH1 : rad (z * x₀ * (z - x₀)) ≤ R')
+    (hH1 : rad (x₀ * (z - x₀)) ≤ R')
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))
     (hC₀exp : C₀ ≤ Real.exp (Wexp τ (H : ℝ)))
     (hC0exp : C0 ≤ Real.exp (Wexp τ (H : ℝ))) :
@@ -127,8 +127,19 @@ public theorem conditional_n5_pair
     have h := rad_nat_dvd_rad_nat hdvd_nat hne_nat
     rw [rad_natAbs, rad_natAbs] at h
     exact h
-  have hH1' : rad (Z * X * Y) ≤ R' :=
-    le_trans (Nat.le_of_dvd (rad_pos (z * x₀ * (z - x₀))) hrad_dvd) hH1
+  have hH1XY : rad (X * Y) ≤ R' := by
+    have hdvd_int : (X * Y) ∣ (x₀ * (z - x₀)) := by
+      refine ⟨(g : ℤ) ^ 2, ?_⟩
+      rw [hzx_eq, hx_eq]
+      ring
+    have hdvd_nat : (X * Y).natAbs ∣ (x₀ * (z - x₀)).natAbs :=
+      Int.natAbs_dvd_natAbs.mpr hdvd_int
+    have hne_nat : (x₀ * (z - x₀)).natAbs ≠ 0 := by
+      apply Int.natAbs_ne_zero.mpr
+      exact mul_ne_zero hx₀ (sub_ne_zero.mpr hne)
+    have h := rad_nat_dvd_rad_nat hdvd_nat hne_nat
+    rw [rad_natAbs, rad_natAbs] at h
+    exact le_trans (Nat.le_of_dvd (rad_pos (x₀ * (z - x₀))) h) hH1
   have hlogX_ge : Wexp τ (H : ℝ) ≤ Real.log (X.natAbs : ℝ) := by
     have h := Real.log_le_log (Real.exp_pos _) hExpH_le_X
     simpa [Real.log_exp] using h
@@ -149,7 +160,7 @@ public theorem conditional_n5_pair
     exact_mod_cast h1
   obtain ⟨C₁, hC₁, hboundX⟩ :=
     conditional_n5_triple Z X Y R R' hτ0 hXgt1 hsum hZ hX hY
-      hXY hZY hZX hzx hsmall_Z hR2 hC₀ hR'eq hH1' hmono hC₀X hd1
+      hXY hZY hZX hzx hsmall_Z hR2 hC₀ hR'eq hH1XY hmono hC₀X hd1
   exact logH_bound_of_X_lower hτ0 hHgt1 hC₁ hExpH_le_X hboundX
 
 end FourTermABC
