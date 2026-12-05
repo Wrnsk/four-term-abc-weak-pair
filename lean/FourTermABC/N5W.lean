@@ -6,6 +6,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic
 
 /-!
@@ -244,5 +246,19 @@ public theorem W_of_small_pair_of_monotone
     _ ≤ Wscale τ (H : ℝ) := hdiv_le
     _ ≤ Wscale τ (c : ℝ) := hmono'
     _ = (c : ℝ) / Real.exp (Wexp τ (c : ℝ)) := rfl
+
+/-- Package the derivative criterion for `Wscale`: continuity on `[C,∞)`
+and positive derivative on `(C,∞)` imply monotonicity on `[C,∞)`. -/
+public theorem Wscale_monotone_of_deriv_pos
+    {τ C : ℝ}
+    (hcont : ContinuousOn (Wscale τ) (Set.Ici C))
+    (hderiv : ∀ u ∈ Set.Ioi C, 0 < deriv (Wscale τ) u) :
+    MonotoneOn (Wscale τ) (Set.Ici C) := by
+  have hmono : StrictMonoOn (Wscale τ) (Set.Ici C) :=
+    strictMonoOn_of_deriv_pos (convex_Ici C) hcont (by
+      intro u hu
+      rw [interior_Ici] at hu
+      exact hderiv u hu)
+  exact hmono.monotoneOn
 
 end FourTermABC
