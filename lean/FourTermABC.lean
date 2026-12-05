@@ -22,6 +22,7 @@ public import FourTermABC.N5Five
 public import FourTermABC.N5Tuple
 public import FourTermABC.ConditionalN5
 public import FourTermABC.ConditionalN5T
+public import FourTermABC.ConditionalTripleUniform
 public import FourTermABC.ConditionalN5Quadratic
 public import FourTermABC.Corollary2
 public import FourTermABC.Uniform
