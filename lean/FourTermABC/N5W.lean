@@ -269,4 +269,50 @@ public theorem Wscale_monotone_of_deriv_pos
       exact hderiv u hu)
   exact hmono.monotoneOn
 
+/-- Transfer the weak pair condition through division by `g`:
+if `z = Z*g`, `x = X*g`, then the smallness of `z` relative to `x`
+implies the smallness of `Z` relative to `X`. -/
+public lemma small_after_division
+    {z x Z X : ℤ} {g : ℕ} {τ : ℝ}
+    (hg : 0 < g)
+    (hz : z = Z * (g : ℤ)) (hx : x = X * (g : ℤ))
+    (hsmall : (z.natAbs : ℝ) ≤
+      (x.natAbs : ℝ) / Real.exp (Wexp τ (x.natAbs : ℝ)))
+    (hE : Wexp τ (X.natAbs : ℝ) ≤ Wexp τ (x.natAbs : ℝ)) :
+    (Z.natAbs : ℝ) ≤
+      (X.natAbs : ℝ) / Real.exp (Wexp τ (X.natAbs : ℝ)) := by
+  have hgpos : (0 : ℝ) < (g : ℝ) := by exact_mod_cast hg
+  have hzabs : (z.natAbs : ℝ) = (Z.natAbs : ℝ) * (g : ℝ) := by
+    rw [hz, Int.natAbs_mul, Int.natAbs_natCast]
+    push_cast
+    ring
+  have hxabs : (x.natAbs : ℝ) = (X.natAbs : ℝ) * (g : ℝ) := by
+    rw [hx, Int.natAbs_mul, Int.natAbs_natCast]
+    push_cast
+    ring
+  have hsmall' : (Z.natAbs : ℝ) * (g : ℝ) ≤
+      ((X.natAbs : ℝ) * (g : ℝ)) /
+        Real.exp (Wexp τ (x.natAbs : ℝ)) := by
+    simpa [hzabs, hxabs] using hsmall
+  have hexp : 0 < Real.exp (Wexp τ (x.natAbs : ℝ)) := Real.exp_pos _
+  have hdiv : (Z.natAbs : ℝ) ≤
+      (X.natAbs : ℝ) / Real.exp (Wexp τ (x.natAbs : ℝ)) := by
+    rw [le_div_iff₀ hexp] at hsmall' ⊢
+    have h' : ((Z.natAbs : ℝ) *
+        Real.exp (Wexp τ (x.natAbs : ℝ))) * (g : ℝ) ≤
+        (X.natAbs : ℝ) * (g : ℝ) := by
+      calc
+        ((Z.natAbs : ℝ) * Real.exp (Wexp τ (x.natAbs : ℝ))) * (g : ℝ) =
+            ((Z.natAbs : ℝ) * (g : ℝ)) *
+              Real.exp (Wexp τ (x.natAbs : ℝ)) := by ring
+        _ ≤ (X.natAbs : ℝ) * (g : ℝ) := hsmall'
+    exact le_of_mul_le_mul_right h' hgpos
+  have hexp_le : Real.exp (Wexp τ (X.natAbs : ℝ)) ≤
+      Real.exp (Wexp τ (x.natAbs : ℝ)) := Real.exp_le_exp.mpr hE
+  calc
+    (Z.natAbs : ℝ) ≤
+        (X.natAbs : ℝ) / Real.exp (Wexp τ (x.natAbs : ℝ)) := hdiv
+    _ ≤ (X.natAbs : ℝ) / Real.exp (Wexp τ (X.natAbs : ℝ)) := by
+      gcongr
+
 end FourTermABC
