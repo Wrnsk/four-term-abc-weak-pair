@@ -20,7 +20,9 @@ L₀ = max( e, 2^{1/δ}, (8τ/δ)^{2/δ} ),
 C  = max( e^e, exp(L₀) ).
 ```
 
-For `u ≥ C`, put `L = log u ≥ L₀ ≥ e`.  Then
+Enlarge `C` once more, if necessary, so that `exp(E(C)) ≥ C`;
+this is possible because `E(u) → ∞`.  For `u ≥ C`, put
+`L = log u ≥ L₀ ≥ e`.  Then
 
 ```
 log L ≥ 1,      log_2^* u = log L,
@@ -104,8 +106,9 @@ Put `X = H/g`.  From `ag ≤ z`,
 a ≤ z/g ≤ H/(g exp(E(H))) = X / exp(E(H)).
 ```
 
-Since `g ≤ H/exp(E(H))`, we get `exp(E(H)) ≤ H/g = X`, so
-`X ≥ C`.  Also `H = Xg ≥ X`, hence `E(H) ≥ E(X)` by monotonicity of
+Since `g ≤ H/exp(E(H))`, we get `exp(E(H)) ≤ H/g = X`; by the
+choice of `C`, `exp(E(H)) ≥ exp(E(C)) ≥ C`, so `X ≥ C`.  Also
+`H = Xg ≥ X`, hence `E(H) ≥ E(X)` by monotonicity of
 `E` on `[C,∞)`.  Therefore
 
 ```
