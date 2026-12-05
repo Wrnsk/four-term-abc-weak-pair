@@ -173,6 +173,9 @@ because `u * d/du (Wexp τ u) → 0` for `τ < 1`.
 `N5WDeriv.lean` computes `WexpDeriv = d/du Wexp` and proves
 `hasDerivAt_Wscale`:
 `deriv (Wscale τ) u = exp(-Wexp τ u) * (1 - u * WexpDeriv τ u)`.
+It also proves the simplification
+`u * WexpDeriv τ u = (log u)^(τ-1) *
+(τ sqrt(log log u) + 1/(2 sqrt(log log u)))`.
 The remaining scalar input is `u * WexpDeriv τ u < 1` for large `u`.  The only unproved
 **axiom** is `theorem_2_2`; there is no `sorry`.
 
