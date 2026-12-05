@@ -17,12 +17,10 @@ Let
 ```
 δ = 1 - τ > 0,
 L₀ = max( e, 2^{1/δ}, (8τ/δ)^{2/δ} ),
-C  = max( e^e, exp(L₀) ).
+C  = exp(L₀).
 ```
 
-Enlarge `C` once more, if necessary, so that `exp(E(C)) ≥ C`;
-this is possible because `E(u) → ∞`.  For `u ≥ C`, put
-`L = log u ≥ L₀ ≥ e`.  Then
+For `u ≥ C`, put `L = log u ≥ L₀ ≥ e`.  Then
 
 ```
 log L ≥ 1,      log_2^* u = log L,
@@ -97,18 +95,20 @@ So `G'(u) > 0` for `u ≥ C`, and `G` is strictly increasing on
 Let `a,c,g,H,z` be positive integers with
 
 ```
-a g ≤ z ≤ H / exp(E(H)),        H ≤ c g.
+a g ≤ z ≤ H / exp(E(H)),        H ≤ c g,
+C ≤ H/g.
 ```
 
-Put `X = H/g`.  From `ag ≤ z`,
+The last condition is the necessary large-`H` threshold.  Put
+`X = H/g`.  From `ag ≤ z`,
 
 ```
 a ≤ z/g ≤ H/(g exp(E(H))) = X / exp(E(H)).
 ```
 
-Since `g ≤ H/exp(E(H))`, we get `exp(E(H)) ≤ H/g = X`; by the
-choice of `C`, `exp(E(H)) ≥ exp(E(C)) ≥ C`, so `X ≥ C`.  Also
-`H = Xg ≥ X`, hence `E(H) ≥ E(X)` by monotonicity of
+Since `g ≤ H/exp(E(H))`, we get `exp(E(H)) ≤ H/g = X`, so
+`X ≥ C` by the assumed threshold.  Also `H = Xg ≥ X`, hence
+`E(H) ≥ E(X)` by monotonicity of
 `E` on `[C,∞)`.  Therefore
 
 ```
@@ -129,9 +129,15 @@ a ≤ c / exp((log c)^τ * sqrt(log_2^*(c))).
 
 ## 5. Status
 
-- `(W)` is proved on paper for `u ≥ C` with explicit `C`.
-- The Lean development keeps `MonotoneOn (Wscale τ) (Ici C)` as an
-  explicit hypothesis; the paper proof above closes that gap
-  mathematically.
-- The theorem is now conditional only on H1_2 (and on the large-`H`
-  thresholds that place `H` above `C`).
+- The monotonicity of `G` is proved on paper for `u ≥ C` with explicit
+  `C`.
+- The transfer to `(W)` is proved under the additional threshold
+  `C ≤ H/g` (equivalently `C ≤ exp(E(H))` when `g ≤ H/exp(E(H))`).
+  Without it the implication is false: for example
+  `τ=0.9, a=1, c=100, g=1, H=16, z=1` satisfies the pair bounds but
+  gives `a=1 > c/exp(E(c))≈0.756`.
+- The Lean development keeps `MonotoneOn (Wscale τ) (Ici C)` and
+  `C ≤ H/g` as explicit hypotheses; they match the paper statement.
+- The conditional theorem is therefore conditional on H1_2 (or its
+  stronger three-factor Lean form), `Wscale` monotonicity, and the
+  large-`H` threshold `C ≤ H/g`.

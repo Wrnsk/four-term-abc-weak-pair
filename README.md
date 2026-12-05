@@ -10,31 +10,48 @@ It records the corrected valid-pair statement, the Evertse linear
 failure, abc/Stewart conditional results, the CRT obstruction, and the
 `Q≥4335.13` record.
 
-## Formal conditional `n = 5` theorem
+## Formal conditional wrapper (`H` off the small pair)
 
-The Lean development now contains a complete conditional `n = 5`
-theorem for the case `H` off the small pair
-(`lean/FourTermABC/N5Tuple.lean`, `conditional_n5_tuple`):
+The Lean development contains a verified wrapper
+(`lean/FourTermABC/N5Tuple.lean`, `conditional_n5_tuple`), but it is
+**not yet the paper's conditional `n=5` theorem under H1_2**.  Its
+actual shape is:
 
 ```
 x₀+x₁+x₂+x₃+x₄ = 0,   pairwise coprime,
 H = maxAbs5 = |x₀|,   z = x₀+x₁+x₂,   z ≠ 0,   |z| < H,
 |z| ≤ T(H) = H/exp((log H)^τ sqrt(log_2^* H)),
-rad(z·x₀·(z-x₀)) ≤ R' = C₀ R²,
-MonotoneOn (Wscale τ) (Ici C₀)
-⇒ log H ≤ exp(C' F(R)).
+rad(z·x₀·(z-x₀)) ≤ R' = C₀ R²,       -- stronger than H1_2
+MonotoneOn (Wscale τ) (Ici C₀),
+C₀,C0 ≤ exp(Wexp τ H)
+⇒ ∃ C', log H ≤ exp(C' F(R)).
 ```
 
-The two large-`H` thresholds `C₀,C0 ≤ exp(Wexp τ H)` are explicit.
-This is **conditional** on H1_2.  The required monotonicity of
-`Wscale τ` is now proved on paper with explicit constants in
-`notes/49_W_monotonicity_proof.md`; it remains an explicit hypothesis
-in Lean.  The `z=0` case is **not** covered.
+Important caveats, confirmed by the hostile review:
 
-Lean status: `lake build` succeeds (6719 jobs), no `sorry`.  The chain
-is `N5Tuple` → `N5Five` → `N5Assembly` → `ConditionalN5T` →
-`ConditionalN5`/`ConditionalSingleton`; the only unproved axiom is
-`theorem_2_2`.
+- `rad(z·x₀·(z-x₀))` is the **three-factor** radical.  The paper's
+  H1_2 is the two-factor `rad(a(a+z))`; H1_2 does **not** imply the
+  displayed hypothesis.
+- `C'` is quantified **after** the tuple, so the Lean statement is a
+  per-instance schema, not the paper's uniform constant.  It carries
+  no uniform content as written.
+- `R` is a free parameter; the formal statement does not set
+  `R = rad(x₀x₁x₂x₃x₄)`.
+- The five-term sum, coprimality and max hypotheses are not used in
+  the proof; the wrapper is effectively a divided-triple statement.
+- Only the `H`-off-pair, nonzero-pair case is covered.  `z=0` is
+  **not** covered.
+
+The required monotonicity of `Wscale τ` is proved on paper (with the
+large-`H` threshold `C ≤ H/g`) in
+`notes/49_W_monotonicity_proof.md`; it remains an explicit Lean
+hypothesis.
+
+Lean status: `lake build` succeeds (6719 jobs), no `sorry`; the only
+unproved axiom is `theorem_2_2`.  The chain is `N5Tuple` → `N5Five` →
+`N5Assembly` → `ConditionalN5T` → `ConditionalN5`/`ConditionalSingleton`.
+The statement-level fixes (uniform constant, two-factor radical,
+`R = rad(tuple)`) are listed in `notes/51_lean_audit_findings.md`.
 
 ## What is this?
 
@@ -278,6 +295,7 @@ This repository records:
       48_CRT_cannot_reach_threshold.md -- CRT size mismatch blocks rad(H)<=N^{1/2-d}
       49_W_monotonicity_proof.md     -- paper proof of the (W) monotonicity
       50_z0_is_another_URC.md        -- z=0 H1_0_2 is another radical-ratio wall
+      51_lean_audit_findings.md      -- formal statement is per-instance/three-factor
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
