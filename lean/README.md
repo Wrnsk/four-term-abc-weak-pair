@@ -167,7 +167,7 @@ the weak pair condition on `Z`, H1_2 in the form
 `log H ≤ exp(C F R)` from the pair data.  The five-term tuple only
 enters through `z = x₀+x₁+x₂`.
 
-`N5Tuple.conditional_n5_tuple` is the final five-term wrapper:
+`N5Tuple.conditional_n5_tuple_per_instance` is the final five-term wrapper:
 `H = maxAbs5`, `z = x₀+x₁+x₂`, and it calls
 `conditional_n5_pair`.
 
@@ -279,4 +279,4 @@ for what closing the last axiom (Theorem 2.2) would require.
 - [x] Small-pair wrapper (division by `g = gcd(z,x₀)`):
       `FourTermABC/N5Five.lean` (`conditional_n5_pair`).
 - [x] Five-term tuple wrapper: `FourTermABC/N5Tuple.lean`
-      (`conditional_n5_tuple`).
+      (`conditional_n5_tuple_per_instance`).
