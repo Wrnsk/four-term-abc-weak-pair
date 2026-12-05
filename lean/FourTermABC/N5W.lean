@@ -315,4 +315,29 @@ public lemma small_after_division
     _ ≤ (X.natAbs : ℝ) / Real.exp (Wexp τ (X.natAbs : ℝ)) := by
       gcongr
 
+/-- Lower bound for the divided term `X`: if `H = X*g` and
+`g ≤ H/exp(Wexp τ H)`, then `exp(Wexp τ H) ≤ X`. -/
+public lemma exp_Wexp_le_of_g_small
+    {X H g : ℕ} {τ : ℝ}
+    (hg : 0 < g) (hH : X * g = H)
+    (hgsmall : (g : ℝ) ≤
+      (H : ℝ) / Real.exp (Wexp τ (H : ℝ))) :
+    Real.exp (Wexp τ (H : ℝ)) ≤ (X : ℝ) := by
+  have hgpos : (0 : ℝ) < (g : ℝ) := by exact_mod_cast hg
+  have hexp : 0 < Real.exp (Wexp τ (H : ℝ)) := Real.exp_pos _
+  have hHX : (H : ℝ) = (X : ℝ) * (g : ℝ) := by
+    rw [← hH]
+    push_cast
+    ring
+  have h1 : (g : ℝ) * Real.exp (Wexp τ (H : ℝ)) ≤ (H : ℝ) := by
+    have h := hgsmall
+    rw [le_div_iff₀ hexp] at h
+    linarith
+  have h2 : Real.exp (Wexp τ (H : ℝ)) ≤ (H : ℝ) / (g : ℝ) := by
+    rw [le_div_iff₀ hgpos]
+    linarith
+  rw [hHX] at h2
+  field_simp [hgpos.ne'] at h2
+  simpa [← hH] using h2
+
 end FourTermABC
