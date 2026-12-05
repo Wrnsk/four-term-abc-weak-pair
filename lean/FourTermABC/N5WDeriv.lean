@@ -107,4 +107,21 @@ public lemma hasDerivAt_Wscale {τ u : ℝ} (hu : C0 < u) :
   have hscale := hprod.congr_of_eventuallyEq hEq
   simpa [Wexp_eq_simple hC0le] using hscale
 
+/-- Simplified form of `u * WexpDeriv`. -/
+public lemma u_mul_WexpDeriv {τ u : ℝ} (hu : 0 < u)
+    (hL : 0 < Real.log u) (hLL : 0 < Real.log (Real.log u)) :
+    u * WexpDeriv τ u =
+      (Real.log u) ^ (τ - 1) *
+        (τ * Real.sqrt (Real.log (Real.log u)) +
+          1 / (2 * Real.sqrt (Real.log (Real.log u)))) := by
+  have hsqrt : Real.sqrt (Real.log (Real.log u)) ≠ 0 :=
+    (Real.sqrt_pos_of_pos hLL).ne'
+  have hpow : (Real.log u) ^ (τ - 1) * Real.log u =
+      (Real.log u) ^ τ := by
+    rw [Real.rpow_sub_one hL.ne' τ]
+    field_simp [hL.ne']
+  unfold WexpDeriv
+  rw [← hpow]
+  field_simp [hu.ne', hL.ne', hsqrt]
+
 end FourTermABC
