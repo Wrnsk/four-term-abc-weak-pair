@@ -163,9 +163,10 @@ is **stronger** than the project's weak pair condition: for `τ < 1`,
 
 The direct `(W)` transfer is reduced to the monotonicity of
 `Wscale τ u = u/exp(Wexp τ u)`:
-`W_of_small_pair_of_monotone` shows that the weak pair gives
-`a ≤ Wscale τ H / g`, and `H ≤ c` plus `Wscale τ` monotonicity gives
-`a ≤ Wscale τ c`, which is exactly `(W)`.  The remaining analytic goal
+`W_of_small_pair_of_monotone` handles the correct `g > 1` case.  It
+uses `H ≤ c*g` (hence `H/g ≤ c`), the monotonicity of `Wscale τ`, and
+`Wexp τ (H/g) ≤ Wexp τ H` (from `Wexp_monotoneOn` in `N5WDeriv`) to
+derive `a ≤ Wscale τ c`, which is exactly `(W)`.  The remaining analytic goal
 is `MonotoneOn (Wscale τ) (Ici C)` for large `C`; this is plausible
 because `u * d/du (Wexp τ u) → 0` for `τ < 1`.
 `Wscale_monotone_of_deriv_pos` reduces it to continuity and
