@@ -125,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6711 jobs) with Lean
+The project compiles: `lake build` succeeds (6713 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -145,6 +145,13 @@ note 20's power-saving lemma.  The `n = 5` interfaces
 (`ConditionalN5.lean`) make the `(W)` transfer, the comparison
 `F R' ≤ c1 * F R`, and the link `H ≤ c*d`, `d ≤ H^{1-η}` explicit
 hypotheses.
+
+**Correction for the weak pair condition.**  The `d ≤ H^{1-η}` input
+in `ConditionalN5.lean` is *not* implied by the weak pair condition
+`d ≤ T(H)`; in fact `T(H) ≫ H^{1-η}` for `τ < 1`.  The correct
+Step-5 return for `T(H)` is `ConditionalN5T.conditional_n5_log_T`:
+from `H ≤ c*d` and `d ≤ H/exp(Wexp τ H)` it derives
+`Wexp τ H ≤ log c`, hence `log H ≤ exp((C/τ)F R)`.
 
 The first two arithmetic inputs are now formalized:
 `N5Triple.exists_abc_rad_dvd_coprime_H_le` gives `H ≤ c*d` and
@@ -236,5 +243,7 @@ for what closing the last axiom (Theorem 2.2) would require.
 - [ ] Scalar bound `u * WexpDeriv τ u < 1` for large `u`
       (remaining `(W)` analytic input).
 - [ ] Eventual monotonicity `MonotoneOn (Wscale τ) (Ici C)`.
+- [x] Correct weak-pair return `d ≤ T(H)`:
+      `FourTermABC/ConditionalN5T.lean` (`conditional_n5_log_T`).
 - [ ] Assemble the `n=5` theorem from the tuple data and H1_2
       (radical bridge `rad(a*b*c) | R_bc^+` plus the comparison).
