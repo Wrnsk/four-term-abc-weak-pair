@@ -512,8 +512,10 @@ subject to:
 The constant is quantified before $R$, $R'$, and the tuple, so the
 formal statement is uniform.  The five-term sum and max hypotheses are
 not used in the proof, so the Lean statement is effectively a
-divided-triple theorem.  Only the $H$-off-pair, $z\ne0$ case is
-covered; $z=0$ and the $H$-on-pair case are not formalized.  The
+divided-triple theorem.  The $H$-off-pair, $z\ne0$ case is formalized
+in full; the $H$-on-pair orientation is the reduced-triple theorem
+\texttt{conditional\_n5\_h\_on\_pair}, with the sign analysis as an
+input.  The $z=0$ case is not formalized.  The
 analytic input is the $(W)$ case $\alpha=1/2$, $D=1$; the paper's
 general $(\alpha,D)$ theorem is not formalized.  The formalization is
 not a proof of \eqref{eq:H12}; it is a verified reduction.  It
