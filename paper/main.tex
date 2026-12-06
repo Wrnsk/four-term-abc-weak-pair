@@ -16,9 +16,8 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\rad}{\operatorname{rad}}
-\newcommand{\F}{F}
-\newcommand{\H}{H}
-\newcommand{\T}{T}
+\newcommand{\FF}{F}
+\newcommand{\TT}{T}
 
 \title{Weakened pair hypotheses for the abcd conjecture\\
 and a conditional five-term theorem}
@@ -57,7 +56,7 @@ the radical
 Pasten and Sep\'ulveda-Manso \cite{PSM} proved a subexponential bound
 under the hypothesis that some pair has small sum:
 \begin{equation}\label{eq:pair}
-  0<|x_i+x_j|\le \T(H):=
+  0<|x_i+x_j|\le \TT(H):=
   \frac{H}{\exp\big((\log H)^\tau(\log_2^* H)^\alpha/D(H)\big)}.
 \end{equation}
 Here $\tau<1$, and $D$ is subpolynomial in $\log H$.
@@ -76,7 +75,7 @@ triple.  The missing input is the quadratic radical estimate
 Under \eqref{eq:H12} and the analytic lemma of
 Section~\ref{sec:W}, we obtain
 \[
-  \log H\le \exp(C' \F(R)).
+  \log H\le \exp(C' \FF(R)).
 \]
 
 We stress that \eqref{eq:H12} is not known.  In fact, its extremal
@@ -90,7 +89,7 @@ unconditional solution.
 \begin{definition}
 For $u\ge 2$ put
 \[
-  \F(u):=\frac{\log_3^* u}{\log_2^* u}\log u,
+  \FF(u):=\frac{\log_3^* u}{\log_2^* u}\log u,
 \]
 where $\log_k^* u:=\max(\log_k u,1)$.
 \end{definition}
@@ -105,7 +104,7 @@ $x_1+\cdots+x_4=0$, $H=\max_i|x_i|$.  Suppose that for some pair
 with $0<\tau<1$, $0\le\alpha\le1$, and $\log D(H)=o(\log\log H)$.
 Then, assuming Theorem~2.2 of \cite{PSM},
 \[
-  \log H\le \exp(C\F(R))
+  \log H\le \exp(C\FF(R))
 \]
 with $C=C(\tau,\alpha,D)$.
 \end{theorem}
@@ -117,7 +116,7 @@ pair satisfies \eqref{eq:pair}.  Assume \eqref{eq:H12} and the
 monotonicity lemma of Section~\ref{sec:W}.  Then, for all sufficiently
 large $H$ (the finitely many smaller tuples are absorbed into $C'$),
 \[
-  \log H\le \exp(C'\F(R)).
+  \log H\le \exp(C'\FF(R)).
 \]
 \end{theorem}
 
@@ -153,7 +152,7 @@ $R_{bc}^+=\rad(a(a+z))$.  If \eqref{eq:H12} holds, then
 \]
 and the comparison
 \[
-  \F(CR^2)\le C_2(C)\F(R)
+  \FF(CR^2)\le C_2(C)\FF(R)
 \]
 absorbs the quadratic loss.  This proves Theorem~\ref{thm:n5} once the
 analytic lemma below is supplied.
