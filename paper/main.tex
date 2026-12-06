@@ -127,17 +127,162 @@ The proof of Theorem~\ref{thm:n4} is the parameter check of
 \cite{PSM}; the proof of Theorem~\ref{thm:n5} is the reduction of
 \cite[notes 29--30]{repo}.  We give the structure below.
 
-\section{The $n=4$ weakening}
+\section{Proof of the $n=4$ weakening}\label{sec:n4proof}
 
-The argument of \cite{PSM} depends on the pair condition only through
-the inequality
+We prove Theorem~\ref{thm:n4}.  Put
 \[
-  (\log H)^\tau(\log_2^* H)^\alpha/D(H)\le \log(H/|x_i+x_j|).
+  R:=\rad(x_1x_2x_3x_4),\qquad H:=\max_j|x_j|.
 \]
-Replacing $\alpha$ by any $\alpha\in[0,1]$ and $D$ by any
-subpolynomial factor changes only the constants in the absorption
-step.  The proof is a verification of the budget inequalities; see
-\cite[notes 08, 14, 15]{repo}.
+If $H=1$ there is nothing to prove, so assume $H\ge2$; then $R\ge2$.
+
+\subsection*{Step 1: reduction to a triple}
+
+Relabel so that the small pair is $(1,2)$, and set $y=x_1+x_2$.  If
+$y=0$, then $x_1=-x_2$ and pairwise coprimality forces $|x_1|=1$;
+likewise $x_3+x_4=0$ forces $|x_3|=1$, hence $H=1$, a contradiction.
+Thus $y\ne0$.  Since the exponential in \eqref{eq:pair} is $>1$, we
+have $|y|<H$.
+
+If $H=|x_1|$ or $H=|x_2|$, assume $H=|x_1|$.  The numbers $x_1,x_2$
+have opposite signs; otherwise $|y|=|x_1|+|x_2|\ge H$.  If
+$|x_2|\ge H$, then $|x_2|=H$ and $y=0$, contradiction; hence
+$|x_2|<H$ and $|x_1|=|y|+|x_2|$.  Set
+\[
+  a:=|y|,\qquad b:=|x_2|,\qquad c:=|x_1|=H.
+\]
+Then $a+b=c$, and $a,b,c$ are pairwise coprime.  Moreover
+\[
+  R':=\rad(bc)=\rad(x_1x_2)\mid R,
+\]
+so $R'\le R$ and $R'\ge2$.
+
+If $H$ is neither $|x_1|$ nor $|x_2|$, then $H=|x_3|$ or $H=|x_4|$;
+assume $H=|x_3|$.  From $y=-(x_3+x_4)$ and $|y|<H$, the numbers
+$x_3,x_4$ have opposite signs.  If $|x_4|\ge H$, then $|x_4|=H$ and
+$y=0$, contradiction; hence $|x_4|<H$ and $|x_3|=|y|+|x_4|$.  Set
+\[
+  a:=|y|,\qquad b:=|x_4|,\qquad c:=|x_3|=H.
+\]
+Again $a+b=c$, the triple is pairwise coprime, and
+$R':=\rad(bc)=\rad(x_3x_4)\mid R$, so $2\le R'\le R$.
+
+\subsection*{Step 2: the external theorem}
+
+In either case, the external Theorem~2.2 of \cite{PSM} gives
+\begin{equation}\label{eq:n4ext}
+  \frac{\log(c/a)}{\log_2^* c}
+  \le \exp\bigl(\kappa \FF(R')\bigr),
+\end{equation}
+where
+\[
+  \FF(u):=\frac{\log_3^* u}{\log_2^* u}\log u.
+\]
+
+\subsection*{Step 3: the pair condition}
+
+Let
+\[
+  E:=(\log c)^\tau(\log_2^* c)^\alpha.
+\]
+The hypothesis gives $a\le c/\exp(E/D(c))$, hence
+\[
+  \frac{E}{D(c)}\le \log(c/a).
+\]
+Dividing by $\log_2^* c>0$ and using \eqref{eq:n4ext},
+\begin{equation}\label{eq:n4div}
+  \frac{(\log c)^\tau(\log_2^* c)^{\alpha-1}}{D(c)}
+  \le \exp\bigl(\kappa \FF(R')\bigr).
+\end{equation}
+
+\subsection*{Step 4: absorption}
+
+Choose $C_0$ so large that for $c\ge C_0$ all iterated logarithms in
+\eqref{eq:n4div} are $>1$, so that no truncation in $\log_k^*$
+activates and $\log\log_2^* c=\log_3^* c$.  Taking logarithms of
+\eqref{eq:n4div} for $c\ge C_0$ gives
+\begin{equation}\label{eq:n4absorb}
+  \tau\log\log c+(\alpha-1)\log_3^* c-\log D(c)
+  \le \kappa \FF(R').
+\end{equation}
+For fixed $\alpha$,
+\[
+  (\alpha-1)\log_3^* c-\log D(c)=o(\log\log c)
+  \qquad(c\to\infty),
+\]
+because $\log_3^* c=o(\log\log c)$ and $\log D(c)=o(\log\log c)$.
+Hence there is $C_\delta\ge C_0$ such that for all $c\ge C_\delta$,
+\[
+  (\alpha-1)\log_3^* c-\log D(c)\le \frac{\tau}{2}\log\log c.
+\]
+Substituting into \eqref{eq:n4absorb},
+\begin{equation}\label{eq:n4half}
+  \frac{\tau}{2}\log\log c\le \kappa \FF(R').
+\end{equation}
+
+\subsection*{Step 5: comparison of \texorpdfstring{$\FF(R')$}{F(R')} and \texorpdfstring{$\FF(R)$}{F(R)}}
+
+\begin{lemma}\label{lem:Fcompare}
+There is an absolute constant $C_1>0$ such that
+\[
+  \FF(R')\le C_1\FF(R)\qquad(2\le R'\le R).
+\]
+\end{lemma}
+
+\begin{proof}
+The function $\FF$ is continuous and positive on $[2,\infty)$.  For
+large $u$, with $t=\log u$,
+\[
+  \FF(u)=\frac{\log\log t}{\log t}\,t=:g(t),
+\]
+and
+\[
+  g'(t)=\frac{\log\log t\,(\log t-1)+1}{(\log t)^2}>0
+  \qquad(t>1).
+\]
+Thus $\FF$ is eventually strictly increasing.  Let $u_0\ge2$ be a
+point beyond which the truncations are inactive.  Put
+\[
+  c_0:=\min_{2\le u\le u_0}\FF(u)>0,\qquad
+  M_0:=\max_{2\le u\le u_0}\FF(u),
+\]
+and $C_1:=\max(1,M_0/c_0)$.  Since $\FF$ is increasing on $[u_0,\infty)$
+and $\FF(u_0)\ge c_0$, we have $\FF(u)\ge c_0$ for all $u\ge2$.  If
+$R\ge u_0$ and $R'\ge u_0$, monotonicity
+gives $\FF(R')\le\FF(R)$.  If $R\ge u_0$ and $R'<u_0$, then
+$\FF(R')\le M_0=(M_0/c_0)c_0\le C_1\FF(R)$.  If $R<u_0$, then
+$R'<u_0$ and the same bound applies.  Hence $\FF(R')\le C_1\FF(R)$.
+\end{proof}
+
+Combining \eqref{eq:n4half} and Lemma~\ref{lem:Fcompare},
+\[
+  \log\log c\le \frac{2\kappa C_1}{\tau}\FF(R)
+  \qquad(c\ge C_\delta).
+\]
+Exponentiating,
+\begin{equation}\label{eq:n4large}
+  \log c\le \exp\Bigl(\frac{2\kappa C_1}{\tau}\FF(R)\Bigr).
+\end{equation}
+
+\subsection*{Step 6: small \texorpdfstring{$c$}{c}}
+
+For $2\le c<C_\delta$, we have $\log c\le\log C_\delta$.  By
+Lemma~\ref{lem:Fcompare}, $\FF(R)\ge c_0>0$.  Choose
+\[
+  C:=\max\Bigl(\frac{2\kappa C_1}{\tau},
+  \frac{\log\log C_\delta}{c_0}\Bigr).
+\]
+Then
+\[
+  \log c\le \log C_\delta
+  =\exp(\log\log C_\delta)
+  \le \exp(C c_0)
+  \le \exp(C\FF(R)).
+\]
+Together with \eqref{eq:n4large}, this proves
+\[
+  \log H\le \exp(C\FF(R)),
+\]
+as required.  This completes the proof of Theorem~\ref{thm:n4}.
 
 \section{The $n=5$ reduction}
 
