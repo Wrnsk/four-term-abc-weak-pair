@@ -33,7 +33,7 @@ subexponential bound towards the abcd conjecture under a small
 pair-sum hypothesis.  We record two weakenings of that hypothesis for
 $n=4$, and a conditional $n\ge 5$ theorem under a quadratic radical
 estimate.  The analytic input needed for the conditional theorem is
-proved in the appendix.  We also explain why the remaining quadratic
+proved in Section~\ref{sec:W}.  We also explain why the remaining quadratic
 estimate is a uniform radical-ratio problem, closely related to
 squarefree values, and should not be treated as a routine auxiliary
 lemma.  A Lean~4 formalization of the conditional $n=5$ case is
@@ -102,7 +102,8 @@ $x_1+\cdots+x_4=0$, $H=\max_i|x_i|$.  Suppose that for some pair
   \frac{H}{\exp\big((\log H)^\tau(\log_2^* H)^\alpha/D(H)\big)}
 \]
 with $0<\tau<1$, $0\le\alpha\le1$, and $\log D(H)=o(\log\log H)$.
-Then, assuming Theorem~2.2 of \cite{PSM},
+Then, assuming the external Theorem~2.2 of
+Pasten--Sep\'ulveda-Manso \cite{PSM},
 \[
   \log H\le \exp(C\FF(R))
 \]
@@ -145,7 +146,7 @@ pairwise coprime and
 \[
   z+a+w=0.
 \]
-Theorem~2.2 of \cite{PSM} bounds $H$ in terms of
+The external Theorem~2.2 of \cite{PSM} bounds $H$ in terms of
 $R_{bc}^+=\rad(a(a+z))$.  If \eqref{eq:H12} holds, then
 \[
   R_{bc}^+\le C R^2,
