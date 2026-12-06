@@ -40,24 +40,41 @@ does not become large.
 The only structured choice is `u=2^a`, `v=3^b`, which returns the URC
 family.  Thus arbitrary `H=n^2` does not embed into H1_2.
 
-## 3. The exponential Diophantine route
+## 3. The exponential Diophantine route is invalid
 
-A sufficient (not necessary) construction would be an infinite family
-of solutions of
+A tempting sufficient construction would be an infinite family of
+solutions of
 \[
-  n^2+2=2^a+3^b. \tag{54.1}
+  n^2+2=2^a+3^b, \tag{54.1}
 \]
-Then `H=n^2` is powerful, `H+2=2^a+3^b`, and if `2^a+3^b` is squarefree
-along the family, then
+with `H=n^2` and `H+2=2^a+3^b`.  This would give
 \[
-  Q=\frac{\rad(n^2+2)}{36n}\gg n\to\infty.
+  Q=\frac{\rad(n^2+2)}{36n},
 \]
-So (54.1) with squarefree values would refute H1_2.
+and if `2^a+3^b` were squarefree, `Q\gg n\to\infty`.
 
-But (54.1) is a generalized Ramanujan--Nagell equation.  For fixed
-`b` it is finite by the classical theory; uniformly in `a,b` no
-infinite family is known.  The small solution
-`9+2=8+3` (`n=3`, `a=3`, `b=1`) is not a family.
+However, (54.1) **cannot** produce a valid tuple.  Reducing modulo 3:
+
+- if `3\nmid n`, then `n^2+2\equiv 0\pmod3`;
+- if `3\mid n`, then `n^2+2\equiv 2\pmod3`;
+- while `2^a+3^b\equiv 2^a\in\{1,2\}\pmod3`.
+
+The only consistent case is `3\mid n` and `a` odd.  Hence every
+solution of (54.1) has `3\mid n`, so `H=n^2` is divisible by 3, while
+the tuple term `-3^b` is also divisible by 3.  The tuple
+`(1,1,H,-2^a,-3^b)` is therefore **not pairwise coprime**, and H1_2
+does not apply to it.
+
+Indeed, (54.1) has the infinite family
+\[
+  n=3^k,\qquad a=1,\qquad b=2k,
+\]
+because `(3^k)^2+2=2+3^{2k}`.  But these are exactly the invalid
+tuples: `H=3^{2k}` shares the prime 3 with `3^{2k}`.
+
+Thus the square-family route is dead.  A valid construction must use
+`u,v` coprime to `H`; with `u=2^a`, `v=3^b` and `H=n^2`, the
+coprimality fails automatically.
 
 ## 4. The CRT route
 
@@ -77,8 +94,8 @@ note 48.
 
 ## 5. What would count as progress
 
-- An infinite family of (54.1) with `2^a+3^b` squarefree: would refute
-  H1_2.
+- A valid infinite family with `H` powerful, `H+2=u+v`, and `u,v`
+  **coprime to H** with small radicals: would refute H1_2.
 - A proof that `Q(a,b)` is unbounded on the URC family by a different
   construction: same.
 - A uniform S-unit radical-ratio theorem: would prove H1_2 (unlikely).
@@ -87,20 +104,16 @@ At present none of these is available.  H1_2 remains a wall; the
 falsification route is blocked by squarefree values, and the proof
 route is blocked by the absence of a uniform radical-ratio theorem.
 
-## 6. Computational check of (54.1)
+## 6. Computational check and its correction
 
 The script `computations/search_n2_2_3b.py` searches (54.1).  The
-necessary congruences are:
+initial run restricted to `b` odd and missed the infinite family
+`n=3^k, a=1, b=2k`.  That family is real, but **invalid for H1_2**:
+it has `H=n^2=3^{2k}`, which shares the prime 3 with the term `3^{2k}`.
 
-- `3 | n` and `a` odd (mod 3);
-- `n` odd and `b` odd (mod 8);
-- for `b >= 2`, `a = 1 mod 6` (mod 9);
-- for `b = 1`, `a = 3 mod 6`.
-
-Searching `a,b <= 5000` gives no solutions with `b >= 2`; the only
-solution with `b = 1` in range is the small case
-`n=3, a=3, b=1` (`9+2=8+3`).  This is consistent with the expectation
-that (54.1) has only finitely many solutions, but it is not a proof.
+Thus the computational check confirms the obstruction rather than
+producing a counterexample: every solution of (54.1) has `3|n`, so the
+corresponding tuple is not pairwise coprime.
 
 The existing Q records (`computations/results_H1_2_large.txt`) give
 `Q≈793` at `(a,b)=(18,13)` and `Q≈4335` at `(300,180)`; the slow
