@@ -27,5 +27,6 @@ The bibliography is inline, so no BibTeX run is needed.
   PSM Theorem 2.2 directly.
 - Lean formalization: uniform in the tuple, takes the H1_2 inequality
   `R'≤C0R^2` plus monotonicity of `F`; not a proof of H1_2.  Lean
-  currently covers only the `H`-off-pair, `z≠0` orientation and the
+  covers the `H`-off-pair, `z≠0` orientation (uniform) and a reduced
+  `H`-on-pair triple (with the sign analysis as an input), in the
   `(W)` case `α=1/2`, `D=1`.
