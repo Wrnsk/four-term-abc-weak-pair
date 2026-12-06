@@ -286,25 +286,86 @@ as required.  This completes the proof of Theorem~\ref{thm:n4}.
 
 \section{The $n=5$ reduction}
 
-Assume a nonzero small pair, and consider the side with three terms
-containing a maximal element.  Write $a$ for that element, $b$ for the
-sum of the other two terms on that side, and $s=-(a+b)$ for the
-small-pair sum.  After dividing by $d=\gcd(a,b)$, the triple is
-pairwise coprime and
+We prove Theorem~\ref{thm:n5}.  Assume a nonzero small pair, and
+consider the side with three terms containing a maximal element.
+Write $a$ for that element, $b$ for the sum of the other two terms on
+that side, and $s=-(a+b)$ for the small-pair sum.  Then
 \[
-  a+b+s=0.
+  a+b+s=0,\qquad |s|\le T(H).
 \]
-The external Theorem~2.2 of \cite{PSM} bounds $H$ in terms of
-$R_{bc}^+=\rad(a b)$.  If \eqref{eq:H12} holds, then
+
+\subsection*{Step 1: the divided triple}
+
+Let $d=\gcd(a,s)$ and write $a'=a/d$, $s'=s/d$, $b'=b/d$.  The triple
+$a',b',s'$ is pairwise coprime and
 \[
-  R_{bc}^+\le C R^2,
+  a'+b'+s'=0.
 \]
-and the comparison
+Let $c'$ be its largest term and $z'$ its smallest term.  Since
+$|a|=H$ and $|s|\le T(H)$, we have
 \[
-  \FF(CR^2)\le C_2(C)\FF(R)
+  c'\ge H/d,\qquad |z'|\le |s|/d,
 \]
-absorbs the quadratic loss.  This proves Theorem~\ref{thm:n5} once the
-analytic lemma below is supplied.
+hence
+\begin{equation}\label{eq:n5ratio}
+  \frac{c'}{|z'|}\ge \frac{H}{|s|}.
+\end{equation}
+
+\subsection*{Step 2: the external theorem}
+
+The external Theorem~2.2 of \cite{PSM} applied to the triple
+$(a',b',s')$ gives
+\begin{equation}\label{eq:n5ext}
+  \frac{\log(c'/|z'|)}{\log_2^* c'}
+  \le \exp\bigl(\kappa \FF(R_{bc})\bigr),
+  \qquad
+  R_{bc}:=\rad(a'b').
+\end{equation}
+Since $b'=b/d$ and $a'=a/d$,
+\[
+  R_{bc}\le \rad(ab)=:R_{bc}^+.
+\]
+
+\subsection*{Step 3: absorption}
+
+By \eqref{eq:n5ratio} and $|s|\le T(H)$,
+\[
+  \log\frac{c'}{|z'|}
+  \ge \log\frac{H}{|s|}
+  \ge (\log H)^\tau(\log_2^* H)^\alpha/D(H).
+\]
+Dividing by $\log_2^* c'$ and comparing with \eqref{eq:n5ext} gives
+\[
+  \frac{(\log H)^\tau(\log_2^* H)^\alpha}
+       {D(H)\log_2^* c'}
+  \le \exp\bigl(\kappa\FF(R_{bc})\bigr).
+\]
+The same absorption as in Step~4 of Section~\ref{sec:n4proof}, with
+$H$ in place of $c$ and $R_{bc}$ in place of $R'$, yields
+\begin{equation}\label{eq:n5logH}
+  \log H\le \exp\bigl(C_0\FF(R_{bc})\bigr)
+\end{equation}
+for a constant $C_0=C_0(\tau,\alpha,D,\kappa)$.
+
+\subsection*{Step 4: H1_2 and the quadratic comparison}
+
+Assume \eqref{eq:H12}.  Then
+\[
+  R_{bc}\le R_{bc}^+\le C R^2.
+\]
+Since $\FF$ is eventually increasing (Lemma~\ref{lem:Fcompare}), the
+elementary comparison
+\begin{equation}\label{eq:Fquad}
+  \FF(CR^2)\le C_2(C)\FF(R)\qquad(R\ge2)
+\end{equation}
+holds (proved in note 39; it follows from eventual monotonicity and
+compactness exactly as in Lemma~\ref{lem:Fcompare}).  Combining
+\eqref{eq:n5logH} and \eqref{eq:Fquad},
+\[
+  \log H\le \exp\bigl(C_0C_2(C)\FF(R)\bigr).
+\]
+This proves Theorem~\ref{thm:n5}, with $C'=C_0C_2(C)$, once the
+analytic Lemma~\ref{lem:W} is supplied.
 
 \section{The analytic \texorpdfstring{$(W)$}{(W)} lemma}\label{sec:W}
 
@@ -369,14 +430,29 @@ on the family $H=2^a+3^b$; it is not a softer problem.
 
 \section{Formalization}
 
-The conditional $n=5$ theorem has a Lean~4 formalization.  The current
-statement is uniform in the tuple and conditional on a two-factor form
-of \eqref{eq:H12} (after dividing by $\gcd(z,x_0)$), the monotonicity
-of $G$, and the large-$H$ thresholds; the radical $R$ is tied to
-$\rad(x_0x_1x_2x_3x_4)$.  The five-term sum and max hypotheses are not
-used in the formal proof, so the Lean statement is effectively a
+The conditional $n=5$ theorem has a Lean~4 formalization.  The main
+declaration is
+`N5UniformTuple.conditional_n5_tuple_uniform_rad`; its statement is
+
+\[
+  \exists C_{\mathrm{final}}>0\ \forall R,R',\ \text{tuple},
+  \quad
+  \log H\le \exp(C_{\mathrm{final}}\FF(R)),
+\]
+subject to:
+
+- `R=rad(x_0x_1x_2x_3x_4)`;
+- the two-factor input `rad(x_0(z-x_0))<=R'`;
+- the monotonicity of `G` on a range;
+- the large-`H` thresholds;
+- `z!=0` and `H` off the small pair.
+
+The constant is quantified before `R` and the tuple, so the formal
+statement is uniform.  The five-term sum and max hypotheses are not
+used in the proof, so the Lean statement is effectively a
 divided-triple theorem.  The formalization is not a proof of
-\eqref{eq:H12}; it is a verified reduction.  See \cite{lean}.
+\eqref{eq:H12}; it is a verified reduction.  It contains no `sorry`;
+the only axiom is the external Theorem~2.2.  See \cite{lean}.
 
 \section{Open problems}
 
