@@ -97,6 +97,23 @@ In particular, no square `H` can occur in the `2`-`3` URC family at
 all.  The infinite family `n=3^k`, `a=1`, `b=2k` is the boundary case
 of this obstruction, not a counterexample.
 
+The proposition leaves only odd perfect powers.  If `H=p^k` with
+`k>=2`, then:
+
+- `k` cannot be even (then `H` is a square);
+- if `a` is odd, then `3|H`, so `p=3`, and `H` shares 3 with `3^b`;
+- if `a` is even, then `H=p^k\equiv 2\pmod3`, hence `p\equiv2\pmod3`
+  and `k` is odd.
+
+So a perfect-power counterexample would have to be
+\[
+  H=p^{2m+1},\qquad p\ge5,\quad p\equiv2\pmod3,
+\]
+and satisfy `p^{2m+1}+2=2^a+3^b` with `a` even.  No such infinite
+family is known; for fixed `p` the equation is an `S`-unit equation
+and has only finitely many solutions.  This is the remaining
+perfect-power route, and it is not currently constructive.
+
 ## 4. The CRT route
 
 Force `p^2\mid H` for many primes `p` via congruences
