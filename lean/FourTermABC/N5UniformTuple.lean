@@ -203,4 +203,35 @@ public theorem conditional_n5_tuple_uniform_full
       hne hx₀H hsmall hsmall_lt hR2 hC₀ hR'eq hH1 hmono hC₀exp hC0exp
       hCtriple hboundTriple
 
+/-- Uniform conditional `n=5` theorem with `R` tied to the five-term
+radical `rad(x₀x₁x₂x₃x₄)`. -/
+public theorem conditional_n5_tuple_uniform_rad
+    {τ C₀ : ℝ} (hτ0 : 0 < τ) (hC₀ : 1 ≤ C₀)
+    (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀)) :
+    ∃ Cfinal : ℝ, 0 < Cfinal ∧
+      ∀ (R R' : ℕ), 2 ≤ R → (R' : ℝ) = C₀ * (R : ℝ) ^ 2 →
+      ∀ (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H : ℕ),
+        x₀ + x₁ + x₂ + x₃ + x₄ = 0 →
+        PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄ →
+        H = maxAbs5 x₀ x₁ x₂ x₃ x₄ →
+        z = x₀ + x₁ + x₂ →
+        R = rad (x₀ * x₁ * x₂ * x₃ * x₄) →
+        x₀.natAbs = H →
+        1 < H →
+        z ≠ 0 → z ≠ x₀ →
+        (z.natAbs : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
+        z.natAbs < H →
+        (1 : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
+        C₀ ≤ Real.exp (Wexp τ (H : ℝ)) →
+        C0 ≤ Real.exp (Wexp τ (H : ℝ)) →
+        rad (x₀ * (z - x₀)) ≤ R' →
+        Real.log (H : ℝ) ≤ Real.exp (Cfinal * F (R : ℝ)) := by
+  obtain ⟨Cfinal, hCfinal, hbound⟩ :=
+    conditional_n5_tuple_uniform_full hτ0 hC₀ hmono
+  refine ⟨Cfinal, hCfinal, ?_⟩
+  intro R R' hR2 hR'eq x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef
+    hRdef hx₀H hHgt1 hz hne hsmall hsmall_lt hd1 hC₀exp hC0exp hH1
+  exact hbound R R' hR2 hR'eq x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef
+    hx₀H hHgt1 hz hne hsmall hsmall_lt hd1 hC₀exp hC0exp hH1
+
 end FourTermABC
