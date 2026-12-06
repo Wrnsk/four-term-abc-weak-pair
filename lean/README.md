@@ -125,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6723 jobs) with Lean
+The project compiles: `lake build` succeeds (6725 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -171,14 +171,14 @@ enters through `z = x₀+x₁+x₂`.
 `H = maxAbs5`, `z = x₀+x₁+x₂`, and it calls
 `conditional_n5_pair`.
 
-**Audit caveat (note 51).**  The formal statement is a per-instance
-wrapper, not the paper's uniform conditional theorem: `C'` is
-quantified after the tuple, `R` is not tied to the tuple radical, and
-the five-term hypotheses are unused.  Only the `H`-off-pair, `z≠0`
-case is covered.  The radical hypothesis is now the two-factor
-`rad(x₀·(z-x₀))` (the earlier three-factor form was repaired).  The
-proof term is sound (no `sorry`, only `theorem_2_2`), but the uniform
-constant and the remaining statement repairs are listed in
+**Audit caveat (note 51).**  The uniform form is
+`N5UniformTuple.conditional_n5_tuple_uniform_full`: the constant is
+quantified before `R` and the tuple.  The radical hypothesis is the
+two-factor `rad(x₀·(z-x₀))` (the earlier three-factor form was
+repaired).  Remaining statement gaps: `R` is not tied to the tuple
+radical, the five-term hypotheses are unused, and only the
+`H`-off-pair, `z≠0` case is covered.  The proof term is sound (no
+`sorry`, only `theorem_2_2`); details in
 `../notes/51_lean_audit_findings.md`.
 
 The first two arithmetic inputs are now formalized:

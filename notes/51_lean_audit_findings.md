@@ -5,18 +5,24 @@ a per-instance wrapper, not the paper's uniform conditional `n=5`
 theorem.  The proof term is sound (build succeeds, no `sorry`, only
 `theorem_2_2` as an axiom), but the statement needs repair.
 
-## FATAL: per-instance constant
+## FIXED: per-instance constant
 
-`conditional_n5_tuple` has the binder order
+The old `conditional_n5_tuple` had the binder order
 
 ```
 ∀ tuple H R ..., hypotheses → ∃ C', log H ≤ exp(C' F R).
 ```
 
-`C'` may depend on `H`, `R`, and the tuple.  Since `F R ≥ log 2`, the
-conclusion is automatic for any `H` by taking `C'` large.  The paper's
-constant is uniform.  Fix: quantify `C'` before the tuple, or make the
-constant explicit.
+so `C'` could depend on `H`, `R`, and the tuple.  This was repaired in
+`N5UniformTuple.conditional_n5_tuple_uniform_full`:
+
+```
+∃ Cfinal, 0 < Cfinal ∧ ∀ R R' tuple ..., log H ≤ exp(Cfinal F R).
+```
+
+The constant comes from `ConditionalTripleUniform.conditional_triple_bound_uniform`,
+then `N5Uniform.conditional_n5_triple_const` and the pair wrapper; it is
+`(Ctriple*C2(C₀))/τ²`.
 
 ## FIXED: three-factor radical vs H1_2
 
@@ -82,7 +88,8 @@ prove the scalar bound or state the paper threshold explicitly.
 
 ## Repair order
 
-1. Make the constant uniform (or explicitly state per-instance).
+1. ~~Make the constant uniform (or explicitly state per-instance).~~ Done
+   (`conditional_n5_tuple_uniform_full`).
 2. ~~Replace the three-factor radical by two-factor H1_2.~~ Done.
 3. Add `R = rad(tuple)` and use the five-term data.
 4. Add the missing cases (`z=0`, `H` on the pair).

@@ -10,49 +10,48 @@ It records the corrected valid-pair statement, the Evertse linear
 failure, abc/Stewart conditional results, the CRT obstruction, and the
 `Q≥4335.13` record.
 
-## Formal conditional wrapper (`H` off the small pair)
+## Formal conditional `n = 5` theorem (`H` off the small pair)
 
-The Lean development contains a verified wrapper
-(`lean/FourTermABC/N5Tuple.lean`,
-`conditional_n5_tuple_per_instance`), but it is
-**not yet the paper's conditional `n=5` theorem under H1_2**.  Its
-actual shape is:
+The Lean development contains a **uniform** conditional wrapper
+(`lean/FourTermABC/N5UniformTuple.lean`,
+`conditional_n5_tuple_uniform_full`):
 
 ```
-x₀+x₁+x₂+x₃+x₄ = 0,   pairwise coprime,
-H = maxAbs5 = |x₀|,   z = x₀+x₁+x₂,   z ≠ 0,   |z| < H,
-|z| ≤ T(H) = H/exp((log H)^τ sqrt(log_2^* H)),
-rad(x₀·(z-x₀)) ≤ R' = C₀ R²,       -- two-factor radical
-MonotoneOn (Wscale τ) (Ici C₀),
-C₀,C0 ≤ exp(Wexp τ H)
-⇒ ∃ C', log H ≤ exp(C' F(R)).
+∃ Cfinal, 0 < Cfinal ∧ ∀ R R' tuple,
+  x₀+x₁+x₂+x₃+x₄ = 0,   pairwise coprime,
+  H = maxAbs5 = |x₀|,   z = x₀+x₁+x₂,   z ≠ 0,   |z| < H,
+  |z| ≤ T(H) = H/exp((log H)^τ sqrt(log_2^* H)),
+  rad(x₀·(z-x₀)) ≤ R' = C₀ R²,       -- two-factor radical
+  MonotoneOn (Wscale τ) (Ici C₀),
+  C₀,C0 ≤ exp(Wexp τ H)
+  ⇒ log H ≤ exp(Cfinal F(R)).
 ```
 
-Important caveats, confirmed by the hostile review:
+The constant is quantified **before** `R` and the tuple, using
+`conditional_triple_bound_uniform`; this repairs the earlier
+per-instance schema.
 
-- The radical hypothesis is now the two-factor `rad(x₀(z-x₀))`, which
-  matches H1_2 after dividing by `g = gcd(z,x₀)`; the earlier
-  three-factor `rad(z·x₀·(z-x₀))` form has been removed.
-- `C'` is quantified **after** the tuple, so the Lean statement is a
-  per-instance schema, not the paper's uniform constant.  It carries
-  no uniform content as written.
-- `R` is a free parameter; the formal statement does not set
+Caveats:
+
+- The radical hypothesis is the two-factor `rad(x₀(z-x₀))`, which
+  matches H1_2 after dividing by `g = gcd(z,x₀)`.
+- `R` is still a free parameter; the statement does not set
   `R = rad(x₀x₁x₂x₃x₄)`.
 - The five-term sum, coprimality and max hypotheses are not used in
   the proof; the wrapper is effectively a divided-triple statement.
 - Only the `H`-off-pair, nonzero-pair case is covered.  `z=0` is
   **not** covered.
+- `MonotoneOn (Wscale τ)` and the large-`H` thresholds remain explicit
+  hypotheses.
 
-The required monotonicity of `Wscale τ` is proved on paper (with the
-large-`H` threshold `C ≤ H/g`) in
-`notes/49_W_monotonicity_proof.md`; it remains an explicit Lean
-hypothesis.
+The monotonicity of `Wscale τ` is proved on paper (with threshold
+`C ≤ H/g`) in `notes/49_W_monotonicity_proof.md`.
 
-Lean status: `lake build` succeeds (6719 jobs), no `sorry`; the only
-unproved axiom is `theorem_2_2`.  The chain is `N5Tuple` → `N5Five` →
-`N5Assembly` → `ConditionalN5T` → `ConditionalN5`/`ConditionalSingleton`.
-The statement-level fixes (uniform constant, two-factor radical,
-`R = rad(tuple)`) are listed in `notes/51_lean_audit_findings.md`.
+Lean status: `lake build` succeeds (6725 jobs), no `sorry`; the only
+unproved axiom is `theorem_2_2`.  Chain:
+`N5UniformTuple` → `N5Uniform` → `ConditionalTripleUniform` →
+`N5Assembly`/`N5Five`/`N5Tuple`.  The earlier per-instance declaration
+`conditional_n5_tuple_per_instance` is kept for reference.
 
 ## What is this?
 
