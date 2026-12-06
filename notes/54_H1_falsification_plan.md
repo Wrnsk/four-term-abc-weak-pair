@@ -86,3 +86,23 @@ note 48.
 At present none of these is available.  H1_2 remains a wall; the
 falsification route is blocked by squarefree values, and the proof
 route is blocked by the absence of a uniform radical-ratio theorem.
+
+## 6. Computational check of (54.1)
+
+The script `computations/search_n2_2_3b.py` searches (54.1).  The
+necessary congruences are:
+
+- `3 | n` and `a` odd (mod 3);
+- `n` odd and `b` odd (mod 8);
+- for `b >= 2`, `a = 1 mod 6` (mod 9);
+- for `b = 1`, `a = 3 mod 6`.
+
+Searching `a,b <= 5000` gives no solutions with `b >= 2`; the only
+solution with `b = 1` in range is the small case
+`n=3, a=3, b=1` (`9+2=8+3`).  This is consistent with the expectation
+that (54.1) has only finitely many solutions, but it is not a proof.
+
+The existing Q records (`computations/results_H1_2_large.txt`) give
+`Q≈793` at `(a,b)=(18,13)` and `Q≈4335` at `(300,180)`; the slow
+growth is consistent with the heuristic that `Q` may be unbounded, but
+a finite record proves nothing.
