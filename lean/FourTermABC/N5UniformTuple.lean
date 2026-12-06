@@ -203,6 +203,27 @@ public theorem conditional_n5_tuple_uniform_full
       hne hx₀H hsmall hsmall_lt hR2 hC₀ hR'eq hH1 hmono hC₀exp hC0exp
       hCtriple hboundTriple
 
+/-- `|z| ≤ T(H)` and `H > 1` imply `|z| < H`. -/
+public lemma small_lt_H_of_small
+    {z H : ℕ} {τ : ℝ} (hz : z ≠ 0) (hH : 1 < H)
+    (hsmall : (z : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ))) :
+    z < H := by
+  have hHpos : (0 : ℝ) < (H : ℝ) := by exact_mod_cast (lt_trans zero_lt_one hH)
+  have hlogpos : 0 < Real.log (H : ℝ) := Real.log_pos (by exact_mod_cast hH)
+  have hWpos : 0 < Wexp τ (H : ℝ) := by
+    dsimp [Wexp]
+    exact mul_pos (Real.rpow_pos_of_pos hlogpos τ)
+      (Real.sqrt_pos.mpr (logStar_pos 2 (H : ℝ)))
+  have hexp_gt1 : 1 < Real.exp (Wexp τ (H : ℝ)) := by
+    rw [Real.one_lt_exp_iff]
+    exact hWpos
+  have hdiv_lt : (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) < (H : ℝ) :=
+    div_lt_self hHpos hexp_gt1
+  have hzpos : (0 : ℝ) < (z : ℝ) := by
+    exact_mod_cast Nat.pos_of_ne_zero hz
+  have hlt : (z : ℝ) < (H : ℝ) := lt_of_le_of_lt hsmall hdiv_lt
+  exact_mod_cast hlt
+
 /-- Uniform conditional `n=5` theorem with `R` tied to the five-term
 radical `rad(x₀x₁x₂x₃x₄)`. -/
 public theorem conditional_n5_tuple_uniform_rad
@@ -220,7 +241,6 @@ public theorem conditional_n5_tuple_uniform_rad
         1 < H →
         z ≠ 0 → z ≠ x₀ →
         (z.natAbs : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
-        z.natAbs < H →
         (1 : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
         C₀ ≤ Real.exp (Wexp τ (H : ℝ)) →
         C0 ≤ Real.exp (Wexp τ (H : ℝ)) →
@@ -230,7 +250,9 @@ public theorem conditional_n5_tuple_uniform_rad
     conditional_n5_tuple_uniform_full hτ0 hC₀ hmono
   refine ⟨Cfinal, hCfinal, ?_⟩
   intro R R' hR2 hR'eq x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef
-    hRdef hx₀H hHgt1 hz hne hsmall hsmall_lt hd1 hC₀exp hC0exp hH1
+    hRdef hx₀H hHgt1 hz hne hsmall hd1 hC₀exp hC0exp hH1
+  have hzabs : z.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr hz
+  have hsmall_lt : z.natAbs < H := small_lt_H_of_small hzabs hHgt1 hsmall
   exact hbound R R' hR2 hR'eq x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef
     hx₀H hHgt1 hz hne hsmall hsmall_lt hd1 hC₀exp hC0exp hH1
 
