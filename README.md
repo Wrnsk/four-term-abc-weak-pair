@@ -301,6 +301,7 @@ This repository records:
       50_z0_is_another_URC.md        -- z=0 H1_0_2 is another radical-ratio wall
       51_lean_audit_findings.md      -- Lean audit and statement repairs
       52_method_map.md               -- what methods can/cannot attack H1_2/abc
+      53_remaining_inputs.md         -- ledger of all remaining hypotheses
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
