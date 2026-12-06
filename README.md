@@ -302,6 +302,7 @@ This repository records:
       51_lean_audit_findings.md      -- Lean audit and statement repairs
       52_method_map.md               -- what methods can/cannot attack H1_2/abc
       53_remaining_inputs.md         -- ledger of all remaining hypotheses
+      54_H1_falsification_plan.md    -- what a disproof would require; barriers
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
