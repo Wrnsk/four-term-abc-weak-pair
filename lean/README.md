@@ -125,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6721 jobs) with Lean
+The project compiles: `lake build` succeeds (6723 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
