@@ -2,6 +2,7 @@ module
 
 public import FourTermABC.ConditionalTripleUniform
 public import FourTermABC.N5W
+public import Mathlib.RingTheory.Int.Basic
 public import FourTermABC.N5UniformTuple
 public import FourTermABC.N5Triple
 
@@ -74,5 +75,56 @@ public theorem conditional_n5_h_on_pair
     hadd hW' hrad'
   refine ⟨C, hC, ?_⟩
   simpa [hH] using hlog
+
+/-- Five-term wrapper for the `H`-on-pair orientation. -/
+public theorem conditional_n5_h_on_pair_tuple
+    (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H R : ℕ) {τ : ℝ}
+    (hτ0 : 0 < τ) (hτ1 : τ < 1)
+    (hsum : x₀ + x₁ + x₂ + x₃ + x₄ = 0)
+    (hpair : PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄)
+    (hzdef : z = x₀ + x₁ + x₂)
+    (hH : x₃.natAbs = H) (hH1 : 1 < H)
+    (hle : x₄.natAbs ≤ x₃.natAbs)
+    (hz : z ≠ 0)
+    (hW : (z.natAbs : ℝ) ≤
+      (H : ℝ) / Real.exp (Wexp τ (H : ℝ)))
+    (hrad : rad (x₃ * x₄) ≤ R) :
+    ∃ C : ℝ, 0 < C ∧
+      Real.log (H : ℝ) ≤ Real.exp (C * F (R : ℝ)) := by
+  have hpair' : IsCoprime x₀ x₁ ∧ IsCoprime x₀ x₂ ∧
+      IsCoprime x₀ x₃ ∧ IsCoprime x₀ x₄ ∧ IsCoprime x₁ x₂ ∧
+      IsCoprime x₁ x₃ ∧ IsCoprime x₁ x₄ ∧ IsCoprime x₂ x₃ ∧
+      IsCoprime x₂ x₄ ∧ IsCoprime x₃ x₄ := by
+    simpa [PairwiseCoprime5] using hpair
+  rcases hpair' with ⟨h01, h02, h03, h04, h12, h13, h14, h23, h24, h34⟩
+  have hsum' : z + x₃ + x₄ = 0 := by
+    rw [hzdef]
+    linarith
+  have hcop_x₃x₄ : IsCoprime x₃ x₄ := h34
+  have hx₄ : x₄ ≠ 0 := by
+    intro hx
+    have hcop0 : IsCoprime x₃ 0 := by simpa [hx] using hcop_x₃x₄
+    have hnat : Nat.Coprime x₃.natAbs 0 :=
+      Int.isCoprime_iff_nat_coprime.mp hcop0
+    have h1 : x₃.natAbs = 1 := by simpa using hnat
+    omega
+  have hcop_zx₃ : IsCoprime z x₃ := by
+    have hsum_cop : IsCoprime (x₄ + x₃) x₃ := by
+      simpa using hcop_x₃x₄.symm.add_mul_left_left (1 : ℤ)
+    have hz_eq : z = -(x₄ + x₃) := by linarith
+    have : IsCoprime (-z) x₃ := by simpa [hz_eq] using hsum_cop
+    simpa using this.neg_left
+  have hcop_zx₄ : IsCoprime z x₄ := by
+    have hsum_cop : IsCoprime (x₃ + x₄) x₄ := by
+      simpa using hcop_x₃x₄.add_mul_left_left (1 : ℤ)
+    have hz_eq : z = -(x₃ + x₄) := by linarith
+    have : IsCoprime (-z) x₄ := by simpa [hz_eq] using hsum_cop
+    simpa using this.neg_left
+  exact conditional_n5_h_on_pair z x₃ x₄ H R hτ0 hτ1 hH hH1 hz hx₄
+    hsum' hle
+    (Int.isCoprime_iff_nat_coprime.mp hcop_zx₃)
+    (Int.isCoprime_iff_nat_coprime.mp hcop_zx₄)
+    (Int.isCoprime_iff_nat_coprime.mp hcop_x₃x₄)
+    hW hrad
 
 end FourTermABC

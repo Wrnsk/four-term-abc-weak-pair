@@ -545,8 +545,9 @@ The constant is quantified before $R$, $R'$, and the tuple, so the
 formal statement is uniform.  The five-term sum and max hypotheses are
 not used in the proof, so the Lean statement is effectively a
 divided-triple theorem.  The $H$-off-pair, $z\ne0$ case is formalized
-in full; the $H$-on-pair orientation is the reduced-triple theorem
-\texttt{conditional\_n5\_h\_on\_pair}; the pair ordering is an input,
+in full; the $H$-on-pair orientation is the five-term wrapper
+\texttt{conditional\_n5\_h\_on\_pair\_tuple} (with reduced core
+\texttt{conditional\_n5\_h\_on\_pair}); the pair ordering is an input,
 but the absolute-value equality is derived.  The $z=0$ case is the
 reduced theorem \texttt{conditional\_n5\_zero\_pair}, with H1\_0\_2 and
 monotonicity of $\FF$ as inputs.  The

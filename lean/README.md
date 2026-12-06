@@ -186,11 +186,13 @@ the `H`-off-pair, `z≠0` case is covered.  The Lean covers
 `sorry`, only `theorem_2_2`); details in
 `../notes/51_lean_audit_findings.md`.
 
-The `H`-on-pair orientation is the reduced-triple theorem
-`N5HOnPair.conditional_n5_h_on_pair`; it needs no H1_2.  It takes
-`z+x₄+x₅=0` and the pair ordering `|x₅|≤|x₄|`; the equality
-`|z|+|x₅|=|x₄|` is derived by `natAbs_add_eq_of_sum_zero`.  This is a
-reduced-triple statement, not a full five-term wrapper.
+The `H`-on-pair orientation is
+`N5HOnPair.conditional_n5_h_on_pair_tuple` (five-term wrapper) with
+reduced core `conditional_n5_h_on_pair`; it needs no H1_2.  The
+wrapper derives `z+x₃+x₄=0` from the tuple sum, extracts the pairwise
+coprimality data, and reduces to the core.  The pair ordering
+`|x₄|≤|x₃|` is an input; the equality `|z|+|x₄|=|x₃|` is derived by
+`natAbs_add_eq_of_sum_zero`.
 
 The `z=0` orientation is `N5ZeroPair.conditional_n5_zero_pair`: it
 applies the uniform triple bound to `(1,H,H+1)` and takes the H1_0_2
