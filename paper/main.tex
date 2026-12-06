@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\F}{F}
+\newcommand{\H}{H}
+\newcommand{\T}{T}
+
+\title{Weakened pair hypotheses for the abcd conjecture\\
+and a conditional five-term theorem}
+\author{}
+\date{Draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pasten and Sep\'ulveda-Manso proved the first unconditional
+subexponential bound towards the abcd conjecture under a small
+pair-sum hypothesis.  We record two weakenings of that hypothesis for
+$n=4$, and a conditional $n\ge 5$ theorem under a quadratic radical
+estimate.  The analytic input needed for the conditional theorem is
+proved in the appendix.  We also explain why the remaining quadratic
+estimate is a uniform radical-ratio problem, closely related to
+squarefree values, and should not be treated as a routine auxiliary
+lemma.  A Lean~4 formalization of the conditional $n=5$ case is
+included in the repository.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Let $x_1,\dots,x_n$ be pairwise coprime nonzero integers with
+\begin{equation}\label{eq:sum}
+  x_1+\cdots+x_n=0, \qquad H:=\max_i |x_i|.
+\end{equation}
+The $n$-term abc (or abcd) problem asks for bounds on $H$ in terms of
+the radical
+\[
+  R:=\rad(x_1\cdots x_n).
+\]
+Pasten and Sep\'ulveda-Manso \cite{PSM} proved a subexponential bound
+under the hypothesis that some pair has small sum:
+\begin{equation}\label{eq:pair}
+  0<|x_i+x_j|\le \T(H):=
+  \frac{H}{\exp\big((\log H)^\tau(\log_2^* H)^\alpha/D(H)\big)}.
+\end{equation}
+Here $\tau<1$, and $D$ is subpolynomial in $\log H$.
+
+Our first contribution is a weakening of \eqref{eq:pair} for $n=4$:
+$\alpha$ may be any number in $[0,1]$, and $D$ may be any factor with
+$\log D(H)=o(\log\log H)$.  The proof is a parameter check in the
+existing argument, not a new Diophantine input.
+
+The second contribution is a conditional $n\ge5$ theorem.  For a
+nonzero small pair, the tuple reduces to a single pairwise coprime
+triple.  The missing input is the quadratic radical estimate
+\begin{equation}\label{eq:H12}
+  R_{bc}^+:=\rad(a(a+z))\le C R^2.
+\end{equation}
+Under \eqref{eq:H12} and the analytic lemma of
+Section~\ref{sec:W}, we obtain
+\[
+  \log H\le \exp(C' \F(R)).
+\]
+
+We stress that \eqref{eq:H12} is not known.  In fact, its extremal
+subcase is a uniform radical-ratio statement, and the numerical
+evidence suggests that it may be false.  The paper therefore presents
+a conditional theorem and a precise map of the remaining wall, not an
+unconditional solution.
+
+\section{Notation and main results}
+
+\begin{definition}
+For $u\ge 2$ put
+\[
+  \F(u):=\frac{\log_3^* u}{\log_2^* u}\log u,
+\]
+where $\log_k^* u:=\max(\log_k u,1)$.
+\end{definition}
+
+\begin{theorem}[$n=4$ weakening]\label{thm:n4}
+Let $x_1,\dots,x_4$ be pairwise coprime nonzero integers with
+$x_1+\cdots+x_4=0$, $H=\max_i|x_i|$.  Suppose that for some pair
+\[
+  0<|x_i+x_j|\le
+  \frac{H}{\exp\big((\log H)^\tau(\log_2^* H)^\alpha/D(H)\big)}
+\]
+with $0<\tau<1$, $0\le\alpha\le1$, and $\log D(H)=o(\log\log H)$.
+Then, assuming Theorem~2.2 of \cite{PSM},
+\[
+  \log H\le \exp(C\F(R))
+\]
+with $C=C(\tau,\alpha,D)$.
+\end{theorem}
+
+\begin{theorem}[Conditional $n=5$ theorem]\label{thm:n5}
+Let $x_1,\dots,x_5$ be pairwise coprime nonzero integers with
+$x_1+\cdots+x_5=0$, $H=\max_i|x_i|$, and suppose that a nonzero small
+pair satisfies \eqref{eq:pair}.  Assume \eqref{eq:H12} and the
+monotonicity lemma of Section~\ref{sec:W}.  Then
+\[
+  \log H\le \exp(C'\F(R)).
+\]
+\end{theorem}
+
+The proof of Theorem~\ref{thm:n4} is the parameter check of
+\cite{PSM}; the proof of Theorem~\ref{thm:n5} is the reduction of
+\cite[notes 29--30]{repo}.  We give the structure below.
+
+\section{The $n=4$ weakening}
+
+The argument of \cite{PSM} depends on the pair condition only through
+the inequality
+\[
+  (\log H)^\tau(\log_2^* H)^\alpha/D(H)\le \log(H/|x_i+x_j|).
+\]
+Replacing $\alpha$ by any $\alpha\in[0,1]$ and $D$ by any
+subpolynomial factor changes only the constants in the absorption
+step.  The proof is a verification of the budget inequalities; see
+\cite[notes 08, 14, 15]{repo}.
+
+\section{The $n\ge5$ reduction}
+
+Assume a nonzero small pair.  Choose the side containing a maximal
+element, write $a$ for that element, $z$ for the sum of the other side,
+and $w=-(a+z)$.  After dividing by $d=\gcd(a,z)$, the triple is
+pairwise coprime and
+\[
+  z+a+w=0.
+\]
+Theorem~2.2 of \cite{PSM} bounds $H$ in terms of
+$R_{bc}^+=\rad(a(a+z))$.  If \eqref{eq:H12} holds, then
+\[
+  R_{bc}^+\le C R^2,
+\]
+and the comparison
+\[
+  \F(CR^2)\le C_2(C)\F(R)
+\]
+absorbs the quadratic loss.  This proves Theorem~\ref{thm:n5} once the
+analytic lemma below is supplied.
+
+\section{The analytic \texorpdfstring{$(W)$}{(W)} lemma}\label{sec:W}
+
+\begin{lemma}\label{lem:W}
+Let $0<\tau<1$ and
+\[
+  G(u):=\frac{u}{\exp\big((\log u)^\tau\sqrt{\log_2^* u}\big)}.
+\]
+There is an explicit constant $C_\tau$ such that $G$ is strictly
+increasing on $[C_\tau,\infty)$.  Moreover, if
+\[
+  ag\le z\le \frac{H}{\exp((\log H)^\tau\sqrt{\log_2^* H})},
+  \qquad H\le cg,
+  \qquad C_\tau\le H/g,
+\]
+then
+\[
+  a\le \frac{c}{\exp((\log c)^\tau\sqrt{\log_2^* c})}.
+\]
+\end{lemma}
+
+The proof is a calculus estimate: with $L=\log u$ and
+\[
+  E(u)=(\log u)^\tau\sqrt{\log L},
+\]
+one has
+\[
+  E'(u)=\frac{L^{\tau-1}}{u}
+  \Big(\tau\sqrt{\log L}+\frac1{2\sqrt{\log L}}\Big),
+\]
+hence
+\[
+  uE'(u)\le L^{-\delta}\Big(\tau\log L+\frac12\Big),
+  \qquad \delta=1-\tau,
+\]
+and the right-hand side is $<1$ for $L$ large.  The explicit threshold
+and the transfer estimate are in \cite[note 49]{repo}.  The threshold
+$C_\tau\le H/g$ is essential; without it the transfer is false.
+
+\section{The remaining wall: \texorpdfstring{$R_{bc}^+\le CR^2$}{H1\_2}}
+
+The estimate \eqref{eq:H12} is not a consequence of abc, Evertse's
+$S$-unit theorem, or Matveev's bounds.  On the extremal family
+\[
+  (1,1,H,-2^a,-3^b),\qquad H=2^a+3^b-2,
+\]
+it becomes
+\[
+  \rad(2^a+3^b)\le C\,\rad(2^a+3^b-2),
+\]
+a uniform radical-ratio (URC) statement.  The linear version is false
+by Evertse's theorem; the quadratic version is open.  Numerical
+records reach $Q=\rad(N)/(36\rad(H))\ge4335.13$ at
+$(a,b)=(300,180)$; a finite record does not refute an existential
+constant.  The data and a separate dossier are in \cite{urc}.
+
+The $z=0$ case reduces to another URC-type estimate,
+\[
+  \rad(H+1)\le C\rad(H),
+\]
+on the family $H=2^a+3^b$; it is not a softer problem.
+
+\section{Formalization}
+
+The conditional $n=5$ theorem has a Lean~4 formalization.  The current
+statement is uniform in the tuple and conditional on
+\eqref{eq:H12}, the monotonicity of $G$, and the large-$H$ thresholds.
+The formalization is not a proof of \eqref{eq:H12}; it is a verified
+reduction.  See \cite{lean}.
+
+\section{Open problems}
+
+\begin{enumerate}[label=(\roman*)]
+  \item Prove or disprove \eqref{eq:H12}.  A disproof would require an
+  infinite family with unbounded $Q$; this is a squarefree-values
+  problem.
+  \item Treat the $z=0$ case without a new URC-type hypothesis.
+  \item Extend the unconditional $n=4$ weakening to $n\ge5$ without
+  \eqref{eq:H12}.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{PSM}
+H. Pasten and J. Sep\'ulveda-Manso,
+\emph{On the abc and the abcd conjectures},
+arXiv:2406.05083.
+
+\bibitem{repo}
+Wronskian,
+\emph{four-term-abc-weak-pair}, research notes,
+\url{https://github.com/Wrnsk/four-term-abc-weak-pair}.
+
+\bibitem{urc}
+Wronskian,
+\emph{radical-ratio-2-3}, URC dossier,
+\url{https://github.com/Wrnsk/radical-ratio-2-3}.
+
+\bibitem{lean}
+Wronskian,
+\emph{Lean formalization of the conditional $n=5$ theorem},
+in \cite{repo}, directory \texttt{lean/}.
+
+\end{thebibliography}
+
+\end{document}

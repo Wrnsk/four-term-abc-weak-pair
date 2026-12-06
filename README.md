@@ -3,6 +3,9 @@
 Research notes on **weakened conditions** for the `n`-term abc conjecture,
 for `n = 4` and `n ≥ 5`.
 
+**Paper draft:** `paper/main.tex` — title, abstract, the conditional
+`n=5` theorem, the `(W)` lemma, the H1_2 wall, and open problems.
+
 **Companion repository:** the URC_valid radical-ratio dossier is
 [`Wrnsk/radical-ratio-2-3`](https://github.com/Wrnsk/radical-ratio-2-3),
 tag [`v0.1.5`](https://github.com/Wrnsk/radical-ratio-2-3/tree/v0.1.5).
