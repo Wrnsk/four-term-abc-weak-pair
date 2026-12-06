@@ -414,6 +414,36 @@ $\FF(R_{bc})\le\FF(CR^2)$.  Combining \eqref{eq:n5logH} and
 \]
 This proves Theorem~\ref{thm:n5} with $C'=C_0C_2(C)$.
 
+\subsection*{The \texorpdfstring{$z=0$}{z=0} case}
+
+If the small pair has zero sum, pairwise coprimality forces it to be
+$\{1,-1\}$; the other three terms sum to zero and $H$ is their maximum.
+Apply the external Theorem~2.2 to the auxiliary pairwise coprime triple
+$(1,H,H+1)$.  Its radical is $R_{bc}=\rad(H(H+1))$, and the theorem gives
+\[
+  \frac{\log(H+1)}{\log_2^*(H+1)}
+  \le \exp\bigl(\kappa\FF(R_{bc})\bigr).
+\]
+Put $A:=\exp(\kappa\FF(R_{bc}))$.  For large $H$ one has
+$\log_2^*(H+1)\le\sqrt{\log(H+1)}$, hence
+$\sqrt{\log(H+1)}\le A$ and therefore
+\[
+  \log H\le \log(H+1)\le A^2
+  =\exp\bigl(2\kappa\FF(R_{bc})\bigr).
+\]
+The finitely many smaller $H$ are absorbed into the final constant.
+If the quadratic auxiliary estimate
+\begin{equation}\label{eq:H102}
+  \rad(H(H+1))\le C R^2
+\end{equation}
+holds, then $\FF(R_{bc})\le C_2(C)\FF(R)$ by \eqref{eq:Fquad}, and
+\[
+  \log H\le \exp\bigl(2\kappa C_2(C)\FF(R)\bigr).
+\]
+Thus the $z=0$ case is also settled conditionally on \eqref{eq:H102}.
+This is a different URC-type input from \eqref{eq:H12}; it is open and
+not a consequence of the nonzero-pair analysis.
+
 \section{The analytic \texorpdfstring{$(W)$}{(W)} lemma}\label{sec:W}
 
 The following lemma is used by the Lean certificate, where the triple
