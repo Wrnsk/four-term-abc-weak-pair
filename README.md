@@ -299,7 +299,8 @@ This repository records:
       48_CRT_cannot_reach_threshold.md -- CRT size mismatch blocks rad(H)<=N^{1/2-d}
       49_W_monotonicity_proof.md     -- paper proof of the (W) monotonicity
       50_z0_is_another_URC.md        -- z=0 H1_0_2 is another radical-ratio wall
-      51_lean_audit_findings.md      -- formal statement is per-instance/three-factor
+      51_lean_audit_findings.md      -- Lean audit and statement repairs
+      52_method_map.md               -- what methods can/cannot attack H1_2/abc
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
