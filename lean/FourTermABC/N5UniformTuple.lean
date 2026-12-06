@@ -260,8 +260,11 @@ public theorem conditional_n5_tuple_uniform_rad
   exact hbound R R' hR2 hFcomp x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef
     hx₀H hHgt1 hz hne hsmall hsmall_lt hd1 hC₀exp hC0exp hH1
 
-/-- Uniform form taking the paper's inequality `R' ≤ C₀R²` plus
-monotonicity of `F`, instead of the abstract `F`-comparison. -/
+/-- Uniform divided-triple core taking the paper's inequality
+`R' ≤ C₀R²` plus monotonicity of `F`.  Scope: `H` off the small pair,
+`z≠0`, `0<τ<1`, and the `(W)` case `α=1/2`, `D=1`.  The five-term
+sum/max data are unused.  The monotonicity of `F` is an explicit
+hypothesis (note 34 proves it on paper, not in Lean). -/
 public theorem conditional_n5_tuple_uniform_rad_of_le
     {τ C₀ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hC₀ : 1 ≤ C₀)
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))

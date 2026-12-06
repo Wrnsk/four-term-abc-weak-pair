@@ -31,9 +31,10 @@ and a conditional five-term theorem}
 Pasten and Sep\'ulveda-Manso proved the first unconditional
 subexponential bound towards the abcd conjecture under a small
 pair-sum hypothesis.  We record two weakenings of that hypothesis for
-$n=4$, and a conditional $n=5$ theorem under a quadratic radical
-estimate.  The analytic input used by the Lean certificate is proved
-in Section~\ref{sec:W}.  We also explain why the remaining quadratic
+$n=4$, and a conditional $n=5$ theorem (with $H$ off the small pair)
+under a quadratic radical estimate.  The paper proves the monotonicity input used by the Lean
+certificate in Section~\ref{sec:W}; the certificate assumes it
+explicitly.  We also explain why the remaining quadratic
 estimate is a uniform radical-ratio problem, closely related to
 squarefree values, and should not be treated as a routine auxiliary
 lemma.  A Lean~4 formalization of the conditional $n=5$ case is
@@ -66,13 +67,14 @@ $\alpha$ may be any number in $[0,1]$, and $D$ may be any factor with
 $\log D(H)=o(\log\log H)$.  The proof is a parameter check in the
 existing argument, not a new Diophantine input.
 
-The second contribution is a conditional $n=5$ theorem.  For a
-nonzero small pair, the five-term tuple reduces to a single pairwise
-coprime triple: write $a$ for a maximal term and $b$ for the sum of
+The second contribution is a conditional $n=5$ theorem for $H$ off
+the small pair.  For a nonzero small pair, the five-term tuple reduces
+to a single pairwise coprime triple: write $a$ for a maximal term and $b$ for the sum of
 the other two terms on its side.  The missing input is the uniform quadratic
 radical estimate
 \begin{equation}\label{eq:H12}
-  \exists C\ge1\ \forall\ \text{admissible tuples},\qquad
+  \exists C\ge1\ \forall\ \text{tuples and all choices of a nonzero
+  small pair and a maximal term outside it},\qquad
   R_{bc}^+:=\rad(a b)\le C R^2.
 \end{equation}
 Under \eqref{eq:H12} we obtain
@@ -117,10 +119,12 @@ with $C=C(\tau,\alpha,D)$.
 
 \begin{theorem}[Conditional $n=5$ theorem]\label{thm:n5}
 Let $x_1,\dots,x_5$ be pairwise coprime nonzero integers with
-$x_1+\cdots+x_5=0$, $H=\max_i|x_i|$, and suppose that a nonzero small
-pair satisfies \eqref{eq:pair}, with $H$ **off** that pair.  Assume the
-uniform quadratic estimate \eqref{eq:H12}.  Then, for all sufficiently
-large $H$ (the finitely many smaller tuples are absorbed into $C'$),
+$x_1+\cdots+x_5=0$, $H=\max_i|x_i|$.  Let $0<\tau<1$,
+$0\le\alpha\le1$, and $\log D(H)=o(\log\log H)$.  Suppose that a
+nonzero small pair satisfies \eqref{eq:pair}, and that $H$ is \emph{off} that
+pair.  Assume the uniform quadratic estimate \eqref{eq:H12}.  Then,
+for all sufficiently large $H$ (the finitely many smaller tuples are
+absorbed into $C'$),
 \[
   \log H\le \exp(C'\FF(R)).
 \]
@@ -306,7 +310,10 @@ bound holds after enlarging $C'$.  Hence assume $H\ge H_0$.
 \subsection*{Step 1: the divided triple}
 
 Since $b=-(a+s)$, $d=\gcd(a,s)$ divides $b$; write $a'=a/d$,
-$s'=s/d$, $b'=b/d$.  The triple $a',b',s'$ is pairwise coprime and
+$s'=s/d$, $b'=b/d$.  The triple $a',b',s'$ is pairwise coprime: for
+example $\gcd(a',s')=1$ and
+$\gcd(a',b')=\gcd(a',a'+s')=\gcd(a',s')=1$, and similarly for
+$(b',s')$.  Moreover
 \[
   a'+b'+s'=0.
 \]
@@ -320,7 +327,7 @@ $|s'|$, so $z'=|s'|$, and
 Since $d\le|s|\le T(H)$ and $T(H)=\exp(\log H-E)$ with
 $E=(\log H)^\tau(\log_2^*H)^\alpha/D(H)=o(\log H)$, we get
 \[
-  \log_2^*c'=\log_2^*H+o(1).
+  \log_2^*c'\le \log_2^*H+o(1).
 \]
 Hence
 \begin{equation}\label{eq:n5ratio}
@@ -351,8 +358,14 @@ By \eqref{eq:n5ratio} and $|s|\le T(H)$,
   \ge \log\frac{H}{|s|}
   \ge (\log H)^\tau(\log_2^* H)^\alpha/D(H).
 \]
-By Step~1, $\log_2^* c'=\log_2^* H+o(1)$.  Dividing by
+By Step~1, $\log_2^* c'\le \log_2^* H+o(1)$.  Dividing by
 $\log_2^* c'$ and comparing with \eqref{eq:n5ext} gives
+\[
+  \frac{(\log H)^\tau(\log_2^* H)^\alpha}
+       {D(H)\log_2^* c'}
+  \le \exp\bigl(\kappa\FF(R_{bc})\bigr).
+\]
+Since $\log_2^* c'\le\log_2^* H(1+o(1))$, the smaller quantity
 \[
   \frac{(\log H)^\tau(\log_2^* H)^\alpha}
        {D(H)\log_2^* H\,(1+o(1))}
@@ -472,20 +485,23 @@ subject to:
   `[2,∞)`;
 - `R=rad(x_0x_1x_2x_3x_4)`, `2≤R`, `2≤R'`, and
   `R'≤C_0R^2` (the H1_2 inequality, not an equality);
+- `x_0+...+x_4=0`, `PairwiseCoprime5`, `H=maxAbs5`, `1<H`;
 - `H=|x_0|`, `z=x_0+x_1+x_2`, `z≠0`, `z≠x_0`;
 - the small-pair hypothesis
   `|z|≤H/exp((log H)^τ sqrt(log_2^*H))`;
-- the large-`H` thresholds;
+- the thresholds `1≤H/exp(Wexp τH)` and
+  `C_0,C0≤exp(Wexp τH)`;
 - the two-factor input `rad(x_0(z-x_0))≤R'`.
 
 The constant is quantified before `R`, `R'`, and the tuple, so the
 formal statement is uniform.  The five-term sum and max hypotheses are
 not used in the proof, so the Lean statement is effectively a
-divided-triple theorem.  The analytic input is the `(W)` case
-`α=1/2`, `D=1`; the paper's general `α,D` theorem is not formalized.
-The formalization is not a proof of \eqref{eq:H12}; it is a verified
-reduction.  It contains no `sorry`; the only axiom is the external
-Theorem~2.2.  See \cite{lean}.
+divided-triple theorem.  Only the `H`-off-pair, `z≠0` case is covered;
+`z=0` and the `H`-on-pair case are not formalized.  The analytic input
+is the `(W)` case `α=1/2`, `D=1`; the paper's general `α,D` theorem is
+not formalized.  The formalization is not a proof of \eqref{eq:H12};
+it is a verified reduction.  It contains no `sorry`; the only axiom is
+the external Theorem~2.2.  See \cite{lean}.
 
 \section{Open problems}
 
