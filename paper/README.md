@@ -18,8 +18,8 @@ The bibliography is inline, so no BibTeX run is needed.
 
 ## Status
 
-- Theorem A (\(n=4\) weakening): paper proof from the published
-  Theorem 2.2.
+- Theorem A (\(n=4\) weakening): full paper proof in Section 3,
+  following the reduction and absorption of notes 04, 08, 14.
 - Theorem B (conditional \(n=5\)): conditional on H1_2 and the
   monotonicity lemma; the latter is proved in `notes/49`.
 - Lean formalization: conditional and uniform in the tuple, but not a
