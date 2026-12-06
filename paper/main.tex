@@ -31,8 +31,8 @@ and a conditional five-term theorem}
 Pasten and Sep\'ulveda-Manso proved the first unconditional
 subexponential bound towards the abcd conjecture under a small
 pair-sum hypothesis.  We record two weakenings of that hypothesis for
-$n=4$, and a conditional $n=5$ theorem (with $H$ off the small pair)
-under a quadratic radical estimate.  The paper proves the monotonicity input used by the Lean
+$n=4$, and a conditional $n=5$ theorem under a quadratic radical
+estimate.  The paper proves the monotonicity input used by the Lean
 certificate in Section~\ref{sec:W}; the certificate assumes it
 explicitly.  We also explain why the remaining quadratic
 estimate is a uniform radical-ratio problem, closely related to
@@ -67,9 +67,9 @@ $\alpha$ may be any number in $[0,1]$, and $D$ may be any factor with
 $\log D(H)=o(\log\log H)$.  The proof is a parameter check in the
 existing argument, not a new Diophantine input.
 
-The second contribution is a conditional $n=5$ theorem for $H$ off
-the small pair.  For a nonzero small pair, the five-term tuple reduces
-to a single pairwise coprime triple: write $a$ for a maximal term and $b$ for the sum of
+The second contribution is a conditional $n=5$ theorem.  For a
+nonzero small pair, the five-term tuple reduces to a single pairwise
+coprime triple: write $a$ for a maximal term and $b$ for the sum of
 the other two terms on its side.  The missing input is the uniform quadratic radical estimate: there
 is a constant $C\ge1$ such that, for every admissible tuple, every
 choice of a nonzero small pair with $H$ off it, and every maximal term
@@ -121,10 +121,10 @@ with $C=C(\tau,\alpha,D)$.
 Let $x_1,\dots,x_5$ be pairwise coprime nonzero integers with
 $x_1+\cdots+x_5=0$, $H=\max_i|x_i|$.  Let $0<\tau<1$,
 $0\le\alpha\le1$, and $\log D(H)=o(\log\log H)$.  Suppose that a
-nonzero small pair satisfies \eqref{eq:pair}, and that $H$ is \emph{off} that
-pair.  Assume the uniform quadratic estimate \eqref{eq:H12}.  Then,
-for all sufficiently large $H$ (the finitely many smaller tuples are
-absorbed into $C'$),
+nonzero small pair satisfies \eqref{eq:pair}.  Assume the uniform quadratic
+estimate \eqref{eq:H12} (it is only used when $H$ is off the pair).
+Then, for all sufficiently large $H$ (the finitely many smaller
+tuples are absorbed into $C'$),
 \[
   \log H\le \exp(C'\FF(R)).
 \]
@@ -292,10 +292,25 @@ as required.  This completes the proof of Theorem~\ref{thm:n4}.
 
 \section{The \texorpdfstring{$n=5$}{n=5} reduction}
 
-We prove Theorem~\ref{thm:n5}.  By hypothesis $H$ is off the small
-pair, so the three-term side contains $a$ with $|a|=H$.  Write $b$ for
-the sum of the other two terms on that side and $s=-(a+b)$ for the
-small-pair sum.  Then
+We prove Theorem~\ref{thm:n5}.  First suppose that $H$ is attained on
+the small pair; relabel it $(x_4,x_5)$ with $H=|x_4|\ge|x_5|$, and put
+$z=x_1+x_2+x_3=-(x_4+x_5)$.  Then $|z|\le T(H)$, $z\ne0$ and
+$|z|<H$.  The numbers $x_4,x_5$ have opposite signs, and $z,x_4$ have
+opposite signs; otherwise $|z|\ge H$ or $|x_5|>H$.  Hence
+$|x_4|=|z|+|x_5|$.  Set
+\[
+  a:=|z|,\qquad b:=|x_5|,\qquad c:=|x_4|=H.
+\]
+Then $a+b=c$, the triple is pairwise coprime, and
+$R':=\rad(bc)=\rad(x_4x_5)\mid R$.  The external theorem and the
+absorption of Step~3 below (with $R'$ in place of $R_{bc}$) give
+$\log H\le\exp(C_0\FF(R'))$, and
+$\FF(R')\le C_1\FF(R)$ by Lemma~\ref{lem:Fcompare}.  This proves the
+claim in this case, without using \eqref{eq:H12}.
+
+Hence assume that $H$ is off the small pair, so the three-term side
+contains $a$ with $|a|=H$.  Write $b$ for the sum of the other two
+terms on that side and $s=-(a+b)$ for the small-pair sum.  Then
 \[
   a+b+s=0,\qquad |s|\le T(H).
 \]
