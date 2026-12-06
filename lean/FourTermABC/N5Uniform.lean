@@ -68,7 +68,7 @@ public theorem conditional_n5_triple_const
     (hsmall : (Z.natAbs : ℝ) ≤
       (X.natAbs : ℝ) / Real.exp (Wexp τ (X.natAbs : ℝ)))
     (hR2 : 2 ≤ R) (hC₀ : 1 ≤ C₀)
-    (hR'eq : (R' : ℝ) = C₀ * (R : ℝ) ^ 2)
+    (hFcomp : F (R' : ℝ) ≤ C2 C₀ * F (R : ℝ))
     (hH1 : rad (X * Y) ≤ R')
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))
     (hC₀H : C₀ ≤ (X.natAbs : ℝ))
@@ -114,12 +114,7 @@ public theorem conditional_n5_triple_const
   have hlogc : Real.log (c : ℝ) ≤ Real.exp (Ctriple * F (R' : ℝ)) :=
     hboundTriple a b c R' ha hb hc hc1 hcop_ab hcop_ac hcop_bc hab hW' hrad_bc
   have hR2real : (2 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR2
-  have hR'2real : (2 : ℝ) ≤ (R' : ℝ) := by
-    rw [hR'eq]
-    nlinarith [hC₀, hR2real, sq_nonneg ((R : ℝ) - 1)]
-  have hF : F (R' : ℝ) ≤ C2 C₀ * F (R : ℝ) := by
-    rw [hR'eq]
-    exact F_quadratic_comparison hC₀ hR2real
+  have hF : F (R' : ℝ) ≤ C2 C₀ * F (R : ℝ) := hFcomp
   have hbound2 : Real.log (c : ℝ) ≤
       Real.exp ((Ctriple * C2 C₀) * F (R : ℝ)) := by
     have hexp : Real.exp (Ctriple * F (R' : ℝ)) ≤

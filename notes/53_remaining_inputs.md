@@ -91,14 +91,18 @@ The uniform Lean theorem
 
 Remaining formal gaps:
 
-1. `R'=C₀R²` is an exact natural-number equality, while H1_2 is an
-   inequality; this should be replaced by a comparison hypothesis.
+1. The exact equality `R'=C₀R²` has been replaced by the abstract
+   `F`-comparison in the main declaration and by the inequality
+   `R'≤C₀R²` plus monotonicity of `F` in
+   `conditional_n5_tuple_uniform_rad_of_le`.  The paper's inequality
+   is now represented without forcing `C₀R²` to be a natural.
 2. The five-term sum, coprimality, and max hypotheses are not used in
    the proof; the Lean statement is effectively a divided-triple
    theorem.
 3. `H`-on-pair and `z=0` are not formalized.
 4. The monotonicity of `Wscale` is assumed, not derived from the paper
    proof.
+5. The Lean covers the `(W)` case `α=1/2`, `D=1`, not general `α,D`.
 
 ## 9. What is *not* an input
 

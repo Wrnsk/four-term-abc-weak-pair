@@ -32,8 +32,8 @@ Pasten and Sep\'ulveda-Manso proved the first unconditional
 subexponential bound towards the abcd conjecture under a small
 pair-sum hypothesis.  We record two weakenings of that hypothesis for
 $n=4$, and a conditional $n=5$ theorem under a quadratic radical
-estimate.  The analytic input needed for the conditional theorem is
-proved in Section~\ref{sec:W}.  We also explain why the remaining quadratic
+estimate.  The analytic input used by the Lean certificate is proved
+in Section~\ref{sec:W}.  We also explain why the remaining quadratic
 estimate is a uniform radical-ratio problem, closely related to
 squarefree values, and should not be treated as a routine auxiliary
 lemma.  A Lean~4 formalization of the conditional $n=5$ case is
@@ -69,16 +69,19 @@ existing argument, not a new Diophantine input.
 The second contribution is a conditional $n=5$ theorem.  For a
 nonzero small pair, the five-term tuple reduces to a single pairwise
 coprime triple: write $a$ for a maximal term and $b$ for the sum of
-the other two terms on its side.  The missing input is the quadratic
+the other two terms on its side.  The missing input is the uniform quadratic
 radical estimate
 \begin{equation}\label{eq:H12}
+  \exists C\ge1\ \forall\ \text{admissible tuples},\qquad
   R_{bc}^+:=\rad(a b)\le C R^2.
 \end{equation}
-Under \eqref{eq:H12} and the analytic lemma of
-Section~\ref{sec:W}, we obtain
+Under \eqref{eq:H12} we obtain
 \[
   \log H\le \exp(C' \FF(R)).
 \]
+The Lean certificate uses the analytic weak-pair transfer of
+Section~\ref{sec:W}; the paper proof below uses the external theorem
+directly.
 
 We stress that \eqref{eq:H12} is not known.  In fact, its extremal
 subcase is a uniform radical-ratio statement, and the numerical
@@ -115,8 +118,8 @@ with $C=C(\tau,\alpha,D)$.
 \begin{theorem}[Conditional $n=5$ theorem]\label{thm:n5}
 Let $x_1,\dots,x_5$ be pairwise coprime nonzero integers with
 $x_1+\cdots+x_5=0$, $H=\max_i|x_i|$, and suppose that a nonzero small
-pair satisfies \eqref{eq:pair}.  Assume \eqref{eq:H12} and the
-monotonicity lemma of Section~\ref{sec:W}.  Then, for all sufficiently
+pair satisfies \eqref{eq:pair}, with $H$ **off** that pair.  Assume the
+uniform quadratic estimate \eqref{eq:H12}.  Then, for all sufficiently
 large $H$ (the finitely many smaller tuples are absorbed into $C'$),
 \[
   \log H\le \exp(C'\FF(R)).
@@ -173,10 +176,7 @@ In either case, the external Theorem~2.2 of \cite{PSM} gives
   \frac{\log(c/a)}{\log_2^* c}
   \le \exp\bigl(\kappa \FF(R')\bigr),
 \end{equation}
-where
-\[
-  \FF(u):=\frac{\log_3^* u}{\log_2^* u}\log u.
-\]
+where $\FF$ is the function of Definition~2.1.
 
 \subsection*{Step 3: the pair condition}
 
@@ -222,9 +222,11 @@ Substituting into \eqref{eq:n4absorb},
 \subsection*{Step 5: comparison of \texorpdfstring{$\FF(R')$}{F(R')} and \texorpdfstring{$\FF(R)$}{F(R)}}
 
 \begin{lemma}\label{lem:Fcompare}
-There is an absolute constant $C_1>0$ such that
+There are absolute constants $C_1>0$ and $c_0>0$ such that
 \[
-  \FF(R')\le C_1\FF(R)\qquad(2\le R'\le R).
+  \FF(R')\le C_1\FF(R)\qquad(2\le R'\le R),
+  \qquad
+  \FF(R)\ge c_0\quad(2\le R).
 \]
 \end{lemma}
 
@@ -286,35 +288,50 @@ as required.  This completes the proof of Theorem~\ref{thm:n4}.
 
 \section{The $n=5$ reduction}
 
-We prove Theorem~\ref{thm:n5}.  Assume a nonzero small pair, and
-consider the side with three terms containing a maximal element.
-Write $a$ for that element, $b$ for the sum of the other two terms on
-that side, and $s=-(a+b)$ for the small-pair sum.  Then
+We prove Theorem~\ref{thm:n5}.  By hypothesis $H$ is off the small
+pair, so the three-term side contains $a$ with $|a|=H$.  Write $b$ for
+the sum of the other two terms on that side and $s=-(a+b)$ for the
+small-pair sum.  Then
 \[
   a+b+s=0,\qquad |s|\le T(H).
 \]
 
+\subsection*{Step 0: large \texorpdfstring{$H$}{H}}
+
+Choose $H_0$ so that for $H\ge H_0$: $T(H)<H/2$, all iterated
+logarithms below are $>1$, and $D(H)$ is in its asymptotic range.  For
+$H<H_0$ there are finitely many tuples; since $\FF(R)\ge\log2$, the
+bound holds after enlarging $C'$.  Hence assume $H\ge H_0$.
+
 \subsection*{Step 1: the divided triple}
 
-Let $d=\gcd(a,s)$ and write $a'=a/d$, $s'=s/d$, $b'=b/d$.  The triple
-$a',b',s'$ is pairwise coprime and
+Since $b=-(a+s)$, $d=\gcd(a,s)$ divides $b$; write $a'=a/d$,
+$s'=s/d$, $b'=b/d$.  The triple $a',b',s'$ is pairwise coprime and
 \[
   a'+b'+s'=0.
 \]
-Let $c'$ be its largest term and $z'$ its smallest term.  Since
-$|a|=H$ and $|s|\le T(H)$, we have
+Let $c'=\max(|a'|,|b'|,|s'|)$ and
+$z'=\min(|a'|,|b'|,|s'|)$.  Since $|b|\le H+T(H)<2H$ and
+$|b|\ge H-T(H)>T(H)\ge|s|$ for $H\ge H_0$, the smallest term is
+$|s'|$, so $z'=|s'|$, and
 \[
-  c'\ge H/d,\qquad |z'|\le |s|/d,
+  c'\ge H/d,\qquad c'\le 2H/d,\qquad |z'|\le |s|/d.
 \]
-hence
+Since $d\le|s|\le T(H)$ and $T(H)=\exp(\log H-E)$ with
+$E=(\log H)^\tau(\log_2^*H)^\alpha/D(H)=o(\log H)$, we get
+\[
+  \log_2^*c'=\log_2^*H+o(1).
+\]
+Hence
 \begin{equation}\label{eq:n5ratio}
   \frac{c'}{|z'|}\ge \frac{H}{|s|}.
 \end{equation}
 
 \subsection*{Step 2: the external theorem}
 
-The external Theorem~2.2 of \cite{PSM} applied to the triple
-$(a',b',s')$ gives
+After changing signs, the external Theorem~2.2 of \cite{PSM} applies
+to the two non-small terms of the triple; its radical is exactly
+$\rad(a'b')$.  Thus
 \begin{equation}\label{eq:n5ext}
   \frac{\log(c'/|z'|)}{\log_2^* c'}
   \le \exp\bigl(\kappa \FF(R_{bc})\bigr),
@@ -334,14 +351,15 @@ By \eqref{eq:n5ratio} and $|s|\le T(H)$,
   \ge \log\frac{H}{|s|}
   \ge (\log H)^\tau(\log_2^* H)^\alpha/D(H).
 \]
-Dividing by $\log_2^* c'$ and comparing with \eqref{eq:n5ext} gives
+By Step~1, $\log_2^* c'=\log_2^* H+o(1)$.  Dividing by
+$\log_2^* c'$ and comparing with \eqref{eq:n5ext} gives
 \[
   \frac{(\log H)^\tau(\log_2^* H)^\alpha}
-       {D(H)\log_2^* c'}
+       {D(H)\log_2^* H\,(1+o(1))}
   \le \exp\bigl(\kappa\FF(R_{bc})\bigr).
 \]
-The same absorption as in Step~4 of Section~\ref{sec:n4proof}, with
-$H$ in place of $c$ and $R_{bc}$ in place of $R'$, yields
+The absorption of Section~\ref{sec:n4proof}, Step~4, absorbs the
+$o(1)$ factor and the $o(\log\log H)$ terms and yields
 \begin{equation}\label{eq:n5logH}
   \log H\le \exp\bigl(C_0\FF(R_{bc})\bigr)
 \end{equation}
@@ -353,21 +371,27 @@ Assume \eqref{eq:H12}.  Then
 \[
   R_{bc}\le R_{bc}^+\le C R^2.
 \]
-Since $\FF$ is eventually increasing (Lemma~\ref{lem:Fcompare}), the
-elementary comparison
+Write $\FF(u)=h(u)\log u$ with $h(u)=\log_3^*u/\log_2^*u$.  Since
+$h(u)\to0$ and $h(CR^2)/h(R)\to1$, one has
+$\FF(CR^2)/\FF(R)\to2$.  On the compact interval $2\le R\le R_0$ the
+ratio is bounded; hence there is $C_2(C)>0$ with
 \begin{equation}\label{eq:Fquad}
-  \FF(CR^2)\le C_2(C)\FF(R)\qquad(R\ge2)
+  \FF(CR^2)\le C_2(C)\FF(R)\qquad(R\ge2).
 \end{equation}
-holds (proved in note 39; it follows from eventual monotonicity and
-compactness exactly as in Lemma~\ref{lem:Fcompare}).  Combining
-\eqref{eq:n5logH} and \eqref{eq:Fquad},
+Also $\FF$ is nondecreasing on $[2,\infty)$ (note 34), so
+$\FF(R_{bc})\le\FF(CR^2)$.  Combining \eqref{eq:n5logH} and
+\eqref{eq:Fquad},
 \[
   \log H\le \exp\bigl(C_0C_2(C)\FF(R)\bigr).
 \]
-This proves Theorem~\ref{thm:n5}, with $C'=C_0C_2(C)$, once the
-analytic Lemma~\ref{lem:W} is supplied.
+This proves Theorem~\ref{thm:n5} with $C'=C_0C_2(C)$.
 
 \section{The analytic \texorpdfstring{$(W)$}{(W)} lemma}\label{sec:W}
+
+The following lemma is used by the Lean certificate, where the triple
+bound is conditional on the weak-pair hypothesis.  The paper proof of
+Theorem~\ref{thm:n5} uses the external theorem directly and does not
+need it.
 
 \begin{lemma}\label{lem:W}
 Let $0<\tau<1$ and
@@ -375,7 +399,8 @@ Let $0<\tau<1$ and
   G(u):=\frac{u}{\exp\big((\log u)^\tau\sqrt{\log_2^* u}\big)}.
 \]
 There is an explicit constant $C_\tau$ such that $G$ is strictly
-increasing on $[C_\tau,\infty)$.  Moreover, if
+increasing on $[C_\tau,\infty)$.  Moreover, for positive integers
+$a,c,g,H,z$, if
 \[
   ag\le z\le \frac{H}{\exp((\log H)^\tau\sqrt{\log_2^* H})},
   \qquad H\le cg,
@@ -412,13 +437,14 @@ $S$-unit theorem, or Matveev's bounds.  On the extremal family
 \[
   (1,1,H,-2^a,-3^b),\qquad H=2^a+3^b-2,
 \]
+with $a$ even (so that the tuple is pairwise coprime).
 it becomes
 \[
   \rad(2^a+3^b)\le C\,\rad(2^a+3^b-2),
 \]
 a uniform radical-ratio (URC) statement.  The linear version is false
 by Evertse's theorem; the quadratic version is open.  Numerical
-records reach $Q=\rad(N)/(36\rad(H))\ge4335.13$ at
+records reach $Q=\rad(N)/(36\rad(H))\ge4335.13$, where $N=H+2$, at
 $(a,b)=(300,180)$; a finite record does not refute an existential
 constant.  The data and a separate dossier are in \cite{urc}.
 
@@ -432,7 +458,7 @@ on the family $H=2^a+3^b$; it is not a softer problem.
 
 The conditional $n=5$ theorem has a Lean~4 formalization.  The main
 declaration is
-`N5UniformTuple.conditional_n5_tuple_uniform_rad`; its statement is
+`FourTermABC.conditional_n5_tuple_uniform_rad_of_le`; its statement is
 
 \[
   \exists C_{\mathrm{final}}>0\ \forall R,R',\ \text{tuple},
@@ -441,18 +467,25 @@ declaration is
 \]
 subject to:
 
-- `R=rad(x_0x_1x_2x_3x_4)`;
-- the two-factor input `rad(x_0(z-x_0))<=R'`;
-- the monotonicity of `G` on a range;
+- `0<τ<1`, `1≤C_0`;
+- monotonicity of `G` on `[C_0,∞)` and monotonicity of `F` on
+  `[2,∞)`;
+- `R=rad(x_0x_1x_2x_3x_4)`, `2≤R`, `2≤R'`, and
+  `R'≤C_0R^2` (the H1_2 inequality, not an equality);
+- `H=|x_0|`, `z=x_0+x_1+x_2`, `z≠0`, `z≠x_0`;
+- the small-pair hypothesis
+  `|z|≤H/exp((log H)^τ sqrt(log_2^*H))`;
 - the large-`H` thresholds;
-- `z!=0` and `H` off the small pair.
+- the two-factor input `rad(x_0(z-x_0))≤R'`.
 
-The constant is quantified before `R` and the tuple, so the formal
-statement is uniform.  The five-term sum and max hypotheses are not
-used in the proof, so the Lean statement is effectively a
-divided-triple theorem.  The formalization is not a proof of
-\eqref{eq:H12}; it is a verified reduction.  It contains no `sorry`;
-the only axiom is the external Theorem~2.2.  See \cite{lean}.
+The constant is quantified before `R`, `R'`, and the tuple, so the
+formal statement is uniform.  The five-term sum and max hypotheses are
+not used in the proof, so the Lean statement is effectively a
+divided-triple theorem.  The analytic input is the `(W)` case
+`α=1/2`, `D=1`; the paper's general `α,D` theorem is not formalized.
+The formalization is not a proof of \eqref{eq:H12}; it is a verified
+reduction.  It contains no `sorry`; the only axiom is the external
+Theorem~2.2.  See \cite{lean}.
 
 \section{Open problems}
 
@@ -468,7 +501,7 @@ the only axiom is the external Theorem~2.2.  See \cite{lean}.
 \begin{thebibliography}{99}
 
 \bibitem{PSM}
-H. Pasten and J. Sep\'ulveda-Manso,
+H. Pasten and R. Sep\'ulveda-Manso,
 \emph{On the abc and the abcd conjectures},
 arXiv:2406.05083.
 

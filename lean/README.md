@@ -172,12 +172,16 @@ enters through `z = x₀+x₁+x₂`.
 `conditional_n5_pair`.
 
 **Audit caveat (note 51).**  The uniform form is
-`N5UniformTuple.conditional_n5_tuple_uniform_full`: the constant is
-quantified before `R` and the tuple.  The radical hypothesis is the
-two-factor `rad(x₀·(z-x₀))` (the earlier three-factor form was
-repaired).  Remaining statement gaps: `R` is not tied to the tuple
-radical, the five-term hypotheses are unused, and only the
-`H`-off-pair, `z≠0` case is covered.  The proof term is sound (no
+`N5UniformTuple.conditional_n5_tuple_uniform_rad_of_le`: it takes the
+paper's inequality `R' ≤ C₀R²` plus monotonicity of `F`, and the
+constant is quantified before `R`, `R'`, and the tuple.  It assumes
+`0 < τ < 1`.  The radical hypothesis is the two-factor
+`rad(x₀·(z-x₀))` (the earlier three-factor form was repaired).
+`conditional_n5_tuple_uniform_rad` additionally ties `R` to the
+five-term radical.  Remaining statement gaps: the five-term
+hypotheses are unused (the core is a divided-triple theorem), and only
+the `H`-off-pair, `z≠0` case is covered.  The Lean covers
+`α=1/2, D=1`, not general `α,D`.  The proof term is sound (no
 `sorry`, only `theorem_2_2`); details in
 `../notes/51_lean_audit_findings.md`.
 
