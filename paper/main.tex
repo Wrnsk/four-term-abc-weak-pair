@@ -134,7 +134,7 @@ The proof of Theorem~\ref{thm:n4} is the parameter check of
 \cite{PSM}; the proof of Theorem~\ref{thm:n5} is the reduction of
 \cite[notes 29--30]{repo}.  We give the structure below.
 
-\section{Proof of the $n=4$ weakening}\label{sec:n4proof}
+\section{Proof of the \texorpdfstring{$n=4$}{n=4} weakening}\label{sec:n4proof}
 
 We prove Theorem~\ref{thm:n4}.  Put
 \[
@@ -290,7 +290,7 @@ Together with \eqref{eq:n4large}, this proves
 \]
 as required.  This completes the proof of Theorem~\ref{thm:n4}.
 
-\section{The $n=5$ reduction}
+\section{The \texorpdfstring{$n=5$}{n=5} reduction}
 
 We prove Theorem~\ref{thm:n5}.  By hypothesis $H$ is off the small
 pair, so the three-term side contains $a$ with $|a|=H$.  Write $b$ for
@@ -378,7 +378,7 @@ $o(1)$ factor and the $o(\log\log H)$ terms and yields
 \end{equation}
 for a constant $C_0=C_0(\tau,\alpha,D,\kappa)$.
 
-\subsection*{Step 4: H1_2 and the quadratic comparison}
+\subsection*{Step 4: \texorpdfstring{$H1_2$}{H1\_2} and the quadratic comparison}
 
 Assume \eqref{eq:H12}.  Then
 \[
@@ -471,7 +471,8 @@ on the family $H=2^a+3^b$; it is not a softer problem.
 
 The conditional $n=5$ theorem has a Lean~4 formalization.  The main
 declaration is
-`FourTermABC.conditional_n5_tuple_uniform_rad_of_le`; its statement is
+\texttt{FourTermABC.conditional\_n5\_tuple\_uniform\_rad\_of\_le};
+its statement is
 
 \[
   \exists C_{\mathrm{final}}>0\ \forall R,R',\ \text{tuple},
@@ -480,28 +481,29 @@ declaration is
 \]
 subject to:
 
-- `0<τ<1`, `1≤C_0`;
-- monotonicity of `G` on `[C_0,∞)` and monotonicity of `F` on
-  `[2,∞)`;
-- `R=rad(x_0x_1x_2x_3x_4)`, `2≤R`, `2≤R'`, and
-  `R'≤C_0R^2` (the H1_2 inequality, not an equality);
-- `x_0+...+x_4=0`, `PairwiseCoprime5`, `H=maxAbs5`, `1<H`;
-- `H=|x_0|`, `z=x_0+x_1+x_2`, `z≠0`, `z≠x_0`;
+- $0<\tau<1$, $1\le C_0$;
+- monotonicity of $G$ on $[C_0,\infty)$ and of $\FF$ on $[2,\infty)$;
+- $R=\rad(x_0x_1x_2x_3x_4)$, $2\le R$, $2\le R'$, and
+  $R'\le C_0R^2$ (the $H1_2$ inequality, not an equality);
+- $x_0+\cdots+x_4=0$, \texttt{PairwiseCoprime5},
+  $H=\mathrm{maxAbs5}$, $1<H$;
+- $H=|x_0|$, $z=x_0+x_1+x_2$, $z\ne0$, $z\ne x_0$;
 - the small-pair hypothesis
-  `|z|≤H/exp((log H)^τ sqrt(log_2^*H))`;
-- the thresholds `1≤H/exp(Wexp τH)` and
-  `C_0,C0≤exp(Wexp τH)`;
-- the two-factor input `rad(x_0(z-x_0))≤R'`.
+  $|z|\le H/\exp((\log H)^\tau\sqrt{\log_2^*H})$;
+- the thresholds $1\le H/\exp(W_{\mathrm{exp}}\tau H)$ and
+  $C_0,C0\le\exp(W_{\mathrm{exp}}\tau H)$;
+- the two-factor input $\rad(x_0(z-x_0))\le R'$.
 
-The constant is quantified before `R`, `R'`, and the tuple, so the
+The constant is quantified before $R$, $R'$, and the tuple, so the
 formal statement is uniform.  The five-term sum and max hypotheses are
 not used in the proof, so the Lean statement is effectively a
-divided-triple theorem.  Only the `H`-off-pair, `z≠0` case is covered;
-`z=0` and the `H`-on-pair case are not formalized.  The analytic input
-is the `(W)` case `α=1/2`, `D=1`; the paper's general `α,D` theorem is
-not formalized.  The formalization is not a proof of \eqref{eq:H12};
-it is a verified reduction.  It contains no `sorry`; the only axiom is
-the external Theorem~2.2.  See \cite{lean}.
+divided-triple theorem.  Only the $H$-off-pair, $z\ne0$ case is
+covered; $z=0$ and the $H$-on-pair case are not formalized.  The
+analytic input is the $(W)$ case $\alpha=1/2$, $D=1$; the paper's
+general $(\alpha,D)$ theorem is not formalized.  The formalization is
+not a proof of \eqref{eq:H12}; it is a verified reduction.  It
+contains no \texttt{sorry}; the only axiom is the external
+Theorem~2.2.  See \cite{lean}.
 
 \section{Open problems}
 
