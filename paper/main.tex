@@ -222,10 +222,13 @@ on the family $H=2^a+3^b$; it is not a softer problem.
 \section{Formalization}
 
 The conditional $n=5$ theorem has a Lean~4 formalization.  The current
-statement is uniform in the tuple and conditional on
-\eqref{eq:H12}, the monotonicity of $G$, and the large-$H$ thresholds.
-The formalization is not a proof of \eqref{eq:H12}; it is a verified
-reduction.  See \cite{lean}.
+statement is uniform in the tuple and conditional on a two-factor form
+of \eqref{eq:H12} (after dividing by $\gcd(z,x_0)$), the monotonicity
+of $G$, and the large-$H$ thresholds; the radical $R$ is tied to
+$\rad(x_0x_1x_2x_3x_4)$.  The five-term sum and max hypotheses are not
+used in the formal proof, so the Lean statement is effectively a
+divided-triple theorem.  The formalization is not a proof of
+\eqref{eq:H12}; it is a verified reduction.  See \cite{lean}.
 
 \section{Open problems}
 
