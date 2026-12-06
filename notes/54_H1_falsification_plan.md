@@ -167,3 +167,10 @@ For a cube `H=p^3`, mod 9 forces `p=2 mod 3`, `H=8 mod 9`, hence
 cubic `H`.  This is only numerical evidence; it does not exclude cubes
 for larger exponents, and it says nothing about higher odd powers.
 
+## 8. Fifth powers
+
+The script `computations/search_fifth_H_2_3.py` searches for a fifth
+power `H` with `a,b<=500`; it finds none.  Again, this is numerical
+only.  Together with the cube search, it gives mild evidence that
+perfect-power `H` is rare, but no proof.
+
