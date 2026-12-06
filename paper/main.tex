@@ -31,7 +31,7 @@ and a conditional five-term theorem}
 Pasten and Sep\'ulveda-Manso proved the first unconditional
 subexponential bound towards the abcd conjecture under a small
 pair-sum hypothesis.  We record two weakenings of that hypothesis for
-$n=4$, and a conditional $n\ge 5$ theorem under a quadratic radical
+$n=4$, and a conditional $n=5$ theorem under a quadratic radical
 estimate.  The analytic input needed for the conditional theorem is
 proved in Section~\ref{sec:W}.  We also explain why the remaining quadratic
 estimate is a uniform radical-ratio problem, closely related to
@@ -66,11 +66,13 @@ $\alpha$ may be any number in $[0,1]$, and $D$ may be any factor with
 $\log D(H)=o(\log\log H)$.  The proof is a parameter check in the
 existing argument, not a new Diophantine input.
 
-The second contribution is a conditional $n\ge5$ theorem.  For a
-nonzero small pair, the tuple reduces to a single pairwise coprime
-triple.  The missing input is the quadratic radical estimate
+The second contribution is a conditional $n=5$ theorem.  For a
+nonzero small pair, the five-term tuple reduces to a single pairwise
+coprime triple: write $a$ for a maximal term and $b$ for the sum of
+the other two terms on its side.  The missing input is the quadratic
+radical estimate
 \begin{equation}\label{eq:H12}
-  R_{bc}^+:=\rad(a(a+z))\le C R^2.
+  R_{bc}^+:=\rad(a(a+b))\le C R^2.
 \end{equation}
 Under \eqref{eq:H12} and the analytic lemma of
 Section~\ref{sec:W}, we obtain
@@ -137,17 +139,18 @@ subpolynomial factor changes only the constants in the absorption
 step.  The proof is a verification of the budget inequalities; see
 \cite[notes 08, 14, 15]{repo}.
 
-\section{The $n\ge5$ reduction}
+\section{The $n=5$ reduction}
 
-Assume a nonzero small pair.  Choose the side containing a maximal
-element, write $a$ for that element, $z$ for the sum of the other side,
-and $w=-(a+z)$.  After dividing by $d=\gcd(a,z)$, the triple is
+Assume a nonzero small pair, and consider the side with three terms
+containing a maximal element.  Write $a$ for that element, $b$ for the
+sum of the other two terms on that side, and $s=-(a+b)$ for the
+small-pair sum.  After dividing by $d=\gcd(a,b)$, the triple is
 pairwise coprime and
 \[
-  z+a+w=0.
+  a+b+s=0.
 \]
 The external Theorem~2.2 of \cite{PSM} bounds $H$ in terms of
-$R_{bc}^+=\rad(a(a+z))$.  If \eqref{eq:H12} holds, then
+$R_{bc}^+=\rad(a(a+b))$.  If \eqref{eq:H12} holds, then
 \[
   R_{bc}^+\le C R^2,
 \]
