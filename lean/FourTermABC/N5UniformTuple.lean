@@ -1,0 +1,206 @@
+module
+
+public import FourTermABC.N5Uniform
+public import FourTermABC.N5Tuple
+
+/-!
+  N5UniformTuple.lean
+
+  Constant-parameter pair/tuple wrappers.  The final constant is
+  `(Ctriple * C2 C₀) / τ²`, independent of the tuple.
+-/
+
+namespace FourTermABC
+
+/-- Constant-parameter pair wrapper. -/
+public theorem conditional_n5_pair_const
+    (z x₀ : ℤ) (H R R' : ℕ) {τ C₀ Ctriple : ℝ}
+    (hτ0 : 0 < τ) (hHgt1 : 1 < H)
+    (hz : z ≠ 0) (hx₀ : x₀ ≠ 0) (hne : z ≠ x₀)
+    (hx₀H : x₀.natAbs = H)
+    (hsmall : (z.natAbs : ℝ) ≤
+      (H : ℝ) / Real.exp (Wexp τ (H : ℝ)))
+    (hsmall_lt : z.natAbs < H)
+    (hR2 : 2 ≤ R) (hC₀ : 1 ≤ C₀)
+    (hR'eq : (R' : ℝ) = C₀ * (R : ℝ) ^ 2)
+    (hH1 : rad (x₀ * (z - x₀)) ≤ R')
+    (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))
+    (hC₀exp : C₀ ≤ Real.exp (Wexp τ (H : ℝ)))
+    (hC0exp : C0 ≤ Real.exp (Wexp τ (H : ℝ)))
+    (hCtriple : 0 < Ctriple)
+    (hboundTriple : ∀ (a b c R' : ℕ),
+      0 < a → 0 < b → 0 < c → 1 < c →
+      Nat.Coprime a b → Nat.Coprime a c → Nat.Coprime b c →
+      a + b = c →
+      (a : ℝ) ≤ (c : ℝ) / Real.exp ((Real.log (c : ℝ)) ^ τ *
+        Real.sqrt (logStar 2 (c : ℝ))) →
+      rad ((b * c : ℕ) : ℤ) ≤ R' →
+      Real.log (c : ℝ) ≤ Real.exp (Ctriple * F (R' : ℝ))) :
+    Real.log (H : ℝ) ≤
+      Real.exp (((Ctriple * C2 C₀) / τ / τ) * F (R : ℝ)) := by
+  obtain ⟨Z, X, Y, hZ, hX, hY, hsum, hZX, hZY, hXY,
+    g, hg, hz_eq, hx_eq, hzx_eq⟩ :=
+    exists_coprime_triple z x₀ hz hx₀ hne
+  have hgle : g ≤ z.natAbs := by
+    rw [hz_eq, Int.natAbs_mul, Int.natAbs_natCast]
+    exact Nat.le_mul_of_pos_left g (Int.natAbs_pos.mpr hZ)
+  have hgsmall : (g : ℝ) ≤
+      (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) :=
+    le_trans (by exact_mod_cast hgle) hsmall
+  have hXg : X.natAbs * g = H := by
+    rw [← hx₀H, hx_eq, Int.natAbs_mul, Int.natAbs_natCast]
+  have hXleH : X.natAbs ≤ H := by
+    rw [← hXg]
+    exact Nat.le_mul_of_pos_right X.natAbs hg
+  have hExpH_le_X : Real.exp (Wexp τ (H : ℝ)) ≤ (X.natAbs : ℝ) :=
+    exp_Wexp_le_of_g_small hg hXg hgsmall
+  have hC₀X : C₀ ≤ (X.natAbs : ℝ) := le_trans hC₀exp hExpH_le_X
+  have hC₀H : C₀ ≤ (H : ℝ) := le_trans hC₀X (by exact_mod_cast hXleH)
+  have hC0X : C0 ≤ (X.natAbs : ℝ) := le_trans hC0exp hExpH_le_X
+  have hC0H : C0 ≤ (H : ℝ) := le_trans hC0X (by exact_mod_cast hXleH)
+  have hXleH' : (X.natAbs : ℝ) ≤ (H : ℝ) := by exact_mod_cast hXleH
+  have hE : Wexp τ (X.natAbs : ℝ) ≤ Wexp τ (H : ℝ) :=
+    Wexp_monotoneOn hτ0 (by exact hC0X) (by exact hC0H) hXleH'
+  have hsmall_Z : (Z.natAbs : ℝ) ≤
+      (X.natAbs : ℝ) / Real.exp (Wexp τ (X.natAbs : ℝ)) := by
+    have hsmall' : (z.natAbs : ℝ) ≤
+        (x₀.natAbs : ℝ) / Real.exp (Wexp τ (x₀.natAbs : ℝ)) := by
+      simpa [hx₀H] using hsmall
+    have hE' : Wexp τ (X.natAbs : ℝ) ≤ Wexp τ (x₀.natAbs : ℝ) := by
+      simpa [hx₀H] using hE
+    exact small_after_division hg hz_eq hx_eq hsmall' hE'
+  have hzx : Z.natAbs < X.natAbs := by
+    have h : Z.natAbs * g < X.natAbs * g := by
+      calc
+        Z.natAbs * g = z.natAbs := by
+          rw [hz_eq, Int.natAbs_mul, Int.natAbs_natCast]
+        _ < H := hsmall_lt
+        _ = X.natAbs * g := hXg.symm
+    exact (Nat.mul_lt_mul_right hg).mp h
+  have hH1XY : rad (X * Y) ≤ R' := by
+    have hdvd_int : (X * Y) ∣ (x₀ * (z - x₀)) := by
+      refine ⟨(g : ℤ) ^ 2, ?_⟩
+      rw [hzx_eq, hx_eq]
+      ring
+    have hdvd_nat : (X * Y).natAbs ∣ (x₀ * (z - x₀)).natAbs :=
+      Int.natAbs_dvd_natAbs.mpr hdvd_int
+    have hne_nat : (x₀ * (z - x₀)).natAbs ≠ 0 := by
+      apply Int.natAbs_ne_zero.mpr
+      exact mul_ne_zero hx₀ (sub_ne_zero.mpr hne)
+    have h := rad_nat_dvd_rad_nat hdvd_nat hne_nat
+    rw [rad_natAbs, rad_natAbs] at h
+    exact le_trans (Nat.le_of_dvd (rad_pos (x₀ * (z - x₀))) h) hH1
+  have hlogX_ge : Wexp τ (H : ℝ) ≤ Real.log (X.natAbs : ℝ) := by
+    have h := Real.log_le_log (Real.exp_pos _) hExpH_le_X
+    simpa [Real.log_exp] using h
+  have hWX_le_logX : Wexp τ (X.natAbs : ℝ) ≤ Real.log (X.natAbs : ℝ) :=
+    le_trans hE hlogX_ge
+  have hXpos : (0 : ℝ) < (X.natAbs : ℝ) := by positivity
+  have hexpX_le : Real.exp (Wexp τ (X.natAbs : ℝ)) ≤ (X.natAbs : ℝ) := by
+    calc
+      Real.exp (Wexp τ (X.natAbs : ℝ)) ≤
+          Real.exp (Real.log (X.natAbs : ℝ)) := Real.exp_le_exp.mpr hWX_le_logX
+      _ = (X.natAbs : ℝ) := Real.exp_log hXpos
+  have hd1 : (1 : ℝ) ≤ (X.natAbs : ℝ) /
+      Real.exp (Wexp τ (X.natAbs : ℝ)) := by
+    rw [le_div_iff₀ (Real.exp_pos _)]
+    simpa using hexpX_le
+  have hXgt1 : 1 < X.natAbs := by
+    have h1 : (1 : ℝ) < (X.natAbs : ℝ) := lt_of_lt_of_le one_lt_C0 hC0X
+    exact_mod_cast h1
+  have hlogX : Real.log (X.natAbs : ℝ) ≤
+      Real.exp (((Ctriple * C2 C₀) / τ) * F (R : ℝ)) :=
+    conditional_n5_triple_const Z X Y R R' hτ0 hXgt1 hsum hZ hX hY
+      hXY hZY hZX hzx hsmall_Z hR2 hC₀ hR'eq hH1XY hmono hC₀X hd1
+      hCtriple hboundTriple
+  have hCquad : 0 < (Ctriple * C2 C₀) / τ :=
+    div_pos (mul_pos hCtriple (C2_pos hC₀)) hτ0
+  exact logH_bound_of_X_lower_const hτ0 hHgt1 hCquad hExpH_le_X hlogX
+
+/-- Uniform conditional `n=5` theorem (per-instance statement removed:
+the constant is quantified before the tuple). -/
+public theorem conditional_n5_tuple_uniform
+    (R R' : ℕ) {τ C₀ Ctriple : ℝ}
+    (hτ0 : 0 < τ) (hR2 : 2 ≤ R) (hC₀ : 1 ≤ C₀)
+    (hR'eq : (R' : ℝ) = C₀ * (R : ℝ) ^ 2)
+    (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))
+    (hCtriple : 0 < Ctriple)
+    (hboundTriple : ∀ (a b c R' : ℕ),
+      0 < a → 0 < b → 0 < c → 1 < c →
+      Nat.Coprime a b → Nat.Coprime a c → Nat.Coprime b c →
+      a + b = c →
+      (a : ℝ) ≤ (c : ℝ) / Real.exp ((Real.log (c : ℝ)) ^ τ *
+        Real.sqrt (logStar 2 (c : ℝ))) →
+      rad ((b * c : ℕ) : ℤ) ≤ R' →
+      Real.log (c : ℝ) ≤ Real.exp (Ctriple * F (R' : ℝ))) :
+    ∃ Cfinal : ℝ, 0 < Cfinal ∧
+      ∀ (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H : ℕ),
+        x₀ + x₁ + x₂ + x₃ + x₄ = 0 →
+        PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄ →
+        H = maxAbs5 x₀ x₁ x₂ x₃ x₄ →
+        z = x₀ + x₁ + x₂ →
+        x₀.natAbs = H →
+        1 < H →
+        z ≠ 0 → z ≠ x₀ →
+        (z.natAbs : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
+        z.natAbs < H →
+        (1 : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
+        C₀ ≤ Real.exp (Wexp τ (H : ℝ)) →
+        C0 ≤ Real.exp (Wexp τ (H : ℝ)) →
+        rad (x₀ * (z - x₀)) ≤ R' →
+        Real.log (H : ℝ) ≤
+          Real.exp (((Ctriple * C2 C₀) / τ / τ) * F (R : ℝ)) := by
+  let Cfinal : ℝ := (Ctriple * C2 C₀) / τ / τ
+  have hCfinal : 0 < Cfinal := by
+    dsimp [Cfinal]
+    exact div_pos (div_pos (mul_pos hCtriple (C2_pos hC₀)) hτ0) hτ0
+  refine ⟨Cfinal, hCfinal, ?_⟩
+  intro x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef hx₀H hHgt1
+    hz hne hsmall hsmall_lt hd1 hC₀exp hC0exp hH1
+  exact conditional_n5_pair_const z x₀ H R R' hτ0 hHgt1 hz
+    (by
+      intro h
+      rw [h] at hx₀H
+      simp at hx₀H
+      omega)
+    hne hx₀H hsmall hsmall_lt hR2 hC₀ hR'eq hH1 hmono hC₀exp hC0exp
+    hCtriple hboundTriple
+
+/-- Fully uniform conditional `n=5` theorem: one constant, chosen
+before `R` and the tuple, using the uniform triple bound. -/
+public theorem conditional_n5_tuple_uniform_full
+    {τ C₀ : ℝ} (hτ0 : 0 < τ) (hC₀ : 1 ≤ C₀)
+    (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀)) :
+    ∃ Cfinal : ℝ, 0 < Cfinal ∧
+      ∀ (R R' : ℕ), 2 ≤ R → (R' : ℝ) = C₀ * (R : ℝ) ^ 2 →
+      ∀ (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H : ℕ),
+        x₀ + x₁ + x₂ + x₃ + x₄ = 0 →
+        PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄ →
+        H = maxAbs5 x₀ x₁ x₂ x₃ x₄ →
+        z = x₀ + x₁ + x₂ →
+        x₀.natAbs = H →
+        1 < H →
+        z ≠ 0 → z ≠ x₀ →
+        (z.natAbs : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
+        z.natAbs < H →
+        (1 : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
+        C₀ ≤ Real.exp (Wexp τ (H : ℝ)) →
+        C0 ≤ Real.exp (Wexp τ (H : ℝ)) →
+        rad (x₀ * (z - x₀)) ≤ R' →
+        Real.log (H : ℝ) ≤ Real.exp (Cfinal * F (R : ℝ)) := by
+  obtain ⟨Ctriple, hCtriple, hboundTriple⟩ :=
+    conditional_triple_bound_uniform hτ0
+  refine ⟨(Ctriple * C2 C₀) / τ / τ, ?_, ?_⟩
+  · exact div_pos (div_pos (mul_pos hCtriple (C2_pos hC₀)) hτ0) hτ0
+  · intro R R' hR2 hR'eq x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef
+      hx₀H hHgt1 hz hne hsmall hsmall_lt hd1 hC₀exp hC0exp hH1
+    exact conditional_n5_pair_const z x₀ H R R' hτ0 hHgt1 hz
+      (by
+        intro h
+        rw [h] at hx₀H
+        simp at hx₀H
+        omega)
+      hne hx₀H hsmall hsmall_lt hR2 hC₀ hR'eq hH1 hmono hC₀exp hC0exp
+      hCtriple hboundTriple
+
+end FourTermABC
