@@ -16,7 +16,7 @@ import Mathlib.Tactic
 namespace FourTermABC
 
 /-- Pairwise coprimality of five integers. -/
-public def PairwiseCoprime5 (x₀ x₁ x₂ x₃ x₄ : ℤ) : Prop :=
+@[expose] public def PairwiseCoprime5 (x₀ x₁ x₂ x₃ x₄ : ℤ) : Prop :=
   IsCoprime x₀ x₁ ∧ IsCoprime x₀ x₂ ∧ IsCoprime x₀ x₃ ∧
   IsCoprime x₀ x₄ ∧ IsCoprime x₁ x₂ ∧ IsCoprime x₁ x₃ ∧
   IsCoprime x₁ x₄ ∧ IsCoprime x₂ x₃ ∧ IsCoprime x₂ x₄ ∧
