@@ -125,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6726 jobs) with Lean
+The project compiles: `lake build` succeeds (6727 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -184,6 +184,11 @@ the `H`-off-pair, `z≠0` case is covered.  The Lean covers
 `α=1/2, D=1`, not general `α,D`.  The proof term is sound (no
 `sorry`, only `theorem_2_2`); details in
 `../notes/51_lean_audit_findings.md`.
+
+The `H`-on-pair orientation is the reduced-triple theorem
+`N5HOnPair.conditional_n5_h_on_pair`; it needs no H1_2.  The sign
+analysis is isolated in the hypothesis `hadd : |z|+|x₅|=|x₄|`, so this
+is a reduced-triple statement, not a full five-term wrapper.
 
 The first two arithmetic inputs are now formalized:
 `N5Triple.exists_abc_rad_dvd_coprime_H_le` gives `H ≤ c*d` and
