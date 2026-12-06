@@ -27,7 +27,6 @@ public theorem conditional_n5_zero_pair
       ((H + 1 : ℕ) : ℝ) / Real.exp (Wexp τ ((H + 1 : ℕ) : ℝ)))
     (hR'2 : 2 ≤ R')
     (hR'le : (R' : ℝ) ≤ C0 * (R : ℝ) ^ 2)
-    (hFmono : MonotoneOn F (Set.Ici 2))
     (hrad : rad (((H * (H + 1) : ℕ) : ℤ)) ≤ R') :
     ∃ C : ℝ, 0 < C ∧
       Real.log (H : ℝ) ≤ Real.exp (C * F (R : ℝ)) := by
@@ -47,24 +46,27 @@ public theorem conditional_n5_zero_pair
       (by omega) hcop_1H hcop_1H1 hcop_HH1 (by omega) hW' hrad
   have hR2real : (2 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR2
   have hR'2real : (2 : ℝ) ≤ (R' : ℝ) := by exact_mod_cast hR'2
-  have hC0R2 : (2 : ℝ) ≤ C0 * (R : ℝ) ^ 2 := by
-    nlinarith [hC0, hR2real, sq_nonneg ((R : ℝ) - 1)]
-  have hFmono' : F (R' : ℝ) ≤ F (C0 * (R : ℝ) ^ 2) :=
-    hFmono hR'2real hC0R2 hR'le
-  have hFquad : F (C0 * (R : ℝ) ^ 2) ≤ C2 C0 * F (R : ℝ) :=
+  have hF1 : F (R' : ℝ) ≤ C1 * F (C0 * (R : ℝ) ^ 2) :=
+    F_comparison hR'2real hR'le
+  have hF2 : F (C0 * (R : ℝ) ^ 2) ≤ C2 C0 * F (R : ℝ) :=
     F_quadratic_comparison hC0 hR2real
+  have hFcomp : F (R' : ℝ) ≤ (C1 * C2 C0) * F (R : ℝ) := by
+    calc
+      F (R' : ℝ) ≤ C1 * F (C0 * (R : ℝ) ^ 2) := hF1
+      _ ≤ C1 * (C2 C0 * F (R : ℝ)) :=
+        mul_le_mul_of_nonneg_left hF2 (le_of_lt C1_pos)
+      _ = (C1 * C2 C0) * F (R : ℝ) := by ring
   have hlogH : Real.log (H : ℝ) ≤ Real.log ((H + 1 : ℕ) : ℝ) := by
     apply Real.log_le_log (by positivity)
     exact_mod_cast Nat.le_succ H
-  refine ⟨Ctriple * C2 C0, ?_, ?_⟩
-  · exact mul_pos hCtriple (C2_pos hC0)
+  refine ⟨Ctriple * (C1 * C2 C0), ?_, ?_⟩
+  · exact mul_pos hCtriple (mul_pos C1_pos (C2_pos hC0))
   · calc
       Real.log (H : ℝ) ≤ Real.log ((H + 1 : ℕ) : ℝ) := hlogH
       _ ≤ Real.exp (Ctriple * F (R' : ℝ)) := hlogc
-      _ ≤ Real.exp ((Ctriple * C2 C0) * F (R : ℝ)) := by
+      _ ≤ Real.exp ((Ctriple * (C1 * C2 C0)) * F (R : ℝ)) := by
         apply Real.exp_le_exp.mpr
-        have h := mul_le_mul_of_nonneg_left (le_trans hFmono' hFquad)
-          (le_of_lt hCtriple)
+        have h := mul_le_mul_of_nonneg_left hFcomp (le_of_lt hCtriple)
         nlinarith
 
 end FourTermABC
