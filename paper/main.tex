@@ -465,8 +465,8 @@ $S$-unit theorem, or Matveev's bounds.  On the extremal family
 \[
   (1,1,H,-2^a,-3^b),\qquad H=2^a+3^b-2,
 \]
-with $a$ even (so that the tuple is pairwise coprime).
-it becomes
+with $a$ even (so that the tuple is pairwise coprime), and it
+becomes
 \[
   \rad(2^a+3^b)\le C\,\rad(2^a+3^b-2),
 \]
@@ -495,19 +495,21 @@ its statement is
   \log H\le \exp(C_{\mathrm{final}}\FF(R)),
 \]
 subject to:
-
-- $0<\tau<1$, $1\le C_0$;
-- monotonicity of $G$ on $[C_0,\infty)$ and of $\FF$ on $[2,\infty)$;
-- $R=\rad(x_0x_1x_2x_3x_4)$, $2\le R$, $2\le R'$, and
+\begin{itemize}
+\item $0<\tau<1$, $1\le C_0$;
+\item monotonicity of $G$ on $[C_0,\infty)$ and of $\FF$ on
+  $[2,\infty)$;
+\item $R=\rad(x_0x_1x_2x_3x_4)$, $2\le R$, $2\le R'$, and
   $R'\le C_0R^2$ (the $H1_2$ inequality, not an equality);
-- $x_0+\cdots+x_4=0$, \texttt{PairwiseCoprime5},
+\item $x_0+\cdots+x_4=0$, \texttt{PairwiseCoprime5},
   $H=\mathrm{maxAbs5}$, $1<H$;
-- $H=|x_0|$, $z=x_0+x_1+x_2$, $z\ne0$, $z\ne x_0$;
-- the small-pair hypothesis
+\item $H=|x_0|$, $z=x_0+x_1+x_2$, $z\ne0$, $z\ne x_0$;
+\item the small-pair hypothesis
   $|z|\le H/\exp((\log H)^\tau\sqrt{\log_2^*H})$;
-- the thresholds $1\le H/\exp(W_{\mathrm{exp}}\tau H)$ and
+\item the thresholds $1\le H/\exp(W_{\mathrm{exp}}\tau H)$ and
   $C_0,C0\le\exp(W_{\mathrm{exp}}\tau H)$;
-- the two-factor input $\rad(x_0(z-x_0))\le R'$.
+\item the two-factor input $\rad(x_0(z-x_0))\le R'$.
+\end{itemize}
 
 The constant is quantified before $R$, $R'$, and the tuple, so the
 formal statement is uniform.  The five-term sum and max hypotheses are
