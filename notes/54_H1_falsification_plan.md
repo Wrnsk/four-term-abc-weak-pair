@@ -76,6 +76,27 @@ Thus the square-family route is dead.  A valid construction must use
 `u,v` coprime to `H`; with `u=2^a`, `v=3^b` and `H=n^2`, the
 coprimality fails automatically.
 
+\begin{proposition}
+There is no pairwise coprime tuple of the form
+\[
+  (1,1,n^2,-2^a,-3^b),\qquad a,b\ge1,
+\]
+whose sum is zero.
+\end{proposition}
+
+\begin{proof}
+The sum condition is `n^2+2=2^a+3^b`.  Modulo 3, if `3\nmid n` then
+the left side is `0`, while the right side is `1` or `2`; if `3\mid n`
+then the left side is `2`, and the right side is `2` only when `a` is
+odd.  Hence every solution has `3\mid n`.  But then `H=n^2` is
+divisible by 3, and the term `-3^b` is also divisible by 3, so the
+tuple is not pairwise coprime.
+\end{proof}
+
+In particular, no square `H` can occur in the `2`-`3` URC family at
+all.  The infinite family `n=3^k`, `a=1`, `b=2k` is the boundary case
+of this obstruction, not a counterexample.
+
 ## 4. The CRT route
 
 Force `p^2\mid H` for many primes `p` via congruences
