@@ -194,7 +194,8 @@ reduced-triple statement, not a full five-term wrapper.
 
 The `z=0` orientation is `N5ZeroPair.conditional_n5_zero_pair`: it
 applies the uniform triple bound to `(1,H,H+1)` and takes the H1_0_2
-inequality `rad(H(H+1))≤C0R²` plus monotonicity of `F` as input.
+inequality `rad(H(H+1))≤C0R²`; the `F` comparison is derived from
+`F_comparison`.
 
 The first two arithmetic inputs are now formalized:
 `N5Triple.exists_abc_rad_dvd_coprime_H_le` gives `H ≤ c*d` and
