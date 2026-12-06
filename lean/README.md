@@ -173,8 +173,9 @@ enters through `z = x₀+x₁+x₂`.
 
 **Audit caveat (note 51).**  The uniform form is
 `N5UniformTuple.conditional_n5_tuple_uniform_rad_of_le`: it takes the
-paper's inequality `R' ≤ C₀R²` plus monotonicity of `F`, and the
-constant is quantified before `R`, `R'`, and the tuple.  It assumes
+paper's inequality `R' ≤ C₀R²`; the `F` comparison is derived from
+`F_comparison` and `F_quadratic_comparison`.  The constant is
+quantified before `R`, `R'`, and the tuple.  It assumes
 `0 < τ < 1`.  The radical hypothesis is the two-factor
 `rad(x₀·(z-x₀))` (the earlier three-factor form was repaired).
 `conditional_n5_tuple_uniform_rad` additionally ties `R` to the

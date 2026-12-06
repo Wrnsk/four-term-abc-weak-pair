@@ -14,15 +14,16 @@ namespace FourTermABC
 
 /-- Constant-parameter pair wrapper. -/
 public theorem conditional_n5_pair_const
-    (z x₀ : ℤ) (H R R' : ℕ) {τ C₀ Ctriple : ℝ}
+    (z x₀ : ℤ) (H R R' : ℕ) {τ C₀ Ctriple Ccmp : ℝ}
     (hτ0 : 0 < τ) (hHgt1 : 1 < H)
     (hz : z ≠ 0) (hx₀ : x₀ ≠ 0) (hne : z ≠ x₀)
     (hx₀H : x₀.natAbs = H)
     (hsmall : (z.natAbs : ℝ) ≤
       (H : ℝ) / Real.exp (Wexp τ (H : ℝ)))
     (hsmall_lt : z.natAbs < H)
-    (hR2 : 2 ≤ R) (hC₀ : 1 ≤ C₀)
-    (hFcomp : F (R' : ℝ) ≤ C2 C₀ * F (R : ℝ))
+    (hR2 : 2 ≤ R)
+    (hCcmp : 0 < Ccmp)
+    (hFcomp : F (R' : ℝ) ≤ Ccmp * F (R : ℝ))
     (hH1 : rad (x₀ * (z - x₀)) ≤ R')
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))
     (hC₀exp : C₀ ≤ Real.exp (Wexp τ (H : ℝ)))
@@ -37,7 +38,7 @@ public theorem conditional_n5_pair_const
       rad ((b * c : ℕ) : ℤ) ≤ R' →
       Real.log (c : ℝ) ≤ Real.exp (Ctriple * F (R' : ℝ))) :
     Real.log (H : ℝ) ≤
-      Real.exp (((Ctriple * C2 C₀) / τ / τ) * F (R : ℝ)) := by
+      Real.exp (((Ctriple * Ccmp) / τ / τ) * F (R : ℝ)) := by
   obtain ⟨Z, X, Y, hZ, hX, hY, hsum, hZX, hZY, hXY,
     g, hg, hz_eq, hx_eq, hzx_eq⟩ :=
     exists_coprime_triple z x₀ hz hx₀ hne
@@ -109,12 +110,12 @@ public theorem conditional_n5_pair_const
     have h1 : (1 : ℝ) < (X.natAbs : ℝ) := lt_of_lt_of_le one_lt_C0 hC0X
     exact_mod_cast h1
   have hlogX : Real.log (X.natAbs : ℝ) ≤
-      Real.exp (((Ctriple * C2 C₀) / τ) * F (R : ℝ)) :=
+      Real.exp (((Ctriple * Ccmp) / τ) * F (R : ℝ)) :=
     conditional_n5_triple_const Z X Y R R' hτ0 hXgt1 hsum hZ hX hY
-      hXY hZY hZX hzx hsmall_Z hR2 hC₀ hFcomp hH1XY hmono hC₀X hd1
+      hXY hZY hZX hzx hsmall_Z hR2 hCcmp hFcomp hH1XY hmono hC₀X hd1
       hCtriple hboundTriple
-  have hCquad : 0 < (Ctriple * C2 C₀) / τ :=
-    div_pos (mul_pos hCtriple (C2_pos hC₀)) hτ0
+  have hCquad : 0 < (Ctriple * Ccmp) / τ :=
+    div_pos (mul_pos hCtriple hCcmp) hτ0
   exact logH_bound_of_X_lower_const hτ0 hHgt1 hCquad hExpH_le_X hlogX
 
 /-- Uniform conditional divided-triple core (the constant is quantified
@@ -164,17 +165,18 @@ public theorem conditional_n5_tuple_uniform
       rw [h] at hx₀H
       simp at hx₀H
       omega)
-    hne hx₀H hsmall hsmall_lt hR2 hC₀ hFcomp hH1 hmono hC₀exp hC0exp
-    hCtriple hboundTriple
+    hne hx₀H hsmall hsmall_lt hR2 (C2_pos hC₀) hFcomp hH1 hmono hC₀exp
+    hC0exp hCtriple hboundTriple
 
 /-- Fully uniform conditional divided-triple core: one constant,
 chosen before `R` and the tuple, using the uniform triple bound.  The
 five-term hypotheses are retained for the wrapper but are not used. -/
 public theorem conditional_n5_tuple_uniform_full
-    {τ C₀ : ℝ} (hτ0 : 0 < τ) (_hτ1 : τ < 1) (hC₀ : 1 ≤ C₀)
+    {τ C₀ Ccmp : ℝ} (hτ0 : 0 < τ) (_hτ1 : τ < 1) (_hC₀ : 1 ≤ C₀)
+    (hCcmp : 0 < Ccmp)
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀)) :
     ∃ Cfinal : ℝ, 0 < Cfinal ∧
-      ∀ (R R' : ℕ), 2 ≤ R → F (R' : ℝ) ≤ C2 C₀ * F (R : ℝ) →
+      ∀ (R R' : ℕ), 2 ≤ R → F (R' : ℝ) ≤ Ccmp * F (R : ℝ) →
       ∀ (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H : ℕ),
         x₀ + x₁ + x₂ + x₃ + x₄ = 0 →
         PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄ →
@@ -192,8 +194,8 @@ public theorem conditional_n5_tuple_uniform_full
         Real.log (H : ℝ) ≤ Real.exp (Cfinal * F (R : ℝ)) := by
   obtain ⟨Ctriple, hCtriple, hboundTriple⟩ :=
     conditional_triple_bound_uniform hτ0
-  refine ⟨(Ctriple * C2 C₀) / τ / τ, ?_, ?_⟩
-  · exact div_pos (div_pos (mul_pos hCtriple (C2_pos hC₀)) hτ0) hτ0
+  refine ⟨(Ctriple * Ccmp) / τ / τ, ?_, ?_⟩
+  · exact div_pos (div_pos (mul_pos hCtriple hCcmp) hτ0) hτ0
   · intro R R' hR2 hFcomp x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef
       hx₀H hHgt1 hz hne hsmall hsmall_lt hd1 hC₀exp hC0exp hH1
     exact conditional_n5_pair_const z x₀ H R R' hτ0 hHgt1 hz
@@ -202,7 +204,7 @@ public theorem conditional_n5_tuple_uniform_full
         rw [h] at hx₀H
         simp at hx₀H
         omega)
-      hne hx₀H hsmall hsmall_lt hR2 hC₀ hFcomp hH1 hmono hC₀exp hC0exp
+      hne hx₀H hsmall hsmall_lt hR2 hCcmp hFcomp hH1 hmono hC₀exp hC0exp
       hCtriple hboundTriple
 
 /-- `|z| ≤ T(H)` and `H > 1` imply `|z| < H`. -/
@@ -231,10 +233,11 @@ five-term radical.  This is not the paper's full `n=5` reduction: the
 `H`-on-pair and `z=0` cases are outside, and the five-term data are
 unused. -/
 public theorem conditional_n5_tuple_uniform_rad
-    {τ C₀ : ℝ} (hτ0 : 0 < τ) (_hτ1 : τ < 1) (hC₀ : 1 ≤ C₀)
+    {τ C₀ Ccmp : ℝ} (hτ0 : 0 < τ) (_hτ1 : τ < 1) (_hC₀ : 1 ≤ C₀)
+    (hCcmp : 0 < Ccmp)
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀)) :
     ∃ Cfinal : ℝ, 0 < Cfinal ∧
-      ∀ (R R' : ℕ), 2 ≤ R → F (R' : ℝ) ≤ C2 C₀ * F (R : ℝ) →
+      ∀ (R R' : ℕ), 2 ≤ R → F (R' : ℝ) ≤ Ccmp * F (R : ℝ) →
       ∀ (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H : ℕ),
         x₀ + x₁ + x₂ + x₃ + x₄ = 0 →
         PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄ →
@@ -251,7 +254,7 @@ public theorem conditional_n5_tuple_uniform_rad
         rad (x₀ * (z - x₀)) ≤ R' →
         Real.log (H : ℝ) ≤ Real.exp (Cfinal * F (R : ℝ)) := by
   obtain ⟨Cfinal, hCfinal, hbound⟩ :=
-    conditional_n5_tuple_uniform_full hτ0 _hτ1 hC₀ hmono
+    conditional_n5_tuple_uniform_full hτ0 _hτ1 _hC₀ hCcmp hmono
   refine ⟨Cfinal, hCfinal, ?_⟩
   intro R R' hR2 hFcomp x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef
     hRdef hx₀H hHgt1 hz hne hsmall hd1 hC₀exp hC0exp hH1
@@ -261,14 +264,13 @@ public theorem conditional_n5_tuple_uniform_rad
     hx₀H hHgt1 hz hne hsmall hsmall_lt hd1 hC₀exp hC0exp hH1
 
 /-- Uniform divided-triple core taking the paper's inequality
-`R' ≤ C₀R²` plus monotonicity of `F`.  Scope: `H` off the small pair,
-`z≠0`, `0<τ<1`, and the `(W)` case `α=1/2`, `D=1`.  The five-term
-sum/max data are unused.  The monotonicity of `F` is an explicit
-hypothesis (note 34 proves it on paper, not in Lean). -/
+`R' ≤ C₀R²`; the `F` comparison is derived from `F_comparison` and
+`F_quadratic_comparison`, not assumed globally monotone.  Scope: `H`
+off the small pair, `z≠0`, `0<τ<1`, and the `(W)` case `α=1/2`,
+`D=1`.  The five-term sum/max data are unused. -/
 public theorem conditional_n5_tuple_uniform_rad_of_le
     {τ C₀ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hC₀ : 1 ≤ C₀)
-    (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))
-    (hFmono : MonotoneOn F (Set.Ici 2)) :
+    (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀)) :
     ∃ Cfinal : ℝ, 0 < Cfinal ∧
       ∀ (R R' : ℕ), 2 ≤ R → 2 ≤ R' → (R' : ℝ) ≤ C₀ * (R : ℝ) ^ 2 →
       ∀ (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H : ℕ),
@@ -286,20 +288,26 @@ public theorem conditional_n5_tuple_uniform_rad_of_le
         C0 ≤ Real.exp (Wexp τ (H : ℝ)) →
         rad (x₀ * (z - x₀)) ≤ R' →
         Real.log (H : ℝ) ≤ Real.exp (Cfinal * F (R : ℝ)) := by
+  let Ccmp : ℝ := C1 * C2 C₀
+  have hCcmp : 0 < Ccmp := mul_pos C1_pos (C2_pos hC₀)
   obtain ⟨Cfinal, hCfinal, hbound⟩ :=
-    conditional_n5_tuple_uniform_rad hτ0 hτ1 hC₀ hmono
+    conditional_n5_tuple_uniform_rad hτ0 hτ1 hC₀ hCcmp hmono
   refine ⟨Cfinal, hCfinal, ?_⟩
   intro R R' hR2 hR'2 hR'le x₀ x₁ x₂ x₃ x₄ z H hsum hpair hmax hzdef
     hRdef hx₀H hHgt1 hz hne hsmall hd1 hC₀exp hC0exp hH1
   have hR2real : (2 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR2
   have hR'2real : (2 : ℝ) ≤ (R' : ℝ) := by exact_mod_cast hR'2
-  have hC0R2 : (2 : ℝ) ≤ C₀ * (R : ℝ) ^ 2 := by
-    nlinarith [hC₀, hR2real, sq_nonneg ((R : ℝ) - 1)]
-  have hFmono' : F (R' : ℝ) ≤ F (C₀ * (R : ℝ) ^ 2) :=
-    hFmono hR'2real hC0R2 hR'le
-  have hFquad : F (C₀ * (R : ℝ) ^ 2) ≤ C2 C₀ * F (R : ℝ) :=
+  have hF1 : F (R' : ℝ) ≤ C1 * F (C₀ * (R : ℝ) ^ 2) :=
+    F_comparison hR'2real hR'le
+  have hF2 : F (C₀ * (R : ℝ) ^ 2) ≤ C2 C₀ * F (R : ℝ) :=
     F_quadratic_comparison hC₀ hR2real
-  exact hbound R R' hR2 (le_trans hFmono' hFquad) x₀ x₁ x₂ x₃ x₄ z H
+  have hFcomp : F (R' : ℝ) ≤ Ccmp * F (R : ℝ) := by
+    calc
+      F (R' : ℝ) ≤ C1 * F (C₀ * (R : ℝ) ^ 2) := hF1
+      _ ≤ C1 * (C2 C₀ * F (R : ℝ)) :=
+        mul_le_mul_of_nonneg_left hF2 (le_of_lt C1_pos)
+      _ = Ccmp * F (R : ℝ) := by ring
+  exact hbound R R' hR2 hFcomp x₀ x₁ x₂ x₃ x₄ z H
     hsum hpair hmax hzdef hRdef hx₀H hHgt1 hz hne hsmall hd1 hC₀exp
     hC0exp hH1
 

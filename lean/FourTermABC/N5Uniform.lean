@@ -58,7 +58,7 @@ public theorem logH_bound_of_X_lower_const
 
 /-- Constant version of `conditional_n5_triple`. -/
 public theorem conditional_n5_triple_const
-    (Z X Y : ℤ) (R R' : ℕ) {τ C₀ Ctriple : ℝ}
+    (Z X Y : ℤ) (R R' : ℕ) {τ C₀ Ctriple Ccmp : ℝ}
     (hτ0 : 0 < τ) (hHgt1 : 1 < X.natAbs)
     (hsum : -Z + X + Y = 0)
     (hZ : Z ≠ 0) (hX : X ≠ 0) (hY : Y ≠ 0)
@@ -67,8 +67,9 @@ public theorem conditional_n5_triple_const
     (hZXlt : Z.natAbs < X.natAbs)
     (hsmall : (Z.natAbs : ℝ) ≤
       (X.natAbs : ℝ) / Real.exp (Wexp τ (X.natAbs : ℝ)))
-    (hR2 : 2 ≤ R) (hC₀ : 1 ≤ C₀)
-    (hFcomp : F (R' : ℝ) ≤ C2 C₀ * F (R : ℝ))
+    (hR2 : 2 ≤ R)
+    (hCcmp : 0 < Ccmp)
+    (hFcomp : F (R' : ℝ) ≤ Ccmp * F (R : ℝ))
     (hH1 : rad (X * Y) ≤ R')
     (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀))
     (hC₀H : C₀ ≤ (X.natAbs : ℝ))
@@ -84,7 +85,7 @@ public theorem conditional_n5_triple_const
       rad ((b * c : ℕ) : ℤ) ≤ R' →
       Real.log (c : ℝ) ≤ Real.exp (Ctriple * F (R' : ℝ))) :
     Real.log (X.natAbs : ℝ) ≤
-      Real.exp (((Ctriple * C2 C₀) / τ) * F (R : ℝ)) := by
+      Real.exp (((Ctriple * Ccmp) / τ) * F (R : ℝ)) := by
   obtain ⟨a, b, c, ha, hb, hc, hab, hc_max,
     hcop_ab, hcop_ac, hcop_bc, hrad_dvd, hbc_eq, ha_eq⟩ :=
     exists_abc_small_Z Z X Y hsum hZ hX hY hXY hZY hZX hZXlt
@@ -114,16 +115,16 @@ public theorem conditional_n5_triple_const
   have hlogc : Real.log (c : ℝ) ≤ Real.exp (Ctriple * F (R' : ℝ)) :=
     hboundTriple a b c R' ha hb hc hc1 hcop_ab hcop_ac hcop_bc hab hW' hrad_bc
   have hR2real : (2 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR2
-  have hF : F (R' : ℝ) ≤ C2 C₀ * F (R : ℝ) := hFcomp
+  have hF : F (R' : ℝ) ≤ Ccmp * F (R : ℝ) := hFcomp
   have hbound2 : Real.log (c : ℝ) ≤
-      Real.exp ((Ctriple * C2 C₀) * F (R : ℝ)) := by
+      Real.exp ((Ctriple * Ccmp) * F (R : ℝ)) := by
     have hexp : Real.exp (Ctriple * F (R' : ℝ)) ≤
-        Real.exp ((Ctriple * C2 C₀) * F (R : ℝ)) := by
+        Real.exp ((Ctriple * Ccmp) * F (R : ℝ)) := by
       apply Real.exp_le_exp.mpr
       have h := mul_le_mul_of_nonneg_left hF (le_of_lt hCtriple)
       nlinarith
     exact le_trans hlogc hexp
-  have hCq : 0 < Ctriple * C2 C₀ := mul_pos hCtriple (C2_pos hC₀)
+  have hCq : 0 < Ctriple * Ccmp := mul_pos hCtriple hCcmp
   have hExpX : Real.exp (Wexp τ (X.natAbs : ℝ)) ≤ (X.natAbs : ℝ) := by
     have h := hd1
     rw [le_div_iff₀ (Real.exp_pos _)] at h
