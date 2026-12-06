@@ -157,3 +157,13 @@ The existing Q records (`computations/results_H1_2_large.txt`) give
 `Q≈793` at `(a,b)=(18,13)` and `Q≈4335` at `(300,180)`; the slow
 growth is consistent with the heuristic that `Q` may be unbounded, but
 a finite record proves nothing.
+
+## 7. Cubic `H`
+
+For a cube `H=p^3`, mod 9 forces `p=2 mod 3`, `H=8 mod 9`, hence
+`a=0 mod 6`.  The script
+`computations/search_cube_H_2_3.py` searches `H=2^a+3^b-2` for
+`a,b<=2000` with cube-residue filters modulo `7*13*19`; it finds no
+cubic `H`.  This is only numerical evidence; it does not exclude cubes
+for larger exponents, and it says nothing about higher odd powers.
+
