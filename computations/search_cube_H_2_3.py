@@ -46,8 +46,11 @@ def make_filter(mod: int):
 def search(a_max: int, b_max: int):
     mod = 7 * 13 * 19
     p2, p3, pow2, pow3, cubes = make_filter(mod)
+    pow3_full = [1] * (b_max + 1)
+    for i in range(1, b_max + 1):
+        pow3_full[i] = pow3_full[i - 1] * 3
     found = []
-    for a in range(6, a_max + 1, 6):
+    for a in range(12, a_max + 1, 12):
         p2a = 1 << a
         for b in range(1, b_max + 1):
             # mod 7 forces b = 0 or 2 mod 6; b = 0 gives 7 | H, hence
@@ -57,7 +60,7 @@ def search(a_max: int, b_max: int):
                 continue
             if (pow2[a % p2] + pow3[b % p3] - 2) % mod not in cubes:
                 continue
-            H = p2a + pow(3, b) - 2
+            H = p2a + pow3_full[b] - 2
             if H % 2 == 0 or H % 3 == 0:
                 continue
             x = iroot3(H)
