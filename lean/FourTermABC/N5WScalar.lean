@@ -7,9 +7,9 @@ public import Mathlib.Analysis.Asymptotics.Lemmas
 /-!
   N5WScalar.lean
 
-  Asymptotic scalar bounds for `Wscale`.  The target is the eventual
-  inequality `u * WexpDeriv τ u ≤ 1/2`, which is the remaining input
-  for monotonicity of `Wscale`.
+  Asymptotic scalar bounds for `Wscale`.  This file proves the eventual
+  inequality `u * WexpDeriv τ u ≤ 1/2`, hence monotonicity of
+  `Wscale` beyond an explicit noncomputable threshold `WmonoK τ`.
 -/
 
 namespace FourTermABC
@@ -146,7 +146,7 @@ public noncomputable def WmonoK (τ : ℝ) : ℝ :=
 public theorem WmonoK_spec {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
     C0 < WmonoK τ ∧ MonotoneOn (Wscale τ) (Set.Ici (WmonoK τ)) := by
   dsimp [WmonoK]
-  rw [dif_pos ⟨hτ0, hτ1⟩]
+  rw [dite_eq_left ⟨hτ0, hτ1⟩]
   exact Classical.choose_spec (exists_Wscale_monotoneOn hτ0 hτ1)
 
 end FourTermABC

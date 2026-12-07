@@ -266,9 +266,10 @@ public theorem conditional_n5_tuple_uniform_rad
 
 /-- Uniform divided-triple core taking the paper's inequality
 `R' ≤ C₀R²`; the `F` comparison is derived from `F_comparison` and
-`F_quadratic_comparison`, not assumed globally monotone.  Scope: `H`
-off the small pair, `z≠0`, `0<τ<1`, and the `(W)` case `α=1/2`,
-`D=1`.  The five-term sum/max data are unused. -/
+`F_quadratic_comparison`, and `Wscale` monotonicity is derived from
+`WmonoK_spec` under the threshold `WmonoK τ ≤ C₀`.  Scope: `H` off the
+small pair, `z≠0`, `0<τ<1`, and the `(W)` case `α=1/2`, `D=1`.  The
+five-term sum/max data are unused. -/
 public theorem conditional_n5_tuple_uniform_rad_of_le
     {τ C₀ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hC₀ : 1 ≤ C₀)
     (hKC : WmonoK τ ≤ C₀) :
