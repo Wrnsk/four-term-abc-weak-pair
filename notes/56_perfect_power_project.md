@@ -36,6 +36,19 @@ For `k=3`:
   `p=2,5,6 mod 13`;
 - no cubes were found for `a,b<=5000` in the `b=2 mod 6` branch.
 
+A stronger congruence reduction is in
+`computations/cube_congruence_classes.py`.  Starting from
+`a=0 mod12`, `b=2 mod6`, intersecting cube-residue conditions for
+primes up to 5000 leaves exactly four classes:
+\[
+  a=0 \text{ or } 288 \pmod{1440},\qquad
+  b=2 \text{ or } 272 \pmod{2160}.
+\]
+The key modulus is `q=433`, which kills 12 of the last 16 classes.
+Thus any cube solution must lie in these four classes.  The cube
+search in the `b=2 mod6` branch (a superset) found no solutions for
+`a,b<=10000`.
+
 ### Higher prime exponents
 
 For `q=5,7,11`, no solutions were found for small `a,b`.  For
