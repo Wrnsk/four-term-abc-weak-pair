@@ -99,12 +99,23 @@ For $u\ge 2$ put
 \[
   \FF(u):=\frac{\log_3^* u}{\log_2^* u}\log u,
 \]
-where $\log_k^* u:=\max(\log_k u,1)$.
+where $\log_k^* u:=\max(\log_k u,1)$, with the convention
+$\log_k u=-\infty$ when the iterated logarithm is undefined.  Thus
+$F(2)=\log2$ and $F$ is defined on $[2,\infty)$.
 \end{definition}
+
+We use the following external result of \cite{PSM}: for pairwise
+coprime positive integers $a+b=c$,
+\begin{equation}\label{eq:PSM22}
+  \frac{\log(c/a)}{\log_2^* c}
+  \le \exp\bigl(\kappa \FF(\rad(bc))\bigr),
+\end{equation}
+where $\kappa>0$ is absolute.
 
 \begin{theorem}[$n=4$ weakening]\label{thm:n4}
 Let $x_1,\dots,x_4$ be pairwise coprime nonzero integers with
-$x_1+\cdots+x_4=0$, $H=\max_i|x_i|$.  Suppose that for some pair
+$x_1+\cdots+x_4=0$, $H=\max_i|x_i|\ge2$ (the case $H=1$ is trivial).
+Suppose that for some pair
 \[
   0<|x_i+x_j|\le
   \frac{H}{\exp\big((\log H)^\tau(\log_2^* H)^\alpha/D(H)\big)}
@@ -295,15 +306,17 @@ as required.  This completes the proof of Theorem~\ref{thm:n4}.
 
 We prove Theorem~\ref{thm:n5}.  First suppose that $H$ is attained on
 the small pair; relabel it $(x_4,x_5)$ with $H=|x_4|\ge|x_5|$, and put
-$z=x_1+x_2+x_3=-(x_4+x_5)$.  Then $|z|\le T(H)$, $z\ne0$ and
-$|z|<H$.  The numbers $x_4,x_5$ have opposite signs, and $z,x_4$ have
+$z=x_1+x_2+x_3=-(x_4+x_5)$.  Then $|z|\le T(H)$ and $|z|<H$; also
+$z\ne0$, since $z=0$ would give $x_4=-x_5$, and pairwise coprimality
+would force $H=1$.  The numbers $x_4,x_5$ have opposite signs, and $z,x_4$ have
 opposite signs; otherwise $|z|\ge H$ or $|x_5|>H$.  Hence
 $|x_4|=|z|+|x_5|$.  Set
 \[
   a:=|z|,\qquad b:=|x_5|,\qquad c:=|x_4|=H.
 \]
 Then $a+b=c$, the triple is pairwise coprime, and
-$R':=\rad(bc)=\rad(x_4x_5)\mid R$.  The external theorem and the
+$R':=\rad(bc)=\rad(x_4x_5)\mid R$, and $R'\ge2$ because $c=H\ge2$.
+The external theorem and the
 absorption of Step~3 below (with $R'$ in place of $R_{bc}$) give
 $\log H\le\exp(C_0\FF(R'))$, and
 $\FF(R')\le C_1\FF(R)$ by Lemma~\ref{lem:Fcompare}, so
@@ -364,8 +377,9 @@ $\rad(a'b')$.  Thus
 \end{equation}
 Since $b'=b/d$ and $a'=a/d$,
 \[
-  R_{bc}\le \rad(ab)=:R_{bc}^+.
+  R_{bc}\le \rad(ab)=:R_{bc}^+,
 \]
+and $R_{bc}\ge2$ because $c'=H\ge2$.
 
 \subsection*{Step 3: absorption}
 
@@ -507,7 +521,8 @@ becomes
 \[
   \rad(2^a+3^b)\le C\,\rad(2^a+3^b-2),
 \]
-a uniform radical-ratio (URC) statement.  The linear version is false
+a uniform radical-ratio (URC) statement (the factor $36$ from
+$R^2=36\rad(H)^2$ is absorbed into $C$).  The linear version is false
 by Evertse's theorem; the quadratic version is open.  Numerical
 records reach $Q=\rad(N)/(36\rad(H))\ge4335.13$, where $N=H+2$, at
 $(a,b)=(300,180)$; a finite record does not refute an existential
@@ -517,7 +532,8 @@ The $z=0$ case reduces to another URC-type estimate,
 \[
   \rad(H+1)\le C\rad(H),
 \]
-on the family $H=2^a+3^b$; it is not a softer problem.
+on the family $H=2^a+3^b$ with $|2^a-3^b|>T(H)$ (so the zero pair is
+the only small pair); it is not a softer problem.
 
 \section{Formalization}
 
@@ -531,7 +547,9 @@ its statement is
   \quad
   \log H\le \exp(C_{\mathrm{final}}\FF(R)),
 \]
-subject to:
+Here $W_{\mathrm{exp}}\tau H:=(\log H)^\tau\sqrt{\log_2^*H}$, and
+$C0:=\exp(\exp(\exp1))$ is the absolute threshold of \texttt{Step5};
+$C_0$ is the H1\_2 constant.  The statement is subject to:
 \begin{itemize}[itemsep=1pt,topsep=2pt,parsep=0pt]
 \item $0<\tau<1$, $1\le C_0$;
 \item the threshold \texttt{WmonoK}$(\tau)\le C_0$ (monotonicity of
