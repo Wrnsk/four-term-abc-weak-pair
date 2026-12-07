@@ -36,21 +36,23 @@ public lemma natAbs_add_eq_of_sum_zero
 
 /-- Conditional `H`-on-pair bound, in reduced-triple form. -/
 public theorem conditional_n5_h_on_pair
-    (z x₄ x₅ : ℤ) (H R : ℕ) {τ : ℝ}
-    (hτ0 : 0 < τ) (_hτ1 : τ < 1)
-    (hH : x₄.natAbs = H) (hH1 : 1 < H)
-    (hz : z ≠ 0) (hx₅ : x₅ ≠ 0)
-    (hsum : z + x₄ + x₅ = 0)
-    (hle : x₅.natAbs ≤ x₄.natAbs)
-    (hcop_zx₄ : Nat.Coprime z.natAbs x₄.natAbs)
-    (hcop_zx₅ : Nat.Coprime z.natAbs x₅.natAbs)
-    (hcop_x₄x₅ : Nat.Coprime x₄.natAbs x₅.natAbs)
-    (hW : (z.natAbs : ℝ) ≤
-      (H : ℝ) / Real.exp (Wexp τ (H : ℝ)))
-    (hrad : rad (x₄ * x₅) ≤ R) :
+    {τ : ℝ} (hτ0 : 0 < τ) (_hτ1 : τ < 1) :
     ∃ C : ℝ, 0 < C ∧
-      Real.log (H : ℝ) ≤ Real.exp (C * F (R : ℝ)) := by
+      ∀ (z x₄ x₅ : ℤ) (H R : ℕ),
+        x₄.natAbs = H → 1 < H →
+        z ≠ 0 → x₅ ≠ 0 →
+        z + x₄ + x₅ = 0 →
+        x₅.natAbs ≤ x₄.natAbs →
+        Nat.Coprime z.natAbs x₄.natAbs →
+        Nat.Coprime z.natAbs x₅.natAbs →
+        Nat.Coprime x₄.natAbs x₅.natAbs →
+        (z.natAbs : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
+        rad (x₄ * x₅) ≤ R →
+        Real.log (H : ℝ) ≤ Real.exp (C * F (R : ℝ)) := by
   obtain ⟨C, hC, hbound⟩ := conditional_triple_bound_uniform (τ := τ) hτ0
+  refine ⟨C, hC, ?_⟩
+  intro z x₄ x₅ H R hH hH1 hz hx₅ hsum hle hcop_zx₄ hcop_zx₅
+    hcop_x₄x₅ hW hrad
   have hlt : z.natAbs < x₄.natAbs := by
     rw [hH]
     exact small_lt_H_of_small (Int.natAbs_ne_zero.mpr hz) hH1 hW
@@ -73,24 +75,25 @@ public theorem conditional_n5_h_on_pair
     hzpos hx₅pos hx₄pos (by rw [hH]; exact hH1)
     hcop_zx₅ hcop_zx₄ (hcop_x₄x₅.symm)
     hadd hW' hrad'
-  refine ⟨C, hC, ?_⟩
   simpa [hH] using hlog
 
 /-- Five-term wrapper for the `H`-on-pair orientation. -/
 public theorem conditional_n5_h_on_pair_tuple
-    (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H R : ℕ) {τ : ℝ}
-    (hτ0 : 0 < τ) (hτ1 : τ < 1)
-    (hsum : x₀ + x₁ + x₂ + x₃ + x₄ = 0)
-    (hpair : PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄)
-    (hzdef : z = x₀ + x₁ + x₂)
-    (hH : x₃.natAbs = H) (hH1 : 1 < H)
-    (hle : x₄.natAbs ≤ x₃.natAbs)
-    (hz : z ≠ 0)
-    (hW : (z.natAbs : ℝ) ≤
-      (H : ℝ) / Real.exp (Wexp τ (H : ℝ)))
-    (hrad : rad (x₃ * x₄) ≤ R) :
+    {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
     ∃ C : ℝ, 0 < C ∧
-      Real.log (H : ℝ) ≤ Real.exp (C * F (R : ℝ)) := by
+      ∀ (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H R : ℕ),
+        x₀ + x₁ + x₂ + x₃ + x₄ = 0 →
+        PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄ →
+        z = x₀ + x₁ + x₂ →
+        x₃.natAbs = H → 1 < H →
+        x₄.natAbs ≤ x₃.natAbs →
+        z ≠ 0 →
+        (z.natAbs : ℝ) ≤ (H : ℝ) / Real.exp (Wexp τ (H : ℝ)) →
+        rad (x₃ * x₄) ≤ R →
+        Real.log (H : ℝ) ≤ Real.exp (C * F (R : ℝ)) := by
+  obtain ⟨C, hC, hbound⟩ := conditional_n5_h_on_pair hτ0 hτ1
+  refine ⟨C, hC, ?_⟩
+  intro x₀ x₁ x₂ x₃ x₄ z H R hsum hpair hzdef hH hH1 hle hz hW hrad
   have hpair' : IsCoprime x₀ x₁ ∧ IsCoprime x₀ x₂ ∧
       IsCoprime x₀ x₃ ∧ IsCoprime x₀ x₄ ∧ IsCoprime x₁ x₂ ∧
       IsCoprime x₁ x₃ ∧ IsCoprime x₁ x₄ ∧ IsCoprime x₂ x₃ ∧
@@ -120,8 +123,7 @@ public theorem conditional_n5_h_on_pair_tuple
     have hz_eq : z = -(x₃ + x₄) := by linarith
     have : IsCoprime (-z) x₄ := by simpa [hz_eq] using hsum_cop
     simpa using this.neg_left
-  exact conditional_n5_h_on_pair z x₃ x₄ H R hτ0 hτ1 hH hH1 hz hx₄
-    hsum' hle
+  exact hbound z x₃ x₄ H R hH hH1 hz hx₄ hsum' hle
     (Int.isCoprime_iff_nat_coprime.mp hcop_zx₃)
     (Int.isCoprime_iff_nat_coprime.mp hcop_zx₄)
     (Int.isCoprime_iff_nat_coprime.mp hcop_x₃x₄)

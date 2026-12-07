@@ -36,12 +36,12 @@ only unproved axiom is `theorem_2_2`.  Main declarations:
 - `conditional_n5_tuple_uniform_rad_of_le` — uniform H-off core, uses
   `R'≤C0R²` and `WmonoK τ≤C0`;
 - `conditional_n5_h_on_pair_tuple` — five-term H-on wrapper
-  (per-instance constant);
+  (uniform constant);
 - `conditional_n5_zero_pair` — reduced z=0 theorem with H1_0_2.
 
 Lean scope is documented honestly: the H-off five-term reduction is
 assumed (the formal core is two-variable), the H-on constant is
-per-instance, the z=0 wrapper is reduced, and the Lean covers the
+the z=0 wrapper is reduced, and the Lean covers the
 `α=1/2,D=1` case, not general `α,D`.
 
 Open: H1_2 and H1_0_2 (both URC-type, likely false), and the general
