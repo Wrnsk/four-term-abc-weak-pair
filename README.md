@@ -13,48 +13,39 @@ It records the corrected valid-pair statement, the Evertse linear
 failure, abc/Stewart conditional results, the CRT obstruction, and the
 `Q≥4335.13` record.
 
-## Formal conditional `n = 5` theorem (`H` off the small pair)
+## Final status (2026-12-07)
 
-The Lean development contains a **uniform** conditional wrapper
-(`lean/FourTermABC/N5UniformTuple.lean`,
-`conditional_n5_tuple_uniform_full`):
+The paper proves the `n=4` weakening unconditionally (from PSM
+Theorem 2.2) and the `n=5` theorem conditionally:
 
-```
-∃ Cfinal, 0 < Cfinal ∧ ∀ R R' tuple,
-  x₀+x₁+x₂+x₃+x₄ = 0,   pairwise coprime,
-  H = maxAbs5 = |x₀|,   z = x₀+x₁+x₂,   z ≠ 0,   |z| < H,
-  |z| ≤ T(H) = H/exp((log H)^τ sqrt(log_2^* H)),
-  rad(x₀·(z-x₀)) ≤ R' = C₀ R²,       -- two-factor radical
-  MonotoneOn (Wscale τ) (Ici C₀),
-  C₀,C0 ≤ exp(Wexp τ H)
-  ⇒ log H ≤ exp(Cfinal F(R)).
-```
+- `H` on the small pair: linear, no H1_2;
+- `H` off the small pair: conditional on the uniform quadratic H1_2;
+- `z=0`: conditional on the auxiliary H1_0_2.
 
-The constant is quantified **before** `R` and the tuple, using
-`conditional_triple_bound_uniform`; this repairs the earlier
-per-instance schema.
+The final paper constant for nonzero pairs is
+`C' = C0 · max(C1, C2(C))`.
 
-Caveats:
+The analytic `(W)` monotonicity is now **formally proved** in Lean
+(`N5WScalar`): the scalar limit `u*WexpDeriv τ u→0` gives eventual
+`u*WexpDeriv τ u≤1/2`, hence `MonotoneOn (Wscale τ)` beyond the explicit
+threshold `WmonoK τ`.
 
-- The radical hypothesis is the two-factor `rad(x₀(z-x₀))`, which
-  matches H1_2 after dividing by `g = gcd(z,x₀)`.
-- `R` is still a free parameter; the statement does not set
-  `R = rad(x₀x₁x₂x₃x₄)`.
-- The five-term sum, coprimality and max hypotheses are not used in
-  the proof; the wrapper is effectively a divided-triple statement.
-- Only the `H`-off-pair, nonzero-pair case is covered.  `z=0` is
-  **not** covered.
-- `MonotoneOn (Wscale τ)` and the large-`H` thresholds remain explicit
-  hypotheses.
+Lean status: `lake build` succeeds (**6731 jobs**), no `sorry`; the
+only unproved axiom is `theorem_2_2`.  Main declarations:
 
-The monotonicity of `Wscale τ` is proved on paper (with threshold
-`C ≤ H/g`) in `notes/49_W_monotonicity_proof.md`.
+- `conditional_n5_tuple_uniform_rad_of_le` — uniform H-off core, uses
+  `R'≤C0R²` and `WmonoK τ≤C0`;
+- `conditional_n5_h_on_pair_tuple` — five-term H-on wrapper
+  (per-instance constant);
+- `conditional_n5_zero_pair` — reduced z=0 theorem with H1_0_2.
 
-Lean status: `lake build` succeeds (6725 jobs), no `sorry`; the only
-unproved axiom is `theorem_2_2`.  Chain:
-`N5UniformTuple` → `N5Uniform` → `ConditionalTripleUniform` →
-`N5Assembly`/`N5Five`/`N5Tuple`.  The earlier per-instance declaration
-`conditional_n5_tuple_per_instance` is kept for reference.
+Lean scope is documented honestly: the H-off five-term reduction is
+assumed (the formal core is two-variable), the H-on constant is
+per-instance, the z=0 wrapper is reduced, and the Lean covers the
+`α=1/2,D=1` case, not general `α,D`.
+
+Open: H1_2 and H1_0_2 (both URC-type, likely false), and the general
+`α,D` formalization.
 
 ## What is this?
 
