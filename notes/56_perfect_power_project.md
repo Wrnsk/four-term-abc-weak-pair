@@ -49,6 +49,15 @@ Thus any cube solution must lie in these four classes.  The cube
 search in the `b=2 mod6` branch (a superset) found no solutions for
 `a,b<=10000`.
 
+### p-adic lift at 433 is trivial
+
+For all four classes, `H=8 mod433`.  Since `x^3-8` has the simple root
+`x=2` modulo 433 (`3*2^2=12` is invertible), Hensel's lemma lifts this
+root to every power `433^m`.  Hence `H` is a cube in `Z_433` for every
+element of the four classes; checking `H` modulo `433^2` or `433^3`
+gives no extra obstruction.  The four-class reduction is therefore a
+genuine mod-433 statement, not the first step of a p-adic contradiction.
+
 ### Higher prime exponents
 
 For `q=5,7,11`, no solutions were found for small `a,b`.  For
