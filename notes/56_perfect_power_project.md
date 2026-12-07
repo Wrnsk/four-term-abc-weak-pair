@@ -100,6 +100,29 @@ for `A>=2`, while `A^3<A^3+7<(A+1)^3`.  Hence `A^3+7` is not a cube.
 Thus any nontrivial cube in the last class has `j>=1`, i.e. `b>=2162`.
 Together with `a=1440i`, `i>=1`, this leaves only `i,j>=1`.
 
+### Size constraint
+
+Write `p=A+k` with `k>=1`.  Then
+\[
+  9B^3-2=(A+k)^3-A^3=3A^2k+3Ak^2+k^3.
+\]
+If `A^2>=3B^3`, then
+\[
+  (A+1)^3-A^3=3A^2+3A+1>9B^3-2,
+\]
+so `A^3<A^3+9B^3-2<(A+1)^3`, impossible.  Hence every solution
+satisfies
+\[
+  3A^2+3A+1\le 9B^3-2,
+\]
+in particular `A<sqrt(3) B^{3/2}`.  With `A=2^{480i}` and
+`B=3^{720j}` this is the asymptotic restriction
+\[
+  \frac{i}{j}\lesssim
+  \frac{2160\log 3}{960\log 2}\approx 3.56
+  \qquad(j\ge1).
+\]
+
 ### p-adic lift at 433 is trivial
 
 For all four classes, `H=8 mod433`.  Since `x^3-8` has the simple root
