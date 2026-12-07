@@ -1,0 +1,65 @@
+# Project P: perfect powers in the 2-3 family
+
+## 1. Problem
+
+Find all solutions of
+\[
+  2^a+3^b-2=p^k,\qquad a,b\ge1,\ k\ge2,
+\]
+with `p` prime and `p` coprime to 6.  Equivalently, `H=2^a+3^b-2`
+is a perfect power.
+
+A solution gives a powerful `H` and hence a candidate for a large
+`Q=rad(H+2)/(36 rad(H))` in the URC family.  Conversely, a proof that
+no such `H` exists would rule out the natural perfect-power route to
+refuting H1_2.
+
+## 2. Known structural results
+
+### Squares
+
+There is no solution with `k=2`: modulo 3 forces `3|n` when `H=n^2`,
+but then `H` shares 3 with the term `3^b`, so the tuple is not
+pairwise coprime.  See note 54.
+
+### Cubes
+
+For `k=3`:
+
+- mod 9 forces `a=0 mod 6`;
+- mod 7 gives `H=3^b-1`, and cubes mod 7 are `{0,1,6}`; hence
+  `b=0` or `2 mod 6`;
+- if `b=0 mod 6`, then `7|H`, so `p=7`; the equation
+  `7^{3m}=2^a+3^b-2` is a fixed-`S`-unit equation (`S={2,3,7}`),
+  hence finite by Evertse;
+- if `b=2 mod 6`, mod 13 gives `H=8`, so `a=0 mod 12` and
+  `p=2,5,6 mod 13`;
+- no cubes were found for `a,b<=5000` in the `b=2 mod 6` branch.
+
+### Higher prime exponents
+
+For `q=5,7,11`, no solutions were found for small `a,b`.  For
+`gcd(q,6)=1`, the map `x↦x^q` is an automorphism of `(Z/7)^*` and
+`(Z/9)^*`, so the cube-style mod 7/9 obstruction disappears.  Taking
+`l=1 mod q` gives a proper subgroup of `q`-th powers, but no single
+modulus or pair of moduli (`l<=120`) eliminates all `(a,b)`.
+
+## 3. Methods to try
+
+1. **Fixed exponent, varying p.**  Use LTE and prime divisors of
+   `2^a+3^b-2` to bound `k` or force `p` into a finite set.
+2. **Fixed p.**  The equation is a fixed-`S`-unit problem; enumerate
+   solutions for small `p` and look for a pattern.
+3. **Modular covering.**  Combine cube-residue conditions modulo
+   several primes to force `a,b` into a finite set of residue classes.
+4. **Primitive divisors.**  Apply Zsigmondy-type results to
+   `2^a+3^b-2`; the sequence is not a pure power, so this is delicate.
+5. **Effective abc.**  A strong effective abc bound would bound `k`
+   in terms of `p`; not available.
+
+## 4. Deliverables
+
+- A reproducible search for prime exponents `q<=11` and `a,b<=10^4`.
+- A proof or disproof of the cube case (`k=3`).
+- A structural classification of the `b=0 mod6` branch (finite).
+- If no cube exists, extend to `q=5,7,11` by the same method.
