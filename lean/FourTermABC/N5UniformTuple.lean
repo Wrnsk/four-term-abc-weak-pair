@@ -2,6 +2,7 @@ module
 
 public import FourTermABC.N5Uniform
 public import FourTermABC.N5Tuple
+public import FourTermABC.N5WScalar
 
 /-!
   N5UniformTuple.lean
@@ -270,7 +271,7 @@ off the small pair, `z≠0`, `0<τ<1`, and the `(W)` case `α=1/2`,
 `D=1`.  The five-term sum/max data are unused. -/
 public theorem conditional_n5_tuple_uniform_rad_of_le
     {τ C₀ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hC₀ : 1 ≤ C₀)
-    (hmono : MonotoneOn (Wscale τ) (Set.Ici C₀)) :
+    (hKC : WmonoK τ ≤ C₀) :
     ∃ Cfinal : ℝ, 0 < Cfinal ∧
       ∀ (R R' : ℕ), 2 ≤ R → 2 ≤ R' → (R' : ℝ) ≤ C₀ * (R : ℝ) ^ 2 →
       ∀ (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H : ℕ),
@@ -288,6 +289,10 @@ public theorem conditional_n5_tuple_uniform_rad_of_le
         C0 ≤ Real.exp (Wexp τ (H : ℝ)) →
         rad (x₀ * (z - x₀)) ≤ R' →
         Real.log (H : ℝ) ≤ Real.exp (Cfinal * F (R : ℝ)) := by
+  have hspec := WmonoK_spec hτ0 hτ1
+  have hmono : MonotoneOn (Wscale τ) (Set.Ici C₀) := by
+    intro x hx y hy hxy
+    exact hspec.2 (le_trans hKC hx) (le_trans hKC hy) hxy
   let Ccmp : ℝ := C1 * C2 C₀
   have hCcmp : 0 < Ccmp := mul_pos C1_pos (C2_pos hC₀)
   obtain ⟨Cfinal, hCfinal, hbound⟩ :=
