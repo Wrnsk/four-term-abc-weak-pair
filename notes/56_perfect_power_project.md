@@ -85,6 +85,21 @@ factorization/descent in the cubic form
   p^3=A^3+9B^3-2,\qquad A=2^{a/3},\ B=3^{(b-2)/3}.
 \]
 
+### The case `b=2`
+
+In the surviving class, `b=2160j+2`.  If `j=0`, then `b=2` and
+`B=1`, so
+\[
+  p^3=A^3+7.
+\]
+But
+\[
+  (A+1)^3-A^3=3A^2+3A+1>7
+\]
+for `A>=2`, while `A^3<A^3+7<(A+1)^3`.  Hence `A^3+7` is not a cube.
+Thus any nontrivial cube in the last class has `j>=1`, i.e. `b>=2162`.
+Together with `a=1440i`, `i>=1`, this leaves only `i,j>=1`.
+
 ### p-adic lift at 433 is trivial
 
 For all four classes, `H=8 mod433`.  Since `x^3-8` has the simple root
