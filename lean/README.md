@@ -125,7 +125,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6729 jobs) with Lean
+The project compiles: `lake build` succeeds (6731 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
@@ -233,13 +233,13 @@ It also proves the simplification
 `u * WexpDeriv τ u = (log u)^(τ-1) *
 (τ sqrt(log log u) + 1/(2 sqrt(log log u)))`.
 
-**Frozen input (2026-12-06).**  The remaining scalar bound
-`u * WexpDeriv τ u < 1` for large `u` is not formalized.  It is,
-however, **proved on paper** with explicit constants in
-`../notes/49_W_monotonicity_proof.md`.  The `n=5` assembly therefore
-keeps `MonotoneOn (Wscale τ) (Ici C)` as an explicit analytic
-hypothesis in Lean, alongside H1_2.  The only unproved
-**axiom** is `theorem_2_2`; there is no `sorry`.
+**W monotonicity (formalized 2026-12-07).**  `N5WScalar` proves
+`u * WexpDeriv τ u → 0` via `isLittleO_log_rpow_atTop`, hence
+eventually `u * WexpDeriv τ u ≤ 1/2`, hence
+`exists_Wscale_monotoneOn : ∃ K, C0 < K ∧ MonotoneOn (Wscale τ) (Ici K)`.
+The final `_of_le` theorem uses the explicit threshold
+`WmonoK τ ≤ C₀` instead of assuming `MonotoneOn` at `C₀`.  The only
+unproved **axiom** is `theorem_2_2`; there is no `sorry`.
 
 The project uses Lean's `module` system: declarations are private by
 default, and the public API is marked `public` (with `public import`), so

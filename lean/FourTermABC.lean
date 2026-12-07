@@ -27,6 +27,7 @@ public import FourTermABC.N5Uniform
 public import FourTermABC.N5UniformTuple
 public import FourTermABC.N5HOnPair
 public import FourTermABC.N5ZeroPair
+public import FourTermABC.N5WScalar
 public import FourTermABC.ConditionalN5Quadratic
 public import FourTermABC.Corollary2
 public import FourTermABC.Uniform
