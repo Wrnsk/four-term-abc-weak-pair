@@ -49,6 +49,22 @@ Thus any cube solution must lie in these four classes.  The cube
 search in the `b=2 mod6` branch (a superset) found no solutions for
 `a,b<=10000`.
 
+### Three of the four classes are impossible
+
+`computations/cube_class_killers.py` checks two further moduli:
+
+- `q=271` kills both classes with `a=288`;
+- `q=2161` kills `(a,b)=(0,272)`.
+
+Thus only one class survives:
+\[
+  a\equiv0\pmod{1440},\qquad b\equiv2\pmod{2160}.
+\]
+A scan for a killer of this last class up to `q<=5*10^5` (with
+extension periods below `2*10^6`) found none.  This is a strong
+structural reduction; it is not yet a proof, because the last class
+may still contain solutions.
+
 ### p-adic lift at 433 is trivial
 
 For all four classes, `H=8 mod433`.  Since `x^3-8` has the simple root
