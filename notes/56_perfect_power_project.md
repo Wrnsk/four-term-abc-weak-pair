@@ -99,6 +99,8 @@ But
 for `A>=2`, while `A^3<A^3+7<(A+1)^3`.  Hence `A^3+7` is not a cube.
 Thus any nontrivial cube in the last class has `j>=1`, i.e. `b>=2162`.
 Together with `a=1440i`, `i>=1`, this leaves only `i,j>=1`.
+A direct integer-cube-root search for `1<=i,j<=10` finds no nontrivial
+cube in this class.
 
 ### Size constraint
 
