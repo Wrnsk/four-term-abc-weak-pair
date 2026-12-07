@@ -174,3 +174,18 @@ power `H` with `a,b<=500`; it finds none.  Again, this is numerical
 only.  Together with the cube search, it gives mild evidence that
 perfect-power `H` is rare, but no proof.
 
+## 9. Larger prime exponents
+
+Composite exponents reduce to prime ones (a `k`-th power with `k`
+composite is also a `p`-th power for some prime `p|k`).  The general
+script `computations/search_kth_H_2_3.py` was run for the remaining
+small prime exponent:
+
+- `k=3`: none for `a,b<=2000`;
+- `k=5`: none for `a,b<=500`;
+- `k=7`: none for `a,b<=500`;
+- `k=11`: none for `a,b<=500`.
+
+This is still only numerical evidence, but it covers all prime
+exponents up to 11 in these ranges.
+
