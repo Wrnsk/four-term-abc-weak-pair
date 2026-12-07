@@ -24,8 +24,10 @@ axiom, `theorem_2_2`.  This is not an open problem of this project.
 For `0<τ<1`, `G(u)=u/exp((log u)^τ sqrt(log_2^* u))` is strictly
 increasing for `u≥C_τ`, and the weak-pair transfer holds under the
 extra threshold `C_τ≤H/g`.  Status: proved on paper with explicit
-constants.  In Lean it remains an explicit hypothesis
-`MonotoneOn (Wscale τ) (Ici C₀)`.
+constants, and now **formalized** in `N5WScalar`: the scalar limit
+`u*WexpDeriv τ u→0` gives eventual monotonicity, with explicit
+noncomputable threshold `WmonoK τ`.  The final theorem uses
+`WmonoK τ≤C₀` instead of assuming `MonotoneOn`.
 
 ## 3. Open input: H1_2
 
@@ -101,8 +103,9 @@ Remaining formal gaps:
    the proof; the Lean statement is effectively a divided-triple
    theorem.
 3. `H`-on-pair and `z=0` are not formalized.
-4. The monotonicity of `Wscale` is assumed, not derived from the paper
-   proof.
+4. ~~The monotonicity of `Wscale` is assumed.~~ Formalized in
+   `N5WScalar`; the final theorem uses the explicit threshold
+   `WmonoK τ≤C₀`.
 5. The Lean covers the `(W)` case `α=1/2`, `D=1`, not general `α,D`.
 
 ## 9. What is *not* an input
