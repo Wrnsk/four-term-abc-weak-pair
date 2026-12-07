@@ -65,6 +65,26 @@ extension periods below `2*10^6`) found none.  This is a strong
 structural reduction; it is not yet a proof, because the last class
 may still contain solutions.
 
+### Why the last class cannot be killed modularly
+
+The surviving class contains the point `(a,b)=(0,2)`:
+\[
+  2^0+3^2-2=8=2^3.
+\]
+If `a=0` is allowed in the family, this is a genuine (trivial) cube
+solution.  More importantly, every congruence condition necessary for
+a cube must allow this point, so **no set of residue conditions can
+eliminate the class `(0,2)`**.  The modular approach is therefore
+exhausted: it can reduce to one class, but not to zero.
+
+For the actual family one usually takes `a>=2`, so `a=0` is excluded;
+this exclusion is not visible to congruences.  A proof of no nontrivial
+cube must use `a>0` (or `a>=2`) in a non-modular way, e.g. a
+factorization/descent in the cubic form
+\[
+  p^3=A^3+9B^3-2,\qquad A=2^{a/3},\ B=3^{(b-2)/3}.
+\]
+
 ### p-adic lift at 433 is trivial
 
 For all four classes, `H=8 mod433`.  Since `x^3-8` has the simple root
