@@ -37,8 +37,9 @@ certificate in Section~\ref{sec:W}; the certificate assumes it
 explicitly.  We also explain why the remaining quadratic
 estimate is a uniform radical-ratio problem, closely related to
 squarefree values, and should not be treated as a routine auxiliary
-lemma.  A Lean~4 formalization of the conditional $n=5$ case is
-included in the repository.
+lemma.  A Lean~4 formalization of the conditional core and of the
+reduced orientations is included in the repository; the five-term
+reduction itself is not fully formalized.
 \end{abstract}
 
 \tableofcontents
@@ -305,8 +306,9 @@ Then $a+b=c$, the triple is pairwise coprime, and
 $R':=\rad(bc)=\rad(x_4x_5)\mid R$.  The external theorem and the
 absorption of Step~3 below (with $R'$ in place of $R_{bc}$) give
 $\log H\le\exp(C_0\FF(R'))$, and
-$\FF(R')\le C_1\FF(R)$ by Lemma~\ref{lem:Fcompare}.  This proves the
-claim in this case, without using \eqref{eq:H12}.
+$\FF(R')\le C_1\FF(R)$ by Lemma~\ref{lem:Fcompare}, so
+$\log H\le\exp(C_0C_1\FF(R))$.  This proves the claim in this case,
+without using \eqref{eq:H12}.
 
 Hence assume that $H$ is off the small pair, so the three-term side
 contains $a$ with $|a|=H$.  Write $b$ for the sum of the other two
@@ -412,7 +414,12 @@ $\FF(R_{bc})\le\FF(CR^2)$.  Combining \eqref{eq:n5logH} and
 \[
   \log H\le \exp\bigl(C_0C_2(C)\FF(R)\bigr).
 \]
-This proves Theorem~\ref{thm:n5} with $C'=C_0C_2(C)$.
+The H-on case gives the constant $C_0C_1$, the H-off case gives
+$C_0C_2(C)$.  Taking
+\[
+  C':=C_0\max(C_1,C_2(C))
+\]
+proves Theorem~\ref{thm:n5} in both cases.
 
 \subsection*{The \texorpdfstring{$z=0$}{z=0} case}
 
@@ -546,10 +553,12 @@ The constant is quantified before $R$, $R'$, and the tuple, so the
 formal statement is uniform.  The five-term sum and max hypotheses are
 not used in the proof, so the Lean statement is effectively a
 divided-triple theorem.  The $H$-off-pair, $z\ne0$ case is formalized
-in full; the $H$-on-pair orientation is the five-term wrapper
+as a two-variable core; the five-term reduction is assumed, not
+formalized.  The $H$-on-pair orientation is the five-term wrapper
 \texttt{conditional\_n5\_h\_on\_pair\_tuple} (with reduced core
-\texttt{conditional\_n5\_h\_on\_pair}); the pair ordering is an input,
-but the absolute-value equality is derived.  The $z=0$ case is the
+\texttt{conditional\_n5\_h\_on\_pair}); its constant is per-instance,
+not uniform.  The pair ordering is an input, but the absolute-value
+equality is derived.  The $z=0$ case is the
 reduced theorem \texttt{conditional\_n5\_zero\_pair}, with H1\_0\_2 as
 input; its $\FF$ comparison is derived.  The
 analytic input is the $(W)$ case $\alpha=1/2$, $D=1$; the paper's
