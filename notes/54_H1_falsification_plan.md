@@ -189,3 +189,21 @@ small prime exponent:
 This is still only numerical evidence, but it covers all prime
 exponents up to 11 in these ranges.
 
+## 10. A structural restriction for cubes
+
+For `H=p^3`, the congruences give more than the search filter:
+
+- mod 9 forces `a=0 mod 6`;
+- mod 7: `2^a=1`, so `H=3^b-1 mod 7`; the cubes mod 7 are
+  `{0,1,6}`, and `3^b-1` is a cube only for `b=0` or `2 mod 6`.
+
+If `b=0 mod 6`, then `H=0 mod 7`, hence `7|p` and `p=7`.  The
+equation `7^{3m}=2^a+3^b-2` is then a fixed-`S`-unit equation
+(`S={2,3,7}`), hence has only finitely many solutions by Evertse.
+Therefore any **infinite** cubic family must have `b=2 mod 6` and
+`p≠7`.
+
+The cube search now restricts to `b=2 mod 6` and finds no cubic `H`
+for `a,b<=5000`.  This is still numerical, but the `b=0 mod 6` branch
+is now structurally finite.
+
