@@ -224,6 +224,8 @@ is `MonotoneOn (Wscale τ) (Ici C)` for large `C`; this is plausible
 because `u * d/du (Wexp τ u) → 0` for `τ < 1`.
 `Wscale_monotone_of_deriv_pos` reduces it to continuity and
 `0 < deriv (Wscale τ) u` on `(C,∞)`.
+`Wscale_monotoneOn_of_u_mul_deriv_le` further reduces it to the single
+scalar bound `u * WexpDeriv τ u ≤ 1/2` on `(K,∞)`.
 `N5WDeriv.lean` computes `WexpDeriv = d/du Wexp` and proves
 `hasDerivAt_Wscale`:
 `deriv (Wscale τ) u = exp(-Wexp τ u) * (1 - u * WexpDeriv τ u)`.

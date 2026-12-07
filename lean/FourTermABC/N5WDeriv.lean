@@ -148,4 +148,23 @@ public theorem Wexp_monotoneOn {τ : ℝ} (hτ : 0 < τ) :
   exact mul_le_mul hpow hsqrt (Real.sqrt_nonneg _)
     (Real.rpow_nonneg hlogv_nonneg τ)
 
+/-- If the scalar bound `u * WexpDeriv τ u ≤ 1/2` holds on `(K,∞)`,
+then `Wscale τ` is monotone on `[K,∞)`.  This isolates the remaining
+analytic input of note 49. -/
+public theorem Wscale_monotoneOn_of_u_mul_deriv_le
+    {τ K : ℝ} (hK : C0 < K)
+    (hcont : ContinuousOn (Wscale τ) (Set.Ici K))
+    (h : ∀ u ∈ Set.Ioi K, u * WexpDeriv τ u ≤ 1 / 2) :
+    MonotoneOn (Wscale τ) (Set.Ici K) := by
+  refine Wscale_monotone_of_deriv_pos hcont ?_
+  intro u hu
+  have hKu : K < u := hu
+  have hC0u : C0 < u := lt_trans hK hKu
+  have hderiv := hasDerivAt_Wscale (τ := τ) hC0u
+  have hscalar : u * WexpDeriv τ u ≤ 1 / 2 := h u hu
+  have hpos : 0 < Real.exp (-Wexp τ u) * (1 - u * WexpDeriv τ u) := by
+    have h1 : 0 < 1 - u * WexpDeriv τ u := by linarith
+    positivity
+  simpa [hderiv.deriv] using hpos
+
 end FourTermABC
