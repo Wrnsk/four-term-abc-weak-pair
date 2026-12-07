@@ -189,6 +189,24 @@ small prime exponent:
 This is still only numerical evidence, but it covers all prime
 exponents up to 11 in these ranges.
 
+## 11. Modular no-go for prime exponents coprime to 6
+
+The cube dichotomy used that cubes mod 7 form the proper subgroup
+`{0,±1}`.  For a prime `q≠3`, the map `x↦x^q` is an automorphism of
+`(ℤ/7)^*` and `(ℤ/9)^*` whenever `gcd(q,6)=1`, so mod 7 and mod 9 give
+no restriction.
+
+One can instead take a prime `ℓ≡1 mod q`; then `q`-th powers mod `ℓ`
+form a proper subgroup, and `H` must lie in it.  A brute-force check
+for `q=5,7,11` up to `ℓ≤120` finds **no single modulus** eliminating
+all pairs `(a,b)` with `a` even, and **no pair of moduli** eliminating
+all pairs (checking combined residue classes).
+
+If `H≡0 mod ℓ`, then `ℓ|p`, so `p=ℓ` and the equation is a
+fixed-`S`-unit problem (finite).  Otherwise the residue condition is
+necessary but not contradictory.  Thus the modular approach does not
+give a no-perfect-power theorem, even for small prime exponents.
+
 ## 10. A structural restriction for cubes
 
 For `H=p^3`, the congruences give more than the search filter:
