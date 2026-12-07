@@ -50,6 +50,11 @@ def search(a_max: int, b_max: int):
     for a in range(6, a_max + 1, 6):
         p2a = 1 << a
         for b in range(1, b_max + 1):
+            # mod 7 forces b = 0 or 2 mod 6; b = 0 gives 7 | H, hence
+            # p = 7 and a fixed-S-unit (finite) family.  Only b = 2
+            # mod 6 can give an infinite cubic family.
+            if b % 6 != 2:
+                continue
             if (pow2[a % p2] + pow3[b % p3] - 2) % mod not in cubes:
                 continue
             H = p2a + pow(3, b) - 2
