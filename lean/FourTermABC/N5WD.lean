@@ -365,4 +365,76 @@ public theorem Galphad_monotoneOn_of_scalar_bound
       simpa [hderiv.deriv] using hpos)
   exact hmono.monotoneOn
 
+/-- Eventual monotonicity of `GalphaD` under slow variation of `D`. -/
+public theorem exists_Galphad_monotoneOn_of_slow
+    {τ α C_D : ℝ} {D : ℝ → ℝ}
+    (hτ0 : 0 < τ) (hτ1 : τ < 1) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
+    (hC_D : 0 ≤ C_D) (hCτ : C_D < τ)
+    (hD1 : ∀ᶠ u : ℝ in atTop, 1 ≤ D u)
+    (hslow : ∀ᶠ u : ℝ in atTop,
+      |u * deriv D u / D u| ≤ C_D / Real.log u)
+    (hDdiff : ∀ᶠ u : ℝ in atTop, HasDerivAt D (deriv D u) u) :
+    ∃ U : ℝ, C0 ≤ U ∧ MonotoneOn (GalphaD τ α D) (Set.Ici U) := by
+  obtain ⟨U0, hU0⟩ := eventually_atTop.mp
+    (eventually_u_mul_EalphaDDeriv_le_half (τ := τ) (α := α)
+      (C_D := C_D) (D := D) (D' := deriv D)
+      hτ0 hτ1 hα0 hα1 hC_D hCτ hD1 hslow)
+  obtain ⟨U1, hU1⟩ := eventually_atTop.mp hD1
+  obtain ⟨U2, hU2⟩ := eventually_atTop.mp hslow
+  obtain ⟨U3, hU3⟩ := eventually_atTop.mp hDdiff
+  let U : ℝ := max (max U0 (max U1 (max U2 U3)))
+    (max C0 (Real.exp (Real.exp 1) + 1))
+  have hU0U : U0 ≤ U := le_trans (le_max_left _ _) (le_max_left _ _)
+  have hU1U : U1 ≤ U := by
+    exact le_trans (le_trans (le_max_left _ _) (le_max_right _ _))
+      (le_max_left _ _)
+  have hU2U : U2 ≤ U := by
+    exact le_trans (le_trans (le_max_left _ _)
+      (le_trans (le_max_right _ _) (le_max_right _ _))) (le_max_left _ _)
+  have hU3U : U3 ≤ U := by
+    exact le_trans (le_trans (le_max_right _ _)
+      (le_trans (le_max_right _ _) (le_max_right _ _))) (le_max_left _ _)
+  have hC0U : C0 ≤ U := by
+    exact le_trans (le_max_left _ _) (le_max_right _ _)
+  have hexpU : Real.exp (Real.exp 1) < U := by
+    have h : Real.exp (Real.exp 1) < Real.exp (Real.exp 1) + 1 := by linarith
+    exact lt_of_lt_of_le h
+      (le_trans (le_max_right _ _) (le_max_right _ _))
+  have hlogU_gt : Real.exp 1 < Real.log U := by
+    have hpos : 0 < Real.exp (Real.exp 1) := Real.exp_pos _
+    have h := Real.log_lt_log hpos hexpU
+    simpa using h
+  have hscalar : ∀ u, U < u →
+      u * EalphaDDeriv τ α D (deriv D u) u ≤ 1 / 2 := by
+    intro u hu
+    exact hU0 u (le_trans hU0U (le_of_lt hu))
+  have hcont : ContinuousOn (GalphaD τ α D) (Set.Ici U) := by
+    apply continuousOn_of_forall_continuousAt
+    intro u hu
+    have hUu : U ≤ u := hu
+    have hu0 : 0 < u := lt_of_lt_of_le (lt_trans zero_lt_one one_lt_C0)
+      (le_trans hC0U hUu)
+    have h1exp : 1 < Real.exp (Real.exp 1) :=
+      Real.one_lt_exp_iff.mpr (Real.exp_pos 1)
+    have h1u : 1 < u := lt_of_lt_of_le (lt_trans h1exp hexpU) hUu
+    have hL : 0 < Real.log u := Real.log_pos h1u
+    have hexp1_lt_u : Real.exp 1 < u := by
+      have h1 : Real.exp 1 < Real.exp (Real.exp 1) :=
+        Real.exp_lt_exp.mpr (Real.one_lt_exp_iff.mpr (by norm_num : (0 : ℝ) < 1))
+      exact lt_of_lt_of_le (lt_trans h1 hexpU) hUu
+    have hlogu_gt : 1 < Real.log u := by
+      have h := Real.log_lt_log (Real.exp_pos 1) hexp1_lt_u
+      simpa using h
+    have hLL : 0 < Real.log (Real.log u) := Real.log_pos hlogu_gt
+    exact (hasDerivAt_GalphaD (τ := τ) (α := α)
+      (hU3 u (le_trans hU3U hUu))
+      (ne_of_gt (lt_of_lt_of_le zero_lt_one (hU1 u (le_trans hU1U hUu))))
+      hu0 hL hLL).differentiableAt.continuousAt
+  refine ⟨U, hC0U, Galphad_monotoneOn_of_scalar_bound hC0U hcont
+    (fun u hu => hU3 u (le_trans hU3U (le_of_lt hu)))
+    (fun u hu => ne_of_gt (lt_of_lt_of_le zero_lt_one
+      (hU1 u (le_trans hU1U (le_of_lt hu)))))
+    hscalar⟩
+
+
 end FourTermABC
