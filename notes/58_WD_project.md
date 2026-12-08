@@ -18,10 +18,12 @@ On `u≥U0`:
 
 1. `D(u)≥1`;
 2. `D` is differentiable;
-3. there is `C_D` with
+3. there is `C_D<τ` with
    \[
      \left|\frac{uD'(u)}{D(u)}\right|\le \frac{C_D}{\log u}.
    \]
+   The inequality `C_D<τ` makes `E` increasing, which is needed for
+   the n=5 transfer.
 
 Assumption 3 is a slow-variation condition.  The size budget
 `logD=o(loglog)` alone is **not** enough: `D` may oscillate and `G`
@@ -74,7 +76,35 @@ one can replace `Wscale τ` in the `n=5` assembly by `G_{α,D}`, at the
 cost of the slow-variation hypothesis 3.  The paper's `D`-budget alone
 does not suffice.
 
-## 6. Next steps
+## 6. The n=5 transfer
+
+The same argument as for `Wscale` gives the transfer.  Suppose
+`G=G_{α,D}` is increasing on `[C,∞)`, and positive integers
+`a,c,g,H,z` satisfy
+
+\[
+  ag\le z\le \frac{H}{\exp E(H)},\qquad H\le cg,\qquad C\le H/g.
+\]
+
+Put `Z=z/g` and `X=H/g`.  Then `a≤Z`, `X|H`, and
+
+\[
+  Z\le \frac{X}{\exp E(H)}
+  \le \frac{X}{\exp E(X)}
+\]
+
+because `E(X)≤E(H)` for large `H` (here `C_D<τ` is used).  Since
+`G` is increasing and
+`X≤c`,
+
+\[
+  a\le Z\le G(X)\le G(c)=\frac{c}{\exp E(c)}.
+\]
+
+Thus the weak-pair hypothesis transfers to the `(α,D)` scale, exactly
+as in the `D=1`, `α=1/2` case.
+
+## 7. Next steps
 
 1. Formalize the derivative computation for `G` in Lean.
 2. Formalize `uE'→0` from the slow-variation bound.
