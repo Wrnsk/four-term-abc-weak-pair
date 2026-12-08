@@ -335,6 +335,21 @@ public theorem eventually_u_mul_EalphaDDeriv_le_half
       hτ0 hα0 hC_D hCτ hu hL1 hD1u hslowu)
     (le_of_lt hsmall')
 
+/-- On `[C0,∞)`, `log_2^* = log log`. -/
+public lemma logStar_two_eq_log_log_of_C0_le {c : ℝ} (hc : C0 ≤ c) :
+    logStar 2 c = Real.log (Real.log c) := by
+  have hcpos : 0 < C0 := lt_trans zero_lt_one one_lt_C0
+  have h1 : Real.exp (Real.exp 1) ≤ Real.log c := by
+    have h := Real.log_le_log hcpos hc
+    simpa [C0, Real.log_exp] using h
+  have h2 : Real.exp 1 ≤ Real.log (Real.log c) := by
+    have h := Real.log_le_log (Real.exp_pos (Real.exp 1)) h1
+    simpa [Real.log_exp] using h
+  have h3 : 1 ≤ Real.log (Real.log c) :=
+    le_trans (le_of_lt (Real.one_lt_exp_iff.mpr (by norm_num : (0 : ℝ) < 1))) h2
+  rw [logStar_eq_of_one_le (k := 2) (t := c) h3]
+  norm_num [Function.iterate_succ, Function.comp_def]
+
 /-- Lower bound for `EalphaD` from the `D` budget. -/
 public lemma rpow_eta_le_EalphaD
     {τ α η L S D : ℝ} (hLpos : 0 < L) (hη0 : 0 < η)
