@@ -30,6 +30,7 @@ public import FourTermABC.N5ZeroPair
 public import FourTermABC.N5WScalar
 public import FourTermABC.ConditionalTripleAlphaAll
 public import FourTermABC.ConditionalTripleAlphaD
+public import FourTermABC.N5WD
 public import FourTermABC.ConditionalN5Quadratic
 public import FourTermABC.Corollary2
 public import FourTermABC.Uniform
