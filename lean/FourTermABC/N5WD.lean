@@ -1,6 +1,6 @@
 module
 
-public import FourTermABC.N5W
+public import FourTermABC.N5WDeriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic
 
@@ -107,5 +107,35 @@ public lemma hasDerivAt_GalphaD
     unfold GalphaD
     rw [Real.exp_neg, div_eq_mul_inv]
   exact hprod.congr_of_eventuallyEq hEq
+
+/-- Monotonicity of `GalphaD` from the scalar bound on its derivative. -/
+public theorem Galphad_monotoneOn_of_scalar_bound
+    {τ α U : ℝ} {D : ℝ → ℝ}
+    (hC0 : C0 ≤ U)
+    (hcont : ContinuousOn (GalphaD τ α D) (Set.Ici U))
+    (hD : ∀ u, U < u → HasDerivAt D (deriv D u) u)
+    (hDu : ∀ u, U < u → D u ≠ 0)
+    (hbound : ∀ u, U < u →
+      u * EalphaDDeriv τ α D (deriv D u) u ≤ 1 / 2) :
+    MonotoneOn (GalphaD τ α D) (Set.Ici U) := by
+  have hmono : StrictMonoOn (GalphaD τ α D) (Set.Ici U) :=
+    strictMonoOn_of_deriv_pos (convex_Ici U) hcont (by
+      intro u hu
+      rw [interior_Ici] at hu
+      have hC0u : C0 < u := lt_of_le_of_lt hC0 hu
+      have hu0 : 0 < u := lt_trans (lt_trans zero_lt_one one_lt_C0) hC0u
+      have hL : 0 < Real.log u :=
+        lt_trans zero_lt_one (one_lt_log_of_C0_le (le_of_lt hC0u))
+      have hLL : 0 < Real.log (Real.log u) :=
+        Real.log_pos (one_lt_log_of_C0_le (le_of_lt hC0u))
+      have hderiv := hasDerivAt_GalphaD (τ := τ) (α := α)
+        (hD u hu) (hDu u hu) hu0 hL hLL
+      have hpos : 0 < Real.exp (-EalphaD τ α D u) *
+          (1 - u * EalphaDDeriv τ α D (deriv D u) u) := by
+        have h1 : 0 < 1 - u * EalphaDDeriv τ α D (deriv D u) u := by
+          linarith [hbound u hu]
+        positivity
+      simpa [hderiv.deriv] using hpos)
+  exact hmono.monotoneOn
 
 end FourTermABC
