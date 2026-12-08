@@ -197,6 +197,144 @@ public lemma tendsto_rpow_sub_one_mul_log_rpow_sub_one_zero
             mul_le_mul_of_nonneg_left hpow_le hLpow
       _ = (Real.log u) ^ (τ - 1) := by ring
 
+/-- Pointwise upper bound for `u * EalphaDDeriv` under `D ≥ 1` and a
+slow-variation bound. -/
+public lemma u_mul_EalphaDDeriv_le
+    {τ α u D' C_D : ℝ} {D : ℝ → ℝ}
+    (hτ0 : 0 < τ) (hα0 : 0 ≤ α) (hC_D : 0 ≤ C_D) (hCτ : C_D < τ)
+    (hu : 1 < u) (hL1 : 1 < Real.log u) (hD1 : 1 ≤ D u)
+    (hslow : |u * D' / D u| ≤ C_D / Real.log u) :
+    u * EalphaDDeriv τ α D D' u ≤
+      (τ + C_D) * (Real.log u) ^ (τ - 1) *
+          (Real.log (Real.log u)) ^ α
+        + α * (Real.log u) ^ (τ - 1) *
+          (Real.log (Real.log u)) ^ (α - 1) := by
+  have hu0 : u ≠ 0 := ne_of_gt (lt_trans zero_lt_one hu)
+  have hLpos : 0 < Real.log u := lt_trans zero_lt_one hL1
+  have hSpos : 0 < Real.log (Real.log u) := Real.log_pos hL1
+  have hDu : D u ≠ 0 := ne_of_gt (lt_of_lt_of_le zero_lt_one hD1)
+  rw [u_mul_EalphaDDeriv hu0 hLpos.ne' hSpos.ne' hDu]
+  have hA_nonneg : 0 ≤ (Real.log u) ^ τ :=
+    Real.rpow_nonneg hLpos.le _
+  have hB_nonneg : 0 ≤ (Real.log (Real.log u)) ^ α :=
+    Real.rpow_nonneg hSpos.le _
+  have hAB_nonneg : 0 ≤ (Real.log u) ^ τ *
+      (Real.log (Real.log u)) ^ α := mul_nonneg hA_nonneg hB_nonneg
+  have hE_le : EalphaD τ α D u ≤
+      (Real.log u) ^ τ * (Real.log (Real.log u)) ^ α := by
+    unfold EalphaD
+    calc
+      (Real.log u) ^ τ * (Real.log (Real.log u)) ^ α * (D u)⁻¹
+          ≤ (Real.log u) ^ τ * (Real.log (Real.log u)) ^ α * 1 :=
+            mul_le_mul_of_nonneg_left
+              (inv_le_one_of_one_le₀ hD1) hAB_nonneg
+      _ = (Real.log u) ^ τ * (Real.log (Real.log u)) ^ α := by ring
+  have hbracket : τ / Real.log u +
+      α / (Real.log u * Real.log (Real.log u)) - u * D' / D u
+      ≤ τ / Real.log u +
+        α / (Real.log u * Real.log (Real.log u)) + C_D / Real.log u := by
+    have hneg : -(u * D' / D u) ≤ C_D / Real.log u := by
+      calc
+        -(u * D' / D u) ≤ |u * D' / D u| := neg_le_abs _
+        _ ≤ C_D / Real.log u := hslow
+    linarith
+  have hupper : u * D' / D u ≤ C_D / Real.log u :=
+    le_trans (le_abs_self _) hslow
+  have hbracket_nonneg : 0 ≤ τ / Real.log u +
+      α / (Real.log u * Real.log (Real.log u)) - u * D' / D u := by
+    have hdiff : (τ - C_D) / Real.log u ≤
+        τ / Real.log u - u * D' / D u := by
+      have h : τ / Real.log u - C_D / Real.log u =
+          (τ - C_D) / Real.log u := by ring
+      linarith
+    have hpos : 0 < (τ - C_D) / Real.log u :=
+      div_pos (by linarith) hLpos
+    have halpha : 0 ≤ α / (Real.log u * Real.log (Real.log u)) :=
+      div_nonneg hα0 (mul_pos hLpos hSpos).le
+    linarith
+  have hbound_nonneg : 0 ≤ τ / Real.log u +
+      α / (Real.log u * Real.log (Real.log u)) + C_D / Real.log u := by
+    have h1 : 0 ≤ τ / Real.log u := div_nonneg hτ0.le hLpos.le
+    have h2 : 0 ≤ α / (Real.log u * Real.log (Real.log u)) :=
+      div_nonneg hα0 (mul_pos hLpos hSpos).le
+    have h3 : 0 ≤ C_D / Real.log u := div_nonneg hC_D hLpos.le
+    linarith
+  have hmain : EalphaD τ α D u *
+      (τ / Real.log u +
+        α / (Real.log u * Real.log (Real.log u)) - u * D' / D u)
+      ≤ ((Real.log u) ^ τ * (Real.log (Real.log u)) ^ α) *
+        (τ / Real.log u +
+          α / (Real.log u * Real.log (Real.log u)) + C_D / Real.log u) := by
+    calc
+      EalphaD τ α D u *
+          (τ / Real.log u +
+            α / (Real.log u * Real.log (Real.log u)) - u * D' / D u)
+          ≤ ((Real.log u) ^ τ * (Real.log (Real.log u)) ^ α) *
+            (τ / Real.log u +
+              α / (Real.log u * Real.log (Real.log u)) - u * D' / D u) :=
+            mul_le_mul_of_nonneg_right hE_le hbracket_nonneg
+      _ ≤ ((Real.log u) ^ τ * (Real.log (Real.log u)) ^ α) *
+          (τ / Real.log u +
+            α / (Real.log u * Real.log (Real.log u)) + C_D / Real.log u) :=
+            mul_le_mul_of_nonneg_left hbracket
+              (mul_nonneg hA_nonneg hB_nonneg)
+  refine le_trans hmain ?_
+  have hLsub : (Real.log u) ^ τ / Real.log u =
+      (Real.log u) ^ (τ - 1) :=
+    (Real.rpow_sub_one hLpos.ne' τ).symm
+  have hSsub : (Real.log (Real.log u)) ^ α / Real.log (Real.log u) =
+      (Real.log (Real.log u)) ^ (α - 1) :=
+    (Real.rpow_sub_one hSpos.ne' α).symm
+  have hdist :
+      ((Real.log u) ^ τ * (Real.log (Real.log u)) ^ α) *
+        (τ / Real.log u +
+          α / (Real.log u * Real.log (Real.log u)) + C_D / Real.log u)
+      = (τ + C_D) * ((Real.log u) ^ τ / Real.log u) *
+          (Real.log (Real.log u)) ^ α
+        + α * ((Real.log u) ^ τ / Real.log u) *
+          ((Real.log (Real.log u)) ^ α / Real.log (Real.log u)) := by
+    field_simp [hLpos.ne', hSpos.ne']
+    ring
+  rw [hdist, hLsub, hSsub]
+
+/-- Eventually `u * EalphaDDeriv ≤ 1/2` under `D ≥ 1` and slow
+variation with `C_D < τ`. -/
+public theorem eventually_u_mul_EalphaDDeriv_le_half
+    {τ α C_D : ℝ} {D D' : ℝ → ℝ}
+    (hτ0 : 0 < τ) (hτ1 : τ < 1) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
+    (hC_D : 0 ≤ C_D) (hCτ : C_D < τ)
+    (hD1 : ∀ᶠ u : ℝ in atTop, 1 ≤ D u)
+    (hslow : ∀ᶠ u : ℝ in atTop,
+      |u * D' u / D u| ≤ C_D / Real.log u) :
+    ∀ᶠ u : ℝ in atTop,
+      u * EalphaDDeriv τ α D (D' u) u ≤ 1 / 2 := by
+  have hA := tendsto_rpow_sub_one_mul_log_rpow_zero
+    (τ := τ) (α := α) hτ1 hα0
+  have hB := tendsto_rpow_sub_one_mul_log_rpow_sub_one_zero
+    (τ := τ) (α := α) hτ1 hα1
+  have hsum : Tendsto (fun u : ℝ =>
+      (τ + C_D) * ((Real.log u) ^ (τ - 1) *
+        (Real.log (Real.log u)) ^ α)
+      + α * ((Real.log u) ^ (τ - 1) *
+        (Real.log (Real.log u)) ^ (α - 1)))
+      atTop (𝓝 0) := by
+    simpa using (hA.const_mul (τ + C_D)).add (hB.const_mul α)
+  have hmem : Set.Iio (1 / 2 : ℝ) ∈ 𝓝 (0 : ℝ) :=
+    isOpen_Iio.mem_nhds (by norm_num)
+  have hev := hsum.eventually hmem
+  filter_upwards [hD1, hslow, eventually_gt_atTop (1 : ℝ),
+    Real.tendsto_log_atTop.eventually (eventually_gt_atTop (1 : ℝ)),
+    hev] with u hD1u hslowu hu hL1 hsmall
+  have hsmall' : (τ + C_D) * (Real.log u) ^ (τ - 1) *
+        (Real.log (Real.log u)) ^ α
+      + α * (Real.log u) ^ (τ - 1) *
+        (Real.log (Real.log u)) ^ (α - 1) < 1 / 2 := by
+    simpa [mul_assoc] using hsmall
+  exact le_trans
+    (u_mul_EalphaDDeriv_le (τ := τ) (α := α) (C_D := C_D)
+      hτ0 hα0 hC_D hCτ hu hL1 hD1u hslowu)
+    (le_of_lt hsmall')
+
 /-- Monotonicity of `GalphaD` from the scalar bound on its derivative. -/
 public theorem Galphad_monotoneOn_of_scalar_bound
     {τ α U : ℝ} {D : ℝ → ℝ}
