@@ -2,6 +2,7 @@ module
 
 public import FourTermABC.N5WDeriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic
 
 /-!
@@ -16,6 +17,7 @@ import Mathlib.Tactic
   slow-variation bound on `D` is the next step.
 -/
 
+open Filter Asymptotics
 open scoped Topology
 
 namespace FourTermABC
@@ -128,6 +130,72 @@ public lemma u_mul_EalphaDDeriv
   unfold EalphaDDeriv EalphaD
   rw [← hpowL, ← hpowS]
   field_simp [hu, hL, hLL, hDu]
+
+/-- `L^(τ-1) (log L)^α → 0`. -/
+public lemma tendsto_rpow_sub_one_mul_log_rpow_zero
+    {τ α : ℝ} (hτ : τ < 1) (_hα0 : 0 ≤ α) :
+    Tendsto (fun u : ℝ =>
+      (Real.log u) ^ (τ - 1) * (Real.log (Real.log u)) ^ α)
+      atTop (𝓝 0) := by
+  have hδ : 0 < 1 - τ := by linarith
+  have hlittle : (fun L : ℝ => (Real.log L) ^ α) =o[atTop]
+      fun L : ℝ => L ^ (1 - τ) :=
+    isLittleO_log_rpow_rpow_atTop α hδ
+  have hdiv : Tendsto (fun L : ℝ =>
+      (Real.log L) ^ α / L ^ (1 - τ)) atTop (𝓝 0) :=
+    hlittle.tendsto_div_nhds_zero
+  have hcomp : Tendsto (fun u : ℝ =>
+      (Real.log (Real.log u)) ^ α / (Real.log u) ^ (1 - τ))
+      atTop (𝓝 0) := hdiv.comp Real.tendsto_log_atTop
+  refine hcomp.congr' ?_
+  filter_upwards [eventually_gt_atTop (1 : ℝ)] with u hu
+  have hpow : (Real.log u) ^ (τ - 1) =
+      ((Real.log u) ^ (1 - τ))⁻¹ := by
+    rw [show τ - 1 = -(1 - τ) by ring]
+    exact Real.rpow_neg (le_of_lt (Real.log_pos hu)) (1 - τ)
+  rw [hpow, div_eq_mul_inv]
+  ring
+
+/-- `L^(τ-1) (log L)^(α-1) → 0` for `α ≤ 1`. -/
+public lemma tendsto_rpow_sub_one_mul_log_rpow_sub_one_zero
+    {τ α : ℝ} (hτ : τ < 1) (hα1 : α ≤ 1) :
+    Tendsto (fun u : ℝ =>
+      (Real.log u) ^ (τ - 1) * (Real.log (Real.log u)) ^ (α - 1))
+      atTop (𝓝 0) := by
+  have hbase : Tendsto (fun u : ℝ => (Real.log u) ^ (τ - 1))
+      atTop (𝓝 0) := by
+    have h := (tendsto_rpow_neg_atTop (by linarith : 0 < 1 - τ)).comp
+      Real.tendsto_log_atTop
+    refine h.congr' ?_
+    filter_upwards [eventually_gt_atTop (1 : ℝ)] with u hu
+    change (Real.log u) ^ (-(1 - τ)) = (Real.log u) ^ (τ - 1)
+    congr 1
+    ring
+  have hS_ev : ∀ᶠ u : ℝ in atTop, 1 ≤ Real.log (Real.log u) :=
+    (Real.tendsto_log_atTop.comp Real.tendsto_log_atTop).eventually_ge_atTop 1
+  refine squeeze_zero' ?_ ?_ hbase
+  · filter_upwards [eventually_gt_atTop (1 : ℝ), hS_ev] with u hu hS1
+    have hLpos : 0 < Real.log u := Real.log_pos hu
+    have hSpos : 0 < Real.log (Real.log u) := lt_of_lt_of_le zero_lt_one hS1
+    have hpow : 0 ≤ (Real.log (Real.log u)) ^ (α - 1) :=
+      Real.rpow_nonneg hSpos.le _
+    have hLpow : 0 ≤ (Real.log u) ^ (τ - 1) :=
+      Real.rpow_nonneg hLpos.le _
+    exact mul_nonneg hLpow hpow
+  · filter_upwards [eventually_gt_atTop (1 : ℝ), hS_ev] with u hu hS1
+    have hLpos : 0 < Real.log u := Real.log_pos hu
+    have hSpos : 0 < Real.log (Real.log u) := lt_of_lt_of_le zero_lt_one hS1
+    have hpow_le : (Real.log (Real.log u)) ^ (α - 1) ≤ 1 := by
+      have h := Real.rpow_le_rpow_of_exponent_le hS1
+        (show α - 1 ≤ 0 by linarith)
+      simpa using h
+    have hLpow : 0 ≤ (Real.log u) ^ (τ - 1) :=
+      Real.rpow_nonneg hLpos.le _
+    calc
+      (Real.log u) ^ (τ - 1) * (Real.log (Real.log u)) ^ (α - 1)
+          ≤ (Real.log u) ^ (τ - 1) * 1 :=
+            mul_le_mul_of_nonneg_left hpow_le hLpow
+      _ = (Real.log u) ^ (τ - 1) := by ring
 
 /-- Monotonicity of `GalphaD` from the scalar bound on its derivative. -/
 public theorem Galphad_monotoneOn_of_scalar_bound
