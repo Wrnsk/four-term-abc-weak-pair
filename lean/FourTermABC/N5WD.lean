@@ -335,6 +335,44 @@ public theorem eventually_u_mul_EalphaDDeriv_le_half
       hτ0 hα0 hC_D hCτ hu hL1 hD1u hslowu)
     (le_of_lt hsmall')
 
+/-- Generic `(W)`-transfer for any exponent `E`: monotonicity of
+`u ↦ u / exp (E u)` transfers a small pair to `c`. -/
+public theorem G_of_small_pair_of_monotone
+    {a c g H z : ℕ} {E : ℝ → ℝ} {C : ℝ}
+    (hg : 0 < g) (hHpos : 0 < H) (hHcg : H ≤ c * g)
+    (hag : a * g ≤ z)
+    (hz : (z : ℝ) ≤ (H : ℝ) / Real.exp (E (H : ℝ)))
+    (hE : E ((H : ℝ) / (g : ℝ)) ≤ E (H : ℝ))
+    (hC : C ≤ (H : ℝ) / (g : ℝ))
+    (hmono : MonotoneOn (fun u : ℝ => u / Real.exp (E u)) (Set.Ici C)) :
+    (a : ℝ) ≤ (c : ℝ) / Real.exp (E (c : ℝ)) := by
+  have hHposR : (0 : ℝ) < (H : ℝ) := by exact_mod_cast hHpos
+  have hgpos : (0 : ℝ) < (g : ℝ) := by exact_mod_cast hg
+  have hagR : (a : ℝ) * (g : ℝ) ≤ (z : ℝ) := by exact_mod_cast hag
+  have ha_le : (a : ℝ) ≤
+      ((H : ℝ) / Real.exp (E (H : ℝ))) / (g : ℝ) := by
+    rw [le_div_iff₀ hgpos]
+    calc
+      (a : ℝ) * (g : ℝ) ≤ (z : ℝ) := hagR
+      _ ≤ (H : ℝ) / Real.exp (E (H : ℝ)) := hz
+  have hHcgR : (H : ℝ) ≤ (c : ℝ) * (g : ℝ) := by exact_mod_cast hHcg
+  have hHdivc : (H : ℝ) / (g : ℝ) ≤ (c : ℝ) := by
+    rw [div_le_iff₀ hgpos]
+    exact hHcgR
+  have hEexp : Real.exp (E ((H : ℝ) / (g : ℝ))) ≤
+      Real.exp (E (H : ℝ)) := Real.exp_le_exp.mpr hE
+  have hmid : ((H : ℝ) / Real.exp (E (H : ℝ))) / (g : ℝ) ≤
+      ((H : ℝ) / (g : ℝ)) / Real.exp (E ((H : ℝ) / (g : ℝ))) := by
+    have hnum : ((H : ℝ) / Real.exp (E (H : ℝ))) / (g : ℝ) =
+        ((H : ℝ) / (g : ℝ)) / Real.exp (E (H : ℝ)) := by
+      field_simp [hgpos.ne']
+    rw [hnum]
+    gcongr
+  have hmono' : ((H : ℝ) / (g : ℝ)) / Real.exp (E ((H : ℝ) / (g : ℝ))) ≤
+      (c : ℝ) / Real.exp (E (c : ℝ)) :=
+    hmono hC (le_trans hC hHdivc) hHdivc
+  exact le_trans ha_le (le_trans hmid hmono')
+
 /-- Monotonicity of `GalphaD` from the scalar bound on its derivative. -/
 public theorem Galphad_monotoneOn_of_scalar_bound
     {τ α U : ℝ} {D : ℝ → ℝ}
