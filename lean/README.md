@@ -95,6 +95,10 @@ builds are fast.
 - `FourTermABC/UniformAlphaD.lean` — the combined `(α, D)` theorem of
   note 15: `main_bound_uniform_alpha_D` and
   `corollary2_uniform_alpha_D`.
+- `FourTermABC/ConditionalTripleAlphaAll.lean` — the uniform conditional
+  triple bound for general `α`, `D=1`.
+- `FourTermABC/ConditionalTripleAlphaD.lean` — the uniform conditional
+  triple bound for general `α` and a budgeted `D`.
 - `FourTermABC/ConditionalSingleton.lean` — a related abstract
   `(W)`-transfer, **not** note 20's power-saving lemma:
   `conditional_triple_bound` (from `rad (b*c) ≤ R`) and
@@ -125,7 +129,7 @@ builds are fast.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6731 jobs) with Lean
+The project compiles: `lake build` succeeds (6735 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
