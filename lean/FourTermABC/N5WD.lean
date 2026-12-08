@@ -335,6 +335,24 @@ public theorem eventually_u_mul_EalphaDDeriv_le_half
       hτ0 hα0 hC_D hCτ hu hL1 hD1u hslowu)
     (le_of_lt hsmall')
 
+/-- Extract `L` from a bound `L^η ≤ exp(C F)`. -/
+public lemma le_exp_of_rpow_le_exp
+    {L C η F : ℝ} (hL : 0 ≤ L) (hη : 0 < η)
+    (h : L ^ η ≤ Real.exp (C * F)) :
+    L ≤ Real.exp ((C / η) * F) := by
+  have hpow := Real.rpow_le_rpow (Real.rpow_nonneg hL η) h
+    (show 0 ≤ 1 / η by positivity)
+  rw [← Real.rpow_mul hL η (1 / η)] at hpow
+  have hmul : η * (1 / η) = 1 := by field_simp [hη.ne']
+  rw [hmul, Real.rpow_one] at hpow
+  have hright : (Real.exp (C * F)) ^ (1 / η) =
+      Real.exp ((C / η) * F) := by
+    rw [Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]
+    congr 1
+    field_simp [hη.ne']
+  rw [hright] at hpow
+  exact hpow
+
 /-- Generic `(W)`-transfer for any exponent `E`: monotonicity of
 `u ↦ u / exp (E u)` transfers a small pair to `c`. -/
 public theorem G_of_small_pair_of_monotone
