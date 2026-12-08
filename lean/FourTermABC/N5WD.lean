@@ -335,6 +335,37 @@ public theorem eventually_u_mul_EalphaDDeriv_le_half
       hτ0 hα0 hC_D hCτ hu hL1 hD1u hslowu)
     (le_of_lt hsmall')
 
+/-- Lower bound for `EalphaD` from the `D` budget. -/
+public lemma rpow_eta_le_EalphaD
+    {τ α η L S D : ℝ} (hLpos : 0 < L) (hη0 : 0 < η)
+    (hα0 : 0 ≤ α) (hS1 : 1 ≤ S)
+    (hDpos : 0 < D) (hDle : D ≤ L ^ (τ - η)) :
+    L ^ η ≤ L ^ τ * S ^ α * D⁻¹ := by
+  have hBpos : 0 < L ^ (τ - η) := Real.rpow_pos_of_pos hLpos _
+  have hDinv : (L ^ (τ - η))⁻¹ ≤ D⁻¹ :=
+    (inv_le_inv₀ hBpos hDpos).mpr hDle
+  have hBinv : (L ^ (τ - η))⁻¹ = L ^ (-(τ - η)) :=
+    (Real.rpow_neg hLpos.le (τ - η)).symm
+  have hbase : L ^ η ≤ L ^ τ * D⁻¹ := by
+    have htmp : L ^ τ * (L ^ (τ - η))⁻¹ ≤ L ^ τ * D⁻¹ :=
+      mul_le_mul_of_nonneg_left hDinv (Real.rpow_nonneg hLpos.le _)
+    have hpow : L ^ τ * (L ^ (τ - η))⁻¹ = L ^ η := by
+      rw [hBinv, ← Real.rpow_add hLpos τ (-(τ - η))]
+      congr 1
+      ring
+    simpa [hpow] using htmp
+  have hS : 1 ≤ S ^ α := Real.one_le_rpow hS1 hα0
+  have hDinv_pos : 0 < D⁻¹ := inv_pos.mpr hDpos
+  have hA_nonneg : 0 ≤ L ^ τ * D⁻¹ :=
+    mul_nonneg (Real.rpow_nonneg hLpos.le _) hDinv_pos.le
+  calc
+    L ^ η ≤ L ^ τ * D⁻¹ := hbase
+    _ = L ^ τ * 1 * D⁻¹ := by ring
+    _ ≤ L ^ τ * S ^ α * D⁻¹ := by
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hS (Real.rpow_nonneg hLpos.le _))
+        hDinv_pos.le
+
 /-- Extract `L` from a bound `L^η ≤ exp(C F)`. -/
 public lemma le_exp_of_rpow_le_exp
     {L C η F : ℝ} (hL : 0 ≤ L) (hη : 0 < η)
@@ -352,6 +383,46 @@ public lemma le_exp_of_rpow_le_exp
     field_simp [hη.ne']
   rw [hright] at hpow
   exact hpow
+
+/-- From `exp(E)≤X`, `logX≤exp(CF)` and `L^η≤E`, conclude
+`log H ≤ exp((C/η)F)`. -/
+public lemma logH_bound_of_X_lower_EalphaD
+    {H X R : ℕ} {C η L E F : ℝ}
+    (hη0 : 0 < η) (hL : 0 ≤ L)
+    (hElower : L ^ η ≤ E)
+    (hExp : Real.exp E ≤ (X : ℝ))
+    (hbound : Real.log (X : ℝ) ≤ Real.exp (C * F)) :
+    L ≤ Real.exp ((C / η) * F) := by
+  have hXpos : (0 : ℝ) < (X : ℝ) :=
+    lt_of_lt_of_le (Real.exp_pos _) hExp
+  have hElogX : E ≤ Real.log (X : ℝ) := by
+    have h := Real.log_le_log (Real.exp_pos E) hExp
+    simpa using h
+  have hpow : L ^ η ≤ Real.exp (C * F) :=
+    le_trans hElower (le_trans hElogX hbound)
+  exact le_exp_of_rpow_le_exp hL hη0 hpow
+
+/-- Full extraction for `EalphaD`: from `exp(EalphaD)≤X`, `logX≤exp(CF)`,
+`D(H)≤(logH)^(τ−η)` and `S≥1`, conclude `logH≤exp((C/η)F)`. -/
+public lemma logH_bound_of_EalphaD_lower
+    {H X R : ℕ} {τ α η C : ℝ} {D : ℝ → ℝ}
+    (hη0 : 0 < η) (hα0 : 0 ≤ α)
+    (hLpos : 0 < Real.log (H : ℝ))
+    (hS1 : 1 ≤ Real.log (Real.log (H : ℝ)))
+    (hDpos : 0 < D (H : ℝ))
+    (hDle : D (H : ℝ) ≤ (Real.log (H : ℝ)) ^ (τ - η))
+    (hExp : Real.exp (EalphaD τ α D (H : ℝ)) ≤ (X : ℝ))
+    (hbound : Real.log (X : ℝ) ≤ Real.exp (C * F (R : ℝ))) :
+    Real.log (H : ℝ) ≤ Real.exp ((C / η) * F (R : ℝ)) := by
+  have hElower : (Real.log (H : ℝ)) ^ η ≤
+      EalphaD τ α D (H : ℝ) := by
+    simpa [EalphaD, mul_assoc] using
+      rpow_eta_le_EalphaD (τ := τ) (α := α) (η := η)
+        (L := Real.log (H : ℝ))
+        (S := Real.log (Real.log (H : ℝ))) (D := D (H : ℝ))
+        hLpos hη0 hα0 hS1 hDpos hDle
+  exact logH_bound_of_X_lower_EalphaD (H := H) (X := X) (R := R)
+    hη0 hLpos.le hElower hExp hbound
 
 /-- Generic `(W)`-transfer for any exponent `E`: monotonicity of
 `u ↦ u / exp (E u)` transfers a small pair to `c`. -/
