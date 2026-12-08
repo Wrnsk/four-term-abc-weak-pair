@@ -108,6 +108,27 @@ public lemma hasDerivAt_GalphaD
     rw [Real.exp_neg, div_eq_mul_inv]
   exact hprod.congr_of_eventuallyEq hEq
 
+/-- Algebraic form of `u * EalphaDDeriv`: factor out `EalphaD`. -/
+public lemma u_mul_EalphaDDeriv
+    {τ α u D' : ℝ} {D : ℝ → ℝ}
+    (hu : u ≠ 0) (hL : Real.log u ≠ 0)
+    (hLL : Real.log (Real.log u) ≠ 0) (hDu : D u ≠ 0) :
+    u * EalphaDDeriv τ α D D' u =
+      EalphaD τ α D u *
+        (τ / Real.log u +
+          α / (Real.log u * Real.log (Real.log u)) -
+          u * D' / D u) := by
+  have hpowL : (Real.log u) ^ (τ - 1) * Real.log u = (Real.log u) ^ τ := by
+    rw [Real.rpow_sub_one hL τ]
+    field_simp [hL]
+  have hpowS : (Real.log (Real.log u)) ^ (α - 1) *
+      Real.log (Real.log u) = (Real.log (Real.log u)) ^ α := by
+    rw [Real.rpow_sub_one hLL α]
+    field_simp [hLL]
+  unfold EalphaDDeriv EalphaD
+  rw [← hpowL, ← hpowS]
+  field_simp [hu, hL, hLL, hDu]
+
 /-- Monotonicity of `GalphaD` from the scalar bound on its derivative. -/
 public theorem Galphad_monotoneOn_of_scalar_bound
     {τ α U : ℝ} {D : ℝ → ℝ}
