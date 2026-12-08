@@ -104,7 +104,24 @@ because `E(X)≤E(H)` for large `H` (here `C_D<τ` is used).  Since
 Thus the weak-pair hypothesis transfers to the `(α,D)` scale, exactly
 as in the `D=1`, `α=1/2` case.
 
-## 7. Next steps
+## 7. Lean status
+
+The monotonicity theorem is now formalized in
+`lean/FourTermABC/N5WD.lean`:
+
+```
+exists_Galphad_monotoneOn_of_slow :
+  (0<τ<1) → (0≤α≤1) → 0≤C_D<τ →
+  D≥1 eventually →
+  |uD'/D|≤C_D/log u eventually →
+  D differentiable eventually →
+  ∃U, C0≤U ∧ MonotoneOn (GalphaD τ α D) (Ici U).
+```
+
+The proof combines `hasDerivAt_GalphaD`, the pointwise scalar bound,
+the two asymptotic limits, and `strictMonoOn_of_deriv_pos`.
+
+## 8. Next steps
 
 1. Formalize the derivative computation for `G` in Lean.
 2. Formalize `uE'→0` from the slow-variation bound.
