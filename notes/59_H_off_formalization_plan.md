@@ -1,0 +1,73 @@
+# Formalizing the paper's H-off reduction
+
+## Why this is not a wrapper
+
+The existing Lean α,D core is a **divided pair** `(z,x₀)` with
+`z=x₀+x₁+x₂`.  The paper's H-off reduction uses a different pair:
+
+```
+a = term of size H on the three-term side,
+b = sum of the other two terms on that side,
+s = -(a+b) = small-pair sum,
+a+b+s = 0.
+```
+
+So a new module is needed; the current `conditional_n5_final_alpha_D`
+cannot be reused directly.
+
+## Combinatorial Step 1: the divided triple
+
+From the five-term tuple with `H` off the small pair:
+
+1. relabel so that `a = x₀`, `|a| = H`, and the small pair is
+   `(x₃,x₄)`;
+2. set `b = x₁+x₂`, `s = -(x₃+x₄) = x₀+x₁+x₂`;
+3. prove `a+b+s=0` and `|s| ≤ T(H)`;
+4. `d = gcd(a,s)` divides `b` because `b=-(a+s)`;
+5. define `a'=a/d`, `b'=b/d`, `s'=s/d`;
+6. prove `a'+b'+s'=0` and pairwise coprimality of `a',b',s'`;
+7. `c'=max(|a'|,|b'|,|s'|)`, `z'=min(...)`; show `z'=|s'|`,
+   `c'≥H/d`, `c'≤2H/d`, `|z'|≤|s|/d`.
+
+## Analytic Step 2: PSM on `(a',b',s')`
+
+Apply the external Theorem 2.2 to the two non-small terms:
+
+```
+log(c'/|z'|)/log₂*c' ≤ exp(κ F(R_bc)),  R_bc=rad(a'b').
+```
+
+Then:
+```
+R_bc ≤ rad(ab) ≤ R,
+|s| ≤ T(H),  d ≤ |s|,
+```
+and the absorption argument gives
+```
+log H ≤ exp(C₀ F(R_bc)).
+```
+
+## Final Step 3: H1_2 and F comparison
+
+H1_2 gives `R_bc ≤ R_bc⁺ ≤ C R²`; monotonicity and quadratic comparison
+of `F` give
+```
+log H ≤ exp(C₀ C₂(C) F(R)).
+```
+
+## Lean module plan
+
+New file `N5HOff.lean`:
+
+- `HOffData` structure: tuple, small pair, `a,b,s,d,a',b',s'`;
+- combinatorial lemmas:
+  - `dvd_b`, `sum_divided`, `pairwise_divided`;
+  - `c'_lower`, `z'_eq`, `z'_upper`;
+- analytic bridge:
+  - `logStar_c'_le_logStar_H`;
+  - apply `conditional_triple_bound_uniform_alpha_D` or PSM directly;
+- final wrapper producing the paper constant.
+
+This is a multi-session module; the first target is the combinatorial
+`HOffData` and `a'+b'+s'=0`, pairwise coprimality, and the `c',z'`
+inequalities.
