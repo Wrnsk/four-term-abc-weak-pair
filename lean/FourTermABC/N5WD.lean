@@ -439,6 +439,29 @@ public lemma logH_bound_of_EalphaD_lower
   exact logH_bound_of_X_lower_EalphaD (H := H) (X := X) (R := R)
     hη0 hLpos.le hElower hExp hbound
 
+/-- If `g` is small compared with `H`, then `exp(E H)≤X` when `X*g=H`. -/
+public lemma exp_E_le_of_g_small
+    {X H g : ℕ} {E : ℝ → ℝ}
+    (hg : 0 < g) (hH : X * g = H)
+    (hgsmall : (g : ℝ) ≤ (H : ℝ) / Real.exp (E (H : ℝ))) :
+    Real.exp (E (H : ℝ)) ≤ (X : ℝ) := by
+  have hgpos : (0 : ℝ) < (g : ℝ) := by exact_mod_cast hg
+  have hexp : 0 < Real.exp (E (H : ℝ)) := Real.exp_pos _
+  have hHX : (H : ℝ) = (X : ℝ) * (g : ℝ) := by
+    rw [← hH]
+    push_cast
+    ring
+  have h1 : (g : ℝ) * Real.exp (E (H : ℝ)) ≤ (H : ℝ) := by
+    have h := hgsmall
+    rw [le_div_iff₀ hexp] at h
+    linarith
+  have h2 : Real.exp (E (H : ℝ)) ≤ (H : ℝ) / (g : ℝ) := by
+    rw [le_div_iff₀ hgpos]
+    linarith
+  rw [hHX] at h2
+  field_simp [hgpos.ne'] at h2
+  simpa [← hH] using h2
+
 /-- Generic `(W)`-transfer for any exponent `E`: monotonicity of
 `u ↦ u / exp (E u)` transfers a small pair to `c`. -/
 public theorem G_of_small_pair_of_monotone
