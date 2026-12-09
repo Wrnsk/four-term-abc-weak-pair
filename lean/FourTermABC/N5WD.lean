@@ -749,4 +749,45 @@ public theorem exists_Galphad_monotoneOn_of_slow
     hscalar⟩
 
 
+/-- Slow-variation data for `D`, bundled. -/
+public structure WDSlow (τ α C_D : ℝ) (D : ℝ → ℝ) : Prop where
+  hτ0 : 0 < τ
+  hτ1 : τ < 1
+  hα0 : 0 ≤ α
+  hα1 : α ≤ 1
+  hC_D : 0 ≤ C_D
+  hCτ : C_D < τ
+  hD1 : ∀ᶠ u : ℝ in atTop, 1 ≤ D u
+  hslow : ∀ᶠ u : ℝ in atTop,
+    |u * deriv D u / D u| ≤ C_D / Real.log u
+  hDdiff : ∀ᶠ u : ℝ in atTop, HasDerivAt D (deriv D u) u
+
+/-- A threshold beyond which `GalphaD` is monotone. -/
+public noncomputable def GmonoK
+    (τ α C_D : ℝ) (D : ℝ → ℝ) (h : WDSlow τ α C_D D) : ℝ :=
+  Classical.choose (exists_Galphad_monotoneOn_of_slow
+    h.hτ0 h.hτ1 h.hα0 h.hα1 h.hC_D h.hCτ h.hD1 h.hslow h.hDdiff)
+
+/-- Specification of `GmonoK`. -/
+public theorem GmonoK_spec
+    {τ α C_D : ℝ} {D : ℝ → ℝ} (h : WDSlow τ α C_D D) :
+    C0 ≤ GmonoK τ α C_D D h ∧
+      MonotoneOn (GalphaD τ α D) (Set.Ici (GmonoK τ α C_D D h)) :=
+  Classical.choose_spec (exists_Galphad_monotoneOn_of_slow
+    h.hτ0 h.hτ1 h.hα0 h.hα1 h.hC_D h.hCτ h.hD1 h.hslow h.hDdiff)
+
+/-- A threshold beyond which `EalphaD` is monotone. -/
+public noncomputable def EmonoK
+    (τ α C_D : ℝ) (D : ℝ → ℝ) (h : WDSlow τ α C_D D) : ℝ :=
+  Classical.choose (exists_EalphaD_monotoneOn_of_slow
+    h.hτ0 h.hα0 h.hα1 h.hC_D h.hCτ h.hD1 h.hslow h.hDdiff)
+
+/-- Specification of `EmonoK`. -/
+public theorem EmonoK_spec
+    {τ α C_D : ℝ} {D : ℝ → ℝ} (h : WDSlow τ α C_D D) :
+    C0 ≤ EmonoK τ α C_D D h ∧
+      MonotoneOn (EalphaD τ α D) (Set.Ici (EmonoK τ α C_D D h)) :=
+  Classical.choose_spec (exists_EalphaD_monotoneOn_of_slow
+    h.hτ0 h.hα0 h.hα1 h.hC_D h.hCτ h.hD1 h.hslow h.hDdiff)
+
 end FourTermABC
