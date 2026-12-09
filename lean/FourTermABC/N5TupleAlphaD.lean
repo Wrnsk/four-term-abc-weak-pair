@@ -27,7 +27,7 @@ public theorem conditional_n5_pair_const_alpha_D
     (hFcomp : F (R' : ℝ) ≤ Ccmp * F (R : ℝ))
     (hH1 : rad (x₀ * (z - x₀)) ≤ R')
     (hmono : MonotoneOn (GalphaD τ α D) (Set.Ici C₀))
-    (hEmono : MonotoneOn (EalphaD τ α D) (Set.Ici C0))
+    (hEmono : MonotoneOn (EalphaD τ α D) (Set.Ici C₀))
     (hC₀exp : C₀ ≤ Real.exp (EalphaD τ α D (H : ℝ)))
     (hC0exp : C0 ≤ Real.exp (EalphaD τ α D (H : ℝ)))
     (hCtriple : 0 < Ctriple)
@@ -71,7 +71,7 @@ public theorem conditional_n5_pair_const_alpha_D
     le_trans hC0X (by exact_mod_cast hXleH)
   have hXleH' : (X.natAbs : ℝ) ≤ (H : ℝ) := by exact_mod_cast hXleH
   have hE : EalphaD τ α D (X.natAbs : ℝ) ≤ EalphaD τ α D (H : ℝ) :=
-    hEmono hC0X hC0H hXleH'
+    hEmono hC₀X hC₀H hXleH'
   have hsmall_Z : (Z.natAbs : ℝ) ≤
       (X.natAbs : ℝ) / Real.exp (EalphaD τ α D (X.natAbs : ℝ)) := by
     have hsmall' : (z.natAbs : ℝ) ≤
@@ -170,7 +170,7 @@ public theorem conditional_n5_tuple_alpha_D
     (hFcomp : F (R' : ℝ) ≤ Ccmp * F (R : ℝ))
     (hH1 : rad (x₀ * (z - x₀)) ≤ R')
     (hmono : MonotoneOn (GalphaD τ α D) (Set.Ici C₀))
-    (hEmono : MonotoneOn (EalphaD τ α D) (Set.Ici C0))
+    (hEmono : MonotoneOn (EalphaD τ α D) (Set.Ici C₀))
     (hC₀exp : C₀ ≤ Real.exp (EalphaD τ α D (H : ℝ)))
     (hC0exp : C0 ≤ Real.exp (EalphaD τ α D (H : ℝ)))
     (hC0H : C0 ≤ (H : ℝ))
