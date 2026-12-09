@@ -1,0 +1,155 @@
+module
+
+public import FourTermABC.N5Tuple
+public import FourTermABC.N5UniformAlphaD
+
+/-!
+  N5TupleAlphaD.lean
+
+  Pair-level consumer of the α,D triple assembly.
+-/
+
+namespace FourTermABC
+
+/-- Pair wrapper for the `(α,D)` scale. -/
+public theorem conditional_n5_pair_const_alpha_D
+    (z x₀ : ℤ) (H R R' : ℕ) {τ α η C₀ Ctriple Ccmp : ℝ} {D : ℝ → ℝ}
+    (hτ0 : 0 < τ) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
+    (hη0 : 0 < η) (hητ : η < τ)
+    (hHgt1 : 1 < H)
+    (hz : z ≠ 0) (hx₀ : x₀ ≠ 0) (hne : z ≠ x₀)
+    (hx₀H : x₀.natAbs = H)
+    (hsmall : (z.natAbs : ℝ) ≤
+      (H : ℝ) / Real.exp (EalphaD τ α D (H : ℝ)))
+    (hsmall_lt : z.natAbs < H)
+    (hR2 : 2 ≤ R)
+    (hCcmp : 0 < Ccmp)
+    (hFcomp : F (R' : ℝ) ≤ Ccmp * F (R : ℝ))
+    (hH1 : rad (x₀ * (z - x₀)) ≤ R')
+    (hmono : MonotoneOn (GalphaD τ α D) (Set.Ici C₀))
+    (hEmono : MonotoneOn (EalphaD τ α D) (Set.Ici C0))
+    (hC₀exp : C₀ ≤ Real.exp (EalphaD τ α D (H : ℝ)))
+    (hC0exp : C0 ≤ Real.exp (EalphaD τ α D (H : ℝ)))
+    (hCtriple : 0 < Ctriple)
+    (hboundTriple : ∀ (a b c R' : ℕ),
+      0 < a → 0 < b → 0 < c → 1 < c →
+      Nat.Coprime a b → Nat.Coprime a c → Nat.Coprime b c →
+      a + b = c →
+      (a : ℝ) ≤ (c : ℝ) / Real.exp
+        (((Real.log (c : ℝ)) ^ τ * (logStar 2 (c : ℝ)) ^ α) /
+          D (c : ℝ)) →
+      rad ((b * c : ℕ) : ℤ) ≤ R' →
+      Real.log (c : ℝ) ≤ Real.exp (Ctriple * F (R' : ℝ)))
+    (hDpos : ∀ u, C0 ≤ u → 0 < D u)
+    (hbudget : ∀ u, C0 ≤ u →
+      Real.log (D u) ≤ (τ - η) * Real.log (Real.log u))
+    (hLposH : 0 < Real.log (H : ℝ))
+    (hS1H : 1 ≤ Real.log (Real.log (H : ℝ))) :
+    Real.log (H : ℝ) ≤
+      Real.exp ((((Ctriple * Ccmp) / η) / η) * F (R : ℝ)) := by
+  obtain ⟨Z, X, Y, hZ, hX, hY, hsum, hZX, hZY, hXY,
+    g, hg, hz_eq, hx_eq, hzx_eq⟩ :=
+    exists_coprime_triple z x₀ hz hx₀ hne
+  have hgle : g ≤ z.natAbs := by
+    rw [hz_eq, Int.natAbs_mul, Int.natAbs_natCast]
+    exact Nat.le_mul_of_pos_left g (Int.natAbs_pos.mpr hZ)
+  have hgsmall : (g : ℝ) ≤
+      (H : ℝ) / Real.exp (EalphaD τ α D (H : ℝ)) :=
+    le_trans (by exact_mod_cast hgle) hsmall
+  have hXg : X.natAbs * g = H := by
+    rw [← hx₀H, hx_eq, Int.natAbs_mul, Int.natAbs_natCast]
+  have hXleH : X.natAbs ≤ H := by
+    rw [← hXg]
+    exact Nat.le_mul_of_pos_right X.natAbs hg
+  have hExpH_le_X : Real.exp (EalphaD τ α D (H : ℝ)) ≤ (X.natAbs : ℝ) :=
+    exp_E_le_of_g_small hg hXg hgsmall
+  have hC₀X : C₀ ≤ (X.natAbs : ℝ) := le_trans hC₀exp hExpH_le_X
+  have hC0X : C0 ≤ (X.natAbs : ℝ) := le_trans hC0exp hExpH_le_X
+  have hC₀H : C₀ ≤ (H : ℝ) :=
+    le_trans hC₀X (by exact_mod_cast hXleH)
+  have hC0H : C0 ≤ (H : ℝ) :=
+    le_trans hC0X (by exact_mod_cast hXleH)
+  have hXleH' : (X.natAbs : ℝ) ≤ (H : ℝ) := by exact_mod_cast hXleH
+  have hE : EalphaD τ α D (X.natAbs : ℝ) ≤ EalphaD τ α D (H : ℝ) :=
+    hEmono hC0X hC0H hXleH'
+  have hsmall_Z : (Z.natAbs : ℝ) ≤
+      (X.natAbs : ℝ) / Real.exp (EalphaD τ α D (X.natAbs : ℝ)) := by
+    have hsmall' : (z.natAbs : ℝ) ≤
+        (x₀.natAbs : ℝ) / Real.exp (EalphaD τ α D (x₀.natAbs : ℝ)) := by
+      simpa [hx₀H] using hsmall
+    have hE' : EalphaD τ α D (X.natAbs : ℝ) ≤
+        EalphaD τ α D (x₀.natAbs : ℝ) := by
+      simpa [hx₀H] using hE
+    exact small_after_division_E hg hz_eq hx_eq hsmall' hE'
+  have hzx : Z.natAbs < X.natAbs := by
+    have h : Z.natAbs * g < X.natAbs * g := by
+      calc
+        Z.natAbs * g = z.natAbs := by
+          rw [hz_eq, Int.natAbs_mul, Int.natAbs_natCast]
+        _ < H := hsmall_lt
+        _ = X.natAbs * g := hXg.symm
+    exact (Nat.mul_lt_mul_right hg).mp h
+  have hH1XY : rad (X * Y) ≤ R' := by
+    have hdvd_int : (X * Y) ∣ (x₀ * (z - x₀)) := by
+      refine ⟨(g : ℤ) ^ 2, ?_⟩
+      rw [hzx_eq, hx_eq]
+      ring
+    have hdvd_nat : (X * Y).natAbs ∣ (x₀ * (z - x₀)).natAbs :=
+      Int.natAbs_dvd_natAbs.mpr hdvd_int
+    have hne_nat : (x₀ * (z - x₀)).natAbs ≠ 0 := by
+      apply Int.natAbs_ne_zero.mpr
+      exact mul_ne_zero hx₀ (sub_ne_zero.mpr hne)
+    have h := rad_nat_dvd_rad_nat hdvd_nat hne_nat
+    rw [rad_natAbs, rad_natAbs] at h
+    exact le_trans (Nat.le_of_dvd (rad_pos (x₀ * (z - x₀))) h) hH1
+  have hlogX_ge : EalphaD τ α D (H : ℝ) ≤ Real.log (X.natAbs : ℝ) := by
+    have h := Real.log_le_log (Real.exp_pos _) hExpH_le_X
+    simpa [Real.log_exp] using h
+  have hWX_le_logX : EalphaD τ α D (X.natAbs : ℝ) ≤ Real.log (X.natAbs : ℝ) :=
+    le_trans hE hlogX_ge
+  have hXpos : (0 : ℝ) < (X.natAbs : ℝ) := by positivity
+  have hexpX_le : Real.exp (EalphaD τ α D (X.natAbs : ℝ)) ≤ (X.natAbs : ℝ) := by
+    calc
+      Real.exp (EalphaD τ α D (X.natAbs : ℝ)) ≤
+          Real.exp (Real.log (X.natAbs : ℝ)) := Real.exp_le_exp.mpr hWX_le_logX
+      _ = (X.natAbs : ℝ) := Real.exp_log hXpos
+  have hd1 : (1 : ℝ) ≤ (X.natAbs : ℝ) /
+      Real.exp (EalphaD τ α D (X.natAbs : ℝ)) := by
+    rw [le_div_iff₀ (Real.exp_pos _)]
+    simpa using hexpX_le
+  have hXgt1 : 1 < X.natAbs := by
+    have h1 : (1 : ℝ) < (X.natAbs : ℝ) := lt_of_lt_of_le one_lt_C0 hC0X
+    exact_mod_cast h1
+  have hLposX : 0 < Real.log (X.natAbs : ℝ) := Real.log_pos (by exact_mod_cast hXgt1)
+  have hS1X : 1 ≤ Real.log (Real.log (X.natAbs : ℝ)) := by
+    have h := one_le_logStar 2 (X.natAbs : ℝ)
+    rwa [logStar_two_eq_log_log_of_C0_le hC0X] at h
+  have hDposX : 0 < D (X.natAbs : ℝ) := hDpos _ hC0X
+  have hbudgetX : Real.log (D (X.natAbs : ℝ)) ≤
+      (τ - η) * Real.log (Real.log (X.natAbs : ℝ)) := hbudget _ hC0X
+  have hlogX : Real.log (X.natAbs : ℝ) ≤
+      Real.exp (((Ctriple * Ccmp) / η) * F (R : ℝ)) :=
+    conditional_n5_triple_const_alpha_D Z X Y R R'
+      hτ0 hα0 hα1 hη0 hητ hXgt1 hsum hZ hX hY hXY hZY hZX hzx
+      hsmall_Z hR2 hCcmp hFcomp hH1XY hmono hC₀X hC0X hd1 hCtriple
+      hboundTriple hDposX hbudgetX hLposX hS1X
+  have hDposH : 0 < D (H : ℝ) := hDpos _ hC0H
+  have hbudgetH : Real.log (D (H : ℝ)) ≤
+      (τ - η) * Real.log (Real.log (H : ℝ)) := hbudget _ hC0H
+  exact logH_bound_of_EalphaD_lower
+    (H := H) (X := X.natAbs) (R := R) (D := D)
+    (τ := τ) (α := α) (η := η) (C := (Ctriple * Ccmp) / η)
+    hη0 hα0 hLposH hS1H hDposH
+    (by
+      calc
+        D (H : ℝ) = Real.exp (Real.log (D (H : ℝ))) :=
+          (Real.exp_log hDposH).symm
+        _ ≤ Real.exp ((τ - η) * Real.log (Real.log (H : ℝ))) :=
+          Real.exp_le_exp.mpr hbudgetH
+        _ = (Real.log (H : ℝ)) ^ (τ - η) := by
+          rw [Real.rpow_def_of_pos hLposH (τ - η)]
+          congr 1
+          ring)
+    hExpH_le_X hlogX
+
+end FourTermABC
