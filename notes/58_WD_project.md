@@ -121,6 +121,12 @@ exists_Galphad_monotoneOn_of_slow :
 The proof combines `hasDerivAt_GalphaD`, the pointwise scalar bound,
 the two asymptotic limits, and `strictMonoOn_of_deriv_pos`.
 
+The companion `exists_EalphaD_monotoneOn_of_slow` proves eventual
+monotonicity of `EalphaD` itself; the tuple wrapper
+`conditional_n5_tuple_alpha_D` consumes the triple and pair assemblies.
+The remaining work is packaging the two thresholds into a final
+`_of_le` statement.
+
 ## 8. Next steps
 
 1. Formalize the derivative computation for `G` in Lean.
