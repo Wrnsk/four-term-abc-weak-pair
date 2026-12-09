@@ -152,4 +152,72 @@ public theorem conditional_n5_pair_const_alpha_D
           ring)
     hExpH_le_X hlogX
 
+/-- Tuple wrapper for the `(α,D)` scale. -/
+public theorem conditional_n5_tuple_alpha_D
+    (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H R R' : ℕ)
+    {τ α η C₀ Ctriple Ccmp : ℝ} {D : ℝ → ℝ}
+    (hτ0 : 0 < τ) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
+    (hη0 : 0 < η) (hητ : η < τ)
+    (hsum : x₀ + x₁ + x₂ + x₃ + x₄ = 0)
+    (hpair : PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄)
+    (hmax : H = maxAbs5 x₀ x₁ x₂ x₃ x₄)
+    (hzdef : z = x₀ + x₁ + x₂)
+    (hx₀H : x₀.natAbs = H) (hHgt1 : 1 < H)
+    (hz : z ≠ 0) (hne : z ≠ x₀)
+    (hsmall : (z.natAbs : ℝ) ≤
+      (H : ℝ) / Real.exp (EalphaD τ α D (H : ℝ)))
+    (hR2 : 2 ≤ R) (hCcmp : 0 < Ccmp)
+    (hFcomp : F (R' : ℝ) ≤ Ccmp * F (R : ℝ))
+    (hH1 : rad (x₀ * (z - x₀)) ≤ R')
+    (hmono : MonotoneOn (GalphaD τ α D) (Set.Ici C₀))
+    (hEmono : MonotoneOn (EalphaD τ α D) (Set.Ici C0))
+    (hC₀exp : C₀ ≤ Real.exp (EalphaD τ α D (H : ℝ)))
+    (hC0exp : C0 ≤ Real.exp (EalphaD τ α D (H : ℝ)))
+    (hC0H : C0 ≤ (H : ℝ))
+    (hCtriple : 0 < Ctriple)
+    (hboundTriple : ∀ (a b c R' : ℕ),
+      0 < a → 0 < b → 0 < c → 1 < c →
+      Nat.Coprime a b → Nat.Coprime a c → Nat.Coprime b c →
+      a + b = c →
+      (a : ℝ) ≤ (c : ℝ) / Real.exp
+        (((Real.log (c : ℝ)) ^ τ * (logStar 2 (c : ℝ)) ^ α) /
+          D (c : ℝ)) →
+      rad ((b * c : ℕ) : ℤ) ≤ R' →
+      Real.log (c : ℝ) ≤ Real.exp (Ctriple * F (R' : ℝ)))
+    (hDpos : ∀ u, C0 ≤ u → 0 < D u)
+    (hbudget : ∀ u, C0 ≤ u →
+      Real.log (D u) ≤ (τ - η) * Real.log (Real.log u)) :
+    Real.log (H : ℝ) ≤
+      Real.exp ((((Ctriple * Ccmp) / η) / η) * F (R : ℝ)) := by
+  have hx₀ : x₀ ≠ 0 := by
+    intro h
+    rw [h] at hx₀H
+    simp at hx₀H
+    omega
+  have hsmall_lt : z.natAbs < H := by
+    have hHpos : (0 : ℝ) < (H : ℝ) := by exact_mod_cast (lt_trans zero_lt_one hHgt1)
+    have hEpos : 0 < EalphaD τ α D (H : ℝ) := by
+      unfold EalphaD
+      have hlog : 1 < Real.log (H : ℝ) := one_lt_log_of_C0_le hC0H
+      have hS : 0 < Real.log (Real.log (H : ℝ)) := Real.log_pos hlog
+      have hD : 0 < D (H : ℝ) := hDpos _ hC0H
+      positivity
+    have hexp_gt1 : 1 < Real.exp (EalphaD τ α D (H : ℝ)) := by
+      rw [Real.one_lt_exp_iff]
+      exact hEpos
+    have hdiv_lt : (H : ℝ) / Real.exp (EalphaD τ α D (H : ℝ)) < (H : ℝ) :=
+      div_lt_self hHpos hexp_gt1
+    have hzpos : (0 : ℝ) < (z.natAbs : ℝ) := by
+      exact_mod_cast Int.natAbs_pos.mpr hz
+    have hlt : (z.natAbs : ℝ) < (H : ℝ) := lt_of_le_of_lt hsmall hdiv_lt
+    exact_mod_cast hlt
+  have hLposH : 0 < Real.log (H : ℝ) := Real.log_pos (by exact_mod_cast hHgt1)
+  have hS1H : 1 ≤ Real.log (Real.log (H : ℝ)) := by
+    have h := one_le_logStar 2 (H : ℝ)
+    rwa [logStar_two_eq_log_log_of_C0_le hC0H] at h
+  exact conditional_n5_pair_const_alpha_D z x₀ H R R'
+    hτ0 hα0 hα1 hη0 hητ hHgt1 hz hx₀ hne hx₀H hsmall hsmall_lt
+    hR2 hCcmp hFcomp hH1 hmono hEmono hC₀exp hC0exp hCtriple hboundTriple
+    hDpos hbudget hLposH hS1H
+
 end FourTermABC
