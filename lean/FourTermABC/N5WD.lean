@@ -439,6 +439,51 @@ public lemma logH_bound_of_EalphaD_lower
   exact logH_bound_of_X_lower_EalphaD (H := H) (X := X) (R := R)
     hη0 hLpos.le hElower hExp hbound
 
+/-- Transfer the weak-pair condition through division by `g`, for any
+exponent `E`. -/
+public lemma small_after_division_E
+    {z x Z X : ℤ} {g : ℕ} {E : ℝ → ℝ}
+    (hg : 0 < g)
+    (hz : z = Z * (g : ℤ)) (hx : x = X * (g : ℤ))
+    (hsmall : (z.natAbs : ℝ) ≤
+      (x.natAbs : ℝ) / Real.exp (E (x.natAbs : ℝ)))
+    (hE : E (X.natAbs : ℝ) ≤ E (x.natAbs : ℝ)) :
+    (Z.natAbs : ℝ) ≤
+      (X.natAbs : ℝ) / Real.exp (E (X.natAbs : ℝ)) := by
+  have hgpos : (0 : ℝ) < (g : ℝ) := by exact_mod_cast hg
+  have hzabs : (z.natAbs : ℝ) = (Z.natAbs : ℝ) * (g : ℝ) := by
+    rw [hz, Int.natAbs_mul, Int.natAbs_natCast]
+    push_cast
+    ring
+  have hxabs : (x.natAbs : ℝ) = (X.natAbs : ℝ) * (g : ℝ) := by
+    rw [hx, Int.natAbs_mul, Int.natAbs_natCast]
+    push_cast
+    ring
+  have hsmall' : (Z.natAbs : ℝ) * (g : ℝ) ≤
+      ((X.natAbs : ℝ) * (g : ℝ)) /
+        Real.exp (E (x.natAbs : ℝ)) := by
+    simpa [hzabs, hxabs] using hsmall
+  have hexp : 0 < Real.exp (E (x.natAbs : ℝ)) := Real.exp_pos _
+  have hdiv : (Z.natAbs : ℝ) ≤
+      (X.natAbs : ℝ) / Real.exp (E (x.natAbs : ℝ)) := by
+    rw [le_div_iff₀ hexp] at hsmall' ⊢
+    have h' : ((Z.natAbs : ℝ) *
+        Real.exp (E (x.natAbs : ℝ))) * (g : ℝ) ≤
+        (X.natAbs : ℝ) * (g : ℝ) := by
+      calc
+        ((Z.natAbs : ℝ) * Real.exp (E (x.natAbs : ℝ))) * (g : ℝ) =
+            ((Z.natAbs : ℝ) * (g : ℝ)) *
+              Real.exp (E (x.natAbs : ℝ)) := by ring
+        _ ≤ (X.natAbs : ℝ) * (g : ℝ) := hsmall'
+    exact le_of_mul_le_mul_right h' hgpos
+  have hexp_le : Real.exp (E (X.natAbs : ℝ)) ≤
+      Real.exp (E (x.natAbs : ℝ)) := Real.exp_le_exp.mpr hE
+  calc
+    (Z.natAbs : ℝ) ≤
+        (X.natAbs : ℝ) / Real.exp (E (x.natAbs : ℝ)) := hdiv
+    _ ≤ (X.natAbs : ℝ) / Real.exp (E (X.natAbs : ℝ)) := by
+      exact div_le_div_of_nonneg_left (by positivity) (Real.exp_pos _) hexp_le
+
 /-- If `g` is small compared with `H`, then `exp(E H)≤X` when `X*g=H`. -/
 public lemma exp_E_le_of_g_small
     {X H g : ℕ} {E : ℝ → ℝ}
