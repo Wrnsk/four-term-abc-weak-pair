@@ -13,7 +13,7 @@ It records the corrected valid-pair statement, the Evertse linear
 failure, abc/Stewart conditional results, the CRT obstruction, and the
 `Q≥4335.13` record.
 
-## Final status (2026-12-07)
+## Final status (2026-12-10)
 
 The paper proves the `n=4` weakening unconditionally (from PSM
 Theorem 2.2) and the `n=5` theorem conditionally:
@@ -30,22 +30,24 @@ The analytic `(W)` monotonicity is now **formally proved** in Lean
 `u*WexpDeriv τ u≤1/2`, hence `MonotoneOn (Wscale τ)` beyond the explicit
 threshold `WmonoK τ`.
 
-Lean status: `lake build` succeeds (**6731 jobs**), no `sorry`; the
+Lean status: `lake build` succeeds (**6741 jobs**), no `sorry`; the
 only unproved axiom is `theorem_2_2`.  Main declarations:
 
 - `conditional_n5_tuple_uniform_rad_of_le` — uniform H-off core, uses
   `R'≤C0R²` and `WmonoK τ≤C0`;
 - `conditional_n5_h_on_pair_tuple` — five-term H-on wrapper
   (uniform constant);
-- `conditional_n5_zero_pair` — reduced z=0 theorem with H1_0_2.
+- `conditional_n5_zero_pair` — reduced z=0 theorem with H1_0_2;
+- `conditional_n5_final_alpha_D` — final α,D divided-pair core under
+  `WDSlow` (differentiable `D`, `D≥1`, slow variation, size budget).
 
 Lean scope is documented honestly: the H-off five-term reduction is
-assumed (the formal core is two-variable), the H-on constant is
-the z=0 wrapper is reduced, and the Lean covers the
-`α=1/2,D=1` case, not general `α,D`.
+assumed (the formal core is two-variable and `R` is free), the H-on
+constant is uniform but the wrapper is reduced, the z=0 wrapper is
+reduced, and the final α,D theorem is a divided-pair core, not the
+full five-term reduction.
 
-Open: H1_2 and H1_0_2 (both URC-type, likely false), and the general
-`α,D` formalization.
+Open: H1_2 and H1_0_2 (both URC-type, likely false).
 
 ## What is this?
 
