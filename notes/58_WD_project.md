@@ -127,7 +127,25 @@ monotonicity of `EalphaD` itself; the tuple wrapper
 The remaining work is packaging the two thresholds into a final
 `_of_le` statement.
 
-## 8. Next steps
+## 8. Final Lean statement
+
+`conditional_n5_final_alpha_D` (in `N5TupleAlphaD.lean`) is the
+end-to-end α,D statement.  Given `WDSlow τ α C_D D`, `0<η<τ`, a
+uniform positive `D` and the size budget on `[C0,∞)`, it produces
+
+```
+∃ C₀ Cfinal, 1 ≤ C₀ ∧ 0 < Cfinal ∧
+  ∀ R R' tuple H,
+    2≤R → 2≤R' → R'≤C₀R² → ...
+    → log H ≤ exp(Cfinal F(R)).
+```
+
+The proof obtains `Ctriple` from
+`conditional_triple_bound_uniform_alpha_D`, chooses `C₀` from
+`GmonoK`/`EmonoK`, derives the `F` comparison from `R'≤C₀R²`, and
+calls the tuple wrapper.  Build: 6741 jobs, no `sorry`.
+
+## 9. Next steps
 
 1. Formalize the derivative computation for `G` in Lean.
 2. Formalize `uE'→0` from the slow-variation bound.
