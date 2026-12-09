@@ -507,6 +507,107 @@ public lemma exp_E_le_of_g_small
   field_simp [hgpos.ne'] at h2
   simpa [← hH] using h2
 
+/-- Eventual monotonicity of `EalphaD` under slow variation with
+`C_D<τ`. -/
+public theorem exists_EalphaD_monotoneOn_of_slow
+    {τ α C_D : ℝ} {D : ℝ → ℝ}
+    (hτ0 : 0 < τ) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
+    (hC_D : 0 ≤ C_D) (hCτ : C_D < τ)
+    (hD1 : ∀ᶠ u : ℝ in atTop, 1 ≤ D u)
+    (hslow : ∀ᶠ u : ℝ in atTop,
+      |u * deriv D u / D u| ≤ C_D / Real.log u)
+    (hDdiff : ∀ᶠ u : ℝ in atTop, HasDerivAt D (deriv D u) u) :
+    ∃ U : ℝ, C0 ≤ U ∧ MonotoneOn (EalphaD τ α D) (Set.Ici U) := by
+  obtain ⟨U1, hU1⟩ := eventually_atTop.mp hD1
+  obtain ⟨U2, hU2⟩ := eventually_atTop.mp hslow
+  obtain ⟨U3, hU3⟩ := eventually_atTop.mp hDdiff
+  let U : ℝ := max (max U1 (max U2 U3)) (max C0 (Real.exp (Real.exp 1) + 1))
+  have hU1U : U1 ≤ U := le_trans (le_max_left _ _) (le_max_left _ _)
+  have hU2U : U2 ≤ U := by
+    exact le_trans (le_trans (le_max_left _ _) (le_max_right _ _))
+      (le_max_left _ _)
+  have hU3U : U3 ≤ U := by
+    dsimp [U]
+    exact le_trans (le_trans (le_max_right _ _) (le_max_right _ _))
+      (le_max_left _ _)
+  have hC0U : C0 ≤ U := le_trans (le_max_left _ _) (le_max_right _ _)
+  have hexpU : Real.exp (Real.exp 1) < U := by
+    have h : Real.exp (Real.exp 1) < Real.exp (Real.exp 1) + 1 := by linarith
+    exact lt_of_lt_of_le h
+      (le_trans (le_max_right _ _) (le_max_right _ _))
+  have hcont : ContinuousOn (EalphaD τ α D) (Set.Ici U) := by
+    apply continuousOn_of_forall_continuousAt
+    intro u hu
+    have hUu : U ≤ u := hu
+    have h1exp : 1 < Real.exp (Real.exp 1) :=
+      Real.one_lt_exp_iff.mpr (Real.exp_pos 1)
+    have h1u : 1 < u := lt_of_lt_of_le (lt_trans h1exp hexpU) hUu
+    have hL : 0 < Real.log u := Real.log_pos h1u
+    have hLL : 0 < Real.log (Real.log u) := by
+      have hexp1_lt_u : Real.exp 1 < u := by
+        have h1 : Real.exp 1 < Real.exp (Real.exp 1) :=
+          Real.exp_lt_exp.mpr (Real.one_lt_exp_iff.mpr (by norm_num : (0 : ℝ) < 1))
+        exact lt_of_lt_of_le (lt_trans h1 hexpU) hUu
+      have h1log : 1 < Real.log u := by
+        have h := Real.log_lt_log (Real.exp_pos 1) hexp1_lt_u
+        simpa using h
+      exact Real.log_pos h1log
+    exact (hasDerivAt_EalphaD (τ := τ) (α := α)
+      (hU3 u (le_trans hU3U hUu))
+      (ne_of_gt (lt_of_lt_of_le zero_lt_one (hU1 u (le_trans hU1U hUu))))
+      (lt_trans zero_lt_one h1u) hL hLL).differentiableAt.continuousAt
+  have hderiv : ∀ u ∈ Set.Ioi U, 0 < deriv (EalphaD τ α D) u := by
+    intro u hu
+    have hUu : U ≤ u := le_of_lt hu
+    have h1exp : 1 < Real.exp (Real.exp 1) :=
+      Real.one_lt_exp_iff.mpr (Real.exp_pos 1)
+    have h1u : 1 < u := lt_of_lt_of_le (lt_trans h1exp hexpU) hUu
+    have hu0 : 0 < u := lt_trans zero_lt_one h1u
+    have hL : 0 < Real.log u := Real.log_pos h1u
+    have hLL : 0 < Real.log (Real.log u) := by
+      have hexp1_lt_u : Real.exp 1 < u := by
+        have h1 : Real.exp 1 < Real.exp (Real.exp 1) :=
+          Real.exp_lt_exp.mpr (Real.one_lt_exp_iff.mpr (by norm_num : (0 : ℝ) < 1))
+        exact lt_of_lt_of_le (lt_trans h1 hexpU) hUu
+      have h1log : 1 < Real.log u := by
+        have h := Real.log_lt_log (Real.exp_pos 1) hexp1_lt_u
+        simpa using h
+      exact Real.log_pos h1log
+    have hDpos : 0 < D u := lt_of_lt_of_le zero_lt_one (hU1 u (le_trans hU1U hUu))
+    have hder := hasDerivAt_EalphaD (τ := τ) (α := α)
+      (hU3 u (le_trans hU3U hUu)) (ne_of_gt hDpos) hu0 hL hLL
+    have hEq := u_mul_EalphaDDeriv (τ := τ) (α := α) (D := D)
+      (D' := deriv D u) (ne_of_gt hu0) hL.ne' hLL.ne' (ne_of_gt hDpos)
+    have hslowu := hU2 u (le_trans hU2U hUu)
+    have hupper : u * deriv D u / D u ≤ C_D / Real.log u :=
+      le_trans (le_abs_self _) hslowu
+    have hbracket : 0 < τ / Real.log u +
+        α / (Real.log u * Real.log (Real.log u)) - u * deriv D u / D u := by
+      have hdiff : (τ - C_D) / Real.log u ≤
+          τ / Real.log u - u * deriv D u / D u := by
+        have h : τ / Real.log u - C_D / Real.log u =
+            (τ - C_D) / Real.log u := by ring
+        linarith
+      have hpos : 0 < (τ - C_D) / Real.log u :=
+        div_pos (by linarith) hL
+      have halpha : 0 ≤ α / (Real.log u * Real.log (Real.log u)) :=
+        div_nonneg hα0 (mul_pos hL hLL).le
+      linarith
+    have hEpos : 0 < EalphaD τ α D u := by
+      unfold EalphaD
+      positivity
+    have hprod : 0 < u * EalphaDDeriv τ α D (deriv D u) u := by
+      rw [hEq]
+      exact mul_pos hEpos hbracket
+    have : 0 < EalphaDDeriv τ α D (deriv D u) u := by nlinarith
+    simpa [hder.deriv] using this
+  have hmono : StrictMonoOn (EalphaD τ α D) (Set.Ici U) :=
+    strictMonoOn_of_deriv_pos (convex_Ici U) hcont (by
+      intro u hu
+      rw [interior_Ici] at hu
+      exact hderiv u hu)
+  exact ⟨U, hC0U, hmono.monotoneOn⟩
+
 /-- Generic `(W)`-transfer for any exponent `E`: monotonicity of
 `u ↦ u / exp (E u)` transfers a small pair to `c`. -/
 public theorem G_of_small_pair_of_monotone
@@ -602,8 +703,9 @@ public theorem exists_Galphad_monotoneOn_of_slow
     exact le_trans (le_trans (le_max_left _ _)
       (le_trans (le_max_right _ _) (le_max_right _ _))) (le_max_left _ _)
   have hU3U : U3 ≤ U := by
-    exact le_trans (le_trans (le_max_right _ _)
-      (le_trans (le_max_right _ _) (le_max_right _ _))) (le_max_left _ _)
+    dsimp [U]
+    exact le_trans (le_trans (le_trans (le_max_right _ _)
+      (le_max_right _ _)) (le_max_right _ _)) (le_max_left _ _)
   have hC0U : C0 ≤ U := by
     exact le_trans (le_max_left _ _) (le_max_right _ _)
   have hexpU : Real.exp (Real.exp 1) < U := by
