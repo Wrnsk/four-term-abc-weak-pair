@@ -220,4 +220,72 @@ public theorem conditional_n5_tuple_alpha_D
     hR2 hCcmp hFcomp hH1 hmono hEmono hC₀exp hC0exp hCtriple hboundTriple
     hDpos hbudget hLposH hS1H
 
+/-- Final uniform alpha,D statement: thresholds are chosen from the
+G/E monotonicity theorems, and the triple constant from the uniform
+alpha,D triple bound. -/
+public theorem conditional_n5_final_alpha_D
+    {τ α η C_D : ℝ} {D : ℝ → ℝ}
+    (hD : WDSlow τ α C_D D) (hη0 : 0 < η) (hητ : η < τ)
+    (hDpos : ∀ u, C0 ≤ u → 0 < D u)
+    (hbudget : ∀ u, C0 ≤ u →
+      Real.log (D u) ≤ (τ - η) * Real.log (Real.log u)) :
+    ∃ C₀ Cfinal : ℝ, 1 ≤ C₀ ∧ 0 < Cfinal ∧
+      ∀ (R R' : ℕ) (x₀ x₁ x₂ x₃ x₄ z : ℤ) (H : ℕ),
+        2 ≤ R → 2 ≤ R' → (R' : ℝ) ≤ C₀ * (R : ℝ) ^ 2 →
+        x₀ + x₁ + x₂ + x₃ + x₄ = 0 →
+        PairwiseCoprime5 x₀ x₁ x₂ x₃ x₄ →
+        H = maxAbs5 x₀ x₁ x₂ x₃ x₄ →
+        z = x₀ + x₁ + x₂ →
+        x₀.natAbs = H → 1 < H →
+        z ≠ 0 → z ≠ x₀ →
+        (z.natAbs : ℝ) ≤
+          (H : ℝ) / Real.exp (EalphaD τ α D (H : ℝ)) →
+        C₀ ≤ Real.exp (EalphaD τ α D (H : ℝ)) →
+        C0 ≤ Real.exp (EalphaD τ α D (H : ℝ)) →
+        C0 ≤ (H : ℝ) →
+        rad (x₀ * (z - x₀)) ≤ R' →
+        Real.log (H : ℝ) ≤ Real.exp (Cfinal * F (R : ℝ)) := by
+  obtain ⟨Ctriple, hCtriple, hboundTriple⟩ :=
+    conditional_triple_bound_uniform_alpha_D
+      (τ := τ) (α := α) (η := η) (D := D)
+      hD.hτ0 hD.hα0 hD.hα1 hη0 hητ hDpos hbudget
+  let C₀ : ℝ := max (GmonoK τ α C_D D hD)
+    (max (EmonoK τ α C_D D hD) 1)
+  have hC₀G : GmonoK τ α C_D D hD ≤ C₀ := le_max_left _ _
+  have hC₀E : EmonoK τ α C_D D hD ≤ C₀ :=
+    le_trans (le_max_left _ _) (le_max_right _ _)
+  have hC₀1 : 1 ≤ C₀ := le_trans (le_max_right _ _) (le_max_right _ _)
+  have hGs := GmonoK_spec hD
+  have hEs := EmonoK_spec hD
+  have hmono : MonotoneOn (GalphaD τ α D) (Set.Ici C₀) := by
+    intro x hx y hy hxy
+    exact hGs.2 (le_trans hC₀G hx) (le_trans hC₀G hy) hxy
+  have hEmono : MonotoneOn (EalphaD τ α D) (Set.Ici C₀) := by
+    intro x hx y hy hxy
+    exact hEs.2 (le_trans hC₀E hx) (le_trans hC₀E hy) hxy
+  let Ccmp : ℝ := C1 * C2 C₀
+  have hCcmp : 0 < Ccmp := mul_pos C1_pos (C2_pos hC₀1)
+  let Cfinal : ℝ := ((Ctriple * Ccmp) / η) / η
+  have hCfinal : 0 < Cfinal :=
+    div_pos (div_pos (mul_pos hCtriple hCcmp) hη0) hη0
+  refine ⟨C₀, Cfinal, hC₀1, hCfinal, ?_⟩
+  intro R R' x₀ x₁ x₂ x₃ x₄ z H hR2 hR'2 hR'le hsum hpair hmax hzdef
+    hx₀H hHgt1 hz hne hsmall hC₀exp hC0exp hC0H hH1
+  have hR2real : (2 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR2
+  have hR'2real : (2 : ℝ) ≤ (R' : ℝ) := by exact_mod_cast hR'2
+  have hF1 : F (R' : ℝ) ≤ C1 * F (C₀ * (R : ℝ) ^ 2) :=
+    F_comparison hR'2real hR'le
+  have hF2 : F (C₀ * (R : ℝ) ^ 2) ≤ C2 C₀ * F (R : ℝ) :=
+    F_quadratic_comparison hC₀1 hR2real
+  have hFcomp : F (R' : ℝ) ≤ Ccmp * F (R : ℝ) := by
+    calc
+      F (R' : ℝ) ≤ C1 * F (C₀ * (R : ℝ) ^ 2) := hF1
+      _ ≤ C1 * (C2 C₀ * F (R : ℝ)) :=
+        mul_le_mul_of_nonneg_left hF2 (le_of_lt C1_pos)
+      _ = Ccmp * F (R : ℝ) := by ring
+  exact conditional_n5_tuple_alpha_D x₀ x₁ x₂ x₃ x₄ z H R R'
+    hD.hτ0 hD.hα0 hD.hα1 hη0 hητ hsum hpair hmax hzdef hx₀H hHgt1
+    hz hne hsmall hR2 hCcmp hFcomp hH1 hmono hEmono hC₀exp hC0exp hC0H
+    hCtriple hboundTriple hDpos hbudget
+
 end FourTermABC
