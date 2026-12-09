@@ -145,6 +145,12 @@ The proof obtains `Ctriple` from
 `GmonoK`/`EmonoK`, derives the `F` comparison from `R'≤C₀R²`, and
 calls the tuple wrapper.  Build: 6741 jobs, no `sorry`.
 
+**Scope caveat.**  The five-term hypotheses (`sum`, `PairwiseCoprime5`,
+`maxAbs5`, `z=x₀+x₁+x₂`) are inert, and `R` is a free parameter, not
+`rad(x₀x₁x₂x₃x₄)`.  The theorem is therefore the divided-pair core of
+the `H`-off-pair case, not the full five-term reduction; the latter
+remains the paper-level assumption documented in Section 7.
+
 ## 9. Next steps
 
 1. Formalize the derivative computation for `G` in Lean.
