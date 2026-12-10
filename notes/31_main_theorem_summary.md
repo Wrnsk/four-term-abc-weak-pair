@@ -131,7 +131,7 @@ form; the no-small-pair / full abc-type input is the alternative.
 ## 6. Lean status
 
 ```
-lake build: 6675 jobs, no sorry.
+lake build: 6743 jobs, no sorry.
 Only axiom: FourTermABC.theorem_2_2.
 #print axioms: [propext, Classical.choice, theorem_2_2, Quot.sound].
 ```
@@ -142,9 +142,16 @@ The formalized part covers `n = 4`, the abstract triple transfer, the
 comparison `F(C R²)≤C₂(C)F(R)` is formalized in
 `QuadraticComparison.lean` with a crude explicit constant, and
 `ConditionalN5Quadratic.lean` wraps it as
-`conditional_n5_log_quadratic` for `R'=C R²`.  The general
-`n ≥ 5` reduction of note 29 and the conditional theorem of note 30
-are on paper, not yet in Lean.
+`conditional_n5_log_quadratic` for `R'=C R²`.
+
+The H-off chain is formalized in `N5HOff.lean`: divided triple,
+pairwise coprimality, PSM triple, direct application of Theorem 2.2,
+absorption and power-form absorption, and both the linear and
+H1_2-type quadratic radical interfaces.  `ofTerms` constructs
+`d=gcd(a,s)` and the divided triple; `ofTuple` labels
+`a=x₀`, `b=x₁+x₂`, `s=x₃+x₄`.  The general `n ≥ 5` tuple assembly
+still takes the sign/size facts, the smallness bound, the
+`D`/`logStar` thresholds, and H1_2 as inputs.
 
 ## 7. Honest assessment
 
@@ -153,8 +160,8 @@ are on paper, not yet in Lean.
 - It gives a combinatorial reduction of the nonzero-small-pair
   `n ≥ 5` regime to one radical estimate; the **linear** H1 is
   **false** (note 42), while the **quadratic** H1_2 is open and
-  sufficient (note 39).  The Lean development covers `n=4` and the
-  `n=5` interfaces.
+  sufficient (note 39).  The Lean development covers `n=4`, the
+  `n=5` interfaces, and the H-off core through absorption.
 - Linear H1/H1_0 are **false** (note 42).  Quadratic H1_2/H1_0_2 are
   **open**; the certified record is `Q≥4335.13`.  A proof of H1_2 would
   be a research-level uniform S-unit/radical result (note 40).  The
