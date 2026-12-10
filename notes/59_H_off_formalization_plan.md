@@ -144,9 +144,11 @@ bound from `E>=L^eta` and `logStar H+1<=L^(eta/2)`, and
 analytic input is the growth bound `logStar H+1<=L^(eta/2)`
 (together with `D(H)<=L^(tau-eta)` and smallness).
 
-Still missing for a fully concrete five-term theorem: construct
-`HOffData` from the actual tuple, prove the smallness bound
-`|s|<=H/exp(E)` and the eventual `logStar` bound.
+`HOffData.ofTerms` now constructs `d=gcd(a,s)` and the divided triple
+from `a,b,s`; the gcd/division inputs are no longer assumptions.
+Still missing for a fully concrete five-term theorem: label the actual
+tuple to obtain `a,b,s` (and the sign/size facts), prove the smallness
+bound `|s|<=H/exp(E)` and the eventual `logStar` bound.
 
 `R` has two interfaces.  The linear one is `rad(aq*bq)|R`; the
 H1_2-type one is `rad(aq*bq)<=C R^2`, handled by

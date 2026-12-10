@@ -44,6 +44,45 @@ public structure HOffData where
 
 namespace HOffData
 
+/-- Package a concrete divided triple.  The gcd and the three divisions
+are constructed; only the sign/size facts remain as hypotheses. -/
+public def ofTerms (a b s : ℤ) (H R : ℕ)
+    (ha_pos : 0 < a) (hb_neg : b < 0)
+    (hH : a.natAbs = H) (hHpos : 0 < H)
+    (hs_lt : s.natAbs < a.natAbs) (hs_le_b : s.natAbs ≤ b.natAbs)
+    (hb_le : b.natAbs ≤ 2 * H) (hs_ne : s ≠ 0)
+    (hsum : a + b + s = 0) : HOffData :=
+  let d : ℕ := Int.gcd a s
+  have hb_eq : b = -(a + s) := by linarith
+  have hdvd_b : (d : ℤ) ∣ b := by
+    have ha' : (d : ℤ) ∣ a := Int.gcd_dvd_left a s
+    have hs' : (d : ℤ) ∣ s := Int.gcd_dvd_right a s
+    have h : (d : ℤ) ∣ -(a + s) := dvd_neg.mpr (dvd_add ha' hs')
+    rwa [hb_eq]
+  { a := a
+    b := b
+    s := s
+    d := d
+    aq := a / (d : ℤ)
+    bq := b / (d : ℤ)
+    sq := s / (d : ℤ)
+    hd := Int.gcd_pos_of_ne_zero_left s (ne_of_gt ha_pos)
+    ha := (Int.ediv_mul_cancel (Int.gcd_dvd_left a s)).symm
+    hb := (Int.ediv_mul_cancel hdvd_b).symm
+    hs := (Int.ediv_mul_cancel (Int.gcd_dvd_right a s)).symm
+    hsum := hsum
+    hgcd := rfl
+    H := H
+    hHpos := hHpos
+    haH := hH
+    hs_lt_a := hs_lt
+    hs_le_b := hs_le_b
+    hb_le := hb_le
+    hs_ne := hs_ne
+    ha_pos := ha_pos
+    hb_neg := hb_neg
+    R := R }
+
 public lemma divided_sum (D : HOffData) : D.aq + D.bq + D.sq = 0 := by
   have h1 : D.a = D.aq * (D.d : ℤ) := D.ha
   have h2 : D.b = D.bq * (D.d : ℤ) := D.hb
