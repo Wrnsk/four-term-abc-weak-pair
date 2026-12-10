@@ -301,6 +301,42 @@ public lemma H_div_s_le_c'_div_z' (D : HOffData) :
     _ ≤ D.c' / D.sq.natAbs := h1
     _ = D.c' / D.z' := by rw [D.z'_eq]
 
+public lemma H_mul_z'_le_c'_mul_s (D : HOffData) :
+    D.H * D.z' ≤ D.c' * D.s.natAbs := by
+  have haq : D.aq.natAbs ≤ D.c' := by
+    rw [D.aq_eq]
+    exact D.c'_ge
+  have hc : D.H ≤ D.c' * D.d := by
+    rw [← D.aq_mul_d]
+    exact Nat.mul_le_mul_right D.d haq
+  calc
+    D.H * D.z' = D.H * D.sq.natAbs := by rw [D.z'_eq]
+    _ ≤ (D.c' * D.d) * D.sq.natAbs := Nat.mul_le_mul_right _ hc
+    _ = D.c' * (D.sq.natAbs * D.d) := by ring
+    _ = D.c' * D.s.natAbs := by rw [D.sq_mul_d]
+
+public lemma exp_le_c'_div_z'
+    (D : HOffData) {E : ℝ}
+    (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E) :
+    Real.exp E ≤ (D.c' : ℝ) / (D.z' : ℝ) := by
+  have hs : (0 : ℝ) < (D.s.natAbs : ℝ) := by
+    have hne : D.s.natAbs ≠ 0 := by
+      intro h
+      exact D.hs_ne (Int.natAbs_eq_zero.mp h)
+    exact_mod_cast Nat.pos_of_ne_zero hne
+  have hz : (0 : ℝ) < (D.z' : ℝ) := by exact_mod_cast D.z'_pos
+  have hexp_le : Real.exp E ≤ (D.H : ℝ) / (D.s.natAbs : ℝ) := by
+    rw [le_div_iff₀ hs]
+    have h := (le_div_iff₀ (Real.exp_pos E)).mp hT
+    calc
+      Real.exp E * (D.s.natAbs : ℝ) = (D.s.natAbs : ℝ) * Real.exp E := by ring
+      _ ≤ (D.H : ℝ) := h
+  have hratio : (D.H : ℝ) / (D.s.natAbs : ℝ) ≤
+      (D.c' : ℝ) / (D.z' : ℝ) := by
+    rw [div_le_div_iff₀ hs hz]
+    exact_mod_cast D.H_mul_z'_le_c'_mul_s
+  exact le_trans hexp_le hratio
+
 end HOffData
 
 end FourTermABC
