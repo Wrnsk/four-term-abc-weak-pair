@@ -447,22 +447,6 @@ public lemma psm_bound' (D : HOffData) :
   exact ⟨κ, hκ, by
     simpa [D.psmC_eq_c', D.psmA_eq_z'] using h⟩
 
-public lemma H_div_s_le_c'_div_z' (D : HOffData) :
-    D.H / D.s.natAbs ≤ D.c' / D.z' := by
-  have hratio : D.H / D.s.natAbs =
-      D.aq.natAbs / D.sq.natAbs := by
-    rw [← D.aq_mul_d, ← D.sq_mul_d]
-    simpa [mul_comm] using Nat.mul_div_mul_left D.aq.natAbs D.sq.natAbs D.hd
-  have haq : D.aq.natAbs ≤ D.c' := by
-    rw [D.aq_eq]
-    exact D.c'_ge
-  have h1 : D.aq.natAbs / D.sq.natAbs ≤ D.c' / D.sq.natAbs :=
-    Nat.div_le_div_right haq
-  calc
-    D.H / D.s.natAbs = D.aq.natAbs / D.sq.natAbs := hratio
-    _ ≤ D.c' / D.sq.natAbs := h1
-    _ = D.c' / D.z' := by rw [D.z'_eq]
-
 public lemma H_mul_z'_le_c'_mul_s (D : HOffData) :
     D.H * D.z' ≤ D.c' * D.s.natAbs := by
   have haq : D.aq.natAbs ≤ D.c' := by
@@ -498,6 +482,56 @@ public lemma exp_le_c'_div_z'
     rw [div_le_div_iff₀ hs hz]
     exact_mod_cast D.H_mul_z'_le_c'_mul_s
   exact le_trans hexp_le hratio
+
+
+public lemma absorption (D : HOffData) {E : ℝ} (hE : 0 < E)
+    (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ)) :
+    ∃ κ : ℝ, 0 < κ ∧
+      E / (logStar 2 (D.H : ℝ) + 1) ≤
+        Real.exp
+          (κ * (logStar 3 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) /
+                logStar 2 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) *
+           Real.log ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) := by
+  obtain ⟨κ, hκ, hpsm⟩ := D.psm_bound'
+  have hexp : Real.exp E ≤ (D.c' : ℝ) / (D.z' : ℝ) :=
+    exp_le_c'_div_z' D hT
+  have hratio_pos : 0 < (D.c' : ℝ) / (D.z' : ℝ) :=
+    div_pos (by exact_mod_cast D.c'_pos) (by exact_mod_cast D.z'_pos)
+  have hlog_ratio : E ≤ Real.log ((D.c' : ℝ) / (D.z' : ℝ)) := by
+    have h := Real.log_le_log (Real.exp_pos E) hexp
+    simpa using h
+  have hc : (0 : ℝ) < (D.c' : ℝ) := by exact_mod_cast D.c'_pos
+  have hcStar : (0 : ℝ) < logStar 2 (D.c' : ℝ) := logStar_pos 2 _
+  have hH1 : (0 : ℝ) < logStar 2 (D.H : ℝ) + 1 := by
+    have := logStar_pos 2 (D.H : ℝ)
+    linarith
+  have hlogStar : logStar 2 (D.c' : ℝ) ≤ logStar 2 (D.H : ℝ) + 1 :=
+    D.logStar_two_c'_le_add_one heH
+  have hstep1 : E / (logStar 2 (D.H : ℝ) + 1) ≤
+      E / logStar 2 (D.c' : ℝ) := by
+    rw [div_le_div_iff₀ hH1 hcStar]
+    exact mul_le_mul_of_nonneg_left hlogStar hE.le
+  have hstep2 : E / logStar 2 (D.c' : ℝ) ≤
+      Real.log ((D.c' : ℝ) / (D.z' : ℝ)) / logStar 2 (D.c' : ℝ) :=
+    div_le_div_of_nonneg_right hlog_ratio (le_of_lt hcStar)
+  exact ⟨κ, hκ, le_trans hstep1 (le_trans hstep2 hpsm)⟩
+
+public lemma H_div_s_le_c'_div_z' (D : HOffData) :
+    D.H / D.s.natAbs ≤ D.c' / D.z' := by
+  have hratio : D.H / D.s.natAbs =
+      D.aq.natAbs / D.sq.natAbs := by
+    rw [← D.aq_mul_d, ← D.sq_mul_d]
+    simpa [mul_comm] using Nat.mul_div_mul_left D.aq.natAbs D.sq.natAbs D.hd
+  have haq : D.aq.natAbs ≤ D.c' := by
+    rw [D.aq_eq]
+    exact D.c'_ge
+  have h1 : D.aq.natAbs / D.sq.natAbs ≤ D.c' / D.sq.natAbs :=
+    Nat.div_le_div_right haq
+  calc
+    D.H / D.s.natAbs = D.aq.natAbs / D.sq.natAbs := hratio
+    _ ≤ D.c' / D.sq.natAbs := h1
+    _ = D.c' / D.z' := by rw [D.z'_eq]
 
 end HOffData
 
