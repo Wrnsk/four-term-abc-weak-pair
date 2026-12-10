@@ -304,6 +304,22 @@ public lemma logStar_two_c'_le_add_one
     logStar 2 (D.c' : ℝ) ≤ logStar 2 (D.H : ℝ) + 1 :=
   le_trans D.logStar_two_c'_le (D.logStar_two_twoH_le heH)
 
+public lemma max_abs_eq_min_add (D : HOffData) :
+    max D.aq.natAbs D.bq.natAbs =
+      min D.aq.natAbs D.bq.natAbs + D.sq.natAbs := by
+  have hbq_eq : D.bq = -(D.aq + D.sq) := by linarith [D.divided_sum]
+  have haq_eq : D.aq = -(D.bq + D.sq) := by linarith [D.divided_sum]
+  by_cases hsq : 0 ≤ D.sq
+  · have hbq_abs : D.bq.natAbs = D.aq.natAbs + D.sq.natAbs := by
+      rw [hbq_eq, Int.natAbs_neg]
+      exact Int.natAbs_add_of_nonneg (le_of_lt D.aq_pos) hsq
+    omega
+  · have hsqneg : D.sq < 0 := lt_of_not_ge hsq
+    have haq_abs : D.aq.natAbs = D.bq.natAbs + D.sq.natAbs := by
+      rw [haq_eq, Int.natAbs_neg]
+      exact Int.natAbs_add_of_nonpos (le_of_lt D.bq_neg) (le_of_lt hsqneg)
+    omega
+
 public lemma H_div_s_le_c'_div_z' (D : HOffData) :
     D.H / D.s.natAbs ≤ D.c' / D.z' := by
   have hratio : D.H / D.s.natAbs =
