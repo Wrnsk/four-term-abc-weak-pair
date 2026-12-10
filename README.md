@@ -3,8 +3,12 @@
 Research notes on **weakened conditions** for the `n`-term abc conjecture,
 for `n = 4` and `n ≥ 5`.
 
-**Paper draft:** `paper/main.tex` — title, abstract, the conditional
-`n=5` theorem, the `(W)` lemma, the H1_2 wall, and open problems.
+**Paper draft:** `paper/main.tex` — the unconditional `n=4` result,
+the conditional `n=5` reduction, the `(W)` lemma, the H1_2 wall, the
+Lean formalization scope, and open problems.
+
+**Release:** `v1.0.0`; see [`RELEASE.md`](RELEASE.md) for the frozen
+artifact, reproduction commands, and exact scope.
 
 **Companion repository:** the URC_valid radical-ratio dossier is
 [`Wrnsk/radical-ratio-2-3`](https://github.com/Wrnsk/radical-ratio-2-3),
@@ -23,7 +27,8 @@ Theorem 2.2) and the `n=5` theorem conditionally:
 - `z=0`: conditional on the auxiliary H1_0_2.
 
 The final paper constant for nonzero pairs is
-`C' = C0 · max(C1, C2(C))`.
+`C' = C_abs · max(C1, C2(C))`, where `C_abs` is the absorption
+constant of §4.
 
 The analytic `(W)` monotonicity is now **formally proved** in Lean
 (`N5WScalar`): the scalar limit `u*WexpDeriv τ u→0` gives eventual
@@ -63,9 +68,10 @@ from `a,b,s`; `HOffData.ofTuple` labels a five-term tuple as
 `F_quadratic_comparison`).  `hoff_final_alphaD` instantiates
 `E=EalphaD` and needs only smallness, `D(H)≤(logH)^(τ−η)`, and the
 growth bound `logStar H+1≤(logH)^(η/2)`; no `η>1/2` is required.
-The H-on constant is uniform but the wrapper is reduced,
-the z=0 wrapper is reduced, and the final α,D theorem remains a
-divided-pair core.
+The H-on constant is uniform but the wrapper is reduced, and the z=0
+wrapper is reduced.  The pair-level `conditional_n5_final_alpha_D`
+remains a divided-pair core, while the H-off α,D chain is the one
+formalized in `N5HOff`.
 
 Open: H1_2 and H1_0_2 (both URC-type, likely false).
 
