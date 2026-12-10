@@ -68,7 +68,10 @@ from `a,b,s`; `HOffData.ofTuple` labels a five-term tuple as
 `rad(aq*bq)≤R` (via `absorption_R`) and the H1_2-type
 `rad(aq*bq)≤C R²` (via `absorption_R_quadratic` and
 `hoff_final_alphaD_quadratic`, using
-`F_quadratic_comparison`).  `hoff_final_alphaD` instantiates
+`F_quadratic_comparison`).  The quadratic exponent is not essential:
+any fixed polynomial bound `rad(aq*bq)≤C R^A` suffices (`H1_A`), and
+the method only needs `log R_bc=O(log R)` (notes 62, 63).
+`hoff_final_alphaD` instantiates
 `E=EalphaD` and needs only smallness, `D(H)≤(logH)^(τ−η)`, and the
 growth bound `logStar H+1≤(logH)^(η/2)`; no `η>1/2` is required.
 The H-on constant is uniform but the wrapper is reduced, and the z=0

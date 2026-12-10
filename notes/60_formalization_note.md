@@ -169,6 +169,16 @@ open, with numerical records `Q=rad/R^2 >= 4335.13`.  A proof of
 `H1_2` would be a research-level uniform radical result; the present
 note does not attempt it.
 
+The exponent `2` in `H1_2` is not essential.  For every fixed
+`A >= 1`,
+```
+F(C R^A) / F(R) -> A,
+```
+so `H1_A : rad <= C R^A` suffices, with a constant depending on `A`.
+The method only breaks when `log R_bc / log R` is unbounded; the
+weakest radical input of this method is therefore a polynomial bound
+of some degree, not specifically the quadratic one.
+
 ## References
 
 1. H. Pasten, R. Sepulveda-Manso, *On the abc and the abcd
