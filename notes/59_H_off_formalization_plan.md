@@ -136,9 +136,12 @@ logH_bound_of_power :
   => logH <= exp((C/delta) F).
 ```
 
-It avoids `eta>1/2`, but its lower bound must still be derived from
-`EalphaD` and the extra `(logStar)^alpha/D` factor.  `hoff_final_of_power`
-is the corresponding wrapper.
+It avoids `eta>1/2`.  `hoff_final_of_lower_power` derives its lower
+bound from `E>=L^eta` and `logStar H+1<=L^(eta/2)`, and
+`hoff_final_alphaD` instantiates `E=EalphaD` using
+`rpow_eta_le_EalphaD`.  Thus no `eta>1/2` is needed; the remaining
+analytic input is the growth bound `logStar H+1<=L^(eta/2)`
+(together with `D(H)<=L^(tau-eta)` and smallness).
 
 Still missing for a fully concrete five-term theorem: construct
 `HOffData` from the actual tuple, prove the smallness bound
