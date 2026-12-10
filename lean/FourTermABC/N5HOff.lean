@@ -83,6 +83,18 @@ public def ofTerms (a b s : ℤ) (H R : ℕ)
     hb_neg := hb_neg
     R := R }
 
+/-- Label a five-term tuple as `a=x₀`, `b=x₁+x₂`, `s=x₃+x₄`. -/
+public def ofTuple (x₀ x₁ x₂ x₃ x₄ : ℤ) (H R : ℕ)
+    (hsum : x₀ + x₁ + x₂ + x₃ + x₄ = 0)
+    (hx₀pos : 0 < x₀) (hx₀H : x₀.natAbs = H) (hHpos : 0 < H)
+    (hb_neg : x₁ + x₂ < 0)
+    (hs_ne : x₃ + x₄ ≠ 0)
+    (hs_lt : (x₃ + x₄).natAbs < H)
+    (hs_le_b : (x₃ + x₄).natAbs ≤ (x₁ + x₂).natAbs)
+    (hb_le : (x₁ + x₂).natAbs ≤ 2 * H) : HOffData :=
+  ofTerms x₀ (x₁ + x₂) (x₃ + x₄) H R hx₀pos hb_neg hx₀H hHpos
+    (by rw [hx₀H]; exact hs_lt) hs_le_b hb_le hs_ne (by linarith)
+
 public lemma divided_sum (D : HOffData) : D.aq + D.bq + D.sq = 0 := by
   have h1 : D.a = D.aq * (D.d : ℤ) := D.ha
   have h2 : D.b = D.bq * (D.d : ℤ) := D.hb
