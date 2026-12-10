@@ -54,12 +54,13 @@ through Step 3, **conditional on** the linear input
   `hoff_final_of_small : logH≤exp(C F(R))`.
 
 Caveats: `HOffData` is an abstract interface, not constructed from the
-concrete tuple; `R` is abstract with `rad(aq*bq)∣R`, which is stronger
-than H1_2 (the paper's quadratic `R'≤C R²` comparison is not in this
-file).  `hoff_final_alphaD` instantiates `E=EalphaD` and needs only the
-smallness bound, `D(H)≤(logH)^(τ−η)`, and the growth bound
-`logStar H+1≤(logH)^(η/2)`; in particular no `η>1/2` is required.
-The older `logH_bound_of_ratio`/`logH_bound_of_power` forms remain.
+concrete tuple.  Two radical interfaces are available: the linear
+`rad(aq*bq)∣R` (via `absorption_R`) and the H1_2-type
+`rad(aq*bq)≤C R²` (via `absorption_R_quadratic` and
+`hoff_final_alphaD_quadratic`, using
+`F_quadratic_comparison`).  `hoff_final_alphaD` instantiates
+`E=EalphaD` and needs only smallness, `D(H)≤(logH)^(τ−η)`, and the
+growth bound `logStar H+1≤(logH)^(η/2)`; no `η>1/2` is required.
 The H-on constant is uniform but the wrapper is reduced,
 the z=0 wrapper is reduced, and the final α,D theorem remains a
 divided-pair core.

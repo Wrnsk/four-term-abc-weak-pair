@@ -1,6 +1,7 @@
 module
 
 public import FourTermABC.N5TupleAlphaD
+public import FourTermABC.QuadraticComparison
 public import Mathlib.RingTheory.EuclideanDomain
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.Algebra.GCDMonoid.Nat
@@ -574,6 +575,54 @@ public lemma two_le_rad_aq_mul_bq (D : HOffData) :
   have hprod2 : 2 ≤ D.aq.natAbs * D.bq.natAbs := by omega
   exact two_le_rad_of_two_le hprod2
 
+public lemma absorption_R_quadratic (D : HOffData) {E Cq : ℝ} (hE : 0 < E)
+    (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hC : 1 ≤ Cq) (hR2 : 2 ≤ (D.R : ℝ))
+    (hrad : (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤
+      Cq * (D.R : ℝ) ^ 2) :
+    ∃ C : ℝ, 0 < C ∧
+      E / (logStar 2 (D.H : ℝ) + 1) ≤ Real.exp (C * F (D.R : ℝ)) := by
+  obtain ⟨κ, hκ, h⟩ := D.absorption hE hT heH
+  have hrad2 : (2 : ℝ) ≤ (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) := by
+    exact_mod_cast D.two_le_rad_aq_mul_bq
+  have hU2 : (2 : ℝ) ≤ Cq * (D.R : ℝ) ^ 2 := by
+    have hR0 : 0 ≤ (D.R : ℝ) := by linarith
+    have hsq : 4 ≤ (D.R : ℝ) ^ 2 := by nlinarith
+    nlinarith [hC, hsq]
+  have hF1 : F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤
+      C1 * F (Cq * (D.R : ℝ) ^ 2) :=
+    F_comparison hrad2 hrad
+  have hF2 : F (Cq * (D.R : ℝ) ^ 2) ≤ C2 Cq * F (D.R : ℝ) :=
+    F_quadratic_comparison hC hR2
+  have hF : F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤
+      (C1 * C2 Cq) * F (D.R : ℝ) := by
+    calc
+      F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤
+          C1 * F (Cq * (D.R : ℝ) ^ 2) := hF1
+      _ ≤ C1 * (C2 Cq * F (D.R : ℝ)) :=
+        mul_le_mul_of_nonneg_left hF2 (le_of_lt C1_pos)
+      _ = (C1 * C2 Cq) * F (D.R : ℝ) := by ring
+  refine ⟨κ * (C1 * C2 Cq), mul_pos hκ (mul_pos C1_pos (C2_pos hC)), ?_⟩
+  have hmono : κ * F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤
+      κ * ((C1 * C2 Cq) * F (D.R : ℝ)) :=
+    mul_le_mul_of_nonneg_left hF (le_of_lt hκ)
+  have hexp : Real.exp
+      (κ * (logStar 3 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) /
+            logStar 2 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) *
+        Real.log ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) ≤
+      Real.exp ((κ * (C1 * C2 Cq)) * F (D.R : ℝ)) := by
+    apply Real.exp_le_exp.mpr
+    have harg : κ * (logStar 3 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) /
+          logStar 2 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) *
+        Real.log ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) =
+        κ * F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) := by
+      unfold F
+      ring
+    rw [harg]
+    nlinarith [hmono]
+  exact le_trans h hexp
+
 public lemma absorption_R (D : HOffData) {E : ℝ} (hE : 0 < E)
     (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
     (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ)) :
@@ -774,6 +823,52 @@ public lemma hoff_final_alphaD (D : HOffData) {τ α η : ℝ} {Df : ℝ → ℝ
         (D := Df (D.H : ℝ))
         hL hη hα hS1 hDpos hDle
   exact D.hoff_final_of_lower_power hT heH hL hη hElower hSle
+
+public lemma hoff_final_alphaD_quadratic (D : HOffData) {τ α η Cq : ℝ} {Df : ℝ → ℝ}
+    (hT : (D.s.natAbs : ℝ) ≤
+      (D.H : ℝ) / Real.exp (EalphaD τ α Df (D.H : ℝ)))
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hL : 0 < Real.log (D.H : ℝ))
+    (hη : 0 < η) (hα : 0 ≤ α)
+    (hS1 : 1 ≤ Real.log (Real.log (D.H : ℝ)))
+    (hDpos : 0 < Df (D.H : ℝ))
+    (hDle : Df (D.H : ℝ) ≤ (Real.log (D.H : ℝ)) ^ (τ - η))
+    (hSle : logStar 2 (D.H : ℝ) + 1 ≤
+      (Real.log (D.H : ℝ)) ^ (η / 2))
+    (hCq : 1 ≤ Cq) (hR2 : 2 ≤ (D.R : ℝ))
+    (hrad : (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤
+      Cq * (D.R : ℝ) ^ 2) :
+    ∃ C : ℝ, 0 < C ∧
+      Real.log (D.H : ℝ) ≤ Real.exp (C * F (D.R : ℝ)) := by
+  let L := Real.log (D.H : ℝ)
+  let S := logStar 2 (D.H : ℝ)
+  have hElower : L ^ η ≤ EalphaD τ α Df (D.H : ℝ) := by
+    simpa [EalphaD, mul_assoc] using
+      rpow_eta_le_EalphaD (τ := τ) (α := α) (η := η)
+        (L := L) (S := Real.log (Real.log (D.H : ℝ)))
+        (D := Df (D.H : ℝ)) hL hη hα hS1 hDpos hDle
+  have hEpos : 0 < EalphaD τ α Df (D.H : ℝ) :=
+    lt_of_lt_of_le (Real.rpow_pos_of_pos hL _) hElower
+  have hLη : 0 < L ^ η := Real.rpow_pos_of_pos hL _
+  have hLhalf : 0 < L ^ (η / 2) := Real.rpow_pos_of_pos hL _
+  have hSpos : 0 < S + 1 := by
+    have := logStar_pos 2 (D.H : ℝ)
+    linarith
+  have hstep1 : L ^ (η / 2) ≤ L ^ η / (S + 1) := by
+    have hEq : L ^ (η / 2) = L ^ η / L ^ (η / 2) := by
+      rw [← Real.rpow_sub hL]
+      congr 1
+      ring
+    rw [hEq, div_le_div_iff₀ hLhalf hSpos]
+    exact mul_le_mul_of_nonneg_left hSle (le_of_lt hLη)
+  have hstep2 : L ^ η / (S + 1) ≤
+      EalphaD τ α Df (D.H : ℝ) / (S + 1) :=
+    div_le_div_of_nonneg_right hElower (le_of_lt hSpos)
+  have hEdiv : L ^ (η / 2) ≤
+      EalphaD τ α Df (D.H : ℝ) / (S + 1) := le_trans hstep1 hstep2
+  obtain ⟨C, hC, hAbs⟩ := D.absorption_R_quadratic hEpos hT heH hCq hR2 hrad
+  refine ⟨C / (η / 2), div_pos hC (by linarith), ?_⟩
+  exact logH_bound_of_power hL (by linarith) hEdiv hAbs
 
 end HOffData
 

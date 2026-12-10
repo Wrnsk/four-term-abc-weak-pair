@@ -145,10 +145,14 @@ analytic input is the growth bound `logStar H+1<=L^(eta/2)`
 
 Still missing for a fully concrete five-term theorem: construct
 `HOffData` from the actual tuple, prove the smallness bound
-`|s|<=H/exp(E)` and the eventual `logStar` bound, and instantiate
-`E` with `EalphaD`.  `R` is currently an abstract radical with
-`rad(aq*bq)|R`; this is stronger than H1_2, and the quadratic
-comparison `R'<=C R^2` is not in `N5HOff.lean`.
+`|s|<=H/exp(E)` and the eventual `logStar` bound.
+
+`R` has two interfaces.  The linear one is `rad(aq*bq)|R`; the
+H1_2-type one is `rad(aq*bq)<=C R^2`, handled by
+`absorption_R_quadratic` and `hoff_final_alphaD_quadratic` via
+`F_quadratic_comparison`.  Thus the quadratic comparison is in the
+file; what remains is choosing the concrete tuple radical `R` and
+proving the H1_2 bound.
 
 ### PSM sign/ordering layer (done)
 
