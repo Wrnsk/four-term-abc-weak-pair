@@ -220,6 +220,71 @@ public lemma logStar_two_c'_le (D : HOffData) :
     rw [hstarC]
     exact one_le_logStar 2 T
 
+public lemma logStar_two_twoH_le
+    (D : HOffData) (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ)) :
+    logStar 2 ((2 * D.H : ℕ) : ℝ) ≤ logStar 2 (D.H : ℝ) + 1 := by
+  let L : ℝ := Real.log (D.H : ℝ)
+  have hHpos : (0 : ℝ) < (D.H : ℝ) := by exact_mod_cast D.hHpos
+  have hL_ge : Real.exp 1 ≤ L := by
+    have h := Real.log_le_log (Real.exp_pos (Real.exp 1)) heH
+    simpa [L, Real.log_exp] using h
+  have hLpos : 0 < L := lt_of_lt_of_le (Real.exp_pos 1) hL_ge
+  have hL1 : 1 < L := lt_of_lt_of_le (by norm_num : (1 : ℝ) < Real.exp 1) hL_ge
+  have hlog2H_eq : Real.log (2 * (D.H : ℝ)) = Real.log 2 + L := by
+    rw [Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) (ne_of_gt hHpos)]
+  have hlog2H_ge1 : 1 ≤ Real.log (2 * (D.H : ℝ)) := by
+    rw [hlog2H_eq]
+    have hlog2_nonneg : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+    linarith
+  have hloglogH : 1 ≤ Real.log L := by
+    have h := Real.log_le_log (Real.exp_pos 1) hL_ge
+    simpa using h
+  have hlog2H_ge_e : Real.exp 1 ≤ Real.log (2 * (D.H : ℝ)) := by
+    rw [hlog2H_eq]
+    have hlog2_nonneg : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+    linarith
+  have hloglog2H : 1 ≤ Real.log (Real.log (2 * (D.H : ℝ))) := by
+    have h := Real.log_le_log (Real.exp_pos 1) hlog2H_ge_e
+    simpa using h
+  have hcast : ((2 * D.H : ℕ) : ℝ) = 2 * (D.H : ℝ) := by
+    push_cast
+    ring
+  have hstar2H : logStar 2 ((2 * D.H : ℕ) : ℝ) =
+      Real.log (Real.log (2 * (D.H : ℝ))) := by
+    rw [hcast, logStar_eq_of_one_le (k := 2) hloglog2H]
+    norm_num [Function.iterate_succ, Function.comp_def]
+  have hstarH : logStar 2 (D.H : ℝ) = Real.log L := by
+    rw [logStar_eq_of_one_le (k := 2) hloglogH]
+    norm_num [L, Function.iterate_succ, Function.comp_def]
+  rw [hstar2H, hstarH]
+  have hTpos : 0 < Real.log (2 * (D.H : ℝ)) := lt_of_lt_of_le zero_lt_one hlog2H_ge1
+  have hTle : Real.log (2 * (D.H : ℝ)) ≤ L + 1 := by
+    rw [hlog2H_eq]
+    have hlog2_le1 : Real.log 2 ≤ 1 := by
+      have h := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
+      linarith
+    linarith
+  have hlog_le : Real.log (Real.log (2 * (D.H : ℝ))) ≤ Real.log (L + 1) :=
+    Real.log_le_log hTpos hTle
+  have hlogL1 : Real.log (L + 1) ≤ Real.log L + 1 := by
+    have hxpos : 0 < (L + 1) / L := div_pos (by linarith) hLpos
+    have h := Real.log_le_sub_one_of_pos hxpos
+    have hlogdiv : Real.log ((L + 1) / L) = Real.log (L + 1) - Real.log L := by
+      rw [Real.log_div (by linarith : L + 1 ≠ 0) (ne_of_gt hLpos)]
+    have hsub : (L + 1) / L - 1 = 1 / L := by
+      field_simp [ne_of_gt hLpos]
+      ring
+    have hinv : 1 / L ≤ 1 := by
+      rw [div_le_one hLpos]
+      linarith
+    linarith
+  linarith
+
+public lemma logStar_two_c'_le_add_one
+    (D : HOffData) (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ)) :
+    logStar 2 (D.c' : ℝ) ≤ logStar 2 (D.H : ℝ) + 1 :=
+  le_trans D.logStar_two_c'_le (D.logStar_two_twoH_le heH)
+
 end HOffData
 
 end FourTermABC
