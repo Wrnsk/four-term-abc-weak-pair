@@ -105,7 +105,18 @@ with `psmA+psmB=psmC`, pairwise coprimality, `psmC=c'`,
 E/(logStar 2 H+1) <= exp(kappa F(rad(aq*bq))).
 ```
 
-Still missing: `rad(aq*bq)<=R` and the final F-comparison.
+Done: `rad(aq*bq)<=R` (field `R`, `hRpos`, `hR`), the
+`F_comparison` step with `C1`, and
+
+```
+absorption_R :
+  E/(logStar 2 H+1) <= exp(C F(R)).
+```
+
+Still missing: the final eta-absorption removing the
+`logStar 2 H+1` factor.  Since `E >= (log H)^eta` and
+`logStar H+1 <= (log H)^(1-eta)` eventually, this gives
+`log H <= exp(C' F(R))` for a larger constant.
 
 ### PSM sign/ordering layer
 
