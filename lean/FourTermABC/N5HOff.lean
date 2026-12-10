@@ -41,8 +41,6 @@ public structure HOffData where
   ha_pos : 0 < a
   hb_neg : b < 0
   R : ℕ
-  hRpos : 0 < R
-  hR : rad (((aq.natAbs * bq.natAbs : ℕ) : ℤ)) ∣ R
 
 namespace HOffData
 
@@ -537,9 +535,10 @@ public lemma H_div_s_le_c'_div_z' (D : HOffData) :
     _ ≤ D.c' / D.sq.natAbs := h1
     _ = D.c' / D.z' := by rw [D.z'_eq]
 
-public lemma rad_le_R (D : HOffData) :
+public lemma rad_le_R (D : HOffData) (hRpos : 0 < D.R)
+    (hR : rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) ∣ D.R) :
     rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) ≤ D.R :=
-  Nat.le_of_dvd D.hRpos D.hR
+  Nat.le_of_dvd hRpos hR
 
 public lemma F_rad_le_R (D : HOffData)
     (h2 : 2 ≤ (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ))
@@ -625,14 +624,16 @@ public lemma absorption_R_quadratic (D : HOffData) {E Cq : ℝ} (hE : 0 < E)
 
 public lemma absorption_R (D : HOffData) {E : ℝ} (hE : 0 < E)
     (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
-    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ)) :
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hRpos : 0 < D.R)
+    (hR : rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) ∣ D.R) :
     ∃ C : ℝ, 0 < C ∧
       E / (logStar 2 (D.H : ℝ) + 1) ≤ Real.exp (C * F (D.R : ℝ)) := by
   have h2 : 2 ≤ (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) := by
     exact_mod_cast D.two_le_rad_aq_mul_bq
   obtain ⟨κ, hκ, h⟩ := D.absorption hE hT heH
   have hle : (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ (D.R : ℝ) := by
-    exact_mod_cast D.rad_le_R
+    exact_mod_cast D.rad_le_R hRpos hR
   have hF : F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ C1 * F (D.R : ℝ) :=
     D.F_rad_le_R h2 hle
   refine ⟨κ * C1, mul_pos hκ C1_pos, ?_⟩
@@ -722,6 +723,8 @@ public lemma hoff_final_of_small (D : HOffData) {E η : ℝ}
     (hEpos : 0 < E)
     (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
     (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hRpos : 0 < D.R)
+    (hR : rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) ∣ D.R)
     (hη : 1 / 2 < η)
     (hL : 0 < Real.log (D.H : ℝ))
     (hE : (Real.log (D.H : ℝ)) ^ η ≤ E)
@@ -729,7 +732,7 @@ public lemma hoff_final_of_small (D : HOffData) {E η : ℝ}
     (hS : logStar 2 (D.H : ℝ) + 1 ≤ (Real.log (D.H : ℝ)) ^ (1 - η)) :
     ∃ C : ℝ, 0 < C ∧
       Real.log (D.H : ℝ) ≤ Real.exp (C * F (D.R : ℝ)) := by
-  obtain ⟨C, hC, hAbs⟩ := D.absorption_R hEpos hT heH
+  obtain ⟨C, hC, hAbs⟩ := D.absorption_R hEpos hT heH hRpos hR
   refine ⟨C / (2 * η - 1), div_pos hC (by linarith), ?_⟩
   exact D.hoff_logH_bound hL hη hE hSpos hS hAbs
 
@@ -761,19 +764,23 @@ public lemma hoff_final_of_power (D : HOffData) {E δ : ℝ}
     (hEpos : 0 < E)
     (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
     (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hRpos : 0 < D.R)
+    (hR : rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) ∣ D.R)
     (hL : 0 < Real.log (D.H : ℝ))
     (hδ : 0 < δ)
     (hEdiv : (Real.log (D.H : ℝ)) ^ δ ≤
       E / (logStar 2 (D.H : ℝ) + 1)) :
     ∃ C : ℝ, 0 < C ∧
       Real.log (D.H : ℝ) ≤ Real.exp (C * F (D.R : ℝ)) := by
-  obtain ⟨C, hC, hAbs⟩ := D.absorption_R hEpos hT heH
+  obtain ⟨C, hC, hAbs⟩ := D.absorption_R hEpos hT heH hRpos hR
   exact ⟨C / δ, div_pos hC hδ,
     logH_bound_of_power hL hδ hEdiv hAbs⟩
 
 public lemma hoff_final_of_lower_power (D : HOffData) {E η : ℝ}
     (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
     (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hRpos : 0 < D.R)
+    (hR : rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) ∣ D.R)
     (hL : 0 < Real.log (D.H : ℝ))
     (hη : 0 < η)
     (hElower : (Real.log (D.H : ℝ)) ^ η ≤ E)
@@ -799,12 +806,14 @@ public lemma hoff_final_of_lower_power (D : HOffData) {E η : ℝ}
   have hstep2 : L ^ η / (S + 1) ≤ E / (S + 1) :=
     div_le_div_of_nonneg_right hElower (le_of_lt hSpos)
   have hEdiv : L ^ (η / 2) ≤ E / (S + 1) := le_trans hstep1 hstep2
-  exact D.hoff_final_of_power (δ := η / 2) hEpos hT heH hL (by linarith) hEdiv
+  exact D.hoff_final_of_power (δ := η / 2) hEpos hT heH hRpos hR hL (by linarith) hEdiv
 
 public lemma hoff_final_alphaD (D : HOffData) {τ α η : ℝ} {Df : ℝ → ℝ}
     (hT : (D.s.natAbs : ℝ) ≤
       (D.H : ℝ) / Real.exp (EalphaD τ α Df (D.H : ℝ)))
     (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hRpos : 0 < D.R)
+    (hR : rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) ∣ D.R)
     (hL : 0 < Real.log (D.H : ℝ))
     (hη : 0 < η) (hα : 0 ≤ α)
     (hS1 : 1 ≤ Real.log (Real.log (D.H : ℝ)))
@@ -822,7 +831,7 @@ public lemma hoff_final_alphaD (D : HOffData) {τ α η : ℝ} {Df : ℝ → ℝ
         (L := Real.log (D.H : ℝ)) (S := Real.log (Real.log (D.H : ℝ)))
         (D := Df (D.H : ℝ))
         hL hη hα hS1 hDpos hDle
-  exact D.hoff_final_of_lower_power hT heH hL hη hElower hSle
+  exact D.hoff_final_of_lower_power hT heH hRpos hR hL hη hElower hSle
 
 public lemma hoff_final_alphaD_quadratic (D : HOffData) {τ α η Cq : ℝ} {Df : ℝ → ℝ}
     (hT : (D.s.natAbs : ℝ) ≤

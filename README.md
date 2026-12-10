@@ -43,15 +43,15 @@ only unproved axiom is `theorem_2_2`.  Main declarations:
 
 H-off reduction: `N5HOff.lean` formalizes the paper's divided triple
 through Step 3, **conditional on** the linear input
-`rad(aq*bq)≤R`:
+`rad(aq*bq)∣R`:
 
 - `HOffData`, `divided_sum`, pairwise coprimality of `(aq,bq,sq)`;
 - `z'=|sq|`, `c'_ge`, `c'_le`, `c'_le_twoH`;
 - `max_abs_eq_min_add`, the PSM triple `(psmA,psmB,psmC)`;
 - direct application of `theorem_2_2` (`psm_bound'`), absorption
-  (`absorption`, `absorption_R`), the eta-absorption lemma
-  (`logH_bound_of_ratio`), and the wrapper
-  `hoff_final_of_small : logH≤exp(C F(R))`.
+  (`absorption`, `absorption_R`), and the wrappers
+  `hoff_final_of_small`, `hoff_final_alphaD`, and
+  `hoff_final_alphaD_quadratic`.
 
 Caveats: `HOffData` is an abstract interface, not constructed from the
 concrete tuple.  Two radical interfaces are available: the linear
