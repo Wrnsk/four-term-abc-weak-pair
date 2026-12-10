@@ -30,7 +30,7 @@ The analytic `(W)` monotonicity is now **formally proved** in Lean
 `u*WexpDeriv τ u≤1/2`, hence `MonotoneOn (Wscale τ)` beyond the explicit
 threshold `WmonoK τ`.
 
-Lean status: `lake build` succeeds (**6741 jobs**), no `sorry`; the
+Lean status: `lake build` succeeds (**6743 jobs**), no `sorry`; the
 only unproved axiom is `theorem_2_2`.  Main declarations:
 
 - `conditional_n5_tuple_uniform_rad_of_le` — uniform H-off core, uses
@@ -41,11 +41,23 @@ only unproved axiom is `theorem_2_2`.  Main declarations:
 - `conditional_n5_final_alpha_D` — final α,D divided-pair core under
   `WDSlow` (differentiable `D`, `D≥1`, slow variation, size budget).
 
-Lean scope is documented honestly: the H-off five-term reduction is
-assumed (the formal core is two-variable and `R` is free), the H-on
-constant is uniform but the wrapper is reduced, the z=0 wrapper is
-reduced, and the final α,D theorem is a divided-pair core, not the
-full five-term reduction.
+H-off reduction: `N5HOff.lean` now formalizes the paper's divided
+triple end-to-end, not just a two-variable core:
+
+- `HOffData`, `divided_sum`, pairwise coprimality of `(aq,bq,sq)`;
+- `z'=|sq|`, `c'_ge`, `c'_le`, `c'_le_twoH`;
+- `max_abs_eq_min_add`, the PSM triple `(psmA,psmB,psmC)`;
+- direct application of `theorem_2_2` (`psm_bound'`), absorption
+  (`absorption`, `absorption_R`), the eta-absorption lemma
+  (`logH_bound_of_ratio`), and the end-to-end wrapper
+  `hoff_final_of_small : logH≤exp(C F(R))`.
+
+Lean scope is documented honestly: `HOffData` is still an abstract
+interface (its construction from the concrete five-term tuple and the
+smallness/EalphaD thresholds are hypotheses, and `R` is an abstract
+radical with `rad(aq*bq)∣R`); the H-on constant is uniform but the
+wrapper is reduced, the z=0 wrapper is reduced, and the final α,D
+theorem remains a divided-pair core.
 
 Open: H1_2 and H1_0_2 (both URC-type, likely false).
 

@@ -113,10 +113,21 @@ absorption_R :
   E/(logStar 2 H+1) <= exp(C F(R)).
 ```
 
-Still missing: the final eta-absorption removing the
-`logStar 2 H+1` factor.  Since `E >= (log H)^eta` and
-`logStar H+1 <= (log H)^(1-eta)` eventually, this gives
-`log H <= exp(C' F(R))` for a larger constant.
+Done: the eta-absorption `logH_bound_of_ratio`, and the end-to-end
+wrapper
+
+```
+hoff_final_of_small :
+  exp(E) <= c'/z',  H>=e^e,  E>=(logH)^eta,
+  logStar H+1 <= (logH)^(1-eta)
+  => exists C>0, logH <= exp(C F(R)).
+```
+
+Still missing for a fully concrete five-term theorem: construct
+`HOffData` from the actual tuple, prove the smallness bound
+`|s|<=H/exp(E)` and the eventual `logStar` bound, and instantiate
+`E` with `EalphaD`.  `R` is currently an abstract radical with
+`rad(aq*bq)|R`.
 
 ### PSM sign/ordering layer
 
