@@ -101,7 +101,35 @@ would then be `H1_A` (`rad <= C R^A`) in place of `H1_2`.
 This is a bounded formalization project, but it does not change the
 mathematical status: the radical bound remains an input.
 
-## 5. Recommendation
+## 5. Subexponential factors and the endpoint
+
+The fixed-power hypothesis can be weakened further.  If
+
+```
+R_bc <= C R^A exp(o(log R)),
+```
+
+then `log R_bc = A log R + o(log R)`, so
+`F(R_bc)/F(R) -> A`, and the same conclusion follows.  More generally,
+the method only needs
+
+```
+log R_bc = O(log R),
+```
+
+i.e. a polynomial bound of some degree.  This is the endpoint: if
+`log R_bc / log R` is unbounded, the `F`-comparison no longer gives a
+constant multiple of `F(R)`, and the absorption step fails.
+
+Thus the weakest radical hypothesis of this method is
+
+```
+(H1_poly)   R_bc is polynomially bounded in R,
+```
+
+not the quadratic `H1_2`.
+
+## 6. Recommendation
 
 - Paper-level: state the conditional theorem with a general
   polynomial exponent `A`, or at least remark that `A=2` is arbitrary.
