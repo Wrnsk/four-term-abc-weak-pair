@@ -30,6 +30,7 @@ public structure HOffData where
   hsum : a + b + s = 0
   hgcd : d = Int.gcd a s
   H : ℕ
+  hHpos : 0 < H
   haH : a.natAbs = H
   hs_lt_a : s.natAbs < a.natAbs
   hs_le_b : s.natAbs ≤ b.natAbs
@@ -183,6 +184,13 @@ public lemma sq_ne_zero (D : HOffData) : D.sq.natAbs ≠ 0 := by
 public lemma z'_pos (D : HOffData) : 0 < D.z' := by
   rw [D.z'_eq]
   exact Nat.pos_of_ne_zero D.sq_ne_zero
+
+public lemma z'_le_c' (D : HOffData) : D.z' ≤ D.c' := by
+  unfold z' c'
+  exact le_trans (Nat.min_le_right _ _) (le_max_right _ _)
+
+public lemma c'_pos (D : HOffData) : 0 < D.c' :=
+  lt_of_lt_of_le D.z'_pos D.z'_le_c'
 
 end HOffData
 
