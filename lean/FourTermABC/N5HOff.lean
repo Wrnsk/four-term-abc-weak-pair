@@ -577,6 +577,60 @@ public lemma absorption_R (D : HOffData) {E : ℝ} (hE : 0 < E)
     nlinarith [hmono]
   exact le_trans h hexp
 
+public lemma logH_bound_of_ratio
+    {L S E C R η : ℝ}
+    (hL : 0 < L) (hη : 1 / 2 < η)
+    (hE : L ^ η ≤ E)
+    (hSpos : 0 < S + 1)
+    (hS : S + 1 ≤ L ^ (1 - η))
+    (hAbs : E / (S + 1) ≤ Real.exp (C * F R)) :
+    L ≤ Real.exp ((C / (2 * η - 1)) * F R) := by
+  have hδ : 0 < 2 * η - 1 := by linarith
+  have hpow1 : 0 < L ^ (1 - η) := Real.rpow_pos_of_pos hL _
+  have hpowη : 0 < L ^ η := Real.rpow_pos_of_pos hL _
+  have hden : 0 < S + 1 := hSpos
+  have hmulE : L ≤ E * L ^ (1 - η) := by
+      have h := mul_le_mul_of_nonneg_right hE (le_of_lt hpow1)
+      calc
+        L = L ^ η * L ^ (1 - η) := by
+          rw [← Real.rpow_add hL, show η + (1 - η) = 1 by ring, Real.rpow_one]
+        _ ≤ E * L ^ (1 - η) := h
+  have hmulS : L ^ η * (S + 1) ≤ L := by
+      calc
+        L ^ η * (S + 1) ≤ L ^ η * L ^ (1 - η) :=
+          mul_le_mul_of_nonneg_left hS (le_of_lt hpowη)
+        _ = L := by
+          rw [← Real.rpow_add hL, show η + (1 - η) = 1 by ring, Real.rpow_one]
+  have hratio : L ^ η / L ^ (1 - η) ≤ E / (S + 1) := by
+      rw [div_le_div_iff₀ hpow1 hden]
+      calc
+        L ^ η * (S + 1) ≤ L := hmulS
+        _ ≤ E * L ^ (1 - η) := hmulE
+  have hpow : L ^ η / L ^ (1 - η) = L ^ (2 * η - 1) := by
+    rw [← Real.rpow_sub hL]
+    congr 1
+    ring
+  have hmain : L ^ (2 * η - 1) ≤ Real.exp (C * F R) := by
+    rw [← hpow]
+    exact le_trans hratio hAbs
+  have hApos : 0 < Real.exp (C * F R) := Real.exp_pos _
+  have htake := Real.rpow_le_rpow (le_of_lt (Real.rpow_pos_of_pos hL _)) hmain
+    (le_of_lt (inv_pos.mpr hδ))
+  have hleft : (L ^ (2 * η - 1)) ^ (1 / (2 * η - 1)) = L := by
+    rw [← Real.rpow_mul (le_of_lt hL)]
+    have hcoe : (2 * η - 1) * (1 / (2 * η - 1)) = 1 := by
+      field_simp [ne_of_gt hδ]
+    rw [hcoe, Real.rpow_one]
+  have hright : (Real.exp (C * F R)) ^ (1 / (2 * η - 1)) =
+      Real.exp ((C / (2 * η - 1)) * F R) := by
+    rw [Real.rpow_def_of_pos hApos]
+    congr 1
+    rw [Real.log_exp]
+    field_simp [ne_of_gt hδ]
+  have hinv : (2 * η - 1)⁻¹ = 1 / (2 * η - 1) := by rw [one_div]
+  rw [hinv] at htake
+  rwa [hleft, hright] at htake
+
 end HOffData
 
 end FourTermABC
