@@ -29,6 +29,10 @@ public structure HOffData where
   hs : s = sq * (d : ℤ)
   hsum : a + b + s = 0
   hgcd : d = Int.gcd a s
+  H : ℕ
+  haH : a.natAbs = H
+  hs_lt_a : s.natAbs < a.natAbs
+  hs_le_b : s.natAbs ≤ b.natAbs
 
 namespace HOffData
 
@@ -84,6 +88,52 @@ public lemma isCoprime_bq_sq (D : HOffData) : IsCoprime D.bq D.sq := by
   have h := D.isCoprime_aq_sq.add_mul_left_left (1 : ℤ)
   rw [D.bq_eq_neg]
   simpa using h.neg_left
+
+/-- The largest divided term. -/
+public def c' (D : HOffData) : ℕ :=
+  max (max D.aq.natAbs D.bq.natAbs) D.sq.natAbs
+
+/-- The smallest divided term. -/
+public def z' (D : HOffData) : ℕ :=
+  min (min D.aq.natAbs D.bq.natAbs) D.sq.natAbs
+
+public lemma aq_mul_d (D : HOffData) : D.aq.natAbs * D.d = D.H := by
+  have h : D.a.natAbs = D.aq.natAbs * D.d := by
+    rw [D.ha, Int.natAbs_mul, Int.natAbs_natCast]
+  exact h.symm.trans D.haH
+
+public lemma c'_ge (D : HOffData) : D.H / D.d ≤ D.c' := by
+  have hdiv : D.H / D.d = D.aq.natAbs := by
+    rw [← D.aq_mul_d]
+    exact Nat.mul_div_left _ D.hd
+  rw [hdiv]
+  unfold c'
+  exact le_trans (le_max_left _ _) (le_max_left _ _)
+
+public lemma sq_mul_d (D : HOffData) : D.sq.natAbs * D.d = D.s.natAbs := by
+  have h : D.s.natAbs = D.sq.natAbs * D.d := by
+    rw [D.hs, Int.natAbs_mul, Int.natAbs_natCast]
+  exact h.symm
+
+public lemma sq_lt_aq (D : HOffData) : D.sq.natAbs < D.aq.natAbs := by
+  have ha : D.a.natAbs = D.aq.natAbs * D.d := by
+    rw [D.ha, Int.natAbs_mul, Int.natAbs_natCast]
+  have h := D.hs_lt_a
+  rw [← D.sq_mul_d, ha] at h
+  exact Nat.lt_of_mul_lt_mul_right h
+
+public lemma sq_le_bq (D : HOffData) : D.sq.natAbs ≤ D.bq.natAbs := by
+  have hb : D.b.natAbs = D.bq.natAbs * D.d := by
+    rw [D.hb, Int.natAbs_mul, Int.natAbs_natCast]
+  have h := D.hs_le_b
+  rw [← D.sq_mul_d, hb] at h
+  exact Nat.le_of_mul_le_mul_right h D.hd
+
+public lemma z'_eq (D : HOffData) : D.z' = D.sq.natAbs := by
+  have hle : D.sq.natAbs ≤ min D.aq.natAbs D.bq.natAbs :=
+    Nat.le_min.mpr ⟨le_of_lt D.sq_lt_aq, D.sq_le_bq⟩
+  unfold z'
+  exact Nat.min_eq_right hle
 
 end HOffData
 
