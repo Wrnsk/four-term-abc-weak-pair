@@ -43,7 +43,7 @@ only unproved axiom is `theorem_2_2`.  Main declarations:
 
 H-off reduction: `N5HOff.lean` formalizes the paper's divided triple
 through Step 3, **conditional on** the linear input
-`rad(aq*bq)∣R`:
+`rad(aq*bq)≤R`:
 
 - `HOffData`, `divided_sum`, pairwise coprimality of `(aq,bq,sq)`;
 - `z'=|sq|`, `c'_ge`, `c'_le`, `c'_le_twoH`;
@@ -57,7 +57,7 @@ Caveats: `HOffData.ofTerms` constructs the gcd and the divided triple
 from `a,b,s`; `HOffData.ofTuple` labels a five-term tuple as
 `a=x₀`, `b=x₁+x₂`, `s=x₃+x₄`.  It derives `b<0`, `|b|≤2H`, and
 `|s|≤|b|`; the remaining size inputs are `|s|<H` and `2|s|≤H`.  Two radical interfaces are available: the linear
-`rad(aq*bq)∣R` (via `absorption_R`) and the H1_2-type
+`rad(aq*bq)≤R` (via `absorption_R`) and the H1_2-type
 `rad(aq*bq)≤C R²` (via `absorption_R_quadratic` and
 `hoff_final_alphaD_quadratic`, using
 `F_quadratic_comparison`).  `hoff_final_alphaD` instantiates
@@ -378,11 +378,13 @@ This repository records:
       `n≥6` it descends to a subproblem of the open no-small-pair core
       (note 33).  The consolidated map is
       `notes/21_obstruction_map.md`.
-- [ ] Lean formalization of the conditional `n = 5` theorem.  A related
-      abstract `(W)`-transfer, the `n = 5` definitions, and Step-5
-      interfaces are done; the `(W)` transfer remains, and the `C₀`
-      comparison is now proved on paper (note 34) but not yet in Lean
-      (`notes/22_lean_n5_plan.md`).
+- [ ] Lean assembly of the full conditional `n = 5` theorem.  The
+      H-off core is formalized in `N5HOff.lean` (divided triple, PSM,
+      absorption, linear and H1_2 quadratic interfaces); `W`
+      monotonicity and both `F` comparisons are in Lean.  What remains
+      is the concrete `HOffData` labeling/smallness inputs, the H1_2
+      hypothesis, and assembling H-off + H-on + `z=0` into one
+      five-term statement (`notes/22_lean_n5_plan.md`).
 - [x] Lean formalization of the Step-1 reduction of note 04
       (`lean/FourTermABC/Reduction.lean`, no `sorry`).
 - [x] Lean formalization of `rad` and the `R' | R` interface

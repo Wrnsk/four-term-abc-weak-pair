@@ -47,7 +47,7 @@ and the absorption argument gives
 log H ≤ exp(C₀ F(R_bc)).
 ```
 Do **not** replace `R_bc` by the tuple radical here: the linear
-divisibility `rad(aq*bq)∣R` is stronger than H1_2 and is not the
+linear bound `rad(aq*bq)≤R` is stronger than H1_2 and is not the
 paper's input.  Only H1_2 gives the quadratic comparison
 `R_bc≤C R²`, used in Step 3 below.
 
@@ -109,8 +109,8 @@ with `psmA+psmB=psmC`, pairwise coprimality, `psmC=c'`,
 E/(logStar 2 H+1) <= exp(kappa F(rad(aq*bq))).
 ```
 
-Done: the linear interface `rad(aq*bq)∣R` (hypotheses `hRpos`,
-`hR`), the `F_comparison` step with `C1`, and
+Done: the linear interface `rad(aq*bq)≤R` (hypothesis `hle`),
+the `F_comparison` step with `C1`, and
 
 ```
 absorption_R :
@@ -151,7 +151,7 @@ assumptions.  `ofTuple` derives `b<0`, `|b|<=2H`, and `|s|<=|b|`
 (from `2|s|<=H`); the remaining inputs are `|s|<H`, `2|s|<=H`, the
 smallness bound `|s|<=H/exp(E)` and the eventual `logStar` bound.
 
-`R` has two interfaces.  The linear one is `rad(aq*bq)|R`; the
+`R` has two interfaces.  The linear one is `rad(aq*bq)<=R`; the
 H1_2-type one is `rad(aq*bq)<=C R^2`, handled by
 `absorption_R_quadratic` and `hoff_final_alphaD_quadratic` via
 `F_quadratic_comparison`.  Thus the quadratic comparison is in the
