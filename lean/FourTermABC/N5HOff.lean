@@ -2,6 +2,7 @@ module
 
 public import FourTermABC.N5TupleAlphaD
 public import Mathlib.RingTheory.EuclideanDomain
+public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.Algebra.GCDMonoid.Nat
 
 /-!
@@ -319,6 +320,85 @@ public lemma max_abs_eq_min_add (D : HOffData) :
       rw [haq_eq, Int.natAbs_neg]
       exact Int.natAbs_add_of_nonpos (le_of_lt D.bq_neg) (le_of_lt hsqneg)
     omega
+
+/-- The small PSM term `a=|sq|`. -/
+public def psmA (D : HOffData) : ℕ := D.sq.natAbs
+/-- The middle PSM term `b=min(|aq|,|bq|)`. -/
+public def psmB (D : HOffData) : ℕ := min D.aq.natAbs D.bq.natAbs
+/-- The largest PSM term `c=max(|aq|,|bq|)`. -/
+public def psmC (D : HOffData) : ℕ := max D.aq.natAbs D.bq.natAbs
+
+public lemma psm_sum (D : HOffData) : D.psmA + D.psmB = D.psmC := by
+  unfold psmA psmB psmC
+  have h := D.max_abs_eq_min_add
+  omega
+
+public lemma psmA_pos (D : HOffData) : 0 < D.psmA := by
+  unfold psmA
+  exact Nat.pos_of_ne_zero D.sq_ne_zero
+
+public lemma psmB_pos (D : HOffData) : 0 < D.psmB := by
+  unfold psmB
+  by_cases h : D.aq.natAbs ≤ D.bq.natAbs
+  · rw [Nat.min_eq_left h]
+    exact Int.natAbs_pos.mpr (ne_of_gt D.aq_pos)
+  · have hb : D.bq.natAbs ≤ D.aq.natAbs := le_of_not_ge h
+    rw [Nat.min_eq_right hb]
+    exact Int.natAbs_pos.mpr (ne_of_lt D.bq_neg)
+
+public lemma psmC_pos (D : HOffData) : 0 < D.psmC := by
+  unfold psmC
+  exact lt_of_lt_of_le D.psmB_pos (by
+    unfold psmB
+    exact le_trans (Nat.min_le_left _ _) (Nat.le_max_left _ _))
+
+private lemma coprime_min_left {a b c : ℕ}
+    (ha : Nat.Coprime a c) (hb : Nat.Coprime b c) :
+    Nat.Coprime (min a b) c := by
+  by_cases h : a ≤ b
+  · simpa [Nat.min_eq_left h] using ha
+  · have h' : b ≤ a := le_of_not_ge h
+    simpa [Nat.min_eq_right h'] using hb
+
+private lemma coprime_max_left {a b c : ℕ}
+    (ha : Nat.Coprime a c) (hb : Nat.Coprime b c) :
+    Nat.Coprime (max a b) c := by
+  by_cases h : a ≤ b
+  · simpa [Nat.max_eq_right h] using hb
+  · have h' : b ≤ a := le_of_not_ge h
+    simpa [Nat.max_eq_left h'] using ha
+
+private lemma coprime_min_max {a b : ℕ} (h : Nat.Coprime a b) :
+    Nat.Coprime (min a b) (max a b) := by
+  by_cases hab : a ≤ b
+  · simpa [Nat.min_eq_left hab, Nat.max_eq_right hab] using h
+  · have hba : b ≤ a := le_of_not_ge hab
+    simpa [Nat.min_eq_right hba, Nat.max_eq_left hba] using h.symm
+
+public lemma psm_coprime_AB (D : HOffData) :
+    Nat.Coprime D.psmA D.psmB := by
+  have h1 : Nat.Coprime D.aq.natAbs D.sq.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp D.isCoprime_aq_sq
+  have h2 : Nat.Coprime D.bq.natAbs D.sq.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp D.isCoprime_bq_sq
+  unfold psmA psmB
+  exact (coprime_min_left h1 h2).symm
+
+public lemma psm_coprime_AC (D : HOffData) :
+    Nat.Coprime D.psmA D.psmC := by
+  have h1 : Nat.Coprime D.aq.natAbs D.sq.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp D.isCoprime_aq_sq
+  have h2 : Nat.Coprime D.bq.natAbs D.sq.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp D.isCoprime_bq_sq
+  unfold psmA psmC
+  exact (coprime_max_left h1 h2).symm
+
+public lemma psm_coprime_BC (D : HOffData) :
+    Nat.Coprime D.psmB D.psmC := by
+  have h : Nat.Coprime D.aq.natAbs D.bq.natAbs :=
+    Int.isCoprime_iff_nat_coprime.mp D.isCoprime_aq_bq
+  unfold psmB psmC
+  exact coprime_min_max h
 
 public lemma H_div_s_le_c'_div_z' (D : HOffData) :
     D.H / D.s.natAbs ≤ D.c' / D.z' := by
