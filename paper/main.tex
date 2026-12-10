@@ -547,9 +547,9 @@ its statement is
   \quad
   \log H\le \exp(C_{\mathrm{final}}\FF(R)),
 \]
-Here $W_{\mathrm{exp}}\tau H:=(\log H)^\tau\sqrt{\log_2^*H}$, and
-$C0:=\exp(\exp(\exp1))$ is the absolute threshold of \texttt{Step5};
-$C_0$ is the H1\_2 constant.  The statement is subject to:
+Here $W_{\mathrm{exp},\tau}(H):=(\log H)^\tau\sqrt{\log_2^*H}$, and
+$C_{\mathrm{thr}}:=\exp(\exp(\exp1))$ is the absolute threshold of
+\texttt{Step5}; $C_0$ is the H1\_2 constant.  The statement is subject to:
 \begin{itemize}[itemsep=1pt,topsep=2pt,parsep=0pt]
 \item $0<\tau<1$, $1\le C_0$;
 \item the threshold \texttt{WmonoK}$(\tau)\le C_0$ (monotonicity of
@@ -562,8 +562,8 @@ $C_0$ is the H1\_2 constant.  The statement is subject to:
 \item $H=|x_0|$, $z=x_0+x_1+x_2$, $z\ne0$, $z\ne x_0$;
 \item the small-pair hypothesis
   $|z|\le H/\exp((\log H)^\tau\sqrt{\log_2^*H})$;
-\item the thresholds $1\le H/\exp(W_{\mathrm{exp}}\tau H)$ and
-  $C_0,C0\le\exp(W_{\mathrm{exp}}\tau H)$;
+\item the thresholds $1\le H/\exp(W_{\mathrm{exp},\tau}(H))$ and
+  $C_0,C_{\mathrm{thr}}\le\exp(W_{\mathrm{exp},\tau}(H))$;
 \item the two-factor input $\rad(x_0(z-x_0))\le R'$.
 \end{itemize}
 
@@ -573,8 +573,8 @@ the $H$-off divided triple through Step~3, conditional on
 $\rad(aq\cdot bq)\mid R$: pairwise coprimality, $z'=|s|/d$,
 $H/d\le c'\le2H/d$, the Pasten--Sep\'ulveda triple, Theorem~2.2,
 absorption, and the conclusion $\log H\le\exp(C\FF(R))$.
-\texttt{hoff\_final\_alphaD\_quadratic} instead takes H1\_2's
-$\rad(aq\cdot bq)\le C R^2$ and uses
+\texttt{hoff\_final\_alphaD\_quadratic} instead takes the consequence
+$\rad(aq\cdot bq)\le\rad(ab)\le C R^2$ of H1\_2 and uses
 $\FF(CR^2)\le C_2(C)\FF(R)$.  The interface construction, smallness,
 $D(H)\le(\log H)^{\tau-\eta}$, and
 $\log_2^*H+1\le(\log H)^{\eta/2}$ remain inputs.  Thus the $H$-off
