@@ -91,7 +91,21 @@ Done: `aq*d=H`, `c'≥H/d`, `sq*d=|s|`, `z'=sq` from
 Done: `logStar c'≤logStar H+1` and the real ratio bound
 `exp(E)≤c'/z'` from `|s|≤H/exp(E)`.
 
-Still missing: PSM on `(aq,bq,sq)`, `R_bc≤R`, and the F-comparison.
+Done: PSM on the triple
+
+```
+psmA=|sq|, psmB=min(|aq|,|bq|), psmC=max(|aq|,|bq|),
+```
+
+with `psmA+psmB=psmC`, pairwise coprimality, `psmC=c'`,
+`psmA=z'`, and `psmB*psmC=|aq|*|bq|`.  Direct application of
+`theorem_2_2` gives `psm_bound'`, and absorption gives
+
+```
+E/(logStar 2 H+1) <= exp(kappa F(rad(aq*bq))).
+```
+
+Still missing: `rad(aq*bq)<=R` and the final F-comparison.
 
 ### PSM sign/ordering layer
 
