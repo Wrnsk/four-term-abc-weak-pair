@@ -116,31 +116,36 @@ absorption_R :
   E/(logStar 2 H+1) <= exp(C F(R)).
 ```
 
-Done: the eta-absorption `logH_bound_of_ratio`, and the end-to-end
-wrapper
+Done: the eta-absorption `logH_bound_of_ratio`, and a wrapper through
+Step 3 (not the full H-off case):
 
 ```
 hoff_final_of_small :
   exp(E) <= c'/z',  H>=e^e,  E>=(logH)^eta,
-  logStar H+1 <= (logH)^(1-eta)
+  logStar H+1 <= (logH)^(1-eta),  1/2 < eta
   => exists C>0, logH <= exp(C F(R)).
 ```
+
+The `eta>1/2` hypothesis is real: with `E` of size `(logH)^tau`,
+choosing `eta<=tau` forces `tau>1/2`.  This must be documented or the
+eta-absorption must be strengthened using the extra
+`(logStar)^alpha/D` factor.
 
 Still missing for a fully concrete five-term theorem: construct
 `HOffData` from the actual tuple, prove the smallness bound
 `|s|<=H/exp(E)` and the eventual `logStar` bound, and instantiate
 `E` with `EalphaD`.  `R` is currently an abstract radical with
-`rad(aq*bq)|R`.
+`rad(aq*bq)|R`; this is stronger than H1_2, and the quadratic
+comparison `R'<=C R^2` is not in `N5HOff.lean`.
 
-### PSM sign/ordering layer
+### PSM sign/ordering layer (done)
 
-The PSM triple is not `(aq,bq,sq)` directly: the two large terms
-`aq,bq` have opposite signs, and the small term satisfies
-`aq+bq+sq=0`.  After choosing signs, the positive triple is
+`aq>0`, `bq<0`, and
 
 ```
-(|aq| or |bq|) = (the other large term) + |sq|,
+max(|aq|,|bq|) = min(|aq|,|bq|) + |sq|,
 ```
 
-i.e. the largest term is the sum of the other two.  This needs a
-dedicated sign/ordering lemma before `theorem_2_2` can be applied. 
+so the PSM triple is `(psmA,psmB,psmC)=(|sq|,min,max)` with
+`psmA+psmB=psmC`.  Pairwise coprimality is derived from the divided
+triple.
