@@ -169,6 +169,9 @@ public lemma c'_le (D : HOffData) : D.c' ≤ 2 * D.H / D.d := by
   unfold c'
   exact Nat.max_le.mpr ⟨Nat.max_le.mpr ⟨haq, D.bq_le_two_Hd⟩, hsq⟩
 
+public lemma c'_le_twoH (D : HOffData) : D.c' ≤ 2 * D.H :=
+  le_trans D.c'_le (Nat.div_le_self _ _)
+
 end HOffData
 
 end FourTermABC
