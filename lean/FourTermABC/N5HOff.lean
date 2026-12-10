@@ -36,6 +36,8 @@ public structure HOffData where
   hs_le_b : s.natAbs ≤ b.natAbs
   hb_le : b.natAbs ≤ 2 * H
   hs_ne : s ≠ 0
+  ha_pos : 0 < a
+  hb_neg : b < 0
 
 namespace HOffData
 
@@ -51,6 +53,23 @@ public lemma divided_sum (D : HOffData) : D.aq + D.bq + D.sq = 0 := by
       _ = 0 := D.hsum
   have hd0 : (D.d : ℤ) ≠ 0 := by exact_mod_cast ne_of_gt D.hd
   exact (mul_eq_zero.mp h).resolve_right hd0
+
+public lemma aq_pos (D : HOffData) : 0 < D.aq := by
+  have hdpos : (0 : ℤ) < (D.d : ℤ) := by exact_mod_cast D.hd
+  have h : 0 < D.aq * (D.d : ℤ) := by
+    rw [← D.ha]
+    exact D.ha_pos
+  exact (mul_pos_iff_of_pos_right hdpos).mp h
+
+public lemma bq_neg (D : HOffData) : D.bq < 0 := by
+  have hdpos : (0 : ℤ) < (D.d : ℤ) := by exact_mod_cast D.hd
+  have h : D.bq * (D.d : ℤ) < 0 := by
+    rw [← D.hb]
+    exact D.hb_neg
+  by_contra hbq
+  have hnonneg : 0 ≤ D.bq := le_of_not_gt hbq
+  have : 0 ≤ D.bq * (D.d : ℤ) := mul_nonneg hnonneg hdpos.le
+  linarith
 
 public lemma dvd_a (D : HOffData) : (D.d : ℤ) ∣ D.a :=
   ⟨D.aq, by rw [D.ha]; ring⟩
