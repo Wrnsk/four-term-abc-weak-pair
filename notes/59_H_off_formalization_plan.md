@@ -47,8 +47,9 @@ and the absorption argument gives
 log H ≤ exp(C₀ F(R_bc)).
 ```
 Do **not** replace `R_bc` by the tuple radical here: the linear
-divisibility `rad(aq*bq)≤R` is false in general.  Only H1_2 gives the
-quadratic comparison `R_bc≤C R²`, used in Step 3 below.
+divisibility `rad(aq*bq)∣R` is stronger than H1_2 and is not the
+paper's input.  Only H1_2 gives the quadratic comparison
+`R_bc≤C R²`, used in Step 3 below.
 
 ## Final Step 3: H1_2 and F comparison
 
@@ -108,8 +109,8 @@ with `psmA+psmB=psmC`, pairwise coprimality, `psmC=c'`,
 E/(logStar 2 H+1) <= exp(kappa F(rad(aq*bq))).
 ```
 
-Done: `rad(aq*bq)<=R` (field `R`, `hRpos`, `hR`), the
-`F_comparison` step with `C1`, and
+Done: the linear interface `rad(aq*bq)∣R` (hypotheses `hRpos`,
+`hR`), the `F_comparison` step with `C1`, and
 
 ```
 absorption_R :
