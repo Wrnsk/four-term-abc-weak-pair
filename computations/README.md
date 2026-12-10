@@ -2,6 +2,18 @@
 
 This directory contains numerical experiments supporting the notes in `../notes/`.
 
+## `search_squarefull_2_3.py`
+
+Project R: maps the squarefull part of `H = 2^a + 3^b`.  For primes
+`p <= P_MAX` it computes the lower bound
+`Z_lb = prod p^(v_p(H)-1)` over `v_p(H)>=2`, hence
+`H/rad(H) >= Z_lb`.  Run
+
+    python3 search_squarefull_2_3.py 300 200 300 400
+
+and see `../notes/65_project_R_squarefull.md` for the records.  This is
+a lower-bound scan, not a proof of `rad(H) >= H^{1-epsilon}`.
+
 ## `search_H1_0_2.py`
 
 Searches the zero-pair family `(1,-1,H,-2^a,-3^b)`,
