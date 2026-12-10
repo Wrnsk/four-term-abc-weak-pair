@@ -126,10 +126,19 @@ hoff_final_of_small :
   => exists C>0, logH <= exp(C F(R)).
 ```
 
-The `eta>1/2` hypothesis is real: with `E` of size `(logH)^tau`,
-choosing `eta<=tau` forces `tau>1/2`.  This must be documented or the
-eta-absorption must be strengthened using the extra
-`(logStar)^alpha/D` factor.
+The `eta>1/2` hypothesis is real for this form: with `E` of size
+`(logH)^tau`, choosing `eta<=tau` forces `tau>1/2`.  A power form is
+also available:
+
+```
+logH_bound_of_power :
+  0<delta, (logH)^delta <= E/(logStar H+1), E/(logStar H+1)<=exp(CF)
+  => logH <= exp((C/delta) F).
+```
+
+It avoids `eta>1/2`, but its lower bound must still be derived from
+`EalphaD` and the extra `(logStar)^alpha/D` factor.  `hoff_final_of_power`
+is the corresponding wrapper.
 
 Still missing for a fully concrete five-term theorem: construct
 `HOffData` from the actual tuple, prove the smallness bound
