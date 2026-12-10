@@ -192,6 +192,34 @@ public lemma z'_le_c' (D : HOffData) : D.z' ≤ D.c' := by
 public lemma c'_pos (D : HOffData) : 0 < D.c' :=
   lt_of_lt_of_le D.z'_pos D.z'_le_c'
 
+public lemma logStar_two_c'_le (D : HOffData) :
+    logStar 2 (D.c' : ℝ) ≤ logStar 2 ((2 * D.H : ℕ) : ℝ) := by
+  let C : ℝ := (D.c' : ℝ)
+  let T : ℝ := ((2 * D.H : ℕ) : ℝ)
+  have hC1 : 1 ≤ C := by
+    dsimp [C]
+    exact_mod_cast Nat.succ_le_of_lt D.c'_pos
+  have hT2 : 2 ≤ T := by
+    dsimp [T]
+    exact_mod_cast Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt D.hHpos)
+  have hCT : C ≤ T := by
+    dsimp [C, T]
+    exact_mod_cast D.c'_le_twoH
+  have hCpos : 0 < C := lt_of_lt_of_le zero_lt_one hC1
+  have hTpos : 0 < T := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hT2
+  have hlogC_nonneg : 0 ≤ Real.log C := Real.log_nonneg hC1
+  rcases lt_or_eq_of_le hlogC_nonneg with hlogCpos | hlogCzero
+  · have hlog_le : Real.log C ≤ Real.log T := Real.log_le_log hCpos hCT
+    have hloglog_le : Real.log (Real.log C) ≤ Real.log (Real.log T) :=
+      Real.log_le_log hlogCpos hlog_le
+    rw [logStar_two, logStar_two]
+    exact max_le_max hloglog_le (le_refl 1)
+  · have hstarC : logStar 2 C = 1 := by
+      rw [logStar_two, ← hlogCzero]
+      norm_num
+    rw [hstarC]
+    exact one_le_logStar 2 T
+
 end HOffData
 
 end FourTermABC
