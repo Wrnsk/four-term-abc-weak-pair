@@ -147,9 +147,9 @@ analytic input is the growth bound `logStar H+1<=L^(eta/2)`
 `HOffData.ofTerms` constructs `d=gcd(a,s)` and the divided triple from
 `a,b,s`; `HOffData.ofTuple` labels a five-term tuple as
 `a=x₀`, `b=x₁+x₂`, `s=x₃+x₄`.  The gcd/division inputs are no longer
-assumptions.  `ofTuple` derives `b<0` and `|b|<=2H`; the remaining
-inputs are `|s|<H`, `|s|<=|b|`, the smallness bound
-`|s|<=H/exp(E)` and the eventual `logStar` bound.
+assumptions.  `ofTuple` derives `b<0`, `|b|<=2H`, and `|s|<=|b|`
+(from `2|s|<=H`); the remaining inputs are `|s|<H`, `2|s|<=H`, the
+smallness bound `|s|<=H/exp(E)` and the eventual `logStar` bound.
 
 `R` has two interfaces.  The linear one is `rad(aq*bq)|R`; the
 H1_2-type one is `rad(aq*bq)<=C R^2`, handled by
