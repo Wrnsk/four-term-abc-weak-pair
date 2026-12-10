@@ -39,6 +39,9 @@ public structure HOffData where
   hs_ne : s ≠ 0
   ha_pos : 0 < a
   hb_neg : b < 0
+  R : ℕ
+  hRpos : 0 < R
+  hR : rad (((aq.natAbs * bq.natAbs : ℕ) : ℤ)) ∣ R
 
 namespace HOffData
 
@@ -532,6 +535,47 @@ public lemma H_div_s_le_c'_div_z' (D : HOffData) :
     D.H / D.s.natAbs = D.aq.natAbs / D.sq.natAbs := hratio
     _ ≤ D.c' / D.sq.natAbs := h1
     _ = D.c' / D.z' := by rw [D.z'_eq]
+
+public lemma rad_le_R (D : HOffData) :
+    rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) ≤ D.R :=
+  Nat.le_of_dvd D.hRpos D.hR
+
+public lemma F_rad_le_R (D : HOffData)
+    (h2 : 2 ≤ (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ))
+    (hle : (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ (D.R : ℝ)) :
+    F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤
+      C1 * F (D.R : ℝ) :=
+  F_comparison h2 hle
+
+public lemma absorption_R (D : HOffData) {E : ℝ} (hE : 0 < E)
+    (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (h2 : 2 ≤ (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ))
+    (hle : (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ (D.R : ℝ)) :
+    ∃ C : ℝ, 0 < C ∧
+      E / (logStar 2 (D.H : ℝ) + 1) ≤ Real.exp (C * F (D.R : ℝ)) := by
+  obtain ⟨κ, hκ, h⟩ := D.absorption hE hT heH
+  have hF : F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ C1 * F (D.R : ℝ) :=
+    D.F_rad_le_R h2 hle
+  refine ⟨κ * C1, mul_pos hκ C1_pos, ?_⟩
+  have hmono : κ * F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤
+      κ * (C1 * F (D.R : ℝ)) :=
+    mul_le_mul_of_nonneg_left hF (le_of_lt hκ)
+  have hexp : Real.exp
+      (κ * (logStar 3 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) /
+            logStar 2 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) *
+        Real.log ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) ≤
+      Real.exp ((κ * C1) * F (D.R : ℝ)) := by
+    apply Real.exp_le_exp.mpr
+    have hF' : κ * (logStar 3 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) /
+          logStar 2 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) *
+        Real.log ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) =
+        κ * F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) := by
+      unfold F
+      ring
+    rw [hF']
+    nlinarith [hmono]
+  exact le_trans h hexp
 
 end HOffData
 
