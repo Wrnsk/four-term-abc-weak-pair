@@ -684,6 +684,44 @@ public lemma hoff_final_of_small (D : HOffData) {E η : ℝ}
   refine ⟨C / (2 * η - 1), div_pos hC (by linarith), ?_⟩
   exact D.hoff_logH_bound hL hη hE hSpos hS hAbs
 
+public lemma logH_bound_of_power
+    {L S E C R δ : ℝ}
+    (hL : 0 < L) (hδ : 0 < δ)
+    (hEdiv : L ^ δ ≤ E / (S + 1))
+    (hAbs : E / (S + 1) ≤ Real.exp (C * F R)) :
+    L ≤ Real.exp ((C / δ) * F R) := by
+  have hmain : L ^ δ ≤ Real.exp (C * F R) := le_trans hEdiv hAbs
+  have hApos : 0 < Real.exp (C * F R) := Real.exp_pos _
+  have htake := Real.rpow_le_rpow (le_of_lt (Real.rpow_pos_of_pos hL _)) hmain
+    (le_of_lt (inv_pos.mpr hδ))
+  have hleft : (L ^ δ) ^ (1 / δ) = L := by
+    rw [← Real.rpow_mul (le_of_lt hL)]
+    have hcoe : δ * (1 / δ) = 1 := by field_simp [ne_of_gt hδ]
+    rw [hcoe, Real.rpow_one]
+  have hright : (Real.exp (C * F R)) ^ (1 / δ) =
+      Real.exp ((C / δ) * F R) := by
+    rw [Real.rpow_def_of_pos hApos]
+    congr 1
+    rw [Real.log_exp]
+    field_simp [ne_of_gt hδ]
+  have hinv : δ⁻¹ = 1 / δ := by rw [one_div]
+  rw [hinv] at htake
+  rwa [hleft, hright] at htake
+
+public lemma hoff_final_of_power (D : HOffData) {E δ : ℝ}
+    (hEpos : 0 < E)
+    (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hL : 0 < Real.log (D.H : ℝ))
+    (hδ : 0 < δ)
+    (hEdiv : (Real.log (D.H : ℝ)) ^ δ ≤
+      E / (logStar 2 (D.H : ℝ) + 1)) :
+    ∃ C : ℝ, 0 < C ∧
+      Real.log (D.H : ℝ) ≤ Real.exp (C * F (D.R : ℝ)) := by
+  obtain ⟨C, hC, hAbs⟩ := D.absorption_R hEpos hT heH
+  exact ⟨C / δ, div_pos hC hδ,
+    logH_bound_of_power hL hδ hEdiv hAbs⟩
+
 end HOffData
 
 end FourTermABC
