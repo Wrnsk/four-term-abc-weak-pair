@@ -33,6 +33,7 @@ public structure HOffData where
   haH : a.natAbs = H
   hs_lt_a : s.natAbs < a.natAbs
   hs_le_b : s.natAbs ≤ b.natAbs
+  hb_le : b.natAbs ≤ 2 * H
 
 namespace HOffData
 
@@ -134,6 +135,39 @@ public lemma z'_eq (D : HOffData) : D.z' = D.sq.natAbs := by
     Nat.le_min.mpr ⟨le_of_lt D.sq_lt_aq, D.sq_le_bq⟩
   unfold z'
   exact Nat.min_eq_right hle
+
+public lemma aq_eq (D : HOffData) : D.aq.natAbs = D.H / D.d := by
+  symm
+  rw [← D.aq_mul_d]
+  exact Nat.mul_div_left _ D.hd
+
+public lemma bq_mul_d (D : HOffData) : D.bq.natAbs * D.d = D.b.natAbs := by
+  have h : D.b.natAbs = D.bq.natAbs * D.d := by
+    rw [D.hb, Int.natAbs_mul, Int.natAbs_natCast]
+  exact h.symm
+
+public lemma bq_le_two_Hd (D : HOffData) : D.bq.natAbs ≤ 2 * D.H / D.d := by
+  have h : D.bq.natAbs * D.d ≤ 2 * D.H := by
+    rw [D.bq_mul_d]
+    exact D.hb_le
+  exact (Nat.le_div_iff_mul_le D.hd).mpr h
+
+public lemma sq_le_Hd (D : HOffData) : D.sq.natAbs ≤ D.H / D.d := by
+  have h : D.sq.natAbs < D.H / D.d := by
+    rw [← D.aq_eq]
+    exact D.sq_lt_aq
+  exact le_of_lt h
+
+public lemma c'_le (D : HOffData) : D.c' ≤ 2 * D.H / D.d := by
+  have hHle : D.H / D.d ≤ 2 * D.H / D.d :=
+    Nat.div_le_div_right (by omega)
+  have haq : D.aq.natAbs ≤ 2 * D.H / D.d := by
+    rw [D.aq_eq]
+    exact hHle
+  have hsq : D.sq.natAbs ≤ 2 * D.H / D.d :=
+    le_trans D.sq_le_Hd hHle
+  unfold c'
+  exact Nat.max_le.mpr ⟨Nat.max_le.mpr ⟨haq, D.bq_le_two_Hd⟩, hsq⟩
 
 end HOffData
 
