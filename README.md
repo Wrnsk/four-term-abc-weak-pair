@@ -10,7 +10,7 @@ Lean formalization scope, and open problems.
 **Formalization note:** `paper/formalization_note.pdf` — what the Lean
 development proves, what remains an input, and how to reproduce it.
 
-**Release:** `v1.0.0`; see [`RELEASE.md`](RELEASE.md) for the frozen
+**Release:** `v1.5.0`; see [`RELEASE.md`](RELEASE.md) for the frozen
 artifact, reproduction commands, and exact scope.
 
 **Companion repository:** the URC_valid radical-ratio dossier is
@@ -79,7 +79,7 @@ wrapper is reduced.  The pair-level `conditional_n5_final_alpha_D`
 remains a divided-pair core, while the H-off α,D chain is the one
 formalized in `N5HOff`.
 
-Open: H1_2 and H1_0_2 (both URC-type, likely false).
+Open: H1_2 and H1_0_2 (both URC-type; may be false).
 
 ## What is this?
 

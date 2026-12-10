@@ -12,7 +12,7 @@ lake build
 ```
 
 Lean 4.37.0-rc1, Mathlib pinned in `lake-manifest.json`.  At the time of
-writing: **6675 jobs**, no `sorry`, no `admit` (fresh build).
+writing: **6743 jobs**, no `sorry`, no `admit` (fresh build).
 
 ## Module map
 
@@ -109,7 +109,8 @@ not axioms and are not proved there.
 
 1. **Theorem 2.2.**  The only remaining gap of the four-term development;
    research-level.  The `n = 5` case also needs the `(W)` transfer; the
-   `C₀` comparison is proved on paper (note 34) but not yet in Lean.
+   `C₀` comparison is formalized in `Comparison.lean` and
+   `QuadraticComparison.lean`.
 
 2. Optional: a final `abc`-type corollary beyond `log H ≪_ε R^ε`, if
    desired.

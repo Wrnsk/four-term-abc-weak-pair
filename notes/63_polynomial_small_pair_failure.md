@@ -48,15 +48,17 @@ constant and is irrelevant asymptotically.
 Even with a small pair, one cannot apply PSM directly to
 `(a,b,s)`:
 
-- **Coprimality fails.**  Example `(32,-27,-1,-5,1)`: `H=32`,
-  `s=-4`, `a=32`, `b=-28`, `d=gcd(a,s)=4`; the triple
-  `(32,-28,-4)` is not pairwise coprime.  The division by `d` and the
-  divided triple `(8,-7,-1)` are essential.
+- **Coprimality fails.**  Example `(1,1,32,-15,-19)`: `H=32`,
+  the only small pair is `(1,1)` with sum `2`, `a=32`, `b=-34`,
+  `d=gcd(a,s)=2`; the triple `(32,-34,2)` is not pairwise coprime.
+  The division by `d` and the divided triple `(16,-17,1)` are
+  essential.
 - **The largest term need not be `H`.**  Example
-  `(101,-98,-5,3,-1)`: `s=2`, `a=101`, `b=-103`, so `|b|>H`.  The
-  PSM triple is `(2,101,103)`, not `(2,?,101)`.  The divided-triple
-  proof survives via `c'<=2H/d` and
-  `log_2^*c' <= log_2^*H+1`, but the naive ordering is wrong.
+  `(1,1,143,-64,-81)`: `H=143`, `s=2`, `a=143`, `b=-145`, so
+  `|b|>H`.  The divided triple is `(143,-145,2)` and its largest term
+  is `145`, not `H`.  The divided-triple proof survives via
+  `c'<=2H/d` and `log_2^*c' <= log_2^*H+1`, but the naive ordering is
+  wrong.
 
 ## 4. What survives
 

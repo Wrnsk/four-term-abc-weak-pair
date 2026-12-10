@@ -1,4 +1,4 @@
-# Release v1.0.0 (2026-12-11)
+# Release v1.5.0 (cumulative, 2026-12-11)
 
 Frozen snapshot of the four-term abc weak-pair project.
 
@@ -17,7 +17,7 @@ Frozen snapshot of the four-term abc weak-pair project.
   open problems.
 
 This is **not** an unconditional proof of `n=5`, and it is **not** a
-proof of H1_2 or H1_0_2.  Both remain open (and are likely false).
+proof of H1_2 or H1_0_2.  Both remain open (and may be false).
 
 ## Lean artifact
 

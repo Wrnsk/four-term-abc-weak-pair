@@ -26,8 +26,9 @@ First, we formalize the unconditional four-term subexponential bound of
 Pasten--Sep\'ulveda-Manso (their Theorem~1.6), in a generalized form
 that allows an extra $(\log_2^*H)^\alpha$ factor and a budgeted
 denominator $D(H)$.  Second, we formalize the reduction of the
-conditional five-term case to a uniform quadratic radical estimate
-$H1_2$.  The formalization covers the divided triple, the
+$H$-off nonzero-small-pair part of the five-term case to a uniform
+quadratic radical estimate $H1_2$ (the $z=0$ part needs $H1_0_2$).
+The formalization covers the divided triple, the
 Pasten--Sep\'ulveda triple, the application of the external
 Theorem~2.2, absorption, and the final
 $\log H\le\exp(C\FF(R))$ step.  It does \emph{not} prove $H1_2$, the
@@ -62,15 +63,16 @@ The present project formalizes:
     \frac{H}{\exp\bigl((\log H)^\tau(\log_2^*H)^\alpha/D(H)\bigr)}
   \]
   and the budget $\log D(H)=o(\log\log H)$;
-\item the reduction of the five-term case to a uniform quadratic
-  radical estimate $H1_2$, including the PSM triple and the absorption
-  argument.
+\item the reduction of the $H$-off nonzero-small-pair part of the
+  five-term case to a uniform quadratic radical estimate $H1_2$ (the
+  $z=0$ part needs $H1_0_2$), including the PSM triple and the
+  absorption argument.
 \end{enumerate}
 
 The first is a formalized parameter check of the PSM argument; it is
 not a new Diophantine input.  The second is a conditional reduction:
-$H1_2$ is open (and likely false in the linear form; the quadratic form
-is not refuted).
+$H1_2$ is open; the linear $H1$ is false; the quadratic $H1_2$ is not
+refuted.
 
 \section{The four-term theorem}
 
@@ -181,7 +183,7 @@ a verified reduction with explicit interfaces.
   declarations depend only on standard \Lean{} axioms
   (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 \item The paper source is \texttt{paper/main.tex}; the PDF is 9 pages.
-\item The release tag is \texttt{v1.0.1}; see \texttt{RELEASE.md}.
+\item The release tag is \texttt{v1.5.0}; see \texttt{RELEASE.md}.
 \end{itemize}
 
 \section{Relation to the literature}
@@ -190,7 +192,7 @@ The four-term result is PSM Theorem~1.6; the $(\alpha,D)$ form is a
 parameter generalization, not a new proof idea.  The five-term
 reduction is the contribution of this project, conditional on $H1_2$.
 The linear $H1$ is false (Evertse); the quadratic $H1_2$ is open, with
-numerical records $Q=\rad/R^2\ge4335.13$.  A proof of $H1_2$ would be a
+numerical records $Q=R_{bc}/R^2\ge4335.13$.  A proof of $H1_2$ would be a
 research-level uniform radical result; the present note does not attempt
 it.
 
@@ -207,14 +209,14 @@ specifically the quadratic one.
 
 \begin{thebibliography}{9}
 \bibitem{PSM}
-H.~Pasten and R.~Sep\'ulveda-Manzo,
+H.~Pasten and R.~Sep\'ulveda-Manso,
 \emph{On the abc and the abcd conjectures},
 arXiv:2406.05083; Bull. Braz. Math. Soc. \textbf{56} (2025).
 
 \bibitem{repo}
 Wronskian, \emph{four-term-abc-weak-pair}, research notes,
 \url{https://github.com/Wrnsk/four-term-abc-weak-pair}, tag
-\texttt{v1.0.1}.
+\texttt{v1.5.0}.
 
 \bibitem{lean}
 Lean~4 and Mathlib, \url{https://leanprover.github.io/}.

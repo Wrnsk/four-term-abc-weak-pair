@@ -6,7 +6,7 @@ mathematical result.
 
 ## 1. What is formalized
 
-Lean 4.37.0-rc1, `lake build` succeeds with **6675 jobs**, no `sorry`.
+Lean 4.37.0-rc1, `lake build` succeeds with **6743 jobs**, no `sorry`.
 
 - The full four-term chain (`notes/04`): reduction, radical interface,
   `log_k^*`, the Theorem 2.2 axiom, Steps 3–4, absorption, Step 5,

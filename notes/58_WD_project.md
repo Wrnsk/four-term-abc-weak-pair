@@ -143,7 +143,7 @@ uniform positive `D` and the size budget on `[C0,∞)`, it produces
 The proof obtains `Ctriple` from
 `conditional_triple_bound_uniform_alpha_D`, chooses `C₀` from
 `GmonoK`/`EmonoK`, derives the `F` comparison from `R'≤C₀R²`, and
-calls the tuple wrapper.  Build: 6741 jobs, no `sorry`.
+calls the tuple wrapper.  Build: 6743 jobs, no `sorry`.
 
 **Scope caveat.**  The five-term hypotheses (`sum`, `PairwiseCoprime5`,
 `maxAbs5`, `z=x₀+x₁+x₂`) are inert, and `R` is a free parameter, not

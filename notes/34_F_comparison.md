@@ -119,9 +119,11 @@ in note 30.  The `F`-comparison itself is no longer a gap.
 
 - The constant `C_1(C)` is not explicit; it comes from a compactness
   bound on `[2,U_0]`.  This is enough for the conditional theorem,
-  which only needs existence.  The proof is paper-level: it is **not**
-  formalized in Lean, and `conditional_n5_log_compare` still takes the
-  comparison as a hypothesis.
+  which only needs existence.  The comparison is formalized in
+  `FourTermABC/Comparison.lean` (and the quadratic version in
+  `QuadraticComparison.lean`); the legacy interface
+  `conditional_n5_log_compare` still takes it as a hypothesis, while
+  `main_bound_uniform` uses the proved version.
 - The same argument applies to any fixed number `k` of iterated
   logarithms: one proves `log_k^*(Cu) ≤ log_k^*(u)+1` eventually by
   induction from `log_{k-1}(Cu)/log_{k-1}(u) → 1`; `C_1` then depends

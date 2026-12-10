@@ -10,8 +10,9 @@ We describe a Lean 4 formalization of two results around the
 four-term subexponential bound of Pasten--Sepulveda-Manso (their
 Theorem 1.6), in a slightly generalized form that allows an extra
 `(log_2^* H)^alpha` factor and a budgeted denominator `D(H)`.
-Second, we formalize the reduction of the conditional five-term case
-to a uniform quadratic radical estimate `H1_2`.  The formalization
+Second, we formalize the reduction of the H-off nonzero-small-pair
+part of the five-term case to a uniform quadratic radical estimate
+`H1_2`; the `z=0` part reduces to `H1_0_2`.  The formalization
 covers the divided triple, the Pasten--Sepulveda triple, the
 application of the external Theorem 2.2, absorption, and the final
 `log H <= exp(C F(R))` step.  It does **not** prove `H1_2`, the
@@ -40,14 +41,15 @@ The present project formalizes:
    small-pair threshold
    `H / exp((log H)^tau (log_2^* H)^alpha / D(H))`
    and the budget `log D(H) = o(log log H)`;
-2. the reduction of the five-term case to a uniform quadratic
-   radical estimate `H1_2`, including the PSM triple and the
+2. the reduction of the H-off nonzero-small-pair part of the
+   five-term case to a uniform quadratic radical estimate `H1_2`
+   (the `z=0` part needs `H1_0_2`), including the PSM triple and the
    absorption argument.
 
 The first is a formalized parameter check of the PSM argument; it is
 not a new Diophantine input.  The second is a conditional reduction:
-`H1_2` is open (and likely false in the linear form; the quadratic
-form is not refuted).
+`H1_2` is open; the linear `H1` is false; the quadratic `H1_2` is not
+refuted.
 
 ## 2. The four-term theorem
 
@@ -157,7 +159,7 @@ verified reduction with explicit interfaces.
   declarations depend only on standard Lean axioms
   (`propext`, `Classical.choice`, `Quot.sound`).
 - The paper source is `paper/main.tex`; the PDF is 9 pages.
-- The release tag is `v1.0.1`; see `RELEASE.md`.
+- The release tag is `v1.5.0`; see `RELEASE.md`.
 
 ## 6. Relation to the literature
 
@@ -165,7 +167,7 @@ The four-term result is PSM Theorem 1.6; the `(alpha,D)` form is a
 parameter generalization, not a new proof idea.  The five-term
 reduction is the contribution of this project, conditional on
 `H1_2`.  The linear `H1` is false (Evertse); the quadratic `H1_2` is
-open, with numerical records `Q=rad/R^2 >= 4335.13`.  A proof of
+open, with numerical records `Q=R_bc/R^2 >= 4335.13`.  A proof of
 `H1_2` would be a research-level uniform radical result; the present
 note does not attempt it.
 
@@ -183,5 +185,5 @@ of some degree, not specifically the quadratic one.
 
 1. H. Pasten, R. Sepulveda-Manso, *On the abc and the abcd
    conjectures*, arXiv:2406.05083; Bull. Braz. Math. Soc. 56 (2025).
-2. Project repository, `Wrnsk/four-term-abc-weak-pair`, tag `v1.0.1`.
+2. Project repository, `Wrnsk/four-term-abc-weak-pair`, tag `v1.5.0`.
 3. Lean 4 and Mathlib.
