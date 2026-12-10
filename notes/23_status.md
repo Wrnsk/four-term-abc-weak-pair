@@ -199,7 +199,7 @@ form; the no-small-pair / full abc-type input is the alternative.
 - Note 38 gives a **valid** H1_0 counterexample:
   `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, with only the zero pair and `H`
   off all pairs.  The ratio `rad(2^a+3^b+1)/6` is unbounded (note 42),
-  so linear H1_0 is **false**; quadratic H1_0_2 is open (`Q≈23.4`).
+  so linear H1_0 is **false**; quadratic H1_0_2 is open (`Q≈86.8`).
 - Note 39 proves `F(CR^2)≤C_2(C)F(R)`; this is what makes H1_2/H1_0_2
   sufficient.  The radical route survives in quadratic form.
 
@@ -216,8 +216,8 @@ form; the no-small-pair / full abc-type input is the alternative.
 - The `(W)` gap is analytic; the third is arithmetic/combinatorial.
   None is a missing case split, and none is just Lean engineering.
 - Beyond Lean, linear H1/H1_0 are **false** (note 42).  The certified
-  record is `Q=R_bc/R²≥4335.13` (H1 at `(300,180)`) and `≈23.4`
-  (H1_0); a finite `Q` does not refute an existential constant, so the
+  record is `Q=R_bc/R²≥4335.13` (H1 at `(300,180)`) and `≈86.8`
+  (H1_0, note 61); a finite `Q` does not refute an existential constant, so the
   **quadratic** H1_2/H1_0_2 remain open and sufficient (note 39).  The
   radical route survives in quadratic form; the no-small-pair / full
   abc-type input is the alternative.

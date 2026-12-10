@@ -2,6 +2,25 @@
 
 This directory contains numerical experiments supporting the notes in `../notes/`.
 
+## `search_H1_0_2.py`
+
+Searches the zero-pair family `(1,-1,H,-2^a,-3^b)`,
+`H=2^a+3^b`, for records of
+
+    Q = rad(H+1) / (36 rad(H))
+
+(the quadratic H1_0_2 ratio).  Uses Miller--Rabin and Pollard Rho, so
+no external CAS is needed.  Run
+
+    python3 search_H1_0_2.py 85 3.0
+
+where the first argument is the bit-size cap and the second is the
+per-number factorization timeout.  Results go to
+`results_H1_0_2.txt`.
+
+The current record is `Q=86.8055` at `(a,b)=(98,64)`, verified in
+`../notes/61_H1_0_2_hunt.md`.  Finite records do not decide H1_0_2.
+
 ## `search_A1.py`
 
 Explores the `A1` case of `notes/06_n_term_conditional.md`:

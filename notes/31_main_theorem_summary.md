@@ -122,7 +122,7 @@ of the open no-small-pair core (one-way); it is not a new phenomenon,
 but it is not proved.
 
 Linear H1/H1_0 are **false** (note 42).  The certified record is
-`Q=R_bc/R²≥4335.13` (H1, at `(300,180)`) and `≈23.4` (H1_0); a finite
+`Q=R_bc/R²≥4335.13` (H1, at `(300,180)`) and `≈86.8` (H1_0, note 61); a finite
 `Q` does not refute an existential constant, so the quadratic
 H1_2/H1_0_2 are not refuted.  The `306.7479` data point is
 not a uniform linear bound.  The radical route survives in quadratic
