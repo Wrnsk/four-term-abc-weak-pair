@@ -56,9 +56,10 @@ through Step 3, **conditional on** the linear input
 Caveats: `HOffData` is an abstract interface, not constructed from the
 concrete tuple; `R` is abstract with `rad(aq*bq)∣R`, which is stronger
 than H1_2 (the paper's quadratic `R'≤C R²` comparison is not in this
-file); and `logH_bound_of_ratio` requires `η>1/2`, so instantiating
-`E` with `EalphaD` needs `τ>1/2` unless a stronger lower bound on `E`
-is supplied.  The H-on constant is uniform but the wrapper is reduced,
+file).  Two absorption forms are available: `logH_bound_of_ratio`
+(requires `η>1/2`) and `logH_bound_of_power` (any `δ>0`, but takes the
+lower bound `(logH)^δ≤E/(logStar H+1)` as input; deriving it from
+`EalphaD` is not done).  The H-on constant is uniform but the wrapper is reduced,
 the z=0 wrapper is reduced, and the final α,D theorem remains a
 divided-pair core.
 
