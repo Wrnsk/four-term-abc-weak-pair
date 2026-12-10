@@ -91,7 +91,7 @@ reduction uses that pair and the ratio is `1`.  Linear H1_0 is
 **false** for a different, valid family: `(1,-1,H,-2^a,-3^b)`,
 `H=2^a+3^b`, has **only** the zero pair and `H` off all pairs;
 `R_bc^+/R = rad(2^a+3^b+1)/6` is unbounded by Evertse's `S`-unit
-theorem (note 42).  `Q=R_bc/R²` is `≈23.4`; a finite `Q` does not
+theorem (note 42).  `Q=R_bc/R²` is `≈86.8` (note 61); a finite `Q` does not
 refute the existential constant, and `K` can exceed `2` (it is `2.14`
 at the H1_0 record).  So quadratic H1_0_2 is not refuted and is
 sufficient (note 39).

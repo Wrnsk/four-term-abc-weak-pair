@@ -63,8 +63,9 @@ Equivalently, `Q_0` is unbounded along a sequence; the quadratic
   form `2^a+3^b` and `2^a+3^b+1`.
 - It is the same **anti-squarefree** wall as URC: if `2^a+3^b+1` is
   squarefree and `2^a+3^b` is powerful, then `Q_0` is large.
-- The computed record is `Q_0 ≈ 23.4` at `(a,b)=(40,22)`, far smaller
-  than the URC record `4335`, but a finite record proves nothing.
+- The computed record is `Q_0 ≈ 86.8` at `(a,b)=(98,64)` (note 61),
+  still smaller than the URC record `4335`, but a finite record proves
+  nothing.
 - A random model suggests `Q_0` is unbounded, hence `H1_0_2` is
   likely false; this is not proved.
 

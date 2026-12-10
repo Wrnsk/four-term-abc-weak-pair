@@ -225,9 +225,9 @@ This repository records:
 28. **Linear H1_0 is false**: the valid family
     `(1,-1,H,-2^a,-3^b)`, `H=2^a+3^b`, has only the zero pair and `H`
     off all pairs; `rad(2^a+3^b+1)/6` is unbounded (note 42).  The
-    **quadratic** H1_0_2 is open and sufficient; the search gives
-    `Q=R_bc/R²≤23.4` (`notes/38_H1_0_valid_failure.md`,
-    `notes/39_F_quadratic_comparison.md`).
+    **quadratic** H1_0_2 is open and sufficient; the current record is
+    `Q=R_bc/R²=86.8055` at `(a,b)=(98,64)`
+    (`notes/38_H1_0_valid_failure.md`, `notes/61_H1_0_2_hunt.md`).
 29. **Quadratic `F`-comparison**: `F(CR^2)≤C₂(C)F(R)` is proved on
     paper in note 39 and **formalized in Lean** with a crude explicit
     constant `C₂(C)=100+log(max(C³,C·C0²))/log 2`

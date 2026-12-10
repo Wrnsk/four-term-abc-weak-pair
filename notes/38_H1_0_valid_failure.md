@@ -64,8 +64,8 @@ The ratio grows with `a` (with dips when `H+1` has repeated factors).
   family by Evertse's multi-term `S`-unit theorem (note 42).
 - The weak form `R_bc^+ ≤ R^{1+ε}` is a separate question.
 - The **quadratic** H1_0_2 (`≤C R^2`) is open.  The H1_0 search record
-  `(a,b)=(40,22)` has `Q=R_bc/R²=23.36`; a finite `Q` does not refute
-  an existential constant (note 39).
+  `(a,b)=(98,64)` has `Q=R_bc/R²=86.8055`; a finite `Q` does not
+  refute an existential constant (notes 39 and 61).
 - Together with note 37 (linear H1 false, quadratic H1_2 open), the
   radical route survives in **quadratic** form; the no-small-pair /
   full abc-type input is the alternative.
