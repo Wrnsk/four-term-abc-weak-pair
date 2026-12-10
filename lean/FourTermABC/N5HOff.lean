@@ -547,14 +547,43 @@ public lemma F_rad_le_R (D : HOffData)
       C1 * F (D.R : ℝ) :=
   F_comparison h2 hle
 
+public lemma two_le_rad_aq_mul_bq (D : HOffData) :
+    2 ≤ rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) := by
+  have ha1 : 0 < D.aq.natAbs := Int.natAbs_pos.mpr (ne_of_gt D.aq_pos)
+  have hb1 : 0 < D.bq.natAbs := Int.natAbs_pos.mpr (ne_of_lt D.bq_neg)
+  have hprod_ge1 : 1 ≤ D.aq.natAbs * D.bq.natAbs :=
+    Nat.succ_le_of_lt (Nat.mul_pos ha1 hb1)
+  have hprod_ne1 : D.aq.natAbs * D.bq.natAbs ≠ 1 := by
+    intro h
+    have haq1 : D.aq.natAbs = 1 := Nat.eq_one_of_mul_eq_one_right h
+    have hbq1 : D.bq.natAbs = 1 := Nat.eq_one_of_mul_eq_one_left h
+    have haq : D.aq = 1 := by
+      rcases Int.natAbs_eq D.aq with h' | h'
+      · simpa [haq1] using h'
+      · rw [haq1] at h'
+        linarith [D.aq_pos]
+    have hbq : D.bq = -1 := by
+      rcases Int.natAbs_eq D.bq with h' | h'
+      · rw [hbq1] at h'
+        linarith [D.bq_neg]
+      · rw [hbq1] at h'
+        simpa using h'
+    have hs : D.sq = 0 := by
+      linarith [D.divided_sum]
+    exact D.sq_ne_zero (by rw [hs]; rfl)
+  have hprod2 : 2 ≤ D.aq.natAbs * D.bq.natAbs := by omega
+  exact two_le_rad_of_two_le hprod2
+
 public lemma absorption_R (D : HOffData) {E : ℝ} (hE : 0 < E)
     (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
-    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
-    (h2 : 2 ≤ (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ))
-    (hle : (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ (D.R : ℝ)) :
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ)) :
     ∃ C : ℝ, 0 < C ∧
       E / (logStar 2 (D.H : ℝ) + 1) ≤ Real.exp (C * F (D.R : ℝ)) := by
+  have h2 : 2 ≤ (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) := by
+    exact_mod_cast D.two_le_rad_aq_mul_bq
   obtain ⟨κ, hκ, h⟩ := D.absorption hE hT heH
+  have hle : (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ (D.R : ℝ) := by
+    exact_mod_cast D.rad_le_R
   have hF : F (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ C1 * F (D.R : ℝ) :=
     D.F_rad_le_R h2 hle
   refine ⟨κ * C1, mul_pos hκ C1_pos, ?_⟩
@@ -644,8 +673,6 @@ public lemma hoff_final_of_small (D : HOffData) {E η : ℝ}
     (hEpos : 0 < E)
     (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
     (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
-    (h2 : 2 ≤ (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ))
-    (hle : (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ (D.R : ℝ))
     (hη : 1 / 2 < η)
     (hL : 0 < Real.log (D.H : ℝ))
     (hE : (Real.log (D.H : ℝ)) ^ η ≤ E)
@@ -653,7 +680,7 @@ public lemma hoff_final_of_small (D : HOffData) {E η : ℝ}
     (hS : logStar 2 (D.H : ℝ) + 1 ≤ (Real.log (D.H : ℝ)) ^ (1 - η)) :
     ∃ C : ℝ, 0 < C ∧
       Real.log (D.H : ℝ) ≤ Real.exp (C * F (D.R : ℝ)) := by
-  obtain ⟨C, hC, hAbs⟩ := D.absorption_R hEpos hT heH h2 hle
+  obtain ⟨C, hC, hAbs⟩ := D.absorption_R hEpos hT heH
   refine ⟨C / (2 * η - 1), div_pos hC (by linarith), ?_⟩
   exact D.hoff_logH_bound hL hη hE hSpos hS hAbs
 

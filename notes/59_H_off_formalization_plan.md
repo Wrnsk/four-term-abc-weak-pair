@@ -39,13 +39,16 @@ log(c'/|z'|)/log₂*c' ≤ exp(κ F(R_bc)),  R_bc=rad(a'b').
 
 Then:
 ```
-R_bc ≤ rad(ab) ≤ R,
+R_bc = rad(aq*bq)   (the two large divided terms),
 |s| ≤ T(H),  d ≤ |s|,
 ```
 and the absorption argument gives
 ```
 log H ≤ exp(C₀ F(R_bc)).
 ```
+Do **not** replace `R_bc` by the tuple radical here: the linear
+divisibility `rad(aq*bq)≤R` is false in general.  Only H1_2 gives the
+quadratic comparison `R_bc≤C R²`, used in Step 3 below.
 
 ## Final Step 3: H1_2 and F comparison
 
