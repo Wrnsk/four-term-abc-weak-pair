@@ -631,6 +631,15 @@ public lemma logH_bound_of_ratio
   rw [hinv] at htake
   rwa [hleft, hright] at htake
 
+public lemma hoff_logH_bound (D : HOffData) {E C η : ℝ}
+    (hL : 0 < Real.log (D.H : ℝ)) (hη : 1 / 2 < η)
+    (hE : (Real.log (D.H : ℝ)) ^ η ≤ E)
+    (hSpos : 0 < logStar 2 (D.H : ℝ) + 1)
+    (hS : logStar 2 (D.H : ℝ) + 1 ≤ (Real.log (D.H : ℝ)) ^ (1 - η))
+    (hAbs : E / (logStar 2 (D.H : ℝ) + 1) ≤ Real.exp (C * F (D.R : ℝ))) :
+    Real.log (D.H : ℝ) ≤ Real.exp ((C / (2 * η - 1)) * F (D.R : ℝ)) :=
+  logH_bound_of_ratio hL hη hE hSpos hS hAbs
+
 end HOffData
 
 end FourTermABC
