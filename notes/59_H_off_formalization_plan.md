@@ -88,5 +88,20 @@ Done: `aq*d=H`, `c'≥H/d`, `sq*d=|s|`, `z'=sq` from
 `|s|<|a|` and `|s|≤|b|`, and the upper bound `c'≤2H/d` from
 `|b|≤2H`.  The combinatorial size bounds are complete.
 
-Still missing: the analytic `logStar c'≤logStar H+o(1)`, PSM on
-`(aq,bq,sq)`, `R_bc≤R`, and the F-comparison. 
+Done: `logStar c'≤logStar H+1` and the real ratio bound
+`exp(E)≤c'/z'` from `|s|≤H/exp(E)`.
+
+Still missing: PSM on `(aq,bq,sq)`, `R_bc≤R`, and the F-comparison.
+
+### PSM sign/ordering layer
+
+The PSM triple is not `(aq,bq,sq)` directly: the two large terms
+`aq,bq` have opposite signs, and the small term satisfies
+`aq+bq+sq=0`.  After choosing signs, the positive triple is
+
+```
+(|aq| or |bq|) = (the other large term) + |sq|,
+```
+
+i.e. the largest term is the sum of the other two.  This needs a
+dedicated sign/ordering lemma before `theorem_2_2` can be applied. 
