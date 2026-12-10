@@ -400,6 +400,40 @@ public lemma psm_coprime_BC (D : HOffData) :
   unfold psmB psmC
   exact coprime_min_max h
 
+public lemma psmB_mul_psmC (D : HOffData) :
+    D.psmB * D.psmC = D.aq.natAbs * D.bq.natAbs := by
+  unfold psmB psmC
+  by_cases h : D.aq.natAbs ≤ D.bq.natAbs
+  · rw [Nat.min_eq_left h, Nat.max_eq_right h]
+  · have h' : D.bq.natAbs ≤ D.aq.natAbs := le_of_not_ge h
+    rw [Nat.min_eq_right h', Nat.max_eq_left h']
+    exact Nat.mul_comm _ _
+
+public lemma psmC_eq_c' (D : HOffData) : D.psmC = D.c' := by
+  have h : D.sq.natAbs ≤ D.psmC := by
+    unfold psmC
+    exact le_trans (le_of_lt D.sq_lt_aq) (Nat.le_max_left _ _)
+  unfold c' psmC
+  exact (Nat.max_eq_left h).symm
+
+public lemma psmA_eq_z' (D : HOffData) : D.psmA = D.z' := by
+  rw [D.z'_eq]
+  rfl
+
+public lemma psm_bound (D : HOffData) :
+    ∃ κ : ℝ, 0 < κ ∧
+      Real.log ((D.psmC : ℝ) / (D.psmA : ℝ)) /
+          logStar 2 (D.psmC : ℝ) ≤
+        Real.exp
+          (κ * (logStar 3 ((rad ((D.psmB * D.psmC : ℕ) : ℤ)) : ℝ) /
+                logStar 2 ((rad ((D.psmB * D.psmC : ℕ) : ℤ)) : ℝ)) *
+           Real.log ((rad ((D.psmB * D.psmC : ℕ) : ℤ)) : ℝ)) := by
+  obtain ⟨κ, hκ, h⟩ := theorem_2_2
+  exact ⟨κ, hκ, h D.psmA D.psmB D.psmC
+    D.psmA_pos D.psmB_pos D.psmC_pos
+    D.psm_coprime_AB D.psm_coprime_AC D.psm_coprime_BC
+    D.psm_sum⟩
+
 public lemma H_div_s_le_c'_div_z' (D : HOffData) :
     D.H / D.s.natAbs ≤ D.c' / D.z' := by
   have hratio : D.H / D.s.natAbs =
