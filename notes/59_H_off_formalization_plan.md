@@ -85,5 +85,8 @@ inequalities.
 Next: add `H` and `|a|=H`, then prove `c'≥H/d` and `z'=|sq|`.
 
 Done: `aq*d=H`, `c'≥H/d`, `sq*d=|s|`, `z'=sq` from
-`|s|<|a|` and `|s|≤|b|`.  Still missing: upper bound `c'≤2H/d`
-(needs `|b|≤2H`) and the analytic `logStar c'≤logStar H+o(1)`. 
+`|s|<|a|` and `|s|≤|b|`, and the upper bound `c'≤2H/d` from
+`|b|≤2H`.  The combinatorial size bounds are complete.
+
+Still missing: the analytic `logStar c'≤logStar H+o(1)`, PSM on
+`(aq,bq,sq)`, `R_bc≤R`, and the F-comparison. 
