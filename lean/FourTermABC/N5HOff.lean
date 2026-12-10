@@ -34,6 +34,7 @@ public structure HOffData where
   hs_lt_a : s.natAbs < a.natAbs
   hs_le_b : s.natAbs ≤ b.natAbs
   hb_le : b.natAbs ≤ 2 * H
+  hs_ne : s ≠ 0
 
 namespace HOffData
 
@@ -171,6 +172,17 @@ public lemma c'_le (D : HOffData) : D.c' ≤ 2 * D.H / D.d := by
 
 public lemma c'_le_twoH (D : HOffData) : D.c' ≤ 2 * D.H :=
   le_trans D.c'_le (Nat.div_le_self _ _)
+
+public lemma sq_ne_zero (D : HOffData) : D.sq.natAbs ≠ 0 := by
+  intro h
+  have hz : D.sq = 0 := Int.natAbs_eq_zero.mp h
+  apply D.hs_ne
+  rw [D.hs, hz]
+  simp
+
+public lemma z'_pos (D : HOffData) : 0 < D.z' := by
+  rw [D.z'_eq]
+  exact Nat.pos_of_ne_zero D.sq_ne_zero
 
 end HOffData
 
