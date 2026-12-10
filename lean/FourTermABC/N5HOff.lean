@@ -89,7 +89,7 @@ public def ofTuple (x₀ x₁ x₂ x₃ x₄ : ℤ) (H R : ℕ)
     (hx₀pos : 0 < x₀) (hx₀H : x₀.natAbs = H) (hHpos : 0 < H)
     (hs_ne : x₃ + x₄ ≠ 0)
     (hs_lt : (x₃ + x₄).natAbs < H)
-    (hs_le_b : (x₃ + x₄).natAbs ≤ (x₁ + x₂).natAbs) : HOffData :=
+    (h2s : 2 * (x₃ + x₄).natAbs ≤ H) : HOffData :=
   have hb_neg : x₁ + x₂ < 0 := by
     have hlt : (x₃ + x₄).natAbs < x₀.natAbs := by
       rw [hx₀H]
@@ -100,6 +100,30 @@ public def ofTuple (x₀ x₁ x₂ x₃ x₄ : ℤ) (H R : ℕ)
       rwa [Int.natCast_natAbs, Int.natCast_natAbs, abs_of_pos hx₀pos] at h2
     have hs_gt : -x₀ < x₃ + x₄ := (abs_lt.mp hs_abs).1
     linarith
+  have hs_le_b : (x₃ + x₄).natAbs ≤ (x₁ + x₂).natAbs := by
+    let s : ℤ := x₃ + x₄
+    have ha_abs : (x₀.natAbs : ℤ) = x₀ := by
+      rw [Int.natCast_natAbs, abs_of_pos hx₀pos]
+    have h2Z : 2 * (s.natAbs : ℤ) ≤ x₀ := by
+      have h : 2 * (s.natAbs : ℤ) ≤ (H : ℤ) := by exact_mod_cast h2s
+      rwa [← hx₀H, ha_abs] at h
+    have h2abs : 2 * |s| ≤ x₀ := by
+      rwa [Int.natCast_natAbs] at h2Z
+    have hs_abs_lt : |s| < x₀ := by
+      nlinarith [h2abs, abs_nonneg s, hx₀pos]
+    have hsum_pos : 0 < x₀ + s := by
+      have h := (abs_lt.mp hs_abs_lt).1
+      linarith
+    have hmain : |s| ≤ x₀ + s := by
+      nlinarith [h2abs, neg_abs_le s]
+    have hb_eq : x₁ + x₂ = -(x₀ + s) := by
+      dsimp [s]
+      linarith
+    have hInt : (s.natAbs : ℤ) ≤ ((x₁ + x₂).natAbs : ℤ) := by
+      rw [Int.natCast_natAbs, Int.natCast_natAbs, hb_eq, abs_neg,
+        abs_of_pos hsum_pos]
+      exact hmain
+    exact_mod_cast hInt
   have hb_le : (x₁ + x₂).natAbs ≤ 2 * H := by
     have hb_eq : x₁ + x₂ = -(x₀ + (x₃ + x₄)) := by linarith
     calc

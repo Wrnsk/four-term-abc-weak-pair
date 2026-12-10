@@ -55,8 +55,8 @@ through Step 3, **conditional on** the linear input
 
 Caveats: `HOffData.ofTerms` constructs the gcd and the divided triple
 from `a,b,s`; `HOffData.ofTuple` labels a five-term tuple as
-`a=x₀`, `b=x₁+x₂`, `s=x₃+x₄`.  It derives `b<0` and `|b|≤2H`; the
-remaining size inputs are `|s|<H` and `|s|≤|b|`.  Two radical interfaces are available: the linear
+`a=x₀`, `b=x₁+x₂`, `s=x₃+x₄`.  It derives `b<0`, `|b|≤2H`, and
+`|s|≤|b|`; the remaining size inputs are `|s|<H` and `2|s|≤H`.  Two radical interfaces are available: the linear
 `rad(aq*bq)∣R` (via `absorption_R`) and the H1_2-type
 `rad(aq*bq)≤C R²` (via `absorption_R_quadratic` and
 `hoff_final_alphaD_quadratic`, using
