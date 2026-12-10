@@ -71,3 +71,15 @@ New file `N5HOff.lean`:
 This is a multi-session module; the first target is the combinatorial
 `HOffData` and `a'+b'+s'=0`, pairwise coprimality, and the `c',z'`
 inequalities.
+
+## Lean progress
+
+`N5HOff.lean` now has:
+
+- `HOffData` with `d = Int.gcd a s`;
+- `divided_sum : aq+bq+sq=0`;
+- `dvd_a/b/s`;
+- `isCoprime_aq_sq` via `isCoprime_div_gcd_div_gcd_of_gcd_ne_zero`;
+- `bq = -(aq+sq)`, hence `isCoprime_aq_bq`, `isCoprime_bq_sq`.
+
+Next: add `H` and `|a|=H`, then prove `c'≥H/d` and `z'=|sq|`. 
