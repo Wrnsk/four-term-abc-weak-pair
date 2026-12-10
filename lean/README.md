@@ -303,9 +303,10 @@ for what closing the last axiom (Theorem 2.2) would require.
       (`W_of_small_pair_of_monotone`).
 - [x] Derivative `WexpDeriv` and `hasDerivAt_Wscale`:
       `FourTermABC/N5WDeriv.lean`.
-- [ ] Scalar bound `u * WexpDeriv τ u < 1` for large `u`
-      (remaining `(W)` analytic input).
-- [ ] Eventual monotonicity `MonotoneOn (Wscale τ) (Ici C)`.
+- [x] Scalar bound `u * WexpDeriv τ u < 1` for large `u`:
+      `FourTermABC/N5WScalar.lean`.
+- [x] Eventual monotonicity `MonotoneOn (Wscale τ) (Ici C)`:
+      `FourTermABC/N5WScalar.lean`.
 - [x] Correct weak-pair return `d ≤ T(H)`:
       `FourTermABC/ConditionalN5T.lean` (`conditional_n5_log_T`).
 - [x] Divided-triple assembly with H1_2 and `Wscale` monotonicity:

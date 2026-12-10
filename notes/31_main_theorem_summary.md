@@ -103,8 +103,10 @@ on Theorem 2.2 and on the pair condition.
   (note 32).  For `n≥6`, note 33 shows that `z=0` with no
   other nonzero small pair **descends to a subproblem** of the open
   no-small-pair core (one-way).
-- The Lean interfaces also take `(W)`, `H ≤ c*d`, and
-  `d ≤ H^{1-η}` as explicit hypotheses.
+- The legacy `ConditionalN5` interfaces take `(W)`, `H ≤ c*d`, and
+  `d ≤ H^{1-η}` as explicit hypotheses.  The current `N5HOff` route
+  instead takes smallness, the `D` budget, and the `logStar` growth
+  bound; `H ≤ c*d`, `d ≤ H^{1-η}` are not used there.
 
 ## 5. The remaining walls
 
@@ -112,7 +114,9 @@ For the **nonzero** small-pair regime, the combinatorial part for
 `n ≥ 5` is complete (note 29): every case reduces to the same triple
 and the same **quadratic** estimate `R_bc^+ ≤ C R²`.  The linear H1 is
 **false** (note 42); the quadratic H1_2 is **open** and sufficient
-(note 39).  The radical route survives in quadratic form.
+(note 39).  The radical route survives in quadratic form; more
+generally any fixed polynomial bound `R_bc≤C R^A` suffices (note 62),
+so the exponent `2` is not essential.
 
 The `z=0` case for `n=5` is **not** closed: linear H1_0 is **false**
 (note 42), and quadratic H1_0_2 is open; the case remains open
@@ -142,7 +146,9 @@ The formalized part covers `n = 4`, the abstract triple transfer, the
 comparison `F(C R²)≤C₂(C)F(R)` is formalized in
 `QuadraticComparison.lean` with a crude explicit constant, and
 `ConditionalN5Quadratic.lean` wraps it as
-`conditional_n5_log_quadratic` for `R'=C R²`.
+`conditional_n5_log_quadratic` for `R'=C R²`.  The five-term
+wrappers `conditional_n5_h_on_pair_tuple` and
+`conditional_n5_zero_pair` are also formalized.
 
 The H-off chain is formalized in `N5HOff.lean`: divided triple,
 pairwise coprimality, PSM triple, direct application of Theorem 2.2,
