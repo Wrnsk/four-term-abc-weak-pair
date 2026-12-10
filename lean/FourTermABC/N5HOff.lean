@@ -87,11 +87,29 @@ public def ofTerms (a b s : ℤ) (H R : ℕ)
 public def ofTuple (x₀ x₁ x₂ x₃ x₄ : ℤ) (H R : ℕ)
     (hsum : x₀ + x₁ + x₂ + x₃ + x₄ = 0)
     (hx₀pos : 0 < x₀) (hx₀H : x₀.natAbs = H) (hHpos : 0 < H)
-    (hb_neg : x₁ + x₂ < 0)
     (hs_ne : x₃ + x₄ ≠ 0)
     (hs_lt : (x₃ + x₄).natAbs < H)
-    (hs_le_b : (x₃ + x₄).natAbs ≤ (x₁ + x₂).natAbs)
-    (hb_le : (x₁ + x₂).natAbs ≤ 2 * H) : HOffData :=
+    (hs_le_b : (x₃ + x₄).natAbs ≤ (x₁ + x₂).natAbs) : HOffData :=
+  have hb_neg : x₁ + x₂ < 0 := by
+    have hlt : (x₃ + x₄).natAbs < x₀.natAbs := by
+      rw [hx₀H]
+      exact hs_lt
+    have hs_abs : |x₃ + x₄| < x₀ := by
+      have h2 : ((x₃ + x₄).natAbs : ℤ) < (x₀.natAbs : ℤ) := by
+        exact_mod_cast hlt
+      rwa [Int.natCast_natAbs, Int.natCast_natAbs, abs_of_pos hx₀pos] at h2
+    have hs_gt : -x₀ < x₃ + x₄ := (abs_lt.mp hs_abs).1
+    linarith
+  have hb_le : (x₁ + x₂).natAbs ≤ 2 * H := by
+    have hb_eq : x₁ + x₂ = -(x₀ + (x₃ + x₄)) := by linarith
+    calc
+      (x₁ + x₂).natAbs = (x₀ + (x₃ + x₄)).natAbs := by
+        rw [hb_eq, Int.natAbs_neg]
+      _ ≤ x₀.natAbs + (x₃ + x₄).natAbs := Int.natAbs_add_le _ _
+      _ ≤ H + H := by
+        rw [hx₀H]
+        exact Nat.add_le_add_left (le_of_lt hs_lt) H
+      _ = 2 * H := by ring
   ofTerms x₀ (x₁ + x₂) (x₃ + x₄) H R hx₀pos hb_neg hx₀H hHpos
     (by rw [hx₀H]; exact hs_lt) hs_le_b hb_le hs_ne (by linarith)
 
