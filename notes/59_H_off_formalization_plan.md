@@ -82,4 +82,8 @@ inequalities.
 - `isCoprime_aq_sq` via `isCoprime_div_gcd_div_gcd_of_gcd_ne_zero`;
 - `bq = -(aq+sq)`, hence `isCoprime_aq_bq`, `isCoprime_bq_sq`.
 
-Next: add `H` and `|a|=H`, then prove `c'≥H/d` and `z'=|sq|`. 
+Next: add `H` and `|a|=H`, then prove `c'≥H/d` and `z'=|sq|`.
+
+Done: `aq*d=H`, `c'≥H/d`, `sq*d=|s|`, `z'=sq` from
+`|s|<|a|` and `|s|≤|b|`.  Still missing: upper bound `c'≤2H/d`
+(needs `|b|≤2H`) and the analytic `logStar c'≤logStar H+o(1)`. 
