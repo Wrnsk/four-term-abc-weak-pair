@@ -7,6 +7,9 @@ for `n = 4` and `n ≥ 5`.
 the conditional `n=5` reduction, the `(W)` lemma, the H1_2 wall, the
 Lean formalization scope, and open problems.
 
+**Formalization note:** `paper/formalization_note.pdf` — what the Lean
+development proves, what remains an input, and how to reproduce it.
+
 **Release:** `v1.0.0`; see [`RELEASE.md`](RELEASE.md) for the frozen
 artifact, reproduction commands, and exact scope.
 
