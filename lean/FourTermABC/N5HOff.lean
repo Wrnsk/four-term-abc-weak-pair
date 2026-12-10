@@ -640,6 +640,23 @@ public lemma hoff_logH_bound (D : HOffData) {E C η : ℝ}
     Real.log (D.H : ℝ) ≤ Real.exp ((C / (2 * η - 1)) * F (D.R : ℝ)) :=
   logH_bound_of_ratio hL hη hE hSpos hS hAbs
 
+public lemma hoff_final_of_small (D : HOffData) {E η : ℝ}
+    (hEpos : 0 < E)
+    (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (h2 : 2 ≤ (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ))
+    (hle : (rad (((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) ≤ (D.R : ℝ))
+    (hη : 1 / 2 < η)
+    (hL : 0 < Real.log (D.H : ℝ))
+    (hE : (Real.log (D.H : ℝ)) ^ η ≤ E)
+    (hSpos : 0 < logStar 2 (D.H : ℝ) + 1)
+    (hS : logStar 2 (D.H : ℝ) + 1 ≤ (Real.log (D.H : ℝ)) ^ (1 - η)) :
+    ∃ C : ℝ, 0 < C ∧
+      Real.log (D.H : ℝ) ≤ Real.exp (C * F (D.R : ℝ)) := by
+  obtain ⟨C, hC, hAbs⟩ := D.absorption_R hEpos hT heH h2 hle
+  refine ⟨C / (2 * η - 1), div_pos hC (by linarith), ?_⟩
+  exact D.hoff_logH_bound hL hη hE hSpos hS hAbs
+
 end HOffData
 
 end FourTermABC
