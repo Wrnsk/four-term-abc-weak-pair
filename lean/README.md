@@ -126,10 +126,20 @@ builds are fast.
   `exists_abc_rad_dvd_coprime`, the last also with
   `c = max (max |Z| |X|) |Y|`).  The remaining analytic inputs are
   listed in `notes/22_lean_n5_plan.md` (Stage 5b).
+- `FourTermABC/N5HOff.lean` — the H-off divided-triple reduction:
+  `HOffData`, `ofTerms` (constructs `d=gcd(a,s)` and the divided
+  triple), `ofTuple` (labels `a=x₀`, `b=x₁+x₂`, `s=x₃+x₄` and derives
+  `b<0`, `|b|≤2H`, `|s|≤|b|`), pairwise coprimality, the PSM triple
+  `(psmA,psmB,psmC)`, direct application of `theorem_2_2`
+  (`psm_bound'`), absorption and power-form absorption
+  (`absorption_R`, `hoff_final_alphaD`), and the H1_2-type quadratic
+  interface (`absorption_R_quadratic`, `hoff_final_alphaD_quadratic`).
+  It does **not** prove H1_2, the smallness input, or the `D`/`logStar`
+  thresholds.
 
 ## Status
 
-The project compiles: `lake build` succeeds (6735 jobs) with Lean
+The project compiles: `lake build` succeeds (6743 jobs) with Lean
 4.37.0-rc1 and the Mathlib revision pinned in `lake-manifest.json`.
 
 The reduction, the `R' | R` interface, `log_k^*`, the Theorem 2.2 axiom,
