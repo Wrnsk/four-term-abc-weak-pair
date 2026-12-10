@@ -434,6 +434,19 @@ public lemma psm_bound (D : HOffData) :
     D.psm_coprime_AB D.psm_coprime_AC D.psm_coprime_BC
     D.psm_sum⟩
 
+public lemma psm_bound' (D : HOffData) :
+    ∃ κ : ℝ, 0 < κ ∧
+      Real.log ((D.c' : ℝ) / (D.z' : ℝ)) /
+          logStar 2 (D.c' : ℝ) ≤
+        Real.exp
+          (κ * (logStar 3 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ) /
+                logStar 2 ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) *
+           Real.log ((rad ((D.aq.natAbs * D.bq.natAbs : ℕ) : ℤ)) : ℝ)) := by
+  obtain ⟨κ, hκ, h⟩ := D.psm_bound
+  rw [D.psmB_mul_psmC] at h
+  exact ⟨κ, hκ, by
+    simpa [D.psmC_eq_c', D.psmA_eq_z'] using h⟩
+
 public lemma H_div_s_le_c'_div_z' (D : HOffData) :
     D.H / D.s.natAbs ≤ D.c' / D.z' := by
   have hratio : D.H / D.s.natAbs =
