@@ -26,6 +26,7 @@ public structure HOffData where
   hb : b = bq * (d : ℤ)
   hs : s = sq * (d : ℤ)
   hsum : a + b + s = 0
+  hgcd : d = Int.gcd a s
 
 namespace HOffData
 
