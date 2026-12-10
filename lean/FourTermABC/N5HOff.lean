@@ -722,6 +722,59 @@ public lemma hoff_final_of_power (D : HOffData) {E δ : ℝ}
   exact ⟨C / δ, div_pos hC hδ,
     logH_bound_of_power hL hδ hEdiv hAbs⟩
 
+public lemma hoff_final_of_lower_power (D : HOffData) {E η : ℝ}
+    (hT : (D.s.natAbs : ℝ) ≤ (D.H : ℝ) / Real.exp E)
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hL : 0 < Real.log (D.H : ℝ))
+    (hη : 0 < η)
+    (hElower : (Real.log (D.H : ℝ)) ^ η ≤ E)
+    (hSle : logStar 2 (D.H : ℝ) + 1 ≤
+      (Real.log (D.H : ℝ)) ^ (η / 2)) :
+    ∃ C : ℝ, 0 < C ∧
+      Real.log (D.H : ℝ) ≤ Real.exp (C * F (D.R : ℝ)) := by
+  let L := Real.log (D.H : ℝ)
+  let S := logStar 2 (D.H : ℝ)
+  have hLη : 0 < L ^ η := Real.rpow_pos_of_pos hL _
+  have hLhalf : 0 < L ^ (η / 2) := Real.rpow_pos_of_pos hL _
+  have hSpos : 0 < S + 1 := by
+    have := logStar_pos 2 (D.H : ℝ)
+    linarith
+  have hEpos : 0 < E := lt_of_lt_of_le hLη hElower
+  have hstep1 : L ^ (η / 2) ≤ L ^ η / (S + 1) := by
+    have hEq : L ^ (η / 2) = L ^ η / L ^ (η / 2) := by
+      rw [← Real.rpow_sub hL]
+      congr 1
+      ring
+    rw [hEq, div_le_div_iff₀ hLhalf hSpos]
+    exact mul_le_mul_of_nonneg_left hSle (le_of_lt hLη)
+  have hstep2 : L ^ η / (S + 1) ≤ E / (S + 1) :=
+    div_le_div_of_nonneg_right hElower (le_of_lt hSpos)
+  have hEdiv : L ^ (η / 2) ≤ E / (S + 1) := le_trans hstep1 hstep2
+  exact D.hoff_final_of_power (δ := η / 2) hEpos hT heH hL (by linarith) hEdiv
+
+public lemma hoff_final_alphaD (D : HOffData) {τ α η : ℝ} {Df : ℝ → ℝ}
+    (hT : (D.s.natAbs : ℝ) ≤
+      (D.H : ℝ) / Real.exp (EalphaD τ α Df (D.H : ℝ)))
+    (heH : Real.exp (Real.exp 1) ≤ (D.H : ℝ))
+    (hL : 0 < Real.log (D.H : ℝ))
+    (hη : 0 < η) (hα : 0 ≤ α)
+    (hS1 : 1 ≤ Real.log (Real.log (D.H : ℝ)))
+    (hDpos : 0 < Df (D.H : ℝ))
+    (hDle : Df (D.H : ℝ) ≤
+      (Real.log (D.H : ℝ)) ^ (τ - η))
+    (hSle : logStar 2 (D.H : ℝ) + 1 ≤
+      (Real.log (D.H : ℝ)) ^ (η / 2)) :
+    ∃ C : ℝ, 0 < C ∧
+      Real.log (D.H : ℝ) ≤ Real.exp (C * F (D.R : ℝ)) := by
+  have hElower : (Real.log (D.H : ℝ)) ^ η ≤
+      EalphaD τ α Df (D.H : ℝ) := by
+    simpa [EalphaD, mul_assoc] using
+      rpow_eta_le_EalphaD (τ := τ) (α := α) (η := η)
+        (L := Real.log (D.H : ℝ)) (S := Real.log (Real.log (D.H : ℝ)))
+        (D := Df (D.H : ℝ))
+        hL hη hα hS1 hDpos hDle
+  exact D.hoff_final_of_lower_power hT heH hL hη hElower hSle
+
 end HOffData
 
 end FourTermABC
