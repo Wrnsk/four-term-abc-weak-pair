@@ -571,14 +571,15 @@ The constant is quantified before $R$, $R'$, and the tuple, so the
 formal statement is uniform.  The five-term sum and max hypotheses are
 not used in the proof, so the Lean statement is effectively a
 divided-triple theorem.  Separately, \texttt{N5HOff.lean} formalizes
-the $H$-off reduction from an abstract divided-triple interface:
-pairwise coprimality, $z'=|s|/d$, $H/d\le c'\le2H/d$, the
-Pasten--Sep\'ulveda triple, Theorem~2.2, and absorption, concluding
-$\log H\le\exp(C\FF(R))$.  Constructing this interface from the
-concrete tuple and the smallness/$(\alpha,D)$ thresholds remain
-inputs; $R$ is abstract with $\rad(aq\cdot bq)\mid R$.  Thus the
-$H$-off logic is formalized, but this is not yet a fully concrete
-five-term theorem.  The $H$-on-pair
+the $H$-off divided triple through Step~3, conditional on
+$\rad(aq\cdot bq)\le R$: pairwise coprimality, $z'=|s|/d$,
+$H/d\le c'\le2H/d$, the Pasten--Sep\'ulveda triple, Theorem~2.2,
+absorption, and the conclusion $\log H\le\exp(C\FF(R))$.  This linear
+input is stronger than H1\_2; the quadratic comparison is not in this
+file.  The interface construction, the smallness/$(\alpha,D)$
+thresholds, and $\eta>1/2$ in the $\eta$-absorption remain inputs.
+Thus the $H$-off logic is formalized, but this is not yet a fully
+concrete five-term theorem.  The $H$-on-pair
 orientation is the five-term wrapper
 \texttt{conditional\_n5\_h\_on\_pair\_tuple} (with reduced core
 \texttt{conditional\_n5\_h\_on\_pair}); its constant is uniform in the

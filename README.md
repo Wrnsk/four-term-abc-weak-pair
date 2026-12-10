@@ -41,23 +41,26 @@ only unproved axiom is `theorem_2_2`.  Main declarations:
 - `conditional_n5_final_alpha_D` — final α,D divided-pair core under
   `WDSlow` (differentiable `D`, `D≥1`, slow variation, size budget).
 
-H-off reduction: `N5HOff.lean` now formalizes the paper's divided
-triple end-to-end, not just a two-variable core:
+H-off reduction: `N5HOff.lean` formalizes the paper's divided triple
+through Step 3, **conditional on** the linear input
+`rad(aq*bq)≤R`:
 
 - `HOffData`, `divided_sum`, pairwise coprimality of `(aq,bq,sq)`;
 - `z'=|sq|`, `c'_ge`, `c'_le`, `c'_le_twoH`;
 - `max_abs_eq_min_add`, the PSM triple `(psmA,psmB,psmC)`;
 - direct application of `theorem_2_2` (`psm_bound'`), absorption
   (`absorption`, `absorption_R`), the eta-absorption lemma
-  (`logH_bound_of_ratio`), and the end-to-end wrapper
+  (`logH_bound_of_ratio`), and the wrapper
   `hoff_final_of_small : logH≤exp(C F(R))`.
 
-Lean scope is documented honestly: `HOffData` is still an abstract
-interface (its construction from the concrete five-term tuple and the
-smallness/EalphaD thresholds are hypotheses, and `R` is an abstract
-radical with `rad(aq*bq)∣R`); the H-on constant is uniform but the
-wrapper is reduced, the z=0 wrapper is reduced, and the final α,D
-theorem remains a divided-pair core.
+Caveats: `HOffData` is an abstract interface, not constructed from the
+concrete tuple; `R` is abstract with `rad(aq*bq)∣R`, which is stronger
+than H1_2 (the paper's quadratic `R'≤C R²` comparison is not in this
+file); and `logH_bound_of_ratio` requires `η>1/2`, so instantiating
+`E` with `EalphaD` needs `τ>1/2` unless a stronger lower bound on `E`
+is supplied.  The H-on constant is uniform but the wrapper is reduced,
+the z=0 wrapper is reduced, and the final α,D theorem remains a
+divided-pair core.
 
 Open: H1_2 and H1_0_2 (both URC-type, likely false).
 
