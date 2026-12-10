@@ -285,6 +285,22 @@ public lemma logStar_two_c'_le_add_one
     logStar 2 (D.c' : ℝ) ≤ logStar 2 (D.H : ℝ) + 1 :=
   le_trans D.logStar_two_c'_le (D.logStar_two_twoH_le heH)
 
+public lemma H_div_s_le_c'_div_z' (D : HOffData) :
+    D.H / D.s.natAbs ≤ D.c' / D.z' := by
+  have hratio : D.H / D.s.natAbs =
+      D.aq.natAbs / D.sq.natAbs := by
+    rw [← D.aq_mul_d, ← D.sq_mul_d]
+    simpa [mul_comm] using Nat.mul_div_mul_left D.aq.natAbs D.sq.natAbs D.hd
+  have haq : D.aq.natAbs ≤ D.c' := by
+    rw [D.aq_eq]
+    exact D.c'_ge
+  have h1 : D.aq.natAbs / D.sq.natAbs ≤ D.c' / D.sq.natAbs :=
+    Nat.div_le_div_right haq
+  calc
+    D.H / D.s.natAbs = D.aq.natAbs / D.sq.natAbs := hratio
+    _ ≤ D.c' / D.sq.natAbs := h1
+    _ = D.c' / D.z' := by rw [D.z'_eq]
+
 end HOffData
 
 end FourTermABC
