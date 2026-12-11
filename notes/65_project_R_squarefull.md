@@ -94,5 +94,26 @@ known to us is abc itself: abc applied to `2^a+3^b=H` gives
 - The target `rad(2^a+3^b) >= H^{1-epsilon}` is a special abc case;
   Project R maps the squarefull part but does not approach a proof.
 
+## 6. What Zsigmondy gives (the algebraic ceiling)
+
+For `a=b=p` with `p>5` prime, put `H=2^p+3^p`.  A primitive prime
+divisor `q` of `2^p-(-3)^p` (Zsigmondy) satisfies
+`q = 1 mod 2p`, hence `q >= 2p+1`.  Since `q | H`,
+
+```
+rad(H) >= 2p+1.
+```
+
+But `H < 3^{p+1}`, so `p >= c log H`; this is only
+
+```
+rad(H) >= c' log H,
+```
+
+not `H^delta`.  The same argument for `a=dm`, `b=dn` gives at best a
+bound logarithmic in `d`, and `d` is logarithmic in `H` for balanced
+exponents.  Thus the algebraic/Zsigmondy route has a hard ceiling far
+below `H^{1-epsilon}`.
+
 Recommendation: use Project R as a source of examples and families,
 not as evidence for a proof strategy.
