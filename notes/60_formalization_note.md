@@ -159,7 +159,7 @@ verified reduction with explicit interfaces.
   declarations depend only on standard Lean axioms
   (`propext`, `Classical.choice`, `Quot.sound`).
 - The paper source is `paper/main.tex`; the PDF is 9 pages.
-- The release tag is `v1.5.0`; see `RELEASE.md`.
+- The release tag is `v1.7.0`; see `RELEASE.md`.
 
 ## 6. Relation to the literature
 
@@ -185,5 +185,5 @@ of some degree, not specifically the quadratic one.
 
 1. H. Pasten, R. Sepulveda-Manso, *On the abc and the abcd
    conjectures*, arXiv:2406.05083; Bull. Braz. Math. Soc. 56 (2025).
-2. Project repository, `Wrnsk/four-term-abc-weak-pair`, tag `v1.5.0`.
+2. Project repository, `Wrnsk/four-term-abc-weak-pair`, tag `v1.7.0`.
 3. Lean 4 and Mathlib.

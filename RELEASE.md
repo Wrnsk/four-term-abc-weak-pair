@@ -1,4 +1,4 @@
-# Release v1.5.0 (cumulative, 2026-12-11)
+# Release v1.7.0 (cumulative, 2026-12-11)
 
 Frozen snapshot of the four-term abc weak-pair project.
 
@@ -18,6 +18,13 @@ Frozen snapshot of the four-term abc weak-pair project.
 
 This is **not** an unconditional proof of `n=5`, and it is **not** a
 proof of H1_2 or H1_0_2.  Both remain open (and may be false).
+
+Additional reports:
+
+- `paper/formalization_note.pdf` (3 pages): what the Lean development
+  proves and which inputs remain.
+- `paper/project_R_report.pdf` (3 pages): data on the squarefull part
+  of `2^a+3^b`; not a proof of `rad(2^a+3^b)>=H^{1-epsilon}`.
 
 ## Lean artifact
 

@@ -10,7 +10,11 @@ Lean formalization scope, and open problems.
 **Formalization note:** `paper/formalization_note.pdf` — what the Lean
 development proves, what remains an input, and how to reproduce it.
 
-**Release:** `v1.5.0`; see [`RELEASE.md`](RELEASE.md) for the frozen
+**Project R report:** `paper/project_R_report.pdf` — data on the
+squarefull part of `2^a+3^b`, records, scaling, and the Zsigmondy
+ceiling; not a proof of `rad(2^a+3^b)≥H^{1-ε}`.
+
+**Release:** `v1.7.0`; see [`RELEASE.md`](RELEASE.md) for the frozen
 artifact, reproduction commands, and exact scope.
 
 **Companion repository:** the URC_valid radical-ratio dossier is
