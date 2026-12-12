@@ -33,11 +33,15 @@ of abc.
 - The unconditional `n=4` result (PSM Theorem 1.6, with the `(α,D)`
   parameter extension) is unaffected.
 - The conditional `n=5` results remain conditional on `H1_2` and
-  `H1_0_2` **until** an abc proof is verified.
-- `H1_2` and `H1_0_2` are radical estimates that would follow from
-  abc; if abc is indeed proved, those inputs can be discharged and the
-  H-off chain becomes unconditional.  That is a later step, after
-  verification, not something to do on the basis of announcements.
+  `H1_0_2`; abc does not change that.
+- `H1_2` and `H1_0_2` are **upper** bounds on radicals
+  (`rad(ab) <= C R^2`), while abc is a **lower** bound on
+  `rad(abc)`.  A proof of abc would **not** settle them; see
+  `notes/52_method_map.md` and `notes/55_status_and_next_project.md`.
+  The conditional `n=5` theorem therefore does not become unconditional
+  just because abc is proved.
+- What abc **would** imply is the opposite-direction target
+  `rad(2^a+3^b) >= H^{1-epsilon}` (Project R), not H1_2.
 - `H1_poly`, Project R, and the negative results (H1_0_2 hunt,
   polynomial small-pair failure) are unaffected.
 
@@ -50,11 +54,14 @@ of abc.
 
 ## If abc is verified
 
-The natural follow-up is:
+`H1_2` and `H1_0_2` do **not** follow from abc: they are upper bounds
+on radicals, abc gives lower bounds.  If abc is verified, the natural
+consequences are:
 
-1. derive `H1_2` (and `H1_0_2`) from abc;
-2. remove those hypotheses from the conditional `n=5` theorem;
-3. update the Lean interfaces and the paper accordingly.
+1. the Project R target `rad(2^a+3^b) >= H^{1-epsilon}`;
+2. possibly a different route to `n=5`, but not the H1_2-based one;
+3. no automatic removal of H1_2/H1_0_2 from the current conditional
+   theorem.
 
 Until then, the honest status is: **conditional results, unverified
 external claims, project frozen.**
