@@ -5,7 +5,8 @@ lean/.lake/
 computations/__pycache__/
 *.pyc
 
-# Source PDFs and the derived text extraction: kept locally, not tracked
+# Source PDFs and derived text: ignored; the three paper PDFs are
+# explicitly force-added and tracked.
 *.pdf
 psm.txt
 

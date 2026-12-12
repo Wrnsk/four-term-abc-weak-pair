@@ -1,6 +1,6 @@
 # Paper draft
 
-This directory contains a LaTeX skeleton for the project.
+This directory contains the LaTeX sources and PDFs for the project.
 
 - `main.tex` — title, abstract, main theorems, the `(W)` lemma,
   the H1_2 wall, formalization status, and open problems.

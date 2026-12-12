@@ -30,8 +30,8 @@ Nothing in the repository is retracted.  The project was a study of
 weakened pair hypotheses and conditional `n`-term bounds, not a proof
 of abc.
 
-- The unconditional `n=4` result (PSM Theorem 1.6, with the `(α,D)`
-  parameter extension) is unaffected.
+- PSM's unconditional `n=4` bound (Theorem 1.6, with the `(α,D)`
+  parameter extension; not a new proof) is unaffected.
 - The conditional `n=5` results remain conditional on `H1_2` and
   `H1_0_2`; abc does not change that.
 - `H1_2` and `H1_0_2` are **upper** bounds on radicals
@@ -47,7 +47,7 @@ of abc.
 
 ## Repository status
 
-- Frozen at tag `v1.7.0` (plus this postscript tag).
+- Frozen at tag `v1.8.0` (paper unchanged since `v1.7.0`).
 - Lean: 6743 jobs, no `sorry`, one axiom (`theorem_2_2`).
 - PDFs: `paper/main.pdf` (9 pages), `paper/formalization_note.pdf`
   (3 pages), `paper/project_R_report.pdf` (3 pages).

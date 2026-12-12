@@ -3,9 +3,10 @@
 Research notes on **weakened conditions** for the `n`-term abc conjecture,
 for `n = 4` and `n ≥ 5`.
 
-**Paper draft:** `paper/main.tex` — the unconditional `n=4` result,
-the conditional `n=5` reduction, the `(W)` lemma, the H1_2 wall, the
-Lean formalization scope, and open problems.
+**Paper draft:** `paper/main.tex` — PSM's unconditional `n=4` theorem
+(Theorem 1.6) in an `(α,D)` parameter extension, the conditional `n=5`
+reduction, the `(W)` lemma, the H1_2 wall, the Lean formalization
+scope, and open problems.  The `n=4` theorem is PSM's, not a new proof.
 
 **Formalization note:** `paper/formalization_note.pdf` — what the Lean
 development proves, what remains an input, and how to reproduce it.
@@ -35,8 +36,8 @@ failure, abc/Stewart conditional results, the CRT obstruction, and the
 ## Final status (2026-12-10)
 
 The paper records the unconditional `n=4` bound of Pasten--Sepúlveda-Manso
-(Theorem 1.6), in a generalized `(α,D)` form, and proves the `n=5`
-reduction conditionally:
+(Theorem 1.6) in a generalized `(α,D)` form; this is PSM's theorem,
+not a new proof.  It proves the `n=5` reduction conditionally:
 
 - `H` on the small pair: linear, no H1_2;
 - `H` off the small pair: conditional on the uniform quadratic H1_2;
@@ -276,7 +277,7 @@ This repository records:
   - `notes/04_four_term_weakened.md` — weakened pair condition for `n = 4`.
   - `notes/05_five_term_weak_triple.md` — conditional bound for `n = 5`.
   - `notes/06_n_term_conditional.md` — conditional bound for `n ≥ 5`.
-- **Review:** each note has been independently reviewed by AI agents.
+- **Review:** each note has been reviewed by AI agents (consistency passes, not independent verification).
   The reviews found real errors (recorded in `notes/23_status.md`), not
   only cosmetic remarks; the latest round corrected the
   `rad(bc)`/`rad(abc)` confusion, note 27's false regrouping claim and
@@ -286,7 +287,7 @@ This repository records:
   of §1, the end of §3, and the numerical verification that `(W)` is
   strictly weaker than Theorem 1.6 (`computations/check_W_vs_Thm16.py`).
 
-## Repository structure
+## Repository structure (selected)
 
     notes/
       01_setup.md                    -- definitions and conventions
@@ -342,6 +343,13 @@ This repository records:
       53_remaining_inputs.md         -- ledger of all remaining hypotheses
       54_H1_falsification_plan.md    -- what a disproof would require; barriers
       55_status_and_next_project.md  -- what remains and whether abc needs a new project
+      60_formalization_note.md       -- markdown draft of the formalization note
+      61_H1_0_2_hunt.md              -- Q=86.8 record and 5-adic caveats
+      62_H1_polynomial.md            -- H1_A: any fixed polynomial bound suffices
+      63_polynomial_small_pair_failure.md -- why polynomial smallness is not a weakening
+      64_H1_poly_records.md          -- numerical Q_A records
+      65_project_R_squarefull.md     -- Project R data report (source note)
+      66_public_review.md            -- posting draft and review venues
     computations/
       README.md                      -- description of numerical experiments
       search_A1.py                   -- search for the remaining case H on I
@@ -369,12 +377,16 @@ This repository records:
       enumerate_x2_plus_2.py         -- complete x^2+2=S-smooth list
       check_W_vs_Thm16.py            -- (W) vs Theorem 1.6, explicit separators
       results_W_vs_Thm16.txt         -- saved output of the above
+      search_H1_0_2.py               -- zero-pair Q records (Pollard Rho)
+      results_H1_0_2.txt             -- saved output of the above
+      search_squarefull_2_3.py       -- Project R: Z_lb(2^a+3^b)
+      results_squarefull_2_3.txt     -- saved Project R output
     lean/
       README.md                      -- Lean project overview and module map
       FourTermABC/                   -- Lean modules
     README.md
     AI_DISCLOSURE.md
-    LICENSE                           (MIT, for code)
+    LICENSE                           (dual: MIT for code, CC BY 4.0 for text/data)
     LICENSE-CC-BY-4.0                 (for text)
 
 ## Roadmap

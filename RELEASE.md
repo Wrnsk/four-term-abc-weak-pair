@@ -6,8 +6,9 @@ Frozen snapshot of the four-term abc weak-pair project.
 
 `paper/main.pdf` (9 pages) contains:
 
-- an unconditional `n=4` weakening of the `abcd` conjecture, derived
-  from Pasten--Sepulveda-Manso, Theorem 2.2;
+- PSM's unconditional `n=4` bound (Pasten--Sepulveda-Manso,
+  Theorem 1.6, proved via their Theorem 2.2), in an `(α,D)` parameter
+  extension; this is not a new proof of `n=4`;
 - a conditional `n=5` theorem:
   - `H` on the small pair: linear, no H1_2;
   - `H` off the small pair: conditional on the uniform quadratic
@@ -94,7 +95,7 @@ lake build
 
 The value of this release is:
 
-1. the unconditional `n=4` result;
+1. PSM's unconditional `n=4` result (Theorem 1.6);
 2. a verified reduction of the `n=5` H-off case to explicit analytic
    inputs;
 3. a Lean formalization of that reduction, with no hidden `sorry`.

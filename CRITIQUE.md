@@ -5,10 +5,10 @@ reviewer what is claimed, what is not, and which questions are useful.
 
 ## What this repository contains
 
-- **`n=4`**: the unconditional four-term abc weakening of
-  Pasten--Sepúlveda-Manso (their Theorem 1.6), formalized in a
-  generalized `(α,D)` form.  This is **not** a new proof of `n=4`; the
-  underlying theorem is PSM's.
+- **`n=4`**: PSM's unconditional four-term abc bound (their
+  Theorem 1.6), formalized in a generalized `(α,D)` form.  This is
+  **not** a new proof of `n=4`; the underlying theorem is PSM's, and
+  the Lean version assumes their Theorem 2.2 as the only axiom.
 - **`n=5`**: a conditional reduction.  The `H`-off nonzero-small-pair
   case reduces to the quadratic radical estimate `H1_2`; the `z=0`
   case reduces to `H1_0_2`; the `H`-on-pair case is linear.
@@ -34,17 +34,19 @@ reviewer what is claimed, what is not, and which questions are useful.
    `D(H)` budget uniform in the tuple?
 2. **H-off reduction.**  Is the divided triple
    `(aq,bq,sq)` and the PSM application in `N5HOff.lean` correct?
-   Are the size facts derived by `HOffData.ofTuple` sufficient for
-   `c'_le_twoH` and the smallness bound?
+   Do the inputs `|s|<H` and `2|s|<=H`, together with the derived
+   `|b|<=2H` and `|s|<=|b|`, suffice for `c'_le_twoH` and the
+   smallness bound?
 3. **`H1_2`/`H1_0_2`.**  Are they genuinely open?  Is there a known
    family violating them, or a known theorem implying them?  Is the
-   claim that abc gives the opposite direction correct?
+   claim that abc would imply the Project R lower bound, not `H1_2`,
+   correct?
 4. **`H1_poly`.**  Is
    `F(C R^A) <= C_A(C) F(R)` for fixed `A >= 1` correct, and does
    `H1_A` really replace `H1_2` with only the constant changing?
 5. **Project R.**  Are the lower-bound records and the scaling table
    methodologically sound?  Is there a known family with
-   `Z(H) ~ H^δ` for fixed `δ > 0`?
+   `Z(H)=H/rad(H) ~ H^δ` for fixed `δ > 0`?
 6. **Lean.**  Any declaration depending on an axiom other than
    `theorem_2_2`, or any mismatch between the paper statement and the
    Lean statement?
@@ -71,5 +73,6 @@ python computations/search_squarefull_2_3.py 300 200 300 400
 ## Useful feedback
 
 Concrete errors, missing cases, false statements, gaps in the Lean
-interfaces, or known counterexamples.  "abc is hard" and "AI cannot do
-math" are not useful here; the repository does not claim either.
+interfaces, or known counterexamples.  General difficulty remarks are
+not actionable; the repository does not claim abc or an autonomous AI
+result.
