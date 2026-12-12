@@ -14,8 +14,12 @@ development proves, what remains an input, and how to reproduce it.
 squarefull part of `2^a+3^b`, records, scaling, and the Zsigmondy
 ceiling; not a proof of `rad(2^a+3^b)≥H^{1-ε}`.
 
-**Release:** `v1.7.1`; see [`RELEASE.md`](RELEASE.md) for the frozen
-artifact, reproduction commands, and exact scope.
+**Release:** `v1.8.0` (paper snapshot `v1.7.0`); see
+[`RELEASE.md`](RELEASE.md) for the frozen artifact, reproduction
+commands, and exact scope.
+
+**Review guide:** [`CRITIQUE.md`](CRITIQUE.md) — what is claimed, what
+is not, and the specific questions worth attacking.
 
 **Postscript (2026-12-13):** public AI-assisted claims about abc are
 unverified; the project remains frozen and conditional.  See
@@ -30,8 +34,9 @@ failure, abc/Stewart conditional results, the CRT obstruction, and the
 
 ## Final status (2026-12-10)
 
-The paper proves the `n=4` weakening unconditionally (from PSM
-Theorem 2.2) and the `n=5` theorem conditionally:
+The paper records the unconditional `n=4` bound of Pasten--Sepúlveda-Manso
+(Theorem 1.6), in a generalized `(α,D)` form, and proves the `n=5`
+reduction conditionally:
 
 - `H` on the small pair: linear, no H1_2;
 - `H` off the small pair: conditional on the uniform quadratic H1_2;

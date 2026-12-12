@@ -1,4 +1,4 @@
-# Release v1.7.1 (cumulative, 2026-12-13)
+# Release v1.8.0 (cumulative, 2026-12-13)
 
 Frozen snapshot of the four-term abc weak-pair project.
 
@@ -24,6 +24,7 @@ why they do not change the frozen status of this release.
 
 Additional reports:
 
+- `CRITIQUE.md`: review guide with the specific open questions.
 - `paper/formalization_note.pdf` (3 pages): what the Lean development
   proves and which inputs remain.
 - `paper/project_R_report.pdf` (3 pages): data on the squarefull part
