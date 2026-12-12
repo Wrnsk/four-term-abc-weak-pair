@@ -14,8 +14,12 @@ development proves, what remains an input, and how to reproduce it.
 squarefull part of `2^a+3^b`, records, scaling, and the Zsigmondy
 ceiling; not a proof of `rad(2^a+3^b)≥H^{1-ε}`.
 
-**Release:** `v1.7.0`; see [`RELEASE.md`](RELEASE.md) for the frozen
+**Release:** `v1.7.1`; see [`RELEASE.md`](RELEASE.md) for the frozen
 artifact, reproduction commands, and exact scope.
+
+**Postscript (2026-12-13):** public AI-assisted claims about abc are
+unverified; the project remains frozen and conditional.  See
+[`POSTSCRIPT.md`](POSTSCRIPT.md).
 
 **Companion repository:** the URC_valid radical-ratio dossier is
 [`Wrnsk/radical-ratio-2-3`](https://github.com/Wrnsk/radical-ratio-2-3),

@@ -1,4 +1,4 @@
-# Release v1.7.0 (cumulative, 2026-12-11)
+# Release v1.7.1 (cumulative, 2026-12-13)
 
 Frozen snapshot of the four-term abc weak-pair project.
 
@@ -18,6 +18,9 @@ Frozen snapshot of the four-term abc weak-pair project.
 
 This is **not** an unconditional proof of `n=5`, and it is **not** a
 proof of H1_2 or H1_0_2.  Both remain open (and may be false).
+
+Postscript: see `POSTSCRIPT.md` for the December 2026 abc claims and
+why they do not change the frozen status of this release.
 
 Additional reports:
 
